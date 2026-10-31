@@ -27,38 +27,3 @@ the pinned validation dependencies.
 
 ```sh
 python -m venv .venv
-```
-
-Windows PowerShell activation: `.\.venv\Scripts\Activate.ps1`.
-macOS/Linux activation: `source .venv/bin/activate`.
-If local policy prevents activation, invoke the environment's Python directly.
-
-```sh
-python -m pip install -r requirements-dev.txt
-python scripts/validate_contract.py --report artifacts/contract-validation.json
-python -m unittest discover -s tests -v
-```
-
-Validation rejects invalid OpenAPI, unresolved references, duplicate YAML keys,
-invalid documented payloads, and mismatched HTTP/problem statuses. The acceptance
-suite also checks required fields, ownership fields, currencies, lifecycle states,
-timestamp formats, and empty PATCH requests. These are contract checks, not
-evidence of working API endpoints or application test coverage.
-
-## Project documents
-
-| Document | Purpose |
-| --- | --- |
-| [OpenAPI contract](api/openapi.yaml) | Operations, security boundary, schemas, and examples |
-| [Integration handoff](docs/sprint-1/integration-handoff.md) | Currency, localization, authentication, and API/UI coordination |
-| [Scope reconciliation](docs/sprint-1/scope-reconciliation.md) | Differences from the existing API draft and decisions needing team review |
-| [Furkan's contribution](docs/sprint-1/furkan-contribution.md) | Individual Sprint 1 work and verifiable evidence |
-| [Contribution workflow](CONTRIBUTING.md) | Issue, branch, commit, PR, review, and ruleset guidance |
-| [Monthly example fixture](api/examples/monthly-summary.json) | Synthetic inputs and expected totals for future implementation tests |
-| [Contract CI](.github/workflows/contract.yml) | Repeatable checks on pull requests and integration branches |
-
-## License
-
-The repository currently contains the [MIT License](LICENSE). The supplied team
-report names Apache License 2.0; the Product Owner must reconcile this difference
-before submission. This contribution retains the existing license.
