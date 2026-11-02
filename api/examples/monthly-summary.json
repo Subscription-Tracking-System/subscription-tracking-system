@@ -1,7 +1,7 @@
 {
   "description": "Synthetic first-release calculation fixture, not live market rates or a running API response.",
-  "rateSetId": "sprint-1-fixed-v1",
-  "tryPerUnit": {"TRY": "1", "USD": "35", "EUR": "40"},
+  "rateSetId": "sprint-1-fixed-v2",
+  "tryPerUnit": {"TRY": "1", "USD": "50", "EUR": "56"},
   "subscriptions": [
     {
       "id": "SUB-8091",
@@ -41,8 +41,8 @@
     }
   ],
   "expectedSummaries": [
-    {"totalMonthlyExpense": 659.65, "baseCurrency": "TRY", "activeSubscriptionsCount": 2},
-    {"totalMonthlyExpense": 18.85, "baseCurrency": "USD", "activeSubscriptionsCount": 2},
-    {"totalMonthlyExpense": 16.49, "baseCurrency": "EUR", "activeSubscriptionsCount": 2}
+    {"totalMonthlyExpense": 899.5, "baseCurrency": "TRY", "activeSubscriptionsCount": 2},
+    {"totalMonthlyExpense": 17.99, "baseCurrency": "USD", "activeSubscriptionsCount": 2},
+    {"totalMonthlyExpense": 16.06, "baseCurrency": "EUR", "activeSubscriptionsCount": 2}
   ]
 }
