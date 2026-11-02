@@ -36,6 +36,8 @@ These are proposed test sizes, not requirements explicitly specified in the user
 
 ## 4. Test Scenarios
 
+All scenarios below, including UI-09 and UI-10, are **Planned – Not Executed** and await frontend implementation. Expected results are acceptance targets, not observed test results.
+
 | Test ID | Test Scenario | Test Data / Condition | Expected Result |
 |---|---|---|---|
 | UI-01 | Turkish long text in cards | Display a long Turkish subscription name or description inside a card. | Text should wrap correctly without overflowing or being clipped. |
@@ -44,8 +46,10 @@ These are proposed test sizes, not requirements explicitly specified in the user
 | UI-04 | English long text in buttons | Display a long English label inside a button. | The label should fit within the button or wrap appropriately. |
 | UI-05 | Desktop layout verification | Check cards and buttons at 1366 × 768. | No text clipping, overlapping, or unintended overflow should occur. |
 | UI-06 | Tablet layout verification | Check cards and buttons at 768 × 1024. | Text should remain readable and the layout should adapt correctly. |
-| UI-07 | Mobile layout verification | Check cards and buttons at 390 × 844. | Text should remain visible and should not break the layout. |
+| UI-07 | Mobile layout verification | Check cards and buttons at 390 × 844 at 100% browser zoom. Repeat the narrow-layout check at 200% browser zoom in a desktop browser; record the resulting CSS viewport size and browser version. Browser zoom is separate from mobile pinch zoom. | Text should remain visible and should not break the layout at either zoom level; cards and buttons should reflow without clipping, overlapping, loss of controls, or unintended horizontal scrolling. |
 | UI-08 | Language consistency | Compare the layout with Turkish and English text. | Both languages should display correctly without layout problems. |
+| UI-09 | Turkish characters and uppercase transformation | Planned – Not Executed. In Turkish-language cards and buttons, display `İ/ı, Ş/ş, Ğ/ğ` and `İstanbul ışık şeker yağmur`. Compare normal text with `text-transform: uppercase` under the Turkish language context (`lang="tr"`), across the proposed viewport sizes. | Characters should remain legible without missing or corrupted glyphs. Uppercase text should read `İSTANBUL IŞIK ŞEKER YAĞMUR`, preserving Turkish casing (`i → İ`, `ı → I`, `ş → Ş`, `ğ → Ğ`). Transformed text should wrap within cards and buttons without clipping, overlapping, or overflow. |
+| UI-10 | Long unbroken text in cards and buttons | Planned – Not Executed. Display `AbonelikTakipSistemi` repeated 10 times without spaces in both a card and a button across the proposed viewport sizes. Inspect the applied/computed `overflow-wrap` behavior and observe wrapping. | The unbroken string should wrap at available width using appropriate `overflow-wrap` behavior (for example, `anywhere`), remain readable within both components, and cause no clipping, overlap, or unintended horizontal scrolling. |
 
 ## 5. Expected Results and Acceptance Criteria
 
