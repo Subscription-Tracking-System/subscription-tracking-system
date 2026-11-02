@@ -5,7 +5,7 @@
 
 The purpose of this document is to analyze the test coverage of the Subscription Tracking System project during Sprint 1.
 
-The analysis focuses on the OpenAPI contract and existing automated contract tests. It does not include frontend, backend, or UI testing.
+The analysis focuses only on contract-level validation of the OpenAPI document, schemas, and documented examples. The existing automated tests do not send HTTP requests to a running API. Actual API endpoint behavior has not yet been tested because the backend has not been implemented. Frontend and UI testing are also outside this analysis.
 
 ## 2. Current Test Environment
 
@@ -18,6 +18,8 @@ The analysis focuses on the OpenAPI contract and existing automated contract tes
 - Latest local test result: 28 passed
 
 ## 3. Test Coverage Analysis
+
+All coverage statuses below refer only to contract-level validation, not implemented feature behavior or runtime API endpoint coverage. No actual endpoint behavior has been tested, including CRUD operations, authentication, persistence, or dashboard calculations.
 
 | Requirement / Feature | Existing Test Coverage | Status | Notes |
 |---|---|---|---|
@@ -64,7 +66,7 @@ Since Sprint 1 focuses on project foundation and API contract definition, these 
 
 During Sprint 1, the testing activities focused on analyzing the OpenAPI contract and reviewing the existing automated contract tests.
 
-A total of 28 automated tests were executed successfully. These tests verify the API contract rules, data validation requirements, documented examples, and expected response structures.
+A total of 28 automated tests were executed successfully. These tests verify only contract-level rules, schema validation, documented examples, and documented response structures; they do not verify responses from a running API or actual business-rule execution.
 
 The analysis also identified areas that require additional test coverage and clarification in the API specification.
 
