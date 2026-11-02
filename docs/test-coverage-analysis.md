@@ -29,7 +29,7 @@ All coverage statuses below refer only to contract-level validation, not impleme
 | Subscription update | Valid and invalid PATCH payloads tested | Covered | |
 | Subscription deletion | No specific test | Not covered | |
 | Supported currencies | TRY, USD, EUR and unsupported currency tested | Covered | |
-| Billing cycles | MONTHLY, YEARLY and WEEKLY tested | Covered | |
+| Billing cycles | MONTHLY and YEARLY accepted; WEEKLY rejected as an unsupported negative test input. | Covered | |
 | Subscription statuses | ACTIVE, PAUSED, CANCELLED and invalid status tested | Covered | |
 | Dashboard summary | Valid and invalid dashboard payloads tested | Covered | |
 | Authentication rules | No specific test | Not covered | |
