@@ -58,18 +58,18 @@ precision during division/conversion, and round the final sum once. The
 renewal month does not restrict the monthly-equivalent calculation.
 
 The fixture [monthly-summary.json](../../api/examples/monthly-summary.json) uses
-these synthetic rates, identified as `sprint-1-fixed-v1`:
+these synthetic rates, identified as `sprint-1-fixed-v2`:
 
 | Currency | TRY per one unit |
 | --- | ---: |
 | TRY | 1 |
-| USD | 35 |
-| EUR | 40 |
+| USD | 50 |
+| EUR | 56 |
 
 These are intentionally fixed test data, not current market exchange rates.
-USD 15.99 per month contributes TRY 559.65. TRY 1200 per year contributes TRY
-100 per month. Their consolidated monthly equivalent is TRY 659.65, USD 18.85,
-or EUR 16.49, with two ACTIVE subscriptions. The fixture's PAUSED and CANCELLED
+USD 15.99 per month contributes TRY 799.50. TRY 1200 per year contributes TRY
+100 per month. Their consolidated monthly equivalent is TRY 899.50, USD 17.99,
+or EUR 16.06, with two ACTIVE subscriptions. The fixture's PAUSED and CANCELLED
 records contribute nothing.
 
 ## Authentication stub boundary
