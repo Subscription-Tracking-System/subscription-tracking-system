@@ -33,6 +33,9 @@ tested.
 - Tokens are opaque strings in Sprint 1. The `bearerFormat: JWT` hint in the
   contract describes the future identity provider; the stub does not issue or
   sign JWTs.
+- Issuer and signing: none in Sprint 1. The stub has no issuer and tokens are
+  not signed; they are matched against the fixed list above. A real provider
+  would introduce an issuer and a signing key later.
 
 ## Token acquisition
 
