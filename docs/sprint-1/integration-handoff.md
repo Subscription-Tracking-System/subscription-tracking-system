@@ -74,9 +74,9 @@ records contribute nothing.
 
 ## Authentication stub boundary
 
-The architect should choose and document the local stub's issuer, signing
-mechanism, token acquisition procedure, and test-user identities before backend
-implementation. The API must verify tokens rather than trust decoded claims
+The local stub is documented in [auth-stub.md](auth-stub.md): fixed opaque test
+tokens for two users, no issuer, no signing, and tokens copied from the
+documented table. The API must verify tokens rather than trust decoded claims
 without verification. Base currency does not come from a required token claim;
 it is an explicit summary query parameter.
 
