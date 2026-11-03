@@ -18,6 +18,10 @@ info:
     fixed mock exchange rates. Sum without intermediate rounding, then round
     the final total to two decimal places using round-half-up.
 
+    Fixed mock rates (fixture sprint-1-fixed-v2; test data, not market rates),
+    expressed as TRY per one unit: TRY = 1, USD = 50, EUR = 56.
+    Converted amount = monthly equivalent x rate[original] / rate[base].
+
     Accept-Language supports tr-TR and en-US, defaulting to en-US when omitted.
     Error title and detail are localized; machine-readable code is stable.
     DELETE permanently removes a subscription. PATCH status=CANCELLED keeps it.
@@ -241,9 +245,9 @@ paths:
                 $ref: '#/components/schemas/DashboardSummary'
               examples:
                 mixedCurrencies:
-                  summary: USD 15.99 monthly plus TRY 1200 yearly at mock USD/TRY 35
+                  summary: USD 15.99 monthly plus TRY 1200 yearly at mock USD/TRY 50
                   value:
-                    totalMonthlyExpense: 659.65
+                    totalMonthlyExpense: 899.5
                     baseCurrency: TRY
                     activeSubscriptionsCount: 2
                 empty:
@@ -383,7 +387,7 @@ components:
           minimum: 0
           description: Final monthly equivalent rounded to two decimal places
         baseCurrency:
-          $ref: '#/components/schemas/Currency'
+          $ref: '#/components/schemas/BaseCurrency'
         activeSubscriptionsCount:
           type: integer
           minimum: 0
