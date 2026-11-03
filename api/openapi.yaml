@@ -78,7 +78,7 @@ paths:
       summary: Add a subscription in its original currency
       description: |
         Creates an ACTIVE subscription. A name already used by this user returns
-        409. Other users may use the same name. TRY, USD, and EUR are accepted
+        409. Names are compared after trimming leading and trailing whitespace and ignoring case, so "Netflix" and " netflix " conflict. Other users may use the same name. TRY, USD, and EUR are accepted
         regardless of the user's dashboard base currency.
       requestBody:
         required: true
@@ -153,7 +153,8 @@ paths:
       summary: Update selected subscription fields or its status
       description: |
         At least one supported field is required. Omitted fields keep their
-        current values; null does not clear a field. Price and billingCycle
+        current values; null does not clear a field. Renaming uses the same trimmed, case-insensitive duplicate check as
+        creation and returns 409 on a conflict. Price and billingCycle
         changes affect subsequent dashboard calculations. Setting CANCELLED
         preserves the record but excludes it from the monthly equivalent.
       requestBody:
