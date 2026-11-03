@@ -18,6 +18,10 @@ info:
     fixed mock exchange rates. Sum without intermediate rounding, then round
     the final total to two decimal places using round-half-up.
 
+    Fixed mock rates (fixture sprint-1-fixed-v2; test data, not market rates),
+    expressed as TRY per one unit: TRY = 1, USD = 50, EUR = 56.
+    Converted amount = monthly equivalent x rate[original] / rate[base].
+
     Accept-Language supports tr-TR and en-US, defaulting to en-US when omitted.
     Error title and detail are localized; machine-readable code is stable.
     DELETE permanently removes a subscription. PATCH status=CANCELLED keeps it.
@@ -78,7 +82,7 @@ paths:
       summary: Add a subscription in its original currency
       description: |
         Creates an ACTIVE subscription. A name already used by this user returns
-        409. Other users may use the same name. TRY, USD, and EUR are accepted
+        409. Names are compared after trimming leading and trailing whitespace and ignoring case, so "Netflix" and " netflix " conflict. Other users may use the same name. TRY, USD, and EUR are accepted
         regardless of the user's dashboard base currency.
       requestBody:
         required: true
@@ -153,7 +157,8 @@ paths:
       summary: Update selected subscription fields or its status
       description: |
         At least one supported field is required. Omitted fields keep their
-        current values; null does not clear a field. Price and billingCycle
+        current values; null does not clear a field. Renaming uses the same trimmed, case-insensitive duplicate check as
+        creation and returns 409 on a conflict. Price and billingCycle
         changes affect subsequent dashboard calculations. Setting CANCELLED
         preserves the record but excludes it from the monthly equivalent.
       requestBody:
@@ -240,9 +245,9 @@ paths:
                 $ref: '#/components/schemas/DashboardSummary'
               examples:
                 mixedCurrencies:
-                  summary: USD 15.99 monthly plus TRY 1200 yearly at mock USD/TRY 35
+                  summary: USD 15.99 monthly plus TRY 1200 yearly at mock USD/TRY 50
                   value:
-                    totalMonthlyExpense: 659.65
+                    totalMonthlyExpense: 899.5
                     baseCurrency: TRY
                     activeSubscriptionsCount: 2
                 empty:
@@ -382,7 +387,7 @@ components:
           minimum: 0
           description: Final monthly equivalent rounded to two decimal places
         baseCurrency:
-          $ref: '#/components/schemas/Currency'
+          $ref: '#/components/schemas/BaseCurrency'
         activeSubscriptionsCount:
           type: integer
           minimum: 0

@@ -34,7 +34,7 @@ or implemented every change. Preserve the original PR and author history.
 | Reconcile existing GitHub story IDs with the report's US-01 to US-06 | Berrin Şule | Pending; existing issues have not been renamed |
 | Choose one open-source license: repository MIT vs report Apache 2.0 | Berrin Şule, with technical review | Pending; existing LICENSE retained |
 | Define duplicate-name case/whitespace normalization | Berrin Şule and Ece | Pending; the contract promises same-name conflict only |
-| Document authentication stub issuance and verification | Ece | Boundary defined; issuance details pending |
+| Document authentication stub issuance and verification | Ece | Documented in [auth-stub.md](auth-stub.md): no issuer or signing in Sprint 1; fixed opaque test tokens for two users |
 | Approve draft validation choices: nonblank names, unknown fields rejected, null PATCH rejected, exact two-locale header support | Ece | Encoded in this draft; pending review |
 | Approve fixed mock-rate fixture and final-sum rounding | Ece | Proposed deterministic fixture; pending review |
 | Enable required checks and branch rules in GitHub | Mona and the authorized repository administrator | Workflow supplied; remote ruleset state not verified |
