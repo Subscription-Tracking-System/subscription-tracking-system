@@ -41,6 +41,46 @@ The contract accepts `tr-TR` and `en-US`; when the header is omitted it uses
 English. Unsupported locale values return 400 in this draft. Full HTTP
 language negotiation is a future design decision.
 
+## Currency display
+
+Use `Intl.NumberFormat` with the selected UI locale and the amount's currency.
+For subscription rows, use the subscription's original currency; for dashboard
+totals, use the summary's returned `baseCurrency`. Changing language does not
+change currency or convert the amount.
+
+Use this reference formatter when implementing the UI:
+
+```js
+function formatMoney(amount, locale, currency) {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    currencyDisplay: "symbol",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+```
+
+| UI locale | Amount currency | Numeric amount | Formatted display |
+| --- | --- | ---: | --- |
+| `tr-TR` | `TRY` | `1250` | `₺1.250,00` |
+| `en-US` | `USD` | `9.99` | `$9.99` |
+| `tr-TR` | `USD` | `9.99` | `$9,99` |
+| `en-US` | `TRY` | `1250` | `TRY 1,250.00` |
+
+Use `₺1.250,00` consistently for the Turkish TRY example in the report and UI
+documentation. Let the formatter determine symbol placement, separators, and
+spacing, including non-breaking spaces; do not manually prepend or append a
+currency symbol. The mixed-locale examples above show why one symbol position
+must not be hard-coded for every locale/currency pair.
+
+Formatting is a display step. API requests and responses keep numeric amounts;
+the monthly-equivalent calculation and final-sum rounding below remain the
+source of the dashboard value. See the
+[Intl.NumberFormat reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat)
+for the formatting options.
+
 ## Monthly equivalent and mock rates
 
 For each ACTIVE subscription:
@@ -66,7 +106,9 @@ these synthetic rates, identified as `sprint-1-fixed-v2`:
 | USD | 50 |
 | EUR | 56 |
 
-These are intentionally fixed test data, not current market exchange rates.
+These exchange rates are deterministic test fixtures and must not be interpreted
+as real market exchange rates.
+
 USD 15.99 per month contributes TRY 799.50. TRY 1200 per year contributes TRY
 100 per month. Their consolidated monthly equivalent is TRY 899.50, USD 17.99,
 or EUR 16.06, with two ACTIVE subscriptions. The fixture's PAUSED and CANCELLED
