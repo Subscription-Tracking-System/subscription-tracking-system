@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Tracking System – Interactive UI prototype (Sprint 2)</title>
+<style>
+/* ===== Design tokens (mirrored in design-tokens.json for Figma variables) ===== */
+:root{
+  --primary-700:#4C32C9; --primary-600:#5B3FE0; --primary-500:#6D55F2; --primary-200:#D9D3FF; --primary-100:#ECE9FF; --primary-50:#F6F4FF;
+  --ink-900:#1B1A3B; --ink-700:#33325A; --ink-600:#51506E; --ink-400:#8B8AA6;
+  --line:#E4E3F3; --bg:#F3F4FF; --surface:#FFFFFF;
+  --green-700:#047857; --green-100:#D1FAE5; --amber-800:#92400E; --amber-100:#FEF3C7;
+  --red-700:#B91C1C; --red-600:#DC2626; --red-100:#FEE2E2; --slate-700:#374151; --slate-200:#E5E7EB;
+  --radius-lg:18px; --radius-md:12px; --radius-sm:8px; --radius-pill:999px;
+  --shadow-card:0 1px 2px rgba(27,26,59,.06),0 8px 24px rgba(76,50,201,.07);
+  --shadow-modal:0 24px 64px rgba(27,26,59,.28);
+  --font:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink-900);background:var(--bg);line-height:1.45;font-size:15px}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--primary-500);outline-offset:2px;border-radius:6px}
+
+/* ===== Top bar ===== */
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{flex:none;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--primary-500),var(--primary-700));display:grid;place-items:center;color:#fff}
+.brand-name{font-weight:800;font-size:17px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.nav{display:flex;gap:4px;margin-left:4px}
+.nav button{border:0;background:transparent;padding:9px 14px;border-radius:var(--radius-pill);font-weight:600;color:var(--ink-600);cursor:pointer;min-height:40px}
+.nav button[aria-current="page"]{background:var(--primary-100);color:var(--primary-700)}
+.nav button:hover{background:var(--primary-50)}
+.controls{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.seg{display:inline-flex;background:var(--primary-50);border:1px solid var(--line);border-radius:var(--radius-pill);padding:3px}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:var(--radius-pill);font-weight:700;color:var(--ink-600);cursor:pointer;min-height:34px}
+.seg button[aria-pressed="true"]{background:var(--primary-600);color:#fff}
+.field-inline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-600);font-weight:600}
+.select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2351506E' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:var(--radius-md);padding:8px 34px 8px 12px;min-height:40px;font-weight:700;color:var(--ink-900);cursor:pointer;max-width:100%}
+
+/* ===== Page ===== */
+main{padding:28px 0 96px}
+.page-head{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.page-head h1{font-size:28px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.page-head p{color:var(--ink-600);margin-top:4px;max-width:60ch}
+.grid{display:grid;gap:16px}
+.grid.dash{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats .card{padding:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:20px;min-width:0}
+.hero{color:#fff;border:0;background:linear-gradient(140deg,var(--primary-500) 0%,var(--primary-700) 100%);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.10)}
+.hero .label{font-weight:700;font-size:14px;opacity:.9;text-transform:uppercase;letter-spacing:.04em}
+.hero .amount{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.hero .hint{opacity:.92;max-width:44ch}
+.hero .rates{margin-top:auto;font-size:12.5px;background:rgba(255,255,255,.14);border-radius:var(--radius-md);padding:10px 12px;overflow-wrap:anywhere}
+.stat .label{font-size:13px;color:var(--ink-600);font-weight:700;text-transform:uppercase;letter-spacing:.04em;overflow-wrap:anywhere}
+.stat .value{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.stat.green .value{color:var(--green-700)} .stat.amber .value{color:var(--amber-800)} .stat.slate .value{color:var(--slate-700)}
+.upcoming h2,.section-title{font-size:17px;font-weight:800;margin-bottom:12px}
+.up-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.up-row:first-of-type{border-top:0}
+.up-name{font-weight:700;overflow-wrap:anywhere;min-width:0}
+.up-meta{color:var(--ink-600);font-size:13px;text-align:right;white-space:normal;overflow-wrap:anywhere}
+.link-btn{border:0;background:none;color:var(--primary-600);font-weight:700;cursor:pointer;padding:8px 0;min-height:40px;text-align:left;overflow-wrap:anywhere}
+.link-btn:hover{text-decoration:underline}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:var(--radius-md);padding:10px 16px;min-height:42px;font-weight:700;cursor:pointer;text-align:center;overflow-wrap:anywhere;line-height:1.25;max-width:100%}
+.btn.primary{background:var(--primary-600);color:#fff}
+.btn.primary:hover{background:var(--primary-700)}
+.btn.ghost{background:#fff;color:var(--ink-700);border-color:var(--line)}
+.btn.ghost:hover{background:var(--primary-50)}
+.btn.danger{background:#fff;color:var(--red-700);border-color:#F5C2C2}
+.btn.danger:hover{background:var(--red-100)}
+.btn.danger-solid{background:var(--red-600);color:#fff}
+.btn.small{min-height:36px;padding:7px 12px;font-size:13.5px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* ===== List ===== */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:var(--radius-pill);padding:7px 14px;font-weight:700;color:var(--ink-600);cursor:pointer;min-height:38px;overflow-wrap:anywhere}
+.chip[aria-pressed="true"]{background:var(--primary-600);border-color:var(--primary-600);color:#fff}
+.list{display:grid;gap:12px}
+.sub{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.2fr) minmax(0,1.1fr) auto;gap:10px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px;box-shadow:var(--shadow-card)}
+.sub-name{font-size:16.5px;font-weight:800;overflow-wrap:anywhere;word-break:normal}
+.sub-meta{color:var(--ink-600);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.sub-price strong{font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sub-price span{display:block;color:var(--ink-600);font-size:13px}
+.sub-renew .lbl{display:block;color:var(--ink-600);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.sub-renew{overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;border-radius:var(--radius-pill);padding:4px 11px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.badge.ACTIVE{background:var(--green-100);color:var(--green-700)}
+.badge.PAUSED{background:var(--amber-100);color:var(--amber-800)}
+.badge.CANCELLED{background:var(--slate-200);color:var(--slate-700)}
+.sub-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px dashed var(--line)}
+.sub-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;grid-column:1 / 2}
+
+/* ===== Empty / banner / toast ===== */
+.empty{text-align:center;padding:48px 20px}
+.empty .art{width:84px;height:84px;margin:0 auto 14px;border-radius:24px;background:var(--primary-100);display:grid;place-items:center;color:var(--primary-600)}
+.empty h2{font-size:20px;margin-bottom:6px}
+.empty p{color:var(--ink-600);max-width:42ch;margin:0 auto 18px}
+.banner{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-radius:var(--radius-md);padding:12px 16px;margin-bottom:18px;border:1px solid}
+.banner.err{background:var(--red-100);border-color:#F5B5B5;color:#7F1D1D}
+.banner strong{display:block}
+.banner .grow{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink-900);color:#fff;padding:12px 18px;border-radius:var(--radius-md);box-shadow:var(--shadow-modal);z-index:60;max-width:calc(100vw - 32px);overflow-wrap:anywhere}
+
+/* ===== Modal ===== */
+.overlay{position:fixed;inset:0;background:rgba(27,26,59,.5);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.modal{background:#fff;border-radius:22px;box-shadow:var(--shadow-modal);width:min(560px,100%);padding:24px;max-height:calc(100vh - 32px);overflow:auto}
+.modal h2{font-size:21px;margin-bottom:16px;overflow-wrap:anywhere}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-grid .full{grid-column:1 / -1}
+label.f{display:block;font-weight:700;font-size:13.5px;color:var(--ink-700);margin-bottom:6px;overflow-wrap:anywhere}
+.input{width:100%;border:1.5px solid var(--line);border-radius:var(--radius-md);padding:10px 12px;min-height:44px;background:#fff}
+.input:focus{border-color:var(--primary-500);outline:3px solid var(--primary-100)}
+.input.invalid{border-color:var(--red-600);background:#FFF8F8}
+.err-text{color:var(--red-700);font-size:13px;margin-top:6px;font-weight:600;overflow-wrap:anywhere}
+.help{color:var(--ink-600);font-size:12.5px;margin-top:6px;overflow-wrap:anywhere}
+.modal-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:20px}
+.modal p.body{color:var(--ink-700);overflow-wrap:anywhere;margin-bottom:6px}
+
+/* ===== Prototype controls ===== */
+.proto{position:fixed;left:16px;bottom:16px;z-index:40;max-width:calc(100vw - 32px)}
+.proto summary{list-style:none;cursor:pointer;background:var(--ink-900);color:#fff;border-radius:var(--radius-pill);padding:9px 16px;font-weight:700;font-size:13px;display:inline-block}
+.proto summary::-webkit-details-marker{display:none}
+.proto .panel{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-modal);padding:12px;display:grid;gap:8px;width:300px;max-width:100%}
+.proto label{display:flex;gap:8px;align-items:center;font-size:13px}
+.proto .note{font-size:12px;color:var(--ink-600)}
+.no-controls .proto{display:none}
+
+/* ===== Responsive ===== */
+@media (max-width:1000px){
+  .grid.dash{grid-template-columns:minmax(0,1fr)}
+  .sub{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+  .sub .sub-status{justify-self:start}
+}
+@media (max-width:620px){
+  .wrap{padding:0 14px}
+  .topbar .wrap{gap:10px}
+  .controls{margin-left:0;width:100%;justify-content:space-between}
+  .nav{width:100%;margin-left:0}
+  .nav button{flex:1}
+  .page-head h1{font-size:23px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stats .card{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .stats .stat .value{margin-top:0}
+  .sub{grid-template-columns:minmax(0,1fr)}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .modal{padding:18px}
+  .modal-actions .btn{flex:1 1 100%}
+  .sub-actions .btn{flex:1 1 calc(50% - 8px)}
+  .proto{bottom:76px}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.chip,.nav button{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="live" role="status" aria-live="polite"></div>
+<script>
+/* ===== Shared i18n resources (generated from frontend/src/i18n/*.json) ===== */
+const I18N = /*__I18N__*/{};
+const LOCALES = ['en-US','tr-TR'];
+const MOCK_RATES = {TRY:1, USD:50, EUR:56}; /* TRY per one unit, fixture sprint-1-fixed-v2 */
+const CURRENCIES = ['TRY','USD','EUR'];
+const STATUSES = ['ACTIVE','PAUSED','CANCELLED'];
+
+/* ===== Safe storage (may be unavailable) ===== */
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+
+/* ===== Sample data = fixture api/examples/monthly-summary.json (dates moved forward) ===== */
+const SEED = () => ([
+  {id:'SUB-8091',name:'Netflix',price:15.99,currency:'USD',billingCycle:'MONTHLY',renewalDate:'2026-12-01T00:00:00Z',status:'ACTIVE'},
+  {id:'SUB-8092',name:'Annual Cloud Plan',price:1200,currency:'TRY',billingCycle:'YEARLY',renewalDate:'2027-01-15T00:00:00Z',status:'ACTIVE'},
+  {id:'SUB-8093',name:'Paused Service',price:999,currency:'TRY',billingCycle:'MONTHLY',renewalDate:'2026-12-05T00:00:00Z',status:'PAUSED'},
+  {id:'SUB-8094',name:'Cancelled Service',price:10,currency:'EUR',billingCycle:'MONTHLY',renewalDate:'2026-12-10T00:00:00Z',status:'CANCELLED'}
+]);
+const STRESS = () => ([
+  {id:'SUB-9001',name:'Çok Uzun Bir Abonelik Hizmeti Adı Örneği – Aile Paketi, Öğrenci İndirimli Yıllık Ödeme Planı',price:1234567.89,currency:'TRY',billingCycle:'YEARLY',renewalDate:'2027-02-01T00:00:00Z',status:'ACTIVE'},
+  {id:'SUB-9002',name:'An Exceptionally Long Subscription Service Name – Premium Family Bundle With Annual Student Discount',price:9999.99,currency:'EUR',billingCycle:'MONTHLY',renewalDate:'2026-12-20T00:00:00Z',status:'PAUSED'},
+  {id:'SUB-9003',name:'AbonelikTakipSistemi'.repeat(10),price:49.5,currency:'USD',billingCycle:'MONTHLY',renewalDate:'2026-12-02T00:00:00Z',status:'ACTIVE'},
+  {id:'SUB-9004',name:'İstanbul ışık şeker yağmur',price:0,currency:'TRY',billingCycle:'MONTHLY',renewalDate:'2026-12-09T00:00:00Z',status:'CANCELLED'}
+]);
+
+const state = {
+  lang: LOCALES.includes(store.get('sts.lang')) ? store.get('sts.lang') : 'en-US',
+  base: CURRENCIES.includes(store.get('sts.base')) ? store.get('sts.base') : 'TRY',
+  view: 'dashboard', filter: 'ALL', subs: SEED(), nextId: 8095,
+  modal: null, dialog: null, banner: null, toast: null,
+  sim: {unauthorized:false, network:false}
+};
+const params = new URLSearchParams(location.search);
+if (params.get('lang')==='tr') state.lang='tr-TR'; if (params.get('lang')==='en') state.lang='en-US';
+if (params.get('base') && CURRENCIES.includes(params.get('base'))) state.base = params.get('base');
+if (params.get('controls')==='0') document.body.classList.add('no-controls');
+
+/* ===== Helpers ===== */
+const short = () => state.lang==='tr-TR' ? 'tr' : 'en';
+const t = (key, vars={}) => {
+  const table = I18N[short()] || {}; let s = table[key] ?? (I18N.en||{})[key] ?? key;
+  for (const [k,v] of Object.entries(vars)) s = s.replaceAll('{'+k+'}', v);
+  return s;
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function formatMoney(amount, locale, currency){
+  return new Intl.NumberFormat(locale,{style:'currency',currency,currencyDisplay:'symbol',minimumFractionDigits:2,maximumFractionDigits:2}).format(amount);
+}
+const fmtDate = iso => new Intl.DateTimeFormat(state.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(iso));
+const roundHalfUp2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+
+/* ===== Mock API (mirrors openapi.yaml v0.4.0 behaviour) ===== */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function problem(status, code){ return {ok:false,status,body:{type:'about:blank',title:t(`api.${code}.title`),status,code,detail:t(`api.${code}.detail`)}}; }
+async function api(fn){
+  await sleep(120);
+  if (state.sim.network) throw new Error('network');
+  if (state.sim.unauthorized) return problem(401,'UNAUTHORIZED');
+  return fn();
+}
+const norm = s => s.trim().toLowerCase();
+const API = {
+  list: status => api(()=>({ok:true,status:200,body:state.subs.filter(s=>!status||s.status===status)})),
+  create: b => api(()=>{
+    if (!b.name || !b.name.trim() || typeof b.price!=='number' || !(b.price>=0) || !b.renewalDate) return problem(400,'INVALID_INPUT');
+    if (!CURRENCIES.includes(b.currency)) return problem(400,'INVALID_CURRENCY');
+    if (state.subs.some(s=>norm(s.name)===norm(b.name))) return problem(409,'DUPLICATE_SUBSCRIPTION');
+    const sub = {id:'SUB-'+(state.nextId++),name:b.name.trim(),price:b.price,currency:b.currency,billingCycle:b.billingCycle,renewalDate:b.renewalDate,status:'ACTIVE'};
+    state.subs.push(sub); return {ok:true,status:201,body:sub};
+  }),
+  patch: (id,b) => api(()=>{
+    const sub = state.subs.find(s=>s.id===id); if(!sub) return problem(404,'SUBSCRIPTION_NOT_FOUND');
+    if (!Object.keys(b).length) return problem(400,'INVALID_INPUT');
+    if ('price' in b && !(typeof b.price==='number' && b.price>=0)) return problem(400,'INVALID_INPUT');
+    if ('currency' in b && !CURRENCIES.includes(b.currency)) return problem(400,'INVALID_CURRENCY');
+    if ('name' in b && state.subs.some(s=>s.id!==id && norm(s.name)===norm(b.name))) return problem(409,'DUPLICATE_SUBSCRIPTION');
+    Object.assign(sub,b,'name' in b?{name:b.name.trim()}:{}); return {ok:true,status:200,body:sub};
+  }),
+  remove: id => api(()=>{
+    const i = state.subs.findIndex(s=>s.id===id); if(i<0) return problem(404,'SUBSCRIPTION_NOT_FOUND');
+    state.subs.splice(i,1); return {ok:true,status:204,body:null};
+  }),
+  summary: base => api(()=>{
+    let sum=0,count=0;
+    for (const s of state.subs){ if(s.status!=='ACTIVE') continue; count++;
+      const monthly = s.billingCycle==='YEARLY' ? s.price/12 : s.price;
+      sum += monthly * MOCK_RATES[s.currency] / MOCK_RATES[base]; }
+    return {ok:true,status:200,body:{totalMonthlyExpense:roundHalfUp2(sum),baseCurrency:base,activeSubscriptionsCount:count}};
+  })
+};
+
+/* ===== View state fed by API ===== */
+let summary = {totalMonthlyExpense:0,baseCurrency:'TRY',activeSubscriptionsCount:0};
+async function refresh(){
+  try {
+    const [s, l] = await Promise.all([API.summary(state.base), API.list()]);
+    for (const r of [s,l]) if(!r.ok){ state.banner = {kind:'api', ...r.body}; render(); return false; }
+    summary = s.body; state.banner = null; render(); return true;
+  } catch(e){ state.banner = {kind:'network'}; render(); return false; }
+}
+
+/* ===== Rendering ===== */
+const icon = {
+  logo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15h5"/></svg>',
+  plus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  empty:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>'
+};
+const currencyOpts = (sel) => CURRENCIES.map(c=>`<option value="${c}" ${c===sel?'selected':''}>${c}</option>`).join('');
+
+function header(){
+  return `<header class="topbar"><div class="wrap">
+    <div class="brand"><span class="logo">${icon.logo}</span><span class="brand-name">${esc(t('app.name'))}</span></div>
+    <nav class="nav" aria-label="Main">
+      <button data-action="nav" data-view="dashboard" ${state.view==='dashboard'?'aria-current="page"':''}>${esc(t('nav.dashboard'))}</button>
+      <button data-action="nav" data-view="subscriptions" ${state.view==='subscriptions'?'aria-current="page"':''}>${esc(t('nav.subscriptions'))}</button>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="${esc(t('lang.label'))}">
+        <button data-action="lang" data-lang="tr-TR" aria-pressed="${state.lang==='tr-TR'}" lang="tr">TR</button>
+        <button data-action="lang" data-lang="en-US" aria-pressed="${state.lang==='en-US'}" lang="en">EN</button>
+      </div>
+      <label class="field-inline"><span>${esc(t('currency.base'))}</span>
+        <select class="select" data-change="base" aria-label="${esc(t('currency.base'))}">${currencyOpts(state.base)}</select></label>
+    </div></div></header>`;
+}
+function banner(){
+  const b = state.banner; if(!b) return '';
+  const isNet = b.kind==='network';
+  const title = isNet ? t('banner.networkTitle') : (b.code==='UNAUTHORIZED' ? t('banner.unauthorizedTitle') : b.title);
+  const detail = isNet ? t('api.NETWORK.detail') : b.detail;
+  return `<div class="banner err" role="alert"><div class="grow"><strong>${esc(title)}</strong>${esc(detail)}${b.code?` <small>(${esc(b.code)})</small>`:''}</div>
+    <button class="btn ghost small" data-action="retry">${esc(t('action.retry'))}</button>
+    <button class="btn ghost small" data-action="dismiss">${esc(t('action.dismiss'))}</button></div>`;
+}
+function dashboard(){
+  const subs = state.subs, paused = subs.filter(s=>s.status==='PAUSED').length, cancelled = subs.filter(s=>s.status==='CANCELLED').length;
+  const upcoming = subs.filter(s=>s.status==='ACTIVE').sort((a,b)=>a.renewalDate.localeCompare(b.renewalDate)).slice(0,4);
+  const head = `<div class="page-head"><div><h1>${esc(t('dashboard.title'))}</h1><p>${esc(t('dashboard.subtitle'))}</p></div>
+    <button class="btn primary" data-action="add">${icon.plus}${esc(t('action.add'))}</button></div>`;
+  if (!subs.length) return head + emptyState();
+  return head + `<section class="grid dash" aria-label="${esc(t('dashboard.title'))}">
+    <article class="card hero"><div class="label">${esc(t('dashboard.total'))}</div>
+      <div class="amount" data-testid="total">${esc(formatMoney(summary.totalMonthlyExpense, state.lang, summary.baseCurrency))}</div>
+      <p class="hint">${esc(t('dashboard.totalHint'))}</p><p class="rates">${esc(t('dashboard.rates'))}</p></article>
+    <div class="side">
+      <div class="stats">
+        <article class="card stat green"><div class="label">${esc(t('dashboard.activeCount'))}</div><div class="value" data-testid="active-count">${summary.activeSubscriptionsCount}</div></article>
+        <article class="card stat amber"><div class="label">${esc(t('dashboard.pausedCount'))}</div><div class="value">${paused}</div></article>
+        <article class="card stat slate"><div class="label">${esc(t('dashboard.cancelledCount'))}</div><div class="value">${cancelled}</div></article>
+      </div>
+      <article class="card upcoming"><h2>${esc(t('dashboard.upcoming'))}</h2>
+        ${upcoming.length ? upcoming.map(s=>`<div class="up-row"><span class="up-name">${esc(s.name)}</span>
+          <span class="up-meta">${esc(fmtDate(s.renewalDate))} · ${esc(formatMoney(s.price,state.lang,s.currency))}</span></div>`).join('') : `<p class="help">${esc(t('dashboard.upcomingEmpty'))}</p>`}
+        <button class="link-btn" data-action="nav" data-view="subscriptions">${esc(t('dashboard.viewAll'))} →</button></article>
+    </div>
+  </section>`;
+}
+function emptyState(){
+  return `<div class="card empty"><div class="art">${icon.empty}</div><h2>${esc(t('empty.title'))}</h2><p>${esc(t('empty.body'))}</p>
+    <button class="btn primary" data-action="add">${icon.plus}${esc(t('action.add'))}</button></div>`;
+}
+function subRow(s){
+  const per = s.billingCycle==='YEARLY' ? t('cycle.perYear') : t('cycle.perMonth');
+  const statusBtns = s.status==='ACTIVE'
+    ? `<button class="btn ghost small" data-action="status" data-id="${s.id}" data-status="PAUSED">${esc(t('action.pause'))}</button>
+       <button class="btn ghost small" data-action="status" data-id="${s.id}" data-status="CANCELLED">${esc(t('action.markCancelled'))}</button>`
+    : s.status==='PAUSED'
+    ? `<button class="btn ghost small" data-action="status" data-id="${s.id}" data-status="ACTIVE">${esc(t('action.resume'))}</button>
+       <button class="btn ghost small" data-action="status" data-id="${s.id}" data-status="CANCELLED">${esc(t('action.markCancelled'))}</button>`
+    : `<button class="btn ghost small" data-action="status" data-id="${s.id}" data-status="ACTIVE">${esc(t('action.resume'))}</button>`;
+  return `<article class="sub" data-testid="sub-${s.id}">
+    <div><h3 class="sub-name">${esc(s.name)}</h3><p class="sub-meta">${esc(t('cycle.'+s.billingCycle))}</p></div>
+    <div class="sub-price"><strong>${esc(formatMoney(s.price,state.lang,s.currency))}</strong><span>${esc(per)}</span></div>
+    <div class="sub-renew"><span class="lbl">${esc(t('list.renews'))}</span>${esc(fmtDate(s.renewalDate))}</div>
+    <span class="badge sub-status ${s.status}">${esc(t('status.'+s.status))}</span>
+    <div class="sub-actions">
+      <button class="btn ghost small" data-action="edit" data-id="${s.id}">${esc(t('action.edit'))}</button>
+      ${statusBtns}
+      <button class="btn danger small" data-action="delete" data-id="${s.id}">${esc(t('action.delete'))}</button>
+    </div></article>`;
+}
+function subscriptions(){
+  const shown = state.subs.filter(s=>state.filter==='ALL'||s.status===state.filter);
+  const chips = ['ALL',...STATUSES].map(f=>`<button class="chip" data-action="filter" data-filter="${f}" aria-pressed="${state.filter===f}">${esc(f==='ALL'?t('filter.all'):t('status.'+f))}</button>`).join('');
+  return `<div class="page-head"><div><h1>${esc(t('list.title'))}</h1><p>${esc(t('list.subtitle'))}</p></div>
+    <button class="btn primary" data-action="add">${icon.plus}${esc(t('action.add'))}</button></div>
+    ${state.subs.length ? `<div class="filters" role="group" aria-label="${esc(t('list.filterLabel'))}">${chips}</div>
+      ${shown.length ? `<div class="list">${shown.map(subRow).join('')}</div>` : `<div class="card empty"><p>${esc(t('empty.filtered'))}</p></div>`}` : emptyState()}`;
+}
+function modal(){
+  const m = state.modal; if(!m) return '';
+  const v = m.values, e = m.errors||{}, editing = m.type==='edit';
+  const inv = k => e[k] ? 'invalid" aria-invalid="true" aria-describedby="err-'+k : '';
+  const err = k => e[k] ? `<div class="err-text" id="err-${k}">${esc(e[k])}</div>` : '';
+  return `<div class="overlay" data-action="overlay"><form class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" data-form="sub" novalidate>
+    <h2 id="mt">${esc(t(editing?'form.editTitle':'form.addTitle'))}</h2>
+    <div class="form-grid">
+      <div class="full"><label class="f" for="f-name">${esc(t('form.name'))}</label>
+        <input class="input ${inv('name')}" id="f-name" name="name" value="${esc(v.name)}" placeholder="${esc(t('form.namePlaceholder'))}" autocomplete="off">${err('name')}</div>
+      <div><label class="f" for="f-price">${esc(t('form.price'))}</label>
+        <input class="input ${inv('price')}" id="f-price" name="price" inputmode="decimal" value="${esc(v.price)}" placeholder="0.00">${err('price')}</div>
+      <div><label class="f" for="f-currency">${esc(t('form.currency'))}</label>
+        <select class="select input" id="f-currency" name="currency">${currencyOpts(v.currency)}</select></div>
+      <p class="help full" style="margin-top:-6px">${esc(t('form.currencyHint'))}</p>
+      <div><label class="f" for="f-cycle">${esc(t('form.billingCycle'))}</label>
+        <select class="select input" id="f-cycle" name="billingCycle">${['MONTHLY','YEARLY'].map(c=>`<option value="${c}" ${c===v.billingCycle?'selected':''}>${esc(t('cycle.'+c))}</option>`).join('')}</select></div>
+      <div><label class="f" for="f-date">${esc(t('form.renewalDate'))}</label>
+        <input class="input ${inv('renewalDate')}" id="f-date" name="renewalDate" type="date" value="${esc(v.renewalDate)}">${err('renewalDate')}</div>
+      ${editing?`<div class="full"><label class="f" for="f-status">${esc(t('form.status'))}</label>
+        <select class="select input" id="f-status" name="status">${STATUSES.map(c=>`<option value="${c}" ${c===v.status?'selected':''}>${esc(t('status.'+c))}</option>`).join('')}</select></div>`:''}
+      ${e._form?`<div class="err-text full" role="alert">${esc(e._form)}</div>`:''}
+    </div>
+    <div class="modal-actions"><button type="button" class="btn ghost" data-action="close-modal">${esc(t('action.cancel'))}</button>
+      <button type="submit" class="btn primary" ${m.busy?'disabled':''}>${esc(t('action.save'))}</button></div></form></div>`;
+}
+function dialog(){
+  const d = state.dialog; if(!d) return '';
+  const s = state.subs.find(x=>x.id===d.id); if(!s) return '';
+  return `<div class="overlay" data-action="overlay"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dt" aria-describedby="db">
+    <h2 id="dt">${esc(t('delete.title'))}</h2><p class="body" id="db">${esc(t('delete.body',{name:s.name}))}</p>
+    <div class="modal-actions">
+      <button class="btn ghost" data-action="close-dialog">${esc(t('delete.keep'))}</button>
+      ${s.status!=='CANCELLED'?`<button class="btn ghost" data-action="status" data-id="${s.id}" data-status="CANCELLED" data-from="dialog">${esc(t('action.markCancelled'))}</button>`:''}
+      <button class="btn danger-solid" data-action="confirm-delete" data-id="${s.id}">${esc(t('delete.confirm'))}</button></div></div></div>`;
+}
+function controls(){
+  return `<details class="proto"><summary>${esc(t('proto.controls'))}</summary><div class="panel">
+    <label><input type="checkbox" data-change="sim401" ${state.sim.unauthorized?'checked':''}> ${esc(t('proto.sim401'))}</label>
+    <label><input type="checkbox" data-change="simNet" ${state.sim.network?'checked':''}> ${esc(t('proto.simNetwork'))}</label>
+    <button class="btn ghost small" data-action="stress">${esc(t('proto.stress'))}</button>
+    <button class="btn ghost small" data-action="reset">${esc(t('proto.reset'))}</button>
+    <button class="btn ghost small" data-action="clear">${esc(t('proto.clear'))}</button>
+    <p class="note">${esc(t('proto.note'))}</p></div></details>`;
+}
+let protoOpen = false;
+function render(){
+  document.documentElement.lang = short();
+  document.title = t('app.name') + ' – Prototype';
+  const keepFocus = document.activeElement && document.activeElement.id;
+  document.getElementById('app').innerHTML = header() + `<main><div class="wrap">${banner()}${state.view==='dashboard'?dashboard():subscriptions()}</div></main>`
+    + modal() + dialog() + controls() + (state.toast?`<div class="toast" role="status">${esc(state.toast)}</div>`:'');
+  const p = document.querySelector('.proto'); if(p && protoOpen) p.open = true;
+  const first = document.querySelector('.modal [aria-invalid="true"]') || document.querySelector('.modal input[name="name"]') || document.querySelector('.modal button');
+  if (first && (state.modal || state.dialog) && keepFocus !== first.id) first.focus();
+}
+function toast(msg){ state.toast = msg; render(); clearTimeout(toast.t); toast.t = setTimeout(()=>{state.toast=null;render();},2600); }
+
+/* ===== Form logic ===== */
+const todayPlus = d => { const x = new Date(Date.UTC(2026,10,16)); x.setUTCDate(x.getUTCDate()+d); return x.toISOString().slice(0,10); };
+function openAdd(values){ state.modal = {type:'add',errors:{},values:Object.assign({name:'',price:'',currency:'USD',billingCycle:'MONTHLY',renewalDate:todayPlus(30)},values||{})}; render(); }
+function openEdit(id){ const s = state.subs.find(x=>x.id===id); if(!s) return;
+  state.modal = {type:'edit',id,errors:{},original:s,values:{name:s.name,price:String(s.price),currency:s.currency,billingCycle:s.billingCycle,renewalDate:s.renewalDate.slice(0,10),status:s.status}}; render(); }
+function readForm(form){ const fd = new FormData(form); const v = {}; for (const [k,val] of fd.entries()) v[k]=val; return v; }
+function validate(v){
+  const e = {}; if(!v.name.trim()) e.name = t('validation.nameRequired');
+  const p = Number(String(v.price).replace(',','.'));
+  if (String(v.price).trim()==='' || !Number.isFinite(p) || p<0) e.price = t('validation.priceInvalid');
+  if(!v.renewalDate) e.renewalDate = t('validation.dateRequired'); return e;
+}
+async function submitForm(form){
+  const m = state.modal; const v = readForm(form); if(m.type==='edit') v.status = v.status || m.values.status; m.values = Object.assign({},m.values,v);
+  const errors = validate(v);
+  if (m.type==='edit'){ const body = diff(m.original,v); if(!Object.keys(body).length && !Object.keys(errors).length) errors._form = t('validation.nothingChanged'); }
+  if (Object.keys(errors).length){ m.errors = errors; render(); return; }
+  m.busy = true; render();
+  const price = Number(String(v.price).replace(',','.'));
+  try {
+    let r;
+    if (m.type==='add') r = await API.create({name:v.name,price,currency:v.currency,billingCycle:v.billingCycle,renewalDate:v.renewalDate+'T00:00:00Z'});
+    else r = await API.patch(m.id, diff(m.original,v));
+    m.busy = false;
+    if (!r.ok){
+      if (r.status===409) m.errors = {name:r.body.detail};
+      else if (r.status===400) m.errors = {_form:r.body.detail};
+      else if (r.status===404){ state.modal=null; state.banner={kind:'api',...r.body}; await refresh(); return; }
+      else { state.modal=null; state.banner={kind:'api',...r.body}; render(); return; }
+      render(); return;
+    }
+    const wasAdd = m.type==='add'; state.modal = null; await refresh(); toast(t(wasAdd?'toast.created':'toast.updated'));
+  } catch(err){ m.busy=false; m.errors={_form:t('api.NETWORK.detail')}; render(); }
+}
+function diff(orig,v){
+  const b = {}; const p = Number(String(v.price).replace(',','.'));
+  if (v.name.trim()!==orig.name) b.name = v.name.trim();
+  if (p!==orig.price) b.price = p;
+  if (v.currency!==orig.currency) b.currency = v.currency;
+  if (v.billingCycle!==orig.billingCycle) b.billingCycle = v.billingCycle;
+  if (v.renewalDate && v.renewalDate+'T00:00:00Z'!==orig.renewalDate) b.renewalDate = v.renewalDate+'T00:00:00Z';
+  if (v.status && v.status!==orig.status) b.status = v.status; return b;
+}
+async function changeStatus(id,status){
+  try { const r = await API.patch(id,{status});
+    if(!r.ok){ state.banner={kind:'api',...r.body}; await refresh(); return; }
+    state.dialog = null; await refresh(); toast(t('toast.statusChanged',{status:t('status.'+status)}));
+  } catch(e){ state.banner={kind:'network'}; render(); }
+}
+
+/* ===== Events ===== */
+document.addEventListener('click', async ev => {
+  const el = ev.target.closest('[data-action]'); if(!el) return; const a = el.dataset.action;
+  if (a==='overlay'){ if(ev.target===el){ state.modal=null; state.dialog=null; render(); } return; }
+  if (a==='nav'){ state.view = el.dataset.view; render(); }
+  else if (a==='lang'){ state.lang = el.dataset.lang; store.set('sts.lang',state.lang); render(); }
+  else if (a==='filter'){ state.filter = el.dataset.filter; render(); }
+  else if (a==='add') openAdd();
+  else if (a==='edit') openEdit(el.dataset.id);
+  else if (a==='delete'){ state.dialog = {id:el.dataset.id}; render(); }
+  else if (a==='close-modal'){ state.modal=null; render(); }
+  else if (a==='close-dialog'){ state.dialog=null; render(); }
+  else if (a==='confirm-delete'){
+    try { const r = await API.remove(el.dataset.id); state.dialog=null;
+      if(!r.ok && r.status!==404){ state.banner={kind:'api',...r.body}; render(); return; }
+      await refresh(); toast(t('toast.deleted')); } catch(e){ state.dialog=null; state.banner={kind:'network'}; render(); } }
+  else if (a==='status') changeStatus(el.dataset.id, el.dataset.status);
+  else if (a==='retry'){ await refresh(); }
+  else if (a==='dismiss'){ state.banner=null; render(); }
+  else if (a==='stress'){ state.subs = STRESS(); state.view='subscriptions'; state.filter='ALL'; await refresh(); }
+  else if (a==='reset'){ state.subs = SEED(); await refresh(); }
+  else if (a==='clear'){ state.subs = []; await refresh(); }
+});
+document.addEventListener('submit', ev => { if(ev.target.dataset.form==='sub'){ ev.preventDefault(); submitForm(ev.target); } });
+document.addEventListener('change', async ev => {
+  const c = ev.target.dataset.change; if(!c) return;
+  if (c==='base'){ state.base = ev.target.value; store.set('sts.base',state.base); await refresh(); }
+  if (c==='sim401'){ state.sim.unauthorized = ev.target.checked; protoOpen=true; await refresh(); }
+  if (c==='simNet'){ state.sim.network = ev.target.checked; protoOpen=true; await refresh(); }
+});
+document.addEventListener('toggle', ev => { if(ev.target.classList && ev.target.classList.contains('proto')) protoOpen = ev.target.open; }, true);
+document.addEventListener('keydown', ev => { if(ev.key==='Escape' && (state.modal||state.dialog)){ state.modal=null; state.dialog=null; render(); } });
+
+/* ===== Deep links for demos and screenshots: #dashboard, #subscriptions, #add, #add-errors,
+   #add-duplicate, #edit, #delete, #empty, #401, #network, #stress, #paused ===== */
+async function applyHash(){
+  const h = location.hash.replace('#','');
+  state.modal = null; state.dialog = null; state.banner = null; state.sim = {unauthorized:false,network:false};
+  state.subs = h==='empty' ? [] : (h==='stress' ? STRESS() : SEED());
+  state.view = ['subscriptions','add','add-errors','add-duplicate','edit','delete','stress','paused'].includes(h) ? 'subscriptions' : 'dashboard';
+  state.filter = h==='paused' ? 'PAUSED' : 'ALL';
+  if (h==='401') state.sim.unauthorized = true; if (h==='network') state.sim.network = true;
+  await refresh();
+  if (h==='add') openAdd();
+  if (h==='add-errors') { openAdd({name:'',price:'-5',renewalDate:''}); const f=document.querySelector('form[data-form]'); await submitForm(f); }
+  if (h==='add-duplicate'){ openAdd({name:' netflix ',price:'9.99'}); const f=document.querySelector('form[data-form]'); await submitForm(f); }
+  if (h==='edit') openEdit('SUB-8091');
+  if (h==='delete'){ state.dialog={id:'SUB-8093'}; render(); }
+}
+window.addEventListener('hashchange', applyHash);
+applyHash();
+</script>
+</body>
+</html>
