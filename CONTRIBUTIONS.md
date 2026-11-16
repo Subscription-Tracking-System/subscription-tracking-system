@@ -150,3 +150,43 @@ Evidence Tracking: Created a specific test evidence and delivery table.
 Issue/PR Links:
 
 PR #19 (Supplementary QA Plan)
+
+
+---
+
+# Sprint 2 – Requirements & Architecture Contributions
+
+1. Meriç Nehir Akdeniz (Scrum Master)
+- **Role:** Scrum Master & Agile Process Coach
+- **Sprint 2 Tasks:** Project Board Management, PR Reviews (Blocking/Approving), Release Coordination, `CONTRIBUTIONS.md` Updates, Teams Submission.
+- **Related PRs/Issues:** (To be updated at Sprint end)
+
+2. Ece Koçak (Lead Architect)
+- **Role:** Lead Software Architect and Technical Lead
+- **Sprint 2 Tasks:** C4 Architecture Models, UML Diagrams (Class & Sequence), Technical NFRs, UI/API alignment approval (Q1-Q6).
+- **Related PRs/Issues:** (To be updated at Sprint end)
+
+3. Berrin Şule Güneş (Product Owner)
+- **Role:** Product Owner and Requirements Engineer
+- **Sprint 2 Tasks:** Software Requirements Specification (SRS), Refined Product Backlog, Product Quality NFRs documentation.
+- **Related PRs/Issues:** (To be updated at Sprint end)
+
+4. Furkan Uğurlu (Implementation)
+- **Role:** Implementation and Integration Engineer
+- **Sprint 2 Tasks:** User-Flow Diagrams, Figma Prototypes (Desktop & Mobile), UI-API Integration Map, App Scaffolding.
+- **Related PRs/Issues:** PR #39 (UI/API Map), PR #40 (Scaffold)
+
+5. Pelin Yüksel (QA)
+- **Role:** Quality Assurance and Test Automation Engineer
+- **Sprint 2 Tasks:** Quality Measures (Metrics), Figma UI Review, Test Automation Prep.
+- **Related PRs/Issues:** (To be updated at Sprint end)
+
+6. Baran Nayman (QA)
+- **Role:** Quality Assurance and Test Automation Engineer
+- **Sprint 2 Tasks:** Quality NFRs, UML Sequence Diagram Analysis for Test Automation.
+- **Related PRs/Issues:** (To be updated at Sprint end)
+
+7. Mona Hamdane (DevOps)
+- **Role:** DevOps and CI/CD Infrastructure Engineer
+- **Sprint 2 Tasks:** CI/CD Pipeline Updates for Sprint 2, Infrastructure review of C4 models.
+- **Related PRs/Issues:** (To be updated at Sprint end)
