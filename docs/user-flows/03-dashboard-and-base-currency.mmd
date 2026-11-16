@@ -1,0 +1,27 @@
+%% US-03 Monthly total, US-06 Base currency
+flowchart TD
+    classDef start fill:#ECFDF5,stroke:#059669,color:#064E3B
+    classDef step fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+    classDef decision fill:#FFF7ED,stroke:#EA580C,color:#7C2D12
+    classDef api fill:#F5F3FF,stroke:#7C3AED,color:#2E1065
+    classDef err fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D
+
+    A(["Open Dashboard"]):::start --> B["Read base currency from localStorage<br/>(default TRY)"]:::step
+    B --> C["GET /dashboard/summary?baseCurrency=X"]:::api
+    B --> C2["GET /subscriptions"]:::api
+    C --> D{"Response"}:::decision
+    D -->|"200"| E["Show totalMonthlyExpense formatted with<br/>Intl.NumberFormat(UI locale, baseCurrency)<br/>and activeSubscriptionsCount"]:::step
+    D -->|"401"| F["Show session banner"]:::err
+    D -->|"400 INVALID_CURRENCY"| G["Reset base currency to TRY,<br/>show localized notice"]:::err
+    G --> C
+    D -->|"Network / 5xx"| H["Show retry banner, keep last values"]:::err
+    E --> I{"Active count = 0?"}:::decision
+    I -->|"Yes"| J["Show 0 total and empty-state<br/>call to action: Add subscription"]:::step
+    I -->|"No"| K["Show total and list"]:::step
+    J --> L["User changes base currency<br/>TRY / USD / EUR"]:::step
+    K --> L
+    L --> M["Save base currency in localStorage"]:::step
+    M --> C
+    K --> N["User changes UI language"]:::step
+    N --> O["Reformat amounts only;<br/>currency and value are NOT converted"]:::step
+    O --> K
