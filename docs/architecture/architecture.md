@@ -44,9 +44,9 @@ flowchart TB
     Api -->|"validates token"| Auth
 ```
 
-Technology decision: the stack above follows the Sprint 2 scaffold (PR #37); the repository sits behind an interface, so a database can replace the in-memory store later.
+Technology decision: the stack above follows the Sprint 2 scaffold proposed by Furkan; the repository sits behind an interface, so a database can replace the in-memory store later.
 
-Deployment context (for Mona): GitHub Actions validates `api/openapi.yaml` (Contract CI) and runs the app CI jobs added in PR #37. In development the Vite proxy forwards `/subscriptions` and `/dashboard` to the API, so no CORS setup is needed locally. Mona to confirm the Sprint 2 pipeline and triggers and the Docker approach (reverse proxy or API serving the built UI). **[TBD]** Hosting target for the web frontend, API and database in Sprint 2/3.
+Deployment context (for Mona): GitHub Actions validates `api/openapi.yaml` (Contract CI) and the app CI jobs from the Sprint 2 scaffold. In development the Vite proxy forwards `/subscriptions` and `/dashboard` to the API, so no CORS setup is needed locally. Mona to confirm the Sprint 2 pipeline and triggers and the Docker approach (reverse proxy or API serving the built UI). **[TBD]** Hosting target for the web frontend, API and database in Sprint 2/3.
 
 ## 3. C4 Level 3: Components of the REST API
 
@@ -92,7 +92,7 @@ flowchart TB
     DashC -.->|"on error"| Err
 ```
 
-Order of checks: Locale Resolver first, then Auth Filter. An unsupported `Accept-Language` returns 400 with the default English message even if the token is also bad. A valid language with a bad token returns a localized 401. This follows the implementation in PR #37; the contract does not define the order.
+Order of checks: Locale Resolver first, then Auth Filter. An unsupported `Accept-Language` returns 400 with the default English message even if the token is also bad. A valid language with a bad token returns a localized 401. This follows the Sprint 2 scaffold; the contract does not define the order.
 
 ## 4. UML Class Diagram (domain and service layer)
 
