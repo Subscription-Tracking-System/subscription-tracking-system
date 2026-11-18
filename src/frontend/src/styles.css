@@ -121,8 +121,6 @@ label.f{display:block;font-weight:700;font-size:13.5px;color:var(--ink-700);marg
 .modal-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:20px}
 .modal p.body{color:var(--ink-700);overflow-wrap:anywhere;margin-bottom:6px}
 
-/* (prototype-only controls removed) */
-.no-controls 
 /* ===== Responsive ===== */
 @media (max-width:1000px){
   .grid.dash{grid-template-columns:minmax(0,1fr)}

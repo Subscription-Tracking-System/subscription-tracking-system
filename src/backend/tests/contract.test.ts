@@ -5,9 +5,9 @@ import { describe, expect, it } from "vitest";
 
 /**
  * Checks the implementation surface against api/openapi.yaml.
- * Path: OPENAPI_PATH env var, else ../api/openapi.yaml (repo layout), else ../reference/openapi-v0.4.0.yaml.
+ * Path: OPENAPI_PATH env var, else <repo root>/api/openapi.yaml (repo layout), else <package>/reference/openapi-v0.4.0.yaml.
  */
-const candidates = [process.env.OPENAPI_PATH, resolve(__dirname, "../../api/openapi.yaml"), resolve(__dirname, "../../reference/openapi-v0.4.0.yaml")];
+const candidates = [process.env.OPENAPI_PATH, resolve(__dirname, "../../../api/openapi.yaml"), resolve(__dirname, "../../../reference/openapi-v0.4.0.yaml")];
 const specPath = candidates.find((p): p is string => !!p && existsSync(p));
 
 describe.skipIf(!specPath)("OpenAPI contract", () => {

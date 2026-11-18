@@ -1,5 +1,5 @@
-"""Smoke test of UI + API together. Start a FRESH backend (npm run dev in backend/, in-memory data) and the UI (npm run dev in frontend/), then:
-    python frontend/e2e/smoke_test.py"""
+"""Smoke test of UI + API together. Start a FRESH backend (npm run dev in src/backend/, in-memory data) and the UI (npm run dev in src/frontend/), then:
+    python src/frontend/e2e/smoke_test.py"""
 import asyncio, os, sys
 from playwright.async_api import async_playwright
 URL='http://127.0.0.1:5173/'
