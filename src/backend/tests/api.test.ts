@@ -51,6 +51,23 @@ describe("US-02 create subscription", () => {
     expect(res.status).toBe(400);
     expect(res.body.code).toBe("INVALID_INPUT");
   });
+  it("malformed JSON: localized 400 with a token, 401 without one (locale, token, then body)", async () => {
+    const tr = await request(app).post("/subscriptions").set(U1).set("Accept-Language", "tr-TR")
+      .set("Content-Type", "application/json").send("{bad");
+    expect(tr.status).toBe(400);
+    expect(tr.headers["content-language"]).toBe("tr-TR");
+    const anon = await request(app).post("/subscriptions").set("Content-Type", "application/json").send("{bad");
+    expect(anon.status).toBe(401);
+    expect(anon.body.code).toBe("UNAUTHORIZED");
+  });
+  it("Q4: Turkish dotted and dotless I do not collide (current rule, pending SRS)", async () => {
+    expect((await request(app).post("/subscriptions").set(U1).send({ ...netflix, name: "İstanbul Kart" })).status).toBe(201);
+    expect((await request(app).post("/subscriptions").set(U1).send({ ...netflix, name: "istanbul kart" })).status).toBe(201);
+    expect((await request(app).post("/subscriptions").set(U1).send({ ...netflix, name: "Iğdır Gazete" })).status).toBe(201);
+    expect((await request(app).post("/subscriptions").set(U1).send({ ...netflix, name: "ığdır gazete" })).status).toBe(201);
+    const same = await request(app).post("/subscriptions").set(U1).send({ ...netflix, name: " İSTANBUL KART " });
+    expect(same.status).toBe(409);
+  });
   it("409 for duplicate name (trim + case-insensitive); other users may reuse it", async () => {
     await request(app).post("/subscriptions").set(U1).send(netflix);
     const dup = await request(app).post("/subscriptions").set(U1).send({ ...netflix, name: "  netflix " });
@@ -105,6 +122,14 @@ describe("US-05 read, update, delete", () => {
     const cancelled = await request(app).patch(`/subscriptions/${body.id}`).set(U1).send({ status: "CANCELLED" });
     expect(cancelled.body.status).toBe("CANCELLED");
     expect((await request(app).get(`/subscriptions/${body.id}`).set(U1)).status).toBe(200); // record kept
+  });
+  it("Q5: any status can change to any other status in release 1", async () => {
+    const { body } = await request(app).post("/subscriptions").set(U1).send(netflix);
+    for (const status of ["PAUSED", "CANCELLED", "ACTIVE", "CANCELLED", "PAUSED", "ACTIVE"]) {
+      const res = await request(app).patch(`/subscriptions/${body.id}`).set(U1).send({ status });
+      expect(res.status).toBe(200);
+      expect(res.body.status).toBe(status);
+    }
   });
   it("PATCH rename conflicts return 409 but renaming to itself is fine", async () => {
     const a = await request(app).post("/subscriptions").set(U1).send(netflix);

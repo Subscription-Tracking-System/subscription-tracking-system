@@ -11,8 +11,9 @@ export interface SubscriptionRepository {
 }
 
 /**
- * Duplicate-name rule: trim + case-insensitive (contract v0.4.0).
- * OPEN QUESTION for Ece/Berrin: Turkish dotted/dotless I ("İ"/"ı") – plain toLowerCase() is used for now.
+ * Duplicate-name rule: trim + case-insensitive (contract v0.4.0), locale-independent toLowerCase().
+ * Turkish "İstanbul" and "istanbul" therefore do NOT collide (Ece, PR #39). The final rule (Q4) is
+ * Berrin Şule's decision in the SRS; tests/api.test.ts pins the current behaviour.
  */
 export const normalizeName = (name: string) => name.trim().toLowerCase();
 

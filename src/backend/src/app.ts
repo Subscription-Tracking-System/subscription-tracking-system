@@ -13,8 +13,6 @@ const locals = (res: Response) => res.locals as Locals;
 export function createApp(repo: SubscriptionRepository = new InMemorySubscriptionRepository()) {
   const app = express();
   app.disable("x-powered-by");
-  app.use(express.json());
-
   // 1) Locale: Accept-Language supports exactly tr-TR / en-US; omitted = en-US; anything else = 400 (English).
   app.use((req, res, next) => {
     res.locals.locale = "en-US";
@@ -27,6 +25,9 @@ export function createApp(repo: SubscriptionRepository = new InMemorySubscriptio
   });
   // 2) Authentication stub (identity comes from the token only)
   app.use(authenticate);
+  // 3) Body parsing after locale and token, so a malformed JSON body gets a localized 400
+  //    and never hides a 401 (order agreed on PR #39, G7).
+  app.use(express.json());
 
   app.get("/subscriptions", (req, res) => {
     const { userId } = locals(res);
