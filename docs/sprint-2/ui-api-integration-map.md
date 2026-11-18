@@ -56,3 +56,11 @@ Unknown fields are rejected by the API (`additionalProperties: false`), so the U
 ## 5. Test hooks for QA (Pelin, Baran)
 
 `data-testid` values: `total`, `active-count`, `sub-<id>`. Viewports for US-04: 1366×768, 768×1024, 390×844. Stress data (long TR/EN names, 200-character unbroken string, `İstanbul ışık şeker yağmur` under `lang="tr"` uppercase) is available in the prototype at `#stress` and in `prototype/screens/*/*/stress.png`.
+
+## 6. Ordering, error codes and known limitations (agreed with Ece on PR #39)
+
+* **List order:** `GET /subscriptions` returns the caller's subscriptions in creation order. There is no pagination in release 1; the UI sorts upcoming renewals itself (G5).
+* **Error codes used by the UI:** `INVALID_CURRENCY` for an unsupported `baseCurrency`; `INVALID_INPUT` for invalid bodies, an unsupported `Accept-Language` and an unknown status filter; `UNAUTHORIZED`, `SUBSCRIPTION_NOT_FOUND`, `DUPLICATE_SUBSCRIPTION`. The contract lists codes only as examples; fixing them in the contract is tracked separately.
+* **Known limitation (G8):** only the exact values `tr-TR` and `en-US` are accepted in `Accept-Language`. A browser default such as `en-US,en;q=0.9` is rejected, so the UI always sets the header itself.
+* **Open rules (Berrin Şule, SRS):** Turkish letters in the duplicate-name check (Q4) and status transitions (Q5, currently any → any). Both are covered by backend tests so a rule change is visible.
+

@@ -3,6 +3,8 @@
 Prepared by Furkan for the Sprint 2 UI/API alignment. Nothing below changes `openapi.yaml`; each item is a **proposal or question** for the architect.
 Please answer inline (✔ accept / ✎ change / ✖ reject). The scaffold already follows the "proposal" column so rework is small.
 
+**Status (18 Nov 2026):** answered by Ece in her architect review on PR #39 – the decisions are recorded in section F. Open: Q4 and Q5 (Berrin Şule, SRS).
+
 ## A. Decisions needed before Sprint 3 coding
 
 | # | Question | Why it matters | My proposal |
@@ -40,3 +42,22 @@ Please answer inline (✔ accept / ✎ change / ✖ reject). The scaffold alread
 ## E. Message in English
 
 > Hi Ece, for Sprint 2 I mapped how each UI screen calls the API (`docs/sprint-2/ui-api-integration-map.md`) and listed my questions in `docs/sprint-2/ece-consultation.md` (Q1–Q6 decisions, G1–G8 contract gaps). The three that block Sprint 3 most: date vs date-time for `renewalDate`, confirming the tech stack (I scaffolded React + Vite + TS and Node/Express/TS – easy to swap), and the CORS/proxy approach. Could you review when you have ~20 minutes? Inline ✔/✎/✖ answers are enough.
+
+## F. Decisions (Ece's architect review on PR #39, 18 Nov 2026)
+
+| # | Decision | Owner / follow-up |
+|---|---|---|
+| Q1 | ✔ Keep `renewalDate` as `date-time`; the UI sends `T00:00:00Z` and shows the UTC day. Switching to `date` would be a breaking change. | Implemented in the scaffold |
+| Q2 | ✔ Stack accepted: React + Vite + TypeScript, Node.js + Express + TypeScript, in-memory repository behind an interface. Hosting and the persistent database are decided with Mona in Sprint 3. | Mona (#44) |
+| Q3 | ✔ Vite proxy in development; for Docker, reverse proxy vs API serving the built UI. | Mona (#44) |
+| Q4 | Open. Standard Unicode case folding does not make "İstanbul" and "istanbul" collide; must be covered by a test. | Berrin Şule (SRS); test added in PR #40 |
+| Q5 | In release 1 any status may change to any other status. | Berrin Şule to confirm; test added in PR #40 |
+| Q6 | The v0.4.0 contract must be the one in `develop`. | Confirmed: `develop` holds v0.4.0 |
+| G1, G2 | Not now. | – |
+| G3, G4 | Reasonable, not in Sprint 2. | Separate contract issue |
+| G5 | Document "creation order, no pagination in release 1". | Integration map, section 6 |
+| G6 | An unsupported `Accept-Language` returns 400 on every endpoint, so the 400 branch is reachable. | No change |
+| G7 | ✔ Check `Accept-Language` first (400, English), then the token (401, localized); `architecture.md` updated in PR #43. | Implemented in the scaffold |
+| G8 | Known limitation, to be stated in the Sprint 2 report. | Integration map, section 6 |
+| Error codes | Proposal: `INVALID_CURRENCY` for an unsupported `baseCurrency`; `INVALID_INPUT` for an unsupported `Accept-Language` and for an unknown status filter. Add to a later contract version. | Separate contract issue |
+
