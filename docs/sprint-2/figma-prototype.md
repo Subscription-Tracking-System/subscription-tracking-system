@@ -2,7 +2,7 @@
 
 Owner: Furkan Uğurlu · Reviewers: Ece Koçak (UI/API fit), Pelin / Baran (US-04 viewports)
 
-**Figma file:** <!-- FIGMA_LINK -->_link pending – added when the file is published_<!-- /FIGMA_LINK -->
+**Figma file:** <!-- FIGMA_LINK -->[Subscription Tracking System – Sprint 2 prototype](https://www.figma.com/design/Oc6ndiEg7g6wfcoTY17YiO/Subscription-Tracking-System---Sprint-2-Prototype?node-id=0-1)<!-- /FIGMA_LINK -->
 
 The Figma file is generated from the clickable HTML prototype (`prototype/index.html`), so the frames, the
 flows and the code scaffold show the same screens. Present mode (▶) starts on the dashboard of the chosen language and viewport.
