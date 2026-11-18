@@ -2,7 +2,9 @@
 
 Owner: Furkan Uğurlu (Implementation and Integration Engineer) · Reviewer: Ece Koçak (architect)
 Contract: `api/openapi.yaml` v0.4.0 · Related: `docs/sprint-1/integration-handoff.md`, `docs/sprint-1/auth-stub.md`
-Status: **draft for review**. This document describes planned UI behaviour; every row is implemented in the Sprint 2 scaffold (`frontend/`, `backend/`) or the clickable prototype (`prototype/`).
+Status: **draft for review**. This document describes planned UI behaviour; every row is implemented in the Sprint 2 scaffold (`src/frontend/`, `src/backend/`) or the clickable prototype (`prototype/`).
+Figma prototype: <!-- FIGMA_LINK -->_link pending – added when the file is published_<!-- /FIGMA_LINK --> · frame list and interactions: `docs/sprint-2/figma-prototype.md`.
+Every screen and error state below has a frame for EN and TR at 1366×768, 768×1024 and 390×844 (`prototype/screens/<lang>/<viewport>/<state>.png`).
 
 ## 1. Conventions every request follows
 
