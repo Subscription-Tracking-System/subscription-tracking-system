@@ -1,4 +1,5 @@
-"""Checks the prototype: renders every state in EN/TR at 1366x768, 768x1024, 390x844 (screens/), asserts no horizontal overflow
+"""Checks the prototype: renders every state in EN/TR at 1366x768, 768x1024, 390x844 (screens/), records the clickable areas of
+every frame (figma/hotspots.json, used by the Figma plugin), asserts no horizontal overflow
 and verifies behaviour (fixture totals, language switch, validation, 409, pause, delete).
 Usage: pip install playwright && playwright install chromium && python prototype/tests/prototype_check.py
 (set CHROME_PATH to use an installed Chrome)."""
@@ -10,7 +11,49 @@ URL = 'file://' + str(ROOT / 'index.html')
 OUT = ROOT / 'screens'
 VIEWPORTS = {'desktop': (1366, 768), 'tablet': (768, 1024), 'mobile': (390, 844)}
 STATES = ['dashboard','subscriptions','paused','add','add-errors','add-duplicate','edit','delete','empty','401','network','stress']
-RESP = ['dashboard','subscriptions','add','stress']
+MODAL_STATES = {'add', 'add-errors', 'add-duplicate', 'edit', 'delete'}
+HOTSPOTS = {}
+
+HOTSPOT_JS = """() => [...document.querySelectorAll('[data-action],button[type=submit]')].map(el => {
+  const r = el.getBoundingClientRect(), cs = getComputedStyle(el), d = el.dataset;
+  return {action: d.action || 'submit', view: d.view || '', filter: d.filter || '', status: d.status || '', lang: d.lang || '', from: d.from || '',
+          text: (el.innerText || '').trim().replace(/\\s+/g, ' ').slice(0, 40),
+          x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height,
+          visible: r.width > 0 && r.height > 0 && cs.visibility !== 'hidden'};
+}).filter(e => e.visible)"""
+
+def target_of(lang, state, e):
+    """Where a click on this element leads in the prototype (None = not a navigation)."""
+    a = e['action']
+    if state in MODAL_STATES:
+        if a in ('close-modal', 'close-dialog', 'confirm-delete'): return (lang, 'subscriptions')
+        if a == 'status': return (lang, 'subscriptions') if e['from'] == 'dialog' else None
+        if a == 'submit': return (lang, 'add-errors' if state == 'add' else 'subscriptions')
+        return None
+    if a == 'nav': t = (lang, e['view'])
+    elif a == 'lang': t = ('tr' if e['lang'] == 'tr-TR' else 'en', state)
+    elif a == 'add': t = (lang, 'add')
+    elif a == 'edit': t = (lang, 'edit')
+    elif a == 'delete': t = (lang, 'delete')
+    elif a == 'status': t = (lang, 'paused' if e['status'] == 'PAUSED' else 'subscriptions')
+    elif a == 'filter':
+        dest = 'paused' if e['filter'] == 'PAUSED' else ('subscriptions' if e['filter'] == 'ALL' else None)
+        t = (lang, dest) if dest else None
+    elif a in ('retry', 'dismiss'): t = (lang, 'dashboard')
+    else: return None
+    return None if t is None or t == (lang, state) else t
+
+async def record_hotspots(page, lang, vp, state, size):
+    items = []
+    for e in await page.evaluate(HOTSPOT_JS):
+        t = target_of(lang, state, e)
+        if not t: continue
+        x, y, w, h = e['x'], e['y'], e['w'], e['h']
+        if x >= size['width'] or y >= size['height']: continue
+        items.append({'x': round(x, 1), 'y': round(y, 1), 'w': round(min(w, size['width'] - x), 1), 'h': round(min(h, size['height'] - y), 1),
+                      'to': f'{t[0]}/{vp}/{t[1]}', 'label': e['text'] or e['action']})
+    HOTSPOTS.setdefault(lang, {}).setdefault(vp, {})[state] = items
+
 results = []
 
 def check(name, cond, extra=''):
@@ -35,22 +78,38 @@ async def main():
         # ---------- screenshots ----------
         for lang in ['en', 'tr']:
             for vp, (w, h) in VIEWPORTS.items():
-                ctx = await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1)
+                ctx = await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, locale='tr-TR' if lang == 'tr' else 'en-US')
                 page = await ctx.new_page()
                 errs = []
                 page.on('pageerror', lambda e: errs.append(str(e)))
                 for st in STATES:
-                    if vp != 'desktop' and st not in RESP: continue
                     await page.goto(f'{URL}?lang={lang}&controls=0#{st}')
                     await page.reload()  # ensure hashchange not needed
                     await page.wait_for_timeout(700)
                     d = OUT / lang / vp; d.mkdir(parents=True, exist_ok=True)
                     full = st not in ('add','add-errors','add-duplicate','edit','delete')
                     await page.screenshot(path=str(d / f'{st}.png'), full_page=full)
+                    dims = await page.evaluate('() => ({width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight})') if full else {'width': w, 'height': h}
+                    await record_hotspots(page, lang, vp, st, dims)
                     o = await page.evaluate(OVERFLOW_JS)
                     check(f'no overflow {lang}/{vp}/{st}', not o['docOverflow'] and not o['bad'], json.dumps(o) if (o['docOverflow'] or o['bad']) else '')
                 check(f'no JS errors {lang}/{vp}', not errs, str(errs))
                 await ctx.close()
+
+        # ---------- hotspots for the Figma plugin ----------
+        import struct
+        def png_size(f):
+            with open(f, 'rb') as fh: head = fh.read(24)
+            return struct.unpack('>II', head[16:24])
+        frames = {f'{l}/{v}/{s}' for l in HOTSPOTS for v in HOTSPOTS[l] for s in HOTSPOTS[l][v]}
+        for l in HOTSPOTS:
+            for v in HOTSPOTS[l]:
+                for st, items in HOTSPOTS[l][v].items():
+                    iw, ih = png_size(OUT / l / v / f'{st}.png')
+                    bad = [i for i in items if i['to'] not in frames or i['x'] + i['w'] > iw + 1 or i['y'] + i['h'] > ih + 1]
+                    check(f'hotspots valid {l}/{v}/{st} ({len(items)})', items and not bad, str(bad[:2]))
+        (ROOT / 'figma').mkdir(exist_ok=True)
+        (ROOT / 'figma' / 'hotspots.json').write_text(json.dumps(HOTSPOTS, ensure_ascii=False, indent=1, sort_keys=True), encoding='utf-8')
 
         # ---------- behaviour ----------
         ctx = await b.new_context(viewport={'width': 1366, 'height': 768})
