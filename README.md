@@ -6,7 +6,7 @@ English.
 
 This branch contains the Sprint 1 project foundation: an API contract,
 integration decisions, repository guidance, and automated contract checks.
-Sprint 2 adds interactive prototype and user-flow documentation, plus a backend/frontend scaffold (`backend/`, `frontend/`) that follows the contract; it is not a finished or deployed product.
+Sprint 2 adds interactive prototype and user-flow documentation, plus a backend/frontend scaffold (`src/backend/`, `src/frontend/`) that follows the contract; it is not a finished or deployed product.
 
 ## First release scope
 
