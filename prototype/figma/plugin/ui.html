@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body{font:13px/1.45 Inter,system-ui,sans-serif;margin:16px;color:#1f2430}
+  h1{font-size:15px;margin:0 0 6px} p{margin:6px 0;color:#4b5266}
+  button{margin-top:10px;padding:8px 14px;border:0;border-radius:8px;background:#5b3fe0;color:#fff;font-weight:600;cursor:pointer}
+  button[disabled]{opacity:.5;cursor:default}
+  #log{margin-top:12px;max-height:150px;overflow:auto;background:#f4f5fa;border-radius:8px;padding:8px;white-space:pre-wrap;font-size:12px}
+  #err{color:#b3261e}
+</style></head><body>
+<h1>Subscription Tracking System – prototype importer</h1>
+<p>Choose the <b>prototype/screens</b> folder (it contains <code>en/</code> and <code>tr/</code>). The plugin builds one frame per screenshot
+(EN and TR, desktop / tablet / mobile) and wires the clickable areas, so Present mode works like the HTML prototype.</p>
+<input id="dir" type="file" webkitdirectory directory multiple>
+<br><button id="go" disabled>Build prototype</button>
+<div id="err"></div><div id="log"></div>
+<script>
+const dir = document.getElementById('dir'), go = document.getElementById('go'), log = document.getElementById('log'), err = document.getElementById('err');
+let files = [];
+dir.onchange = () => {
+  files = [...dir.files].filter(f => /(^|\/)(en|tr)\/(desktop|tablet|mobile)\/[^\/]+\.png$/i.test(f.webkitRelativePath || f.name));
+  err.textContent = files.length ? '' : 'No screenshots found. Select the "screens" folder itself (it must contain en/ and tr/ sub-folders).';
+  log.textContent = files.length + ' screenshots selected (72 expected).';
+  go.disabled = !files.length;
+};
+go.onclick = async () => {
+  go.disabled = true; log.textContent = 'Reading files ...';
+  const payload = [];
+  for (const f of files) payload.push({ path: f.webkitRelativePath || f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
+  parent.postMessage({ pluginMessage: { type: 'import', files: payload } }, '*');
+};
+onmessage = (e) => {
+  const m = e.data.pluginMessage; if (!m) return;
+  if (m.type === 'log') log.textContent += '\n' + m.text;
+  if (m.type === 'error') { err.textContent = m.text; go.disabled = false; }
+  if (m.type === 'done') { log.textContent += '\nDone. You can close this window.'; }
+};
+</script></body></html>
