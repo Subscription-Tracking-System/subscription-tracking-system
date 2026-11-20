@@ -316,12 +316,64 @@ Currency conversion logic shall be separated from the interface so that the mock
 
 ### 6.5 Quality Requirements
 
-Additional Quality Non-Functional Requirements are pending input and review from the QA team.
+## 6. Quality Non-Functional Requirements
 
-**Status: Pending Baran's Quality NFR contribution.**
+The following quality non-functional requirements were provided by the QA Engineer and shall be incorporated into the Sprint 2 SRS.
 
-These requirements shall be incorporated after they are provided and reviewed.
+### 6.1 Security
 
+| ID | Requirement | Verification |
+|---|---|---|
+| NFR-SEC-01 | Every endpoint except documented public endpoints shall require a valid Bearer token. Missing or unknown tokens shall return HTTP 401 with a localized message. | API tests (TC-5.1-03, TC-5.1-04, TC-5.2-05, TC-5.3-04) |
+| NFR-SEC-02 | A user shall only be able to read, modify, or delete their own subscriptions. Access to another user's subscription shall return HTTP 404. | API tests (TC-5.3-08, TC-5.2-11) |
+| NFR-SEC-03 | Error responses shall not expose stack traces, internal class names, or file paths. | API tests on 4xx and 5xx responses |
+| NFR-SEC-04 | The Local Auth Stub shall be used for development only. Real authentication shall replace it before public deployment. | Review before release |
+| NFR-SEC-05 | Production traffic shall use HTTPS. Plain HTTP shall only be permitted for local development (`http://localhost:8000`). | Deployment review |
+
+### 6.2 Usability and Localization
+
+| ID | Requirement | Verification |
+|---|---|---|
+| NFR-USA-01 | The user interface and all API error messages shall be available in Turkish (tr-TR) and English (en-US). | UI and API tests in both languages |
+| NFR-USA-02 | Users shall be able to switch languages without losing data entered into a form. | UI test: language-switch scenario |
+| NFR-USA-03 | Numbers and currency amounts shall be displayed according to the selected language's formatting conventions. | UI test on the dashboard |
+| NFR-USA-04 | Validation errors shall identify the incorrect field and explain how to fix the error. | API and UI tests for HTTP 400 responses |
+| NFR-USA-05 | Adding a subscription shall require no more than one form submission containing five fields: name, price, currency, cycle, and renewal date. | Manual walkthrough and UI test |
+
+### 6.3 Maintainability
+
+| ID | Requirement | Verification |
+|---|---|---|
+| NFR-MNT-01 | `api/openapi.yaml` shall be the single source of truth for the API. Code and tests shall conform to it. | Contract CI |
+| NFR-MNT-02 | Every change shall go through a Pull Request with at least one peer review and passing CI checks. | GitHub PR history |
+| NFR-MNT-03 | Automated test coverage of business logic shall be at least 70%. | Coverage report in CI |
+| NFR-MNT-04 | The data store shall be accessed through a repository interface so that a database can replace the in-memory store without changing services. | Code review and unit tests with a fake repository |
+| NFR-MNT-05 | The exchange rate source shall use an interface so that the fixed-rate stub can be replaced by a live service in the future. | Code review |
+
+### 6.4 Performance
+
+| ID | Requirement | Verification |
+|---|---|---|
+| NFR-PRF-01 | 95% of API requests shall respond within 500 ms for users with up to 1,000 subscriptions. | Load test |
+| NFR-PRF-02 | The dashboard summary shall respond within 1 second for a user with 1,000 subscriptions. | Load test |
+
+### 6.5 Reliability and Correctness
+
+| ID | Requirement | Verification |
+|---|---|---|
+| NFR-REL-01 | Monthly totals shall use fixed exchange rates (TRY 1, USD 50, EUR 56), without intermediate rounding. The final result shall be rounded to two decimal places using half-up rounding. | API tests (TC-5.2-09, TC-5.2-10) |
+| NFR-REL-02 | Division by 12 for yearly subscription prices shall not fail for non-terminating decimal values. | API test (TC-5.2-08) |
+| NFR-REL-03 | Subscription names shall be unique per user after trimming and case-folding, including when concurrent requests occur. | API tests (TC-5.1-08, TC-5.1-09) and concurrency test |
+| NFR-REL-04 | Unexpected server errors shall return a Problem response without crashing the application. | API test after the 500 INTERNAL_ERROR contract change |
+
+### 6.6 Compatibility
+
+| ID | Requirement | Verification |
+|---|---|---|
+| NFR-CMP-01 | The web frontend shall support current versions of Chrome, Firefox, and Edge. | UI tests with Playwright |
+| NFR-CMP-02 | The frontend shall send the exact Accept-Language values `tr-TR` or `en-US`. | UI and API tests |
+
+---
 ---
 
 ## 7. Constraints
