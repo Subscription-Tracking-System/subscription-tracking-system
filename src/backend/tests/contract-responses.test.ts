@@ -1,0 +1,95 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import SwaggerParser from "@apidevtools/swagger-parser";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+import request, { type Response } from "supertest";
+import { beforeAll, describe, expect, it } from "vitest";
+import { createApp } from "../src/app.js";
+
+/**
+ * Every response the API gives in a full CRUD + dashboard scenario must be documented in
+ * api/openapi.yaml for that operation and status, and its body must match the documented schema
+ * (NFR-MNT-01: the contract is the single source of truth).
+ */
+const candidates = [process.env.OPENAPI_PATH, resolve(__dirname, "../../../api/openapi.yaml")];
+const specPath = candidates.find((p): p is string => !!p && existsSync(p));
+
+type Op = { operationId: string; responses: Record<string, { content?: Record<string, { schema: object }> }> };
+type Spec = { paths: Record<string, Record<string, Op>> };
+
+describe.skipIf(!specPath)("responses conform to api/openapi.yaml", () => {
+  let ops: Record<string, Op>;
+  const ajv = new Ajv2020({ strict: false, allErrors: true });
+  addFormats(ajv);
+  const checked = new Set<string>();
+
+  beforeAll(async () => {
+    const spec = (await SwaggerParser.dereference(specPath!)) as unknown as Spec;
+    ops = {};
+    for (const path of Object.values(spec.paths)) for (const op of Object.values(path)) if (op?.operationId) ops[op.operationId] = op;
+  });
+
+  function conforms(operationId: string, res: Response) {
+    const op = ops[operationId];
+    expect(op, operationId).toBeDefined();
+    const documented = op!.responses[String(res.status)];
+    expect(documented, `${operationId} returned undocumented status ${res.status}`).toBeDefined();
+    checked.add(`${operationId} ${res.status}`);
+    const content = documented!.content;
+    if (!content) {
+      expect(res.text ?? "", `${operationId} ${res.status} must have no body`).toBe("");
+      return;
+    }
+    const type = String(res.headers["content-type"] ?? "").split(";")[0]!;
+    const media = content[type];
+    expect(media, `${operationId} ${res.status} content-type ${type} not in ${Object.keys(content)}`).toBeDefined();
+    const validate = ajv.compile(media!.schema);
+    expect(validate(res.body), `${operationId} ${res.status}: ${ajv.errorsText(validate.errors)}`).toBe(true);
+  }
+
+  it("covers every operation with success and error responses", async () => {
+    const app = createApp();
+    const U1 = { Authorization: "Bearer test-token-user-1", "Accept-Language": "tr-TR" };
+    const body = { name: "Netflix", price: 15.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z" };
+
+    conforms("listSubscriptions", await request(app).get("/subscriptions").set(U1));
+    conforms("listSubscriptions", await request(app).get("/subscriptions?status=NOPE").set(U1));
+    conforms("listSubscriptions", await request(app).get("/subscriptions"));
+
+    const created = await request(app).post("/subscriptions").set(U1).send(body);
+    conforms("createSubscription", created);
+    expect(created.headers.location).toBe(`/subscriptions/${created.body.id}`);
+    conforms("createSubscription", await request(app).post("/subscriptions").set(U1).send({ ...body, name: " NETFLIX " }));
+    conforms("createSubscription", await request(app).post("/subscriptions").set(U1).send({ ...body, price: -1 }));
+    conforms("createSubscription", await request(app).post("/subscriptions").send(body));
+    await request(app).post("/subscriptions").set(U1).send({ ...body, name: "Spotify", price: 1200, currency: "TRY", billingCycle: "YEARLY" });
+
+    const id = created.body.id as string;
+    conforms("listSubscriptions", await request(app).get("/subscriptions?status=ACTIVE").set(U1));
+    conforms("getSubscription", await request(app).get(`/subscriptions/${id}`).set(U1));
+    conforms("getSubscription", await request(app).get("/subscriptions/SUB-0").set(U1));
+    conforms("getSubscription", await request(app).get(`/subscriptions/${id}`).set("Accept-Language", "xx"));
+    conforms("getSubscription", await request(app).get(`/subscriptions/${id}`));
+
+    conforms("updateSubscription", await request(app).patch(`/subscriptions/${id}`).set(U1).send({ status: "PAUSED" }));
+    conforms("updateSubscription", await request(app).patch(`/subscriptions/${id}`).set(U1).send({ name: "spotify" }));
+    conforms("updateSubscription", await request(app).patch(`/subscriptions/${id}`).set(U1).send({}));
+    conforms("updateSubscription", await request(app).patch("/subscriptions/SUB-0").set(U1).send({ price: 1 }));
+    conforms("updateSubscription", await request(app).patch(`/subscriptions/${id}`).send({ price: 1 }));
+
+    for (const base of ["TRY", "USD", "EUR"]) conforms("getDashboardSummary", await request(app).get(`/dashboard/summary?baseCurrency=${base}`).set(U1));
+    conforms("getDashboardSummary", await request(app).get("/dashboard/summary").set(U1));
+    conforms("getDashboardSummary", await request(app).get("/dashboard/summary?baseCurrency=GBP").set(U1));
+    conforms("getDashboardSummary", await request(app).get("/dashboard/summary"));
+
+    conforms("deleteSubscription", await request(app).delete(`/subscriptions/${id}`).set(U1));
+    conforms("deleteSubscription", await request(app).delete(`/subscriptions/${id}`).set(U1));
+    conforms("deleteSubscription", await request(app).delete(`/subscriptions/${id}`).set("Accept-Language", "tr"));
+    conforms("deleteSubscription", await request(app).delete(`/subscriptions/${id}`));
+
+    // every documented status of every operation was produced at least once
+    const documented = Object.values(ops).flatMap((op) => Object.keys(op.responses).map((s) => `${op.operationId} ${s}`));
+    expect(documented.filter((d) => !checked.has(d))).toEqual([]);
+  });
+});

@@ -1,13 +1,63 @@
-# Backend scaffold
+# Backend: REST API
 
-Node.js + Express + TypeScript implementation of `api/openapi.yaml` v0.4.0 (in-memory storage, local auth stub).
+Node.js 22 + Express 5 + TypeScript implementation of `api/openapi.yaml` v0.4.0.
+Release 1: in-memory storage, local auth stub, fixed mock exchange rates (`sprint-1-fixed-v2`: TRY 1, USD 50, EUR 56).
 
 ```sh
-npm install
-npm run dev        # http://localhost:8000
-npm test           # vitest + supertest
-npm run build      # type check
+npm ci
+npm run dev            # http://localhost:8000, reloads on change
+npm test               # vitest + supertest
+npm run test:coverage  # coverage report in coverage/
+npm run build          # type check, then compile to dist/
+npm start              # production: node dist/server.js
 ```
 
-Layout: `src/app.ts` routes · `validation.ts` request rules · `money.ts` monthly equivalent (decimal.js, half-up, one final rounding) · `messages.ts` TR/EN problem texts · `repository.ts` storage boundary · `auth.ts` Bearer stub.
-Try it: `curl -H "Authorization: Bearer test-token-user-1" "localhost:8000/dashboard/summary?baseCurrency=USD"`.
+Try it: `curl -H "Authorization: Bearer test-token-user-1" "localhost:8000/dashboard/summary?baseCurrency=USD"`
+
+## Layout (follows `docs/architecture/architecture.md`, C4 level 3 and class diagram)
+
+| Architecture component | File |
+|---|---|
+| Locale Resolver | `src/http/locale.ts` |
+| Auth Filter, Auth Stub | `src/http/auth.ts` |
+| Request Validator | `src/http/validation.ts` |
+| Subscriptions Controller | `src/http/subscriptions-controller.ts` |
+| Dashboard Controller | `src/http/dashboard-controller.ts` |
+| Problem Mapper | `src/http/problem.ts` (texts in `src/messages.ts`, codes in `src/errors.ts`) |
+| Subscription Service | `src/services/subscription-service.ts` |
+| Dashboard Service | `src/services/dashboard-service.ts` |
+| Name Normalizer | `src/domain/name-normalizer.ts` |
+| `Subscription.monthlyPrice()` | `src/domain/subscription.ts` |
+| Exchange Rate Provider, FixedRateProvider | `src/rates/exchange-rate-provider.ts` |
+| Subscription Repository (interface + in-memory) | `src/repository/subscription-repository.ts` |
+| Wiring | `src/app.ts` · start-up and shutdown `src/server.ts` · settings `src/config.ts` |
+
+Request order: Locale Resolver (400, English) → Auth Filter (401, localized) → JSON body → controller.
+Operational routes (`src/http/ops.ts`) run before that and are not part of the contract: `GET /health`, the built UI when `STATIC_DIR` is set, and CORS when `CORS_ORIGINS` is set.
+
+## Monthly total
+
+Only ACTIVE subscriptions count. MONTHLY counts once, YEARLY is divided by 12, each amount is converted with the rate of the
+Exchange Rate Provider. Nothing is rounded on the way: every term is kept as an exact fraction and there is one division at the
+end, then the total is rounded to 2 decimals, half up. `tests/dashboard-service.test.ts` checks this against exact BigInt
+arithmetic on 3000 random portfolios.
+
+## Environment variables
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PORT` | `8000` | Port to listen on |
+| `HOST` | `0.0.0.0` | Interface to bind (all interfaces, needed inside a container) |
+| `STATIC_DIR` | unset | Folder with the built UI (`src/frontend/dist`). When set, the API also serves the UI on the same origin |
+| `CORS_ORIGINS` | unset | Comma-separated browser origins allowed to call the API when the UI is hosted elsewhere |
+
+## Tests
+
+| File | What it checks |
+|---|---|
+| `tests/api.test.ts` | Every endpoint over HTTP: 200/201/204, 400, 401, 404, 409, localization, ownership |
+| `tests/contract-responses.test.ts` | Every status and body the API returns is documented in `api/openapi.yaml` and matches its schema |
+| `tests/contract.test.ts` | The contract file is valid OpenAPI 3.1 and has the operations the UI uses |
+| `tests/dashboard-service.test.ts` | Conversion, yearly / 12, ACTIVE only, half-up rounding, rate provider |
+| `tests/subscription-service.test.ts` | Service rules, repository scoping and the unique-name rule |
+| `tests/ops.test.ts` | Health check, CORS, serving the UI, 500 without internals, configuration |

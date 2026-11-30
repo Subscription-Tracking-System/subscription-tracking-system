@@ -1,4 +1,4 @@
-import { invalidCurrency, invalidInput } from "./errors.js";
+import { invalidCurrency, invalidInput } from "../errors.js";
 import {
   BILLING_CYCLES,
   CURRENCIES,
@@ -8,8 +8,9 @@ import {
   type NewSubscription,
   type SubscriptionStatus,
   type UpdateSubscription,
-} from "./types.js";
+} from "../types.js";
 
+/** Request Validator (architecture.md, C4 level 3): request rules of api/openapi.yaml v0.4.0. */
 const FIELDS = ["name", "price", "currency", "billingCycle", "renewalDate", "status"] as const;
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
 
@@ -70,4 +71,11 @@ export function parseUpdate(body: unknown): UpdateSubscription {
   if ("renewalDate" in body) out.renewalDate = parseDate(body.renewalDate);
   if ("status" in body) out.status = parseStatus(body.status);
   return out;
+}
+
+/** `baseCurrency` query parameter of getDashboardSummary: optional, TRY by default (FR-09, BR-02). */
+export function parseBaseCurrency(v: unknown): Currency {
+  if (v === undefined) return "TRY";
+  if (typeof v !== "string" || !(CURRENCIES as readonly string[]).includes(v)) throw invalidCurrency();
+  return v as Currency;
 }
