@@ -75,3 +75,8 @@ export const REMINDER_DAYS: readonly ReminderDay[] = [1, 3, 7];
 export interface NotificationSettings { email: string | null; emailEnabled: boolean; daysBefore: ReminderDay[]; locale: Locale }
 export type NotificationSettingsUpdate = Omit<NotificationSettings, "locale">;
 export interface TestNotificationResult { to: string; transport: "smtp" | "log" }
+
+// local accounts (contract v0.6.0)
+export interface Credentials { email: string; password: string }
+export interface CurrentUser { id: string; email: string | null }
+export interface AuthResult { token: string; expiresAt: string; user: { id: string; email: string } }

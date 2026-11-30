@@ -6,9 +6,9 @@ import { Logo } from "./Logo";
 export type View = "dashboard" | "subscriptions" | "calendar" | "simulator";
 export const VIEWS: readonly View[] = ["dashboard", "subscriptions", "calendar", "simulator"];
 
-interface Props { view: View; onView: (v: View) => void; base: Currency; onBase: (c: Currency) => void; onNotifications: () => void }
+interface Props { view: View; onView: (v: View) => void; base: Currency; onBase: (c: Currency) => void; onNotifications: () => void; email: string | null; onSignOut: () => void }
 
-export function Header({ view, onView, base, onBase, onNotifications }: Props) {
+export function Header({ view, onView, base, onBase, onNotifications, email, onSignOut }: Props) {
   const { t } = useI18n();
   return (
     <header className="topbar">
@@ -32,6 +32,12 @@ export function Header({ view, onView, base, onBase, onNotifications }: Props) {
               {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </label>
+          <button type="button" className="icon-btn" onClick={onSignOut} aria-label={t("auth.logout")}
+            title={`${t("auth.signedInAs", { email: email ?? t("auth.testUser") })} · ${t("auth.logout")}`}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" />
+            </svg>
+          </button>
         </div>
       </div>
     </header>

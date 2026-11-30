@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Sprint 3 scope addition: features 1-8 in the UI (categories, trials, calendar and reminders,
 // savings assistant, forecast, simulator, budget, popular services).
+import { signIn } from "../lib/session";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
@@ -76,6 +77,7 @@ beforeEach(() => {
   budget = null;
   calls = [];
   localStorage.clear();
+  signIn({ token: "test-token-user-1", email: null });
   vi.stubGlobal("fetch", vi.fn(fakeFetch));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); });

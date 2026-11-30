@@ -110,6 +110,21 @@ describe.skipIf(!specPath)("responses conform to api/openapi.yaml", () => {
     conforms("listInsights", await request(app).get("/dashboard/insights?baseCurrency=USD").set(U1));
     conforms("listInsights", await request(app).get("/dashboard/insights?baseCurrency=GBP").set(U1));
     conforms("listInsights", await request(app).get("/dashboard/insights"));
+    // local accounts (v0.6.0)
+    const cred = { email: "furkan@example.com", password: "correct horse 1" };
+    const reg = await request(app).post("/auth/register").set("Accept-Language", "tr-TR").send(cred);
+    conforms("registerAccount", reg);
+    conforms("registerAccount", await request(app).post("/auth/register").send(cred));
+    conforms("registerAccount", await request(app).post("/auth/register").send({ email: "x", password: "1" }));
+    conforms("login", await request(app).post("/auth/login").send(cred));
+    conforms("login", await request(app).post("/auth/login").send({ email: "x" }));
+    for (let i = 0; i < 5; i++) conforms("login", await request(app).post("/auth/login").send({ ...cred, password: "wrong password" }));
+    conforms("login", await request(app).post("/auth/login").send(cred));
+    conforms("getCurrentUser", await request(app).get("/auth/me").set({ Authorization: `Bearer ${reg.body.token}` }));
+    conforms("getCurrentUser", await request(app).get("/auth/me").set(U1));
+    conforms("getCurrentUser", await request(app).get("/auth/me").set("Accept-Language", "xx"));
+    conforms("getCurrentUser", await request(app).get("/auth/me"));
+
     // e-mail reminders (#69)
     conforms("getNotificationSettings", await request(app).get("/notifications/settings").set(U1));
     conforms("getNotificationSettings", await request(app).get("/notifications/settings").set("Accept-Language", "xx"));

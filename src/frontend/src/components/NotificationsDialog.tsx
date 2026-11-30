@@ -5,13 +5,13 @@ import { useI18n, type MessageKey } from "../i18n";
 import { browserEnabled, browserPermission, setBrowserEnabled } from "../lib/browserNotify";
 import { useDialog } from "./useDialog";
 
-interface Props { onClose: () => void; onSaved: (s: NotificationSettings) => void }
+interface Props { onClose: () => void; onSaved: (s: NotificationSettings) => void; accountEmail?: string | null }
 
 type Msg = { key: MessageKey; vars?: Record<string, string> } | { text: string };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** #69: e-mail reminders (server) and browser notifications (this device), 1, 3 or 7 days before. */
-export function NotificationsDialog({ onClose, onSaved }: Props) {
+export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: Props) {
   const { t, locale } = useI18n();
   const ref = useRef<HTMLFormElement>(null);
   useDialog(ref, onClose);
@@ -29,7 +29,7 @@ export function NotificationsDialog({ onClose, onSaved }: Props) {
     let live = true;
     api.getNotificationSettings(locale).then((s) => {
       if (!live) return;
-      setSaved(s); setEmail(s.email ?? ""); setEmailOn(s.emailEnabled); setDays(s.daysBefore);
+      setSaved(s); setEmail(s.email ?? accountEmail ?? ""); setEmailOn(s.emailEnabled); setDays(s.daysBefore);
     }, () => { if (live) setError({ key: "api.NETWORK.detail" }); });
     return () => { live = false; };
     // load once when the dialog opens

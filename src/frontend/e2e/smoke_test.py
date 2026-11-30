@@ -65,6 +65,16 @@ async def main():
             return pg.locator('article.sub', has=pg.locator('.sub-name', has_text=name))
 
         await pg.goto(URL); await settle(900)
+        # ---------- v0.6.0 local accounts: sign-up, wrong password, sign-in ----------
+        check('sign-in screen without a session', await text('h1') == 'Sign in')
+        email = f'e2e-{os.getpid()}@example.com'
+        await pg.click('text=Create one'); await pg.fill('#a-email', email); await pg.fill('#a-password', 'correct horse 1')
+        await pg.click('form button[type=submit]'); await settle(900)
+        check('sign-up signs the user in', await pg.locator('button[aria-label="Sign out"]').count() == 1)
+        await pg.click('button[aria-label="Sign out"]'); await settle(300)
+        await pg.fill('#a-email', email); await pg.fill('#a-password', 'wrong password'); await pg.click('form button[type=submit]'); await settle()
+        check('wrong password is refused', 'incorrect' in await text('[role=alert]'), await text('[role=alert]'))
+        await pg.fill('#a-password', 'correct horse 1'); await pg.click('form button[type=submit]'); await settle(900)
         # ---------- empty state, auth + language headers ----------
         check('empty state on a fresh backend', await text('.empty h2') == 'No subscriptions yet')
         api_calls = [r for r in requests if r.url.split('?')[0].endswith(('/subscriptions', '/dashboard/summary'))]
@@ -240,8 +250,8 @@ async def main():
         check('mobile 390 px: no horizontal scroll', await pg.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'))
         await shot('mobile-list')
 
-        unexpected = [e for e in errors if '409' not in e]
-        check('no unexpected console or page errors (the 409 is expected)', not unexpected, str(unexpected))
+        unexpected = [e for e in errors if '409' not in e and '401' not in e]
+        check('no unexpected console or page errors (the 409 and the wrong-password 401 are expected)', not unexpected, str(unexpected))
         await browser.close()
     print(f'{sum(results)}/{len(results)} checks passed')
     sys.exit(0 if all(results) else 1)

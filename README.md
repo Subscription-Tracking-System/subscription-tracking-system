@@ -34,6 +34,7 @@ cd ../backend && npm ci && npm run build && STATIC_DIR=../frontend/dist npm star
 
 Details, environment variables and deployment notes: `docs/sprint-3/mvp-integration.md`.
 Persistent storage (`DB_PATH`): `docs/sprint-3/database.md`. E-mail reminders (`SMTP_URL`): `docs/sprint-3/reminders.md`.
+Sign-up and sign-in (`JWT_SECRET`, `AUTH_TEST_TOKENS`): `docs/sprint-3/authentication.md`.
 
 ## Validate the contract
 

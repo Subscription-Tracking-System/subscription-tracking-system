@@ -1,0 +1,164 @@
+// @vitest-environment jsdom
+// Local accounts (contract v0.6.0): sign-in / sign-up screen, session, sign-out.
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { App } from "../App";
+import type { Subscription } from "../api/types";
+import { I18nProvider } from "../i18n";
+import { getSession, signIn } from "../lib/session";
+import { v05Route } from "../test/fakeApi";
+
+type Reply = { status: number; body?: unknown } | "network";
+let authReply: Reply;
+let calls: { url: string; method: string; auth?: string; body?: unknown }[];
+const subsByToken: Record<string, Subscription[]> = {
+  "tok-a": [{ id: "SUB-1", name: "Spotify", price: 60, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", status: "ACTIVE", category: "MUSIC" }],
+  "tok-b": [],
+};
+
+function fakeFetch(url: string, init: RequestInit = {}) {
+  const method = init.method ?? "GET";
+  const auth = (init.headers as Record<string, string>).Authorization;
+  calls.push({ url, method, auth, body: init.body ? JSON.parse(init.body as string) : undefined });
+  const json = (status: number, b?: unknown) => Promise.resolve(new Response(b === undefined ? null : JSON.stringify(b), { status }));
+  if (url.startsWith("/auth/")) {
+    if (authReply === "network") return Promise.reject(new TypeError("offline"));
+    return json(authReply.status, authReply.body);
+  }
+  const token = auth?.replace("Bearer ", "") ?? "";
+  if (!(token in subsByToken)) return json(401, { type: "about:blank", title: "Unauthorized", status: 401, code: "UNAUTHORIZED" });
+  const extra = v05Route(url, init);
+  if (extra) return extra;
+  if (url.startsWith("/dashboard/summary")) return json(200, { totalMonthlyExpense: 60, baseCurrency: "TRY", activeSubscriptionsCount: subsByToken[token]!.length });
+  return json(200, subsByToken[token]);
+}
+
+const ok = (token: string, email: string): Reply => ({ status: 200, body: { token, expiresAt: "2026-12-07T12:00:00Z", user: { id: "usr_1", email } } });
+const problem = (status: number, code: string): Reply => ({ status, body: { type: "about:blank", title: "x", status, code, detail: "server text" } });
+
+beforeEach(() => {
+  localStorage.clear();
+  calls = [];
+  authReply = ok("tok-a", "furkan@example.com");
+  vi.stubGlobal("fetch", vi.fn(fakeFetch));
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+const renderApp = () => render(<I18nProvider><App /></I18nProvider>);
+const fill = (email: string, password: string) => {
+  fireEvent.change(screen.getByLabelText("E-mail address"), { target: { value: email } });
+  fireEvent.change(screen.getByLabelText("Password"), { target: { value: password } });
+};
+
+describe("sign-in screen", () => {
+  it("is shown without a session and signs in to the user's own data", async () => {
+    renderApp();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sign in");
+    expect(document.title).toBe("Sign in · Subscription Tracking System");
+    fill(" Furkan@Example.com ", "correct horse 1");
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    await screen.findByTestId("total");
+    expect(calls[0]).toMatchObject({ url: "/auth/login", method: "POST", auth: undefined, body: { email: "Furkan@Example.com", password: "correct horse 1" } });
+    expect(calls.filter((c) => !c.url.startsWith("/auth/")).every((c) => c.auth === "Bearer tok-a")).toBe(true);
+    expect(getSession()).toEqual({ token: "tok-a", email: "furkan@example.com" });
+    expect(screen.getByRole("button", { name: "Sign out" }).getAttribute("title")).toBe("Signed in as furkan@example.com · Sign out");
+  });
+
+  it("creates an account", async () => {
+    authReply = { status: 201, body: (ok("tok-b", "new@example.com") as { body: unknown }).body };
+    renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "Create one" }));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Create account");
+    expect(screen.getByLabelText("Password").getAttribute("autocomplete")).toBe("new-password");
+    fill("new@example.com", "12345678");
+    fireEvent.click(screen.getByRole("button", { name: "Create account" }));
+    await screen.findByRole("button", { name: "Sign out" });
+    expect(calls[0]!.url).toBe("/auth/register");
+    expect(getSession()?.email).toBe("new@example.com");
+  });
+
+  it("checks the input before calling the server", async () => {
+    renderApp();
+    fill("not-an-email", "12345678");
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(screen.getByRole("alert").textContent).toBe("Enter a valid e-mail address.");
+    expect(document.activeElement).toBe(screen.getByLabelText("E-mail address"));
+    fill("a@example.com", "1234567");
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(screen.getByRole("alert").textContent).toBe("The password must be 8 to 128 characters long.");
+    expect(calls).toEqual([]);
+    fireEvent.click(screen.getByRole("button", { name: "Show" }));
+    expect(screen.getByLabelText("Password").getAttribute("type")).toBe("text");
+    fireEvent.click(screen.getByRole("button", { name: "Hide" }));
+    expect(screen.getByLabelText("Password").getAttribute("type")).toBe("password");
+  });
+
+  it.each([
+    [problem(401, "INVALID_CREDENTIALS"), "The e-mail address or password is incorrect."],
+    [problem(409, "EMAIL_TAKEN"), "An account with this e-mail address already exists. Sign in instead."],
+    [problem(429, "TOO_MANY_ATTEMPTS"), "Too many failed attempts. Try again in 15 minutes."],
+    [problem(400, "INVALID_INPUT"), "Check the e-mail address and the password."],
+    [problem(500, "INTERNAL_ERROR"), "Something went wrong. Please try again."],
+    ["network" as Reply, "Could not reach the server. Check your connection and try again."],
+  ])("shows a clear message for %j", async (reply, message) => {
+    authReply = reply;
+    renderApp();
+    fill("a@example.com", "12345678");
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect((await screen.findByRole("alert")).textContent).toBe(message);
+    expect(getSession()).toBeNull();
+    expect((screen.getByRole("button", { name: "Sign in" }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it("is in Turkish when the app is", () => {
+    localStorage.setItem("sts.lang", "tr-TR");
+    renderApp();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Giriş yap");
+    expect(screen.getByLabelText("Şifre")).not.toBeNull();
+  });
+});
+
+describe("session", () => {
+  it("survives a reload and ends with sign-out, without the previous user's data", async () => {
+    signIn({ token: "tok-a", email: "a@example.com" });
+    renderApp();
+    await screen.findByTestId("total");
+    fireEvent.click(screen.getByRole("button", { name: "Subscriptions" }));
+    await screen.findByText("Spotify");
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sign in");
+    expect(localStorage.getItem("sts.session")).toBeNull();
+    expect(screen.queryByText("Spotify")).toBeNull();
+    expect(screen.queryByRole("status")).toBeNull(); // a normal sign-out is not "expired"
+    authReply = ok("tok-b", "b@example.com");
+    fill("b@example.com", "12345678");
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    await screen.findByRole("button", { name: "Sign out" });
+    await waitFor(() => expect(calls.some((c) => c.auth === "Bearer tok-b" && c.url === "/subscriptions")).toBe(true));
+    expect(screen.getByRole("button", { name: "Dashboard" }).getAttribute("aria-current")).toBe("page"); // fresh workspace
+    expect(screen.queryByText("Spotify")).toBeNull();
+  });
+
+  it("goes back to sign-in with a notice when the server no longer accepts the token", async () => {
+    signIn({ token: "revoked", email: "a@example.com" });
+    renderApp();
+    expect((await screen.findByText("Your session has ended. Please sign in again.")).getAttribute("role")).toBe("status");
+    expect(getSession()).toBeNull();
+  });
+
+  it("ignores a broken stored session", () => {
+    localStorage.setItem("sts.session", "{not json");
+    renderApp();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sign in");
+    localStorage.setItem("sts.session", JSON.stringify({ token: 5 }));
+    expect(getSession()).toBeNull();
+  });
+
+  it("fills the reminder e-mail with the account address", async () => {
+    signIn({ token: "tok-a", email: "furkan@example.com" });
+    renderApp();
+    await screen.findByTestId("total");
+    fireEvent.click(screen.getByRole("button", { name: "Notifications" }));
+    await waitFor(() => expect((screen.getByLabelText("E-mail address") as HTMLInputElement).value).toBe("furkan@example.com"));
+  });
+});

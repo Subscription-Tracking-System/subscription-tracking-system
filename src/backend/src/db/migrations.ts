@@ -74,4 +74,14 @@ export const MIGRATIONS: readonly string[] = [
     PRIMARY KEY (user_id, subscription_id, kind, due_date, days_before)
   );
   `,
+  // v3: local accounts (sign-up / sign-in). Users from the development test tokens have no account.
+  `
+  CREATE TABLE accounts (
+    user_id        TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    email          TEXT NOT NULL CHECK (length(email) BETWEEN 3 AND 254),
+    email_key      TEXT NOT NULL UNIQUE,
+    password_hash  TEXT NOT NULL,
+    created_at     TEXT NOT NULL
+  );
+  `,
 ];

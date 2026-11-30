@@ -149,3 +149,13 @@ export function parseNotificationSettings(body: unknown): Omit<NotificationSetti
   if (emailEnabled && !email) throw invalidInput("notificationEmail");
   return { email, emailEnabled, daysBefore: [...(daysBefore as ReminderDay[])].sort((a, b) => a - b) };
 }
+
+/** POST /auth/register and /auth/login body: { email, password }. */
+export function parseCredentials(body: unknown): { email: string; password: string } {
+  if (!isObject(body)) throw invalidInput("credentials");
+  assertKnownFields(body, ["email", "password"]);
+  const { email, password } = body;
+  if (typeof email !== "string" || email.trim().length > 254 || !EMAIL.test(email.trim())) throw invalidInput("credentials");
+  if (typeof password !== "string" || password.length < 8 || password.length > 128) throw invalidInput("credentials");
+  return { email: email.trim(), password };
+}

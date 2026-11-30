@@ -1,5 +1,10 @@
+import { randomBytes } from "node:crypto";
 import express from "express";
-import { authFilter, LocalAuthStub, type AuthStub } from "./http/auth.js";
+import { TokenService } from "./auth/tokens.js";
+import { authFilter, TokenAuth, type AuthStub } from "./http/auth.js";
+import { meController, publicAuthController } from "./http/auth-controller.js";
+import { InMemoryAccountRepository, type AccountRepository } from "./repository/account-repository.js";
+import { AuthService } from "./services/auth-service.js";
 import { budgetController } from "./http/budget-controller.js";
 import { notificationController } from "./http/notification-controller.js";
 import { LogMailer, type Mailer } from "./mail/mailer.js";
@@ -28,6 +33,12 @@ export interface AppOptions {
   /** Clock for the forecast, trials and price history (tests pass a fixed date). */
   now?: () => Date;
   auth?: AuthStub;
+  /** Local accounts (sign-up / sign-in). */
+  accounts?: AccountRepository;
+  /** Secret for signing session tokens (JWT_SECRET, at least 32 bytes); random per start when unset. */
+  tokenSecret?: Buffer;
+  /** Accept the Sprint 1 test tokens (AUTH_TEST_TOKENS). Default true; must be false on a public deployment. */
+  testTokens?: boolean;
   /** Origins allowed for cross-origin browser calls (see http/ops.ts). */
   corsOrigins?: readonly string[];
   /** Folder of the built UI to serve on the same origin (see http/ops.ts). */
@@ -54,6 +65,8 @@ export function buildApp(options: AppOptions = {}) {
   const subscriptions = new SubscriptionService(repo, now);
   const dashboard = new DashboardService(repo, rates, budgets, now);
   const insights = new InsightService(repo, rates, budgets, now);
+  const tokens = new TokenService(options.tokenSecret ?? randomBytes(32), now);
+  const auth = new AuthService(options.accounts ?? new InMemoryAccountRepository(), tokens, now);
   const notifications = new NotificationService(options.notifications ?? new InMemoryNotificationRepository(), repo, options.mailer ?? new LogMailer(), now);
 
   const app = express();
@@ -68,9 +81,11 @@ export function buildApp(options: AppOptions = {}) {
   // 1) Locale Resolver, 2) Auth Filter, 3) body parsing after both, so a malformed JSON body gets a
   //    localized 400 and never hides a 401 (order agreed on PR #39, G7).
   app.use(localeResolver);
-  app.use(authFilter(options.auth ?? new LocalAuthStub()));
+  app.use(publicAuthController(auth)); // sign-up and sign-in need no token
+  app.use(authFilter(options.auth ?? new TokenAuth(tokens, options.testTokens ?? true)));
   app.use(express.json());
 
+  app.use(meController(auth));
   app.use(subscriptionsController(subscriptions));
   app.use(dashboardController(dashboard, insights));
   app.use(budgetController(new BudgetService(budgets)));

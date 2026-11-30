@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 // #69: reminder settings dialog (e-mail) and browser notifications on this device.
+import { signIn } from "../lib/session";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
@@ -62,6 +63,7 @@ beforeEach(() => {
   shown.length = 0;
   FakeNotification.permission = "default";
   localStorage.clear();
+  signIn({ token: "test-token-user-1", email: null });
   vi.stubGlobal("fetch", vi.fn(fakeFetch));
   vi.stubGlobal("Notification", FakeNotification);
 });

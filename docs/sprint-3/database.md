@@ -62,7 +62,7 @@ erDiagram
     }
 ```
 
-The exact DDL is the single source in `src/backend/src/db/migrations.ts`. Migration v2 (reminder settings and sent reminders, #69) is described in [reminders.md](reminders.md).
+The exact DDL is the single source in `src/backend/src/db/migrations.ts`. Migration v2 (reminder settings and sent reminders, #69) is described in [reminders.md](reminders.md), migration v3 (local accounts) in [authentication.md](authentication.md).
 
 ## 3. How the data is protected
 
