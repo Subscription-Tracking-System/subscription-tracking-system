@@ -6,6 +6,10 @@ Contract: `api/openapi.yaml` v0.4.0. Architecture: `docs/architecture/architectu
 This page records what the first working version of the app (MVP) does, how to run it, how it is checked,
 and what the rest of the team needs from it (deployment, tests, review, requirements).
 
+The features added later in Sprint 3 (categories, free trials, payment calendar and reminders, savings assistant,
+12-month forecast, simulator, budget, popular services; contract v0.5.0) are described in `docs/sprint-3/scope-addition.md`.
+The numbers below are those of the MVP in PR #61.
+
 ## 1. What the MVP does
 
 The React UI calls the Express API for every operation. Nothing is simulated in the browser.

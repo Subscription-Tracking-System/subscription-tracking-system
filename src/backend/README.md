@@ -1,6 +1,6 @@
 # Backend: REST API
 
-Node.js 22 + Express 5 + TypeScript implementation of `api/openapi.yaml` v0.4.0.
+Node.js 22 + Express 5 + TypeScript implementation of `api/openapi.yaml` v0.5.0.
 Release 1: in-memory storage, local auth stub, fixed mock exchange rates (`sprint-1-fixed-v2`: TRY 1, USD 50, EUR 56).
 
 ```sh
@@ -30,6 +30,9 @@ Try it: `curl -H "Authorization: Bearer test-token-user-1" "localhost:8000/dashb
 | `Subscription.monthlyPrice()` | `src/domain/subscription.ts` |
 | Exchange Rate Provider, FixedRateProvider | `src/rates/exchange-rate-provider.ts` |
 | Subscription Repository (interface + in-memory) | `src/repository/subscription-repository.ts` |
+| Budget Controller, Budget Service, Budget Repository | `src/http/budget-controller.ts`, `src/services/budget-service.ts`, `src/repository/budget-repository.ts` |
+| Insight Service (savings suggestions) | `src/services/insight-service.ts` |
+| Payment schedule, exact money arithmetic | `src/domain/schedule.ts`, `src/domain/money.ts` |
 | Wiring | `src/app.ts` · start-up and shutdown `src/server.ts` · settings `src/config.ts` |
 
 Request order: Locale Resolver (400, English) → Auth Filter (401, localized) → JSON body → controller.
@@ -37,7 +40,8 @@ Operational routes (`src/http/ops.ts`) run before that and are not part of the c
 
 ## Monthly total
 
-Only ACTIVE subscriptions count. MONTHLY counts once, YEARLY is divided by 12, each amount is converted with the rate of the
+Only ACTIVE subscriptions count. The forecast, simulator, budget and insights (v0.5.0) use the same exact arithmetic;
+see `docs/sprint-3/scope-addition.md`. MONTHLY counts once, YEARLY is divided by 12, each amount is converted with the rate of the
 Exchange Rate Provider. Nothing is rounded on the way: every term is kept as an exact fraction and there is one division at the
 end, then the total is rounded to 2 decimals, half up. `tests/dashboard-service.test.ts` checks this against exact BigInt
 arithmetic on 3000 random portfolios.
@@ -61,3 +65,4 @@ arithmetic on 3000 random portfolios.
 | `tests/dashboard-service.test.ts` | Conversion, yearly / 12, ACTIVE only, half-up rounding, rate provider |
 | `tests/subscription-service.test.ts` | Service rules, repository scoping and the unique-name rule |
 | `tests/ops.test.ts` | Health check, CORS, serving the UI, 500 without internals, configuration |
+| `tests/features.test.ts` | v0.5.0: categories, trials, payment schedule, forecast, budget, simulation, insights |

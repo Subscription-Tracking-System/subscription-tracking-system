@@ -1,7 +1,7 @@
 # Frontend: web UI
 
 React 18 + Vite + TypeScript. TR/EN interface, multi-currency dashboard, subscription management.
-Talks to the API in `src/backend` (contract `api/openapi.yaml` v0.4.0); one function per `operationId` in `src/api/client.ts`.
+Talks to the API in `src/backend` (contract `api/openapi.yaml` v0.5.0); one function per `operationId` in `src/api/client.ts`.
 
 ```sh
 npm ci
@@ -19,6 +19,9 @@ npm run preview   # serve dist/ on http://localhost:4173 with the same proxy
 | `src/hooks.ts` | Loads list + dashboard summary together; refreshed after each write |
 | `src/api/client.ts` | `Authorization: Bearer` and exact `Accept-Language` (`tr-TR` / `en-US`) on every call; RFC 9457 problems |
 | `src/api/problemText.ts` | Problem codes the UI translates itself, so shown errors follow a language switch |
+| `src/components/Dashboard.tsx` + `BudgetCard`, `CategoryChart`, `ForecastChart`, `Reminders`, `Insights` | Dashboard (features 1, 3, 4, 5, 7) |
+| `src/components/CalendarView.tsx`, `SimulatorView.tsx` | Payment calendar (3) and scenario simulator (6) |
+| `src/components/ServicePicker.tsx`, `src/lib/catalog.ts` | Popular services for one-click adding (8) |
 | `src/components/useDialog.ts` | Modal behaviour: inert background, Tab trap, Escape, focus return (#54, #55) |
 | `src/components/LangSwitch.tsx` | TR/EN switch in the header and inside the form (#53) |
 | `src/i18n/*.json` | EN/TR texts (also inlined into the prototype by `prototype/build.py`) |
