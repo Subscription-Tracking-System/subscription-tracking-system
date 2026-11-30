@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { STATUSES, type Subscription, type SubscriptionStatus } from "../api/types";
 import { useI18n } from "../i18n";
 import { formatDate, formatMoney } from "../lib/money";
+import { FOCUS_FALLBACK_ID } from "./useDialog";
 
 interface Props {
   subs: Subscription[];
@@ -26,7 +27,8 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
     lastRow.current = null;
     if (document.activeElement && document.activeElement !== document.body) return;
     const row = Array.from(document.querySelectorAll<HTMLElement>("article.sub")).find((el) => el.dataset.testid === `sub-${id}`);
-    row?.querySelector<HTMLElement>(".sub-actions button")?.focus();
+    // The row may be hidden by the status filter now; then fall back to the page heading.
+    (row?.querySelector<HTMLElement>(".sub-actions button") ?? document.getElementById(FOCUS_FALLBACK_ID))?.focus();
   }, [busyId]);
   const btn = (s: Subscription, status: SubscriptionStatus, label: string) => (
     <button type="button" className="btn ghost small" disabled={busyId === s.id} onClick={() => { lastRow.current = s.id; onStatus(s, status); }}>{label}</button>

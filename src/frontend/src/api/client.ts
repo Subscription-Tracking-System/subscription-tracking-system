@@ -27,11 +27,23 @@ async function call<T>(locale: Locale, method: string, path: string, body?: unkn
     throw new NetworkError("network");
   }
   if (res.status === 204) return undefined as T;
-  const text = await res.text();
-  const data = text ? JSON.parse(text) : undefined;
-  if (!res.ok) throw new ApiProblem(data as Problem);
+  let data: unknown;
+  try {
+    const text = await res.text();
+    data = text ? JSON.parse(text) : undefined;
+  } catch {
+    // Not JSON, e.g. an HTML error page from a proxy or host: the API was not reached properly.
+    throw new NetworkError(`unreadable response (HTTP ${res.status})`);
+  }
+  if (!res.ok) {
+    if (isProblem(data)) throw new ApiProblem(data);
+    throw new NetworkError(`HTTP ${res.status} without a problem body`);
+  }
   return data as T;
 }
+
+const isProblem = (v: unknown): v is Problem =>
+  typeof v === "object" && v !== null && typeof (v as Problem).code === "string" && typeof (v as Problem).status === "number";
 
 /** One function per operationId in api/openapi.yaml. */
 export const api = {

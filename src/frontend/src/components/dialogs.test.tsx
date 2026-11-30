@@ -186,3 +186,19 @@ describe("failed writes", () => {
     expect(banner.textContent).toContain("The requested subscription was not found.");
   });
 });
+
+describe("keyboard focus after a status change in the list", () => {
+  it("stays in the same row when the pressed button is replaced (Pause -> Resume)", async () => {
+    vi.stubGlobal("fetch", vi.fn((url: string, init: RequestInit = {}) => {
+      const json = (status: number, body: unknown) => Promise.resolve(new Response(JSON.stringify(body), { status }));
+      if (init.method === "PATCH") { subs = subs.map((s) => ({ ...s, status: "PAUSED" as const })); return json(200, subs[0]); }
+      return url.startsWith("/dashboard") ? json(200, summary) : json(200, subs);
+    }));
+    const row = await openList();
+    const pause = within(row).getByText("Pause");
+    pause.focus();
+    fireEvent.click(pause);
+    await waitFor(() => expect(within(screen.getByTestId("sub-SUB-1")).queryByText("Resume")).not.toBeNull());
+    await waitFor(() => expect(document.activeElement).toBe(within(screen.getByTestId("sub-SUB-1")).getByText("Edit")));
+  });
+});

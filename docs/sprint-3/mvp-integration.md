@@ -123,7 +123,7 @@ CI (`.github/workflows/app-ci.yml`, owned by Mona) needs no change for this PR: 
 | Suite | Command | Result on this branch |
 |---|---|---|
 | Backend unit + API + contract (vitest, supertest) | `cd src/backend && npm run test:coverage` | 71 tests, 100% lines, 96.6% branches |
-| Frontend unit + component (vitest, Testing Library) | `cd src/frontend && npm test` | 51 tests |
+| Frontend unit + component (vitest, Testing Library) | `cd src/frontend && npm test` | 57 tests |
 | End-to-end, real UI + real API in Chrome | `python src/frontend/e2e/smoke_test.py` (see the file header) | 35/35 checks |
 | Prototype (render, overflow, behaviour, #53–#55) | `SCREENS_OUT=/tmp/frames python prototype/tests/prototype_check.py` | 180/180 checks |
 
