@@ -6,13 +6,13 @@
   "description": "Subscription Tracking System REST API (contract: api/openapi.yaml v0.4.0). Release 1: in-memory storage, local auth stub, fixed mock exchange rates.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "start": "node dist/server.js",
+    "start": "node --disable-warning=ExperimentalWarning dist/server.js",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"
   },

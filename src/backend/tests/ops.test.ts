@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
-import { createApp } from "../src/app.js";
+import { createTestApp as createApp } from "./helpers.js";
 import { loadConfig } from "../src/config.js";
 import { InMemorySubscriptionRepository } from "../src/repository/subscription-repository.js";
 
@@ -109,12 +109,12 @@ describe("unexpected errors", () => {
 
 describe("configuration from the environment", () => {
   it("has defaults for local development", () => {
-    expect(loadConfig({})).toEqual({ port: 8000, host: "0.0.0.0", corsOrigins: [], staticDir: undefined });
+    expect(loadConfig({})).toEqual({ port: 8000, host: "0.0.0.0", corsOrigins: [], staticDir: undefined, dbPath: undefined });
   });
 
   it("reads PORT, HOST, CORS_ORIGINS and STATIC_DIR", () => {
     expect(loadConfig({ PORT: "10000", HOST: "127.0.0.1", CORS_ORIGINS: " https://a.example.com/, https://b.example.com ,", STATIC_DIR: "/app/public" }))
-      .toEqual({ port: 10000, host: "127.0.0.1", corsOrigins: ["https://a.example.com", "https://b.example.com"], staticDir: "/app/public" });
+      .toEqual({ port: 10000, host: "127.0.0.1", corsOrigins: ["https://a.example.com", "https://b.example.com"], staticDir: "/app/public", dbPath: undefined });
   });
 
   it("rejects an invalid PORT", () => {

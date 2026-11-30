@@ -7,10 +7,22 @@ import express, { type NextFunction, type Request, type Response, type Router } 
  * before the Locale Resolver and Auth Filter, so health checks and browsers need no token.
  */
 
-/** GET /health -> 200 {"status":"ok"}: liveness probe for Docker and the hosting platform. */
-export function healthRoute(): Router {
+/**
+ * GET /health -> 200 {"status":"ok"}: probe for Docker and the hosting platform. With a database the
+ * check also pings it and answers 503 {"status":"unavailable"} when it cannot be reached.
+ */
+export function healthRoute(check?: () => void): Router {
   const r = express.Router();
-  r.get("/health", (_req, res) => { res.set("Cache-Control", "no-store").json({ status: "ok" }); });
+  r.get("/health", (_req, res) => {
+    res.set("Cache-Control", "no-store");
+    try {
+      check?.();
+      res.json({ status: "ok" });
+    } catch (e) {
+      console.error("health check failed:", e instanceof Error ? e.message : e);
+      res.status(503).json({ status: "unavailable" });
+    }
+  });
   return r;
 }
 

@@ -1,6 +1,6 @@
 import request from "supertest";
 import { beforeEach, describe, expect, it } from "vitest";
-import { createApp } from "../src/app.js";
+import { createTestApp as createApp } from "./helpers.js";
 import { monthsFrom, paymentDaysInMonth } from "../src/domain/schedule.js";
 
 // Fixed clock: Monday 30 November 2026, 12:00 UTC.

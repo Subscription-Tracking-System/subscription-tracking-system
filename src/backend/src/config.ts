@@ -8,6 +8,8 @@ export interface Config {
   corsOrigins: string[];
   /** Folder with the built UI (index.html). STATIC_DIR, unset = API only. */
   staticDir: string | undefined;
+  /** SQLite database file. DB_PATH, unset = in-memory storage (data is lost on restart). */
+  dbPath: string | undefined;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -18,5 +20,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     host: env.HOST?.trim() || "0.0.0.0",
     corsOrigins: (env.CORS_ORIGINS ?? "").split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean),
     staticDir: env.STATIC_DIR?.trim() || undefined,
+    dbPath: env.DB_PATH?.trim() || undefined,
   };
 }

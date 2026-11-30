@@ -5,7 +5,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import request, { type Response } from "supertest";
 import { beforeAll, describe, expect, it } from "vitest";
-import { createApp } from "../src/app.js";
+import { createTestApp as createApp } from "./helpers.js";
 
 /**
  * Every response the API gives in a full CRUD + dashboard scenario must be documented in

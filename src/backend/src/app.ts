@@ -25,6 +25,8 @@ export interface AppOptions {
   corsOrigins?: readonly string[];
   /** Folder of the built UI to serve on the same origin (see http/ops.ts). */
   staticDir?: string;
+  /** Readiness check for GET /health, e.g. a database ping; throws when not ready. */
+  healthCheck?: () => void;
 }
 
 /**
@@ -47,7 +49,7 @@ export function createApp(options: AppOptions = {}) {
   if (options.corsOrigins?.length) app.use(cors(options.corsOrigins));
 
   // Outside the contract: no locale or token needed.
-  app.use(healthRoute());
+  app.use(healthRoute(options.healthCheck));
   if (options.staticDir) app.use(staticUi(options.staticDir));
 
   // 1) Locale Resolver, 2) Auth Filter, 3) body parsing after both, so a malformed JSON body gets a

@@ -1,6 +1,6 @@
 import request from "supertest";
 import { beforeEach, describe, expect, it } from "vitest";
-import { createApp } from "../src/app.js";
+import { createTestApp as createApp } from "./helpers.js";
 
 const U1 = { Authorization: "Bearer test-token-user-1" };
 const U2 = { Authorization: "Bearer test-token-user-2" };
