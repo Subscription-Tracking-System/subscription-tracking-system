@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ApiProblem, NetworkError } from "../api/client";
 import { BILLING_CYCLES, CURRENCIES, STATUSES, type BillingCycle, type Currency, type NewSubscription, type Subscription, type SubscriptionStatus, type UpdateSubscription } from "../api/types";
-import { useI18n } from "../i18n";
-import { toRenewalDate } from "../lib/money";
-import { useEscape } from "./useEscape";
+import { useI18n, type MessageKey } from "../i18n";
+import { parsePrice, toRenewalDate } from "../lib/money";
+import { LangSwitch } from "./LangSwitch";
+import { useDialog } from "./useDialog";
 
 interface Props {
   initial?: Subscription;
@@ -11,64 +12,108 @@ interface Props {
   /** Resolve on success; throw ApiProblem / NetworkError on failure so the form can show the localized error. */
   onSubmit: (body: NewSubscription | UpdateSubscription) => Promise<void>;
 }
-type Errors = { name?: string; price?: string; renewalDate?: string; form?: string };
+
+/**
+ * An error is stored as a message key whenever the UI has its own text, so it is translated again
+ * when the language changes while the form is open (#53). Other API details are shown as sent.
+ */
+type Message = { key: MessageKey } | { text: string };
+type Field = "name" | "price" | "renewalDate" | "form";
+type Errors = Partial<Record<Field, Message>>;
+
+/** Problem codes whose detail the UI can phrase itself (see i18n/*.json `api.<CODE>.detail`). */
+const LOCAL_DETAIL: Readonly<Record<string, MessageKey>> = {
+  DUPLICATE_SUBSCRIPTION: "api.DUPLICATE_SUBSCRIPTION.detail",
+  INVALID_CURRENCY: "api.INVALID_CURRENCY.detail",
+  UNAUTHORIZED: "api.UNAUTHORIZED.detail",
+  SUBSCRIPTION_NOT_FOUND: "api.SUBSCRIPTION_NOT_FOUND.detail",
+};
 
 /** US-02 (add) and US-05 (edit). Edit sends only changed fields because PATCH requires at least one. */
 export function SubscriptionForm({ initial, onCancel, onSubmit }: Props) {
   const { t } = useI18n();
-  useEscape(onCancel);
-  const [name, setName] = useState(initial?.name ?? "");
-  const [price, setPrice] = useState(initial ? String(initial.price) : "");
-  const [currency, setCurrency] = useState<Currency>(initial?.currency ?? "USD");
-  const [cycle, setCycle] = useState<BillingCycle>(initial?.billingCycle ?? "MONTHLY");
-  const [date, setDate] = useState(initial?.renewalDate.slice(0, 10) ?? "");
-  const [status, setStatus] = useState<SubscriptionStatus>(initial?.status ?? "ACTIVE");
+  const ref = useRef<HTMLFormElement>(null);
+  useDialog(ref, onCancel);
+
+  // Field values live in this component's state. Changing the language re-renders the form but never
+  // remounts it, so typed values survive the switch (#53, NFR-USA-02).
+  const start = {
+    name: initial?.name ?? "",
+    price: initial ? String(initial.price) : "",
+    currency: initial?.currency ?? ("USD" as Currency),
+    cycle: initial?.billingCycle ?? ("MONTHLY" as BillingCycle),
+    date: initial?.renewalDate.slice(0, 10) ?? "",
+    status: initial?.status ?? ("ACTIVE" as SubscriptionStatus),
+  };
+  const [name, setName] = useState(start.name);
+  const [price, setPrice] = useState(start.price);
+  const [currency, setCurrency] = useState<Currency>(start.currency);
+  const [cycle, setCycle] = useState<BillingCycle>(start.cycle);
+  const [date, setDate] = useState(start.date);
+  const [status, setStatus] = useState<SubscriptionStatus>(start.status);
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
 
+  const dirty =
+    name !== start.name || price !== start.price || currency !== start.currency ||
+    cycle !== start.cycle || date !== start.date || status !== start.status;
+
   async function submit(e: FormEvent) {
     e.preventDefault();
-    const p = Number(price.replace(",", "."));
+    if (busy) return;
+    const p = parsePrice(price);
     const next: Errors = {};
-    if (!name.trim()) next.name = t("validation.nameRequired");
-    if (price.trim() === "" || !Number.isFinite(p) || p < 0) next.price = t("validation.priceInvalid");
-    if (!date) next.renewalDate = t("validation.dateRequired");
+    if (!name.trim()) next.name = { key: "validation.nameRequired" };
+    if (p === null) next.price = { key: "validation.priceInvalid" };
+    if (!date) next.renewalDate = { key: "validation.dateRequired" };
 
-    let body: NewSubscription | UpdateSubscription = { name: name.trim(), price: p, currency, billingCycle: cycle, renewalDate: toRenewalDate(date) };
+    let body: NewSubscription | UpdateSubscription = { name: name.trim(), price: p ?? 0, currency, billingCycle: cycle, renewalDate: toRenewalDate(date) };
     if (initial) {
       const diff: UpdateSubscription = {};
       if (name.trim() !== initial.name) diff.name = name.trim();
-      if (p !== initial.price) diff.price = p;
+      if (p !== null && p !== initial.price) diff.price = p;
       if (currency !== initial.currency) diff.currency = currency;
       if (cycle !== initial.billingCycle) diff.billingCycle = cycle;
       if (date && toRenewalDate(date) !== initial.renewalDate) diff.renewalDate = toRenewalDate(date);
       if (status !== initial.status) diff.status = status;
-      if (Object.keys(diff).length === 0 && Object.keys(next).length === 0) next.form = t("validation.nothingChanged");
+      if (Object.keys(diff).length === 0 && Object.keys(next).length === 0) next.form = { key: "validation.nothingChanged" };
       body = diff;
     }
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) {
+      const firstBad = (["name", "price", "renewalDate"] as const).find((k) => next[k]);
+      if (firstBad) document.getElementById(`f-${firstBad === "renewalDate" ? "date" : firstBad}`)?.focus();
+      return;
+    }
 
     setBusy(true);
     try {
       await onSubmit(body);
     } catch (err) {
       if (err instanceof ApiProblem) {
-        const { status: http, detail = "" } = err.problem;
-        setErrors(http === 409 ? { name: detail } : { form: detail });
-      } else if (err instanceof NetworkError) setErrors({ form: t("api.NETWORK.detail") });
+        const { status: http, code, detail = "" } = err.problem;
+        const key = LOCAL_DETAIL[code];
+        const message: Message = key ? { key } : { text: detail };
+        setErrors(http === 409 ? { name: message } : { form: message });
+        if (http === 409) document.getElementById("f-name")?.focus();
+      } else if (err instanceof NetworkError) setErrors({ form: { key: "api.NETWORK.detail" } });
       else throw err;
       setBusy(false);
     }
   }
 
-  const bad = (k: keyof Errors) => (errors[k] ? { "aria-invalid": true, "aria-describedby": `err-${k}` } : {});
-  const msg = (k: keyof Errors) => errors[k] && <div className="err-text" id={`err-${k}`}>{errors[k]}</div>;
+  const text = (m: Message) => ("key" in m ? t(m.key) : m.text);
+  const bad = (k: Field) => (errors[k] ? { "aria-invalid": true, "aria-describedby": `err-${k}` } : {});
+  const msg = (k: Field) => errors[k] && <div className="err-text" id={`err-${k}`}>{text(errors[k])}</div>;
 
   return (
-    <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) onCancel(); }}>
-      <form className="modal" role="dialog" aria-modal="true" aria-labelledby="mt" onSubmit={submit} noValidate>
-        <h2 id="mt">{t(initial ? "form.editTitle" : "form.addTitle")}</h2>
+    // A click on the backdrop only closes a form without unsaved input; Cancel and Escape always close.
+    <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget && !dirty && !busy) onCancel(); }}>
+      <form ref={ref} className="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-busy={busy} onSubmit={submit} noValidate>
+        <div className="modal-head">
+          <h2 id="mt">{t(initial ? "form.editTitle" : "form.addTitle")}</h2>
+          <LangSwitch compact />
+        </div>
         <div className="form-grid">
           <div className="full">
             <label className="f" htmlFor="f-name">{t("form.name")}</label>
@@ -82,11 +127,11 @@ export function SubscriptionForm({ initial, onCancel, onSubmit }: Props) {
           </div>
           <div>
             <label className="f" htmlFor="f-currency">{t("form.currency")}</label>
-            <select id="f-currency" className="select input" value={currency} onChange={(e) => setCurrency(e.target.value as Currency)}>
+            <select id="f-currency" className="select input" value={currency} onChange={(e) => setCurrency(e.target.value as Currency)} aria-describedby="currency-hint">
               {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
-          <p className="help full" style={{ marginTop: -6 }}>{t("form.currencyHint")}</p>
+          <p className="help full" id="currency-hint" style={{ marginTop: -6 }}>{t("form.currencyHint")}</p>
           <div>
             <label className="f" htmlFor="f-cycle">{t("form.billingCycle")}</label>
             <select id="f-cycle" className="select input" value={cycle} onChange={(e) => setCycle(e.target.value as BillingCycle)}>
@@ -106,7 +151,7 @@ export function SubscriptionForm({ initial, onCancel, onSubmit }: Props) {
               </select>
             </div>
           )}
-          {errors.form && <div className="err-text full" role="alert">{errors.form}</div>}
+          {errors.form && <div className="err-text full" id="err-form" role="alert">{text(errors.form)}</div>}
         </div>
         <div className="modal-actions">
           <button type="button" className="btn ghost" onClick={onCancel}>{t("action.cancel")}</button>

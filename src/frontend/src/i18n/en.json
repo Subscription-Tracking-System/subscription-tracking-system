@@ -3,6 +3,7 @@
   "app.short": "Subscription Tracker",
   "nav.dashboard": "Dashboard",
   "nav.subscriptions": "Subscriptions",
+  "nav.label": "Main",
   "lang.label": "Language",
   "currency.base": "Base currency",
   "dashboard.title": "Dashboard",
