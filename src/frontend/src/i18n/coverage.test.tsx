@@ -1,0 +1,84 @@
+// @vitest-environment jsdom
+// TR/EN must cover the whole app (US-01, NFR-USA-01): after switching to Turkish no English UI text
+// may remain on any screen or dialog, and vice versa.
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { App } from "../App";
+import type { Subscription } from "../api/types";
+import en from "./en.json";
+import tr from "./tr.json";
+import { I18nProvider } from "./index";
+
+const subs: Subscription[] = [
+  { id: "SUB-1", name: "Netflix", price: 15.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", status: "ACTIVE" },
+  { id: "SUB-2", name: "Gym", price: 600, currency: "TRY", billingCycle: "YEARLY", renewalDate: "2027-01-15T00:00:00Z", status: "PAUSED" },
+];
+let failList = false;
+
+beforeEach(() => {
+  failList = false;
+  localStorage.clear();
+  vi.stubGlobal("fetch", vi.fn((url: string, init: RequestInit = {}) => {
+    const lang = (init.headers as Record<string, string>)["Accept-Language"];
+    const json = (status: number, body: unknown) => Promise.resolve(new Response(JSON.stringify(body), { status }));
+    if (url.startsWith("/dashboard/summary")) return json(200, { totalMonthlyExpense: 849.5, baseCurrency: "TRY", activeSubscriptionsCount: 1 });
+    if (failList) return json(401, { type: "about:blank", title: lang === "tr-TR" ? "Yetkisiz" : "Unauthorized", status: 401, code: "UNAUTHORIZED", detail: "x" });
+    return json(200, subs);
+  }));
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+/** Words of the other language that must not be visible. Short or shared strings are skipped. */
+function leftovers(other: Record<string, string>, own: Record<string, string>) {
+  const text = document.body.textContent ?? "";
+  const ownValues = new Set(Object.values(own));
+  return Object.entries(other)
+    .filter(([k, v]) => !k.startsWith("proto.") && v.length > 3 && !ownValues.has(v) && !v.includes("{"))
+    .filter(([, v]) => text.includes(v))
+    .map(([k]) => k);
+}
+
+async function visitEverything(langButton: "TR" | "EN") {
+  render(<I18nProvider><App /></I18nProvider>);
+  await screen.findByTestId("total");
+  fireEvent.click(within(screen.getByRole("banner")).getByText(langButton));
+  const seen: string[][] = [];
+  const check = () => seen.push(langButton === "TR" ? leftovers(en, tr) : leftovers(tr, en));
+
+  check(); // dashboard
+  const nav = within(screen.getByRole("navigation"));
+  fireEvent.click(nav.getAllByRole("button")[1]!); // subscriptions list
+  check();
+  fireEvent.click(within(screen.getByTestId("sub-SUB-1")).getAllByRole("button")[0]!); // edit form
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: langButton === "TR" ? "Kaydet" : "Save" }));
+  check(); // with the "nothing changed" message
+  fireEvent.keyDown(document, { key: "Escape" });
+  fireEvent.click(within(screen.getByTestId("sub-SUB-1")).getAllByRole("button").at(-1)!); // delete dialog
+  check();
+  fireEvent.keyDown(document, { key: "Escape" });
+  return seen.flat();
+}
+
+describe("the whole UI follows the selected language", () => {
+  it("shows no English text after switching to TR", async () => {
+    expect(await visitEverything("TR")).toEqual([]);
+    expect(document.title).toBe(tr["app.name"]);
+  });
+
+  it("shows no Turkish text after switching back to EN", async () => {
+    localStorage.setItem("sts.lang", "tr-TR");
+    expect(await visitEverything("EN")).toEqual([]);
+    expect(document.title).toBe(en["app.name"]);
+  });
+
+  it("re-translates an error banner that is already shown", async () => {
+    failList = true;
+    render(<I18nProvider><App /></I18nProvider>);
+    const banner = await screen.findByRole("alert");
+    expect(banner.textContent).toContain(en["banner.unauthorizedTitle"]);
+    expect(banner.textContent).toContain(en["api.UNAUTHORIZED.detail"]);
+    fireEvent.click(within(screen.getByRole("banner")).getByText("TR"));
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain(tr["api.UNAUTHORIZED.detail"]));
+    expect(screen.getByRole("alert").textContent).toContain(tr["banner.unauthorizedTitle"]);
+  });
+});

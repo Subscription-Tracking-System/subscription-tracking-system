@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { ApiProblem, NetworkError } from "../api/client";
+import { localDetailKey } from "../api/problemText";
 import { BILLING_CYCLES, CURRENCIES, STATUSES, type BillingCycle, type Currency, type NewSubscription, type Subscription, type SubscriptionStatus, type UpdateSubscription } from "../api/types";
 import { useI18n, type MessageKey } from "../i18n";
 import { parsePrice, toRenewalDate } from "../lib/money";
@@ -20,14 +21,6 @@ interface Props {
 type Message = { key: MessageKey } | { text: string };
 type Field = "name" | "price" | "renewalDate" | "form";
 type Errors = Partial<Record<Field, Message>>;
-
-/** Problem codes whose detail the UI can phrase itself (see i18n/*.json `api.<CODE>.detail`). */
-const LOCAL_DETAIL: Readonly<Record<string, MessageKey>> = {
-  DUPLICATE_SUBSCRIPTION: "api.DUPLICATE_SUBSCRIPTION.detail",
-  INVALID_CURRENCY: "api.INVALID_CURRENCY.detail",
-  UNAUTHORIZED: "api.UNAUTHORIZED.detail",
-  SUBSCRIPTION_NOT_FOUND: "api.SUBSCRIPTION_NOT_FOUND.detail",
-};
 
 /** US-02 (add) and US-05 (edit). Edit sends only changed fields because PATCH requires at least one. */
 export function SubscriptionForm({ initial, onCancel, onSubmit }: Props) {
@@ -92,7 +85,7 @@ export function SubscriptionForm({ initial, onCancel, onSubmit }: Props) {
     } catch (err) {
       if (err instanceof ApiProblem) {
         const { status: http, code, detail = "" } = err.problem;
-        const key = LOCAL_DETAIL[code];
+        const key = localDetailKey(code);
         const message: Message = key ? { key } : { text: detail };
         setErrors(http === 409 ? { name: message } : { form: message });
         if (http === 409) document.getElementById("f-name")?.focus();

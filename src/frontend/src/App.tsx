@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./api/client";
+import { localDetailKey, localTitleKey } from "./api/problemText";
 import { CURRENCIES, type Currency, type NewSubscription, type Subscription, type SubscriptionStatus, type UpdateSubscription } from "./api/types";
 import { Dashboard } from "./components/Dashboard";
 import { DeleteDialog } from "./components/DeleteDialog";
@@ -79,6 +80,11 @@ export function App() {
   };
 
   const add = () => setModal({ type: "add" });
+  // Texts the UI knows are rendered from the code, so the banner follows a language switch.
+  const titleKey = error?.kind === "api" ? localTitleKey(error.code) : undefined;
+  const detailKey = error?.kind === "api" ? localDetailKey(error.code) : undefined;
+  const bannerTitle = !error ? "" : error.kind === "network" ? t("banner.networkTitle") : titleKey ? t(titleKey) : error.title;
+  const bannerDetail = !error ? "" : error.kind === "network" ? t("api.NETWORK.detail") : detailKey ? t(detailKey) : error.detail;
   const loaded = subs !== null && summary !== null;
   const empty = loaded && subs.length === 0;
 
@@ -90,8 +96,8 @@ export function App() {
           {error && (
             <div className="banner err" role="alert">
               <div className="grow">
-                <strong>{error.kind === "network" ? t("banner.networkTitle") : error.code === "UNAUTHORIZED" ? t("banner.unauthorizedTitle") : error.title}</strong>
-                {error.kind === "network" ? t("api.NETWORK.detail") : error.detail}
+                <strong>{bannerTitle}</strong>
+                {bannerDetail}
               </div>
               <button type="button" className="btn ghost small" onClick={() => void refresh()}>{t("action.retry")}</button>
               <button type="button" className="btn ghost small" onClick={() => setError(null)}>{t("action.dismiss")}</button>
