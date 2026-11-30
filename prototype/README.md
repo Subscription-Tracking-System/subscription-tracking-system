@@ -41,6 +41,10 @@ The Figma file is built by the plugin in `figma/plugin/` (frame list and interac
 3. *Share → Copy link* and put the link into `docs/sprint-2/figma-prototype.md`.
 4. Optional: import `design-tokens.json` as Variables (*Tokens Studio* / *Variables Import*).
 
+Sprint 3 (#53, #54, #55): the prototype keeps typed values when the language changes (TR/EN switch inside the form),
+keeps keyboard focus inside open dialogs and returns it to the opener. The committed frames in `screens/` and the Figma file
+remain the Sprint 2 baseline; render the current state with `SCREENS_OUT=<folder> python tests/prototype_check.py`.
+
 After changing the prototype run `python tests/prototype_check.py`, `python figma/build_plugin.py` and `node tests/figma_plugin_test.js`.
 
 The viewports match the US-04 test plan (`docs/us-04-ui-layout-test-plan.md`), so the same frames can serve as QA evidence.
