@@ -52,6 +52,7 @@ export interface DashboardSummary {
   totalMonthlyExpense: number;
   baseCurrency: Currency;
   activeSubscriptionsCount: number;
+  totalYearlyExpense: number;
   byCategory: CategoryTotal[];
   budget?: BudgetStatus;
 }

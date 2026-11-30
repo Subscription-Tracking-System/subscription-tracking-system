@@ -26,9 +26,9 @@ describe("monthly equivalent (fixture sprint-1-fixed-v2)", () => {
   });
 
   it("returns zero total and count when nothing is ACTIVE (PAUSED and CANCELLED never count)", () => {
-    expect(summarize([], "USD", rates)).toEqual({ totalMonthlyExpense: 0, baseCurrency: "USD", activeSubscriptionsCount: 0, byCategory: [] });
+    expect(summarize([], "USD", rates)).toEqual({ totalMonthlyExpense: 0, baseCurrency: "USD", activeSubscriptionsCount: 0, totalYearlyExpense: 0, byCategory: [] });
     expect(summarize([sub(10, "EUR", "MONTHLY", "PAUSED"), sub(10, "USD", "YEARLY", "CANCELLED")], "TRY", rates))
-      .toEqual({ totalMonthlyExpense: 0, baseCurrency: "TRY", activeSubscriptionsCount: 0, byCategory: [] });
+      .toEqual({ totalMonthlyExpense: 0, baseCurrency: "TRY", activeSubscriptionsCount: 0, totalYearlyExpense: 0, byCategory: [] });
   });
 
   it("counts a free ACTIVE subscription but adds nothing", () => {
@@ -56,6 +56,11 @@ describe("rounding: no intermediate rounding, final total half up to 2 decimals 
     expect(summarize([sub(0.004), sub(0.004)], "TRY", rates).totalMonthlyExpense).toBe(0.01); // 0.008
     expect(summarize([sub(0.28)], "EUR", rates).totalMonthlyExpense).toBe(0.01); // 0.28 / 56 = 0.005
     expect(summarize([sub(0.06, "TRY", "YEARLY")], "TRY", rates).totalMonthlyExpense).toBe(0.01); // 0.06 / 12 = 0.005
+  });
+
+  it("gives the yearly total from the exact monthly total, not from the rounded one", () => {
+    // 100 TRY/year + 0.004 TRY/month: monthly 8.337 -> 8.34, but yearly is 100.048 -> 100.05 (not 8.34 x 12 = 100.08)
+    expect(summarize([sub(100, "TRY", "YEARLY"), sub(0.004)], "TRY", rates)).toMatchObject({ totalMonthlyExpense: 8.34, totalYearlyExpense: 100.05 });
   });
 
   it("does not round each subscription first", () => {

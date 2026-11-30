@@ -254,6 +254,7 @@ paths:
         month. Include only this user's ACTIVE subscriptions. A yearly price is
         divided by 12 even when its renewal occurs in another month. With no
         active subscriptions, return a zero total and zero active count.
+        totalYearlyExpense is the exact monthly equivalent x 12, rounded once.
         byCategory splits the same total by category (each rounded on its own,
         largest first). budget is present only when the user has set one; its
         limit is converted to the base currency, WARNING starts at 80 percent
@@ -280,6 +281,7 @@ paths:
                     totalMonthlyExpense: 899.5
                     baseCurrency: TRY
                     activeSubscriptionsCount: 2
+                    totalYearlyExpense: 10794
                     byCategory:
                       - category: VIDEO
                         monthlyTotal: 799.5
@@ -293,6 +295,7 @@ paths:
                     totalMonthlyExpense: 899.5
                     baseCurrency: TRY
                     activeSubscriptionsCount: 2
+                    totalYearlyExpense: 10794
                     byCategory:
                       - category: VIDEO
                         monthlyTotal: 799.5
@@ -311,6 +314,7 @@ paths:
                     totalMonthlyExpense: 0
                     baseCurrency: TRY
                     activeSubscriptionsCount: 0
+                    totalYearlyExpense: 0
                     byCategory: []
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -722,6 +726,12 @@ components:
         activeSubscriptionsCount:
           type: integer
           minimum: 0
+        totalYearlyExpense:
+          type: number
+          minimum: 0
+          description: |
+            Exact monthly equivalent x 12, rounded once (not the rounded monthly
+            total x 12). Always sent by a v0.5.0 server.
         byCategory:
           type: array
           description: Always sent by a v0.5.0 server; optional so v0.4.0 payloads stay valid

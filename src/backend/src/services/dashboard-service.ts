@@ -56,7 +56,9 @@ export function summarize(subs: readonly Subscription[], base: Currency, rates: 
   const byCategory: CategoryTotal[] = [...categories]
     .map(([category, list]) => ({ category, monthlyTotal: round2(monthlyTotal(list, base, rates)), count: list.length }))
     .sort((a, b) => b.monthlyTotal - a.monthlyTotal || a.category.localeCompare(b.category));
-  const summary: DashboardSummary = { totalMonthlyExpense: round2(total), baseCurrency: base, activeSubscriptionsCount: active.length, byCategory };
+  const summary: DashboardSummary = {
+    totalMonthlyExpense: round2(total), baseCurrency: base, activeSubscriptionsCount: active.length, totalYearlyExpense: round2(total.mul(12)), byCategory,
+  };
   if (budget) summary.budget = budgetStatus(budget, total, base, rates);
   return summary;
 }
