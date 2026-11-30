@@ -36,7 +36,17 @@ class ContractAcceptanceTests(unittest.TestCase):
             # v0.5.0 Sprint 3 scope addition: forecast/calendar, simulator, insights, budget
             "GET /dashboard/forecast", "POST /dashboard/simulation", "GET /dashboard/insights",
             "GET /budget", "PUT /budget", "DELETE /budget",
+            # e-mail reminders (#69)
+            "GET /notifications/settings", "PUT /notifications/settings", "POST /notifications/test",
         })
+
+    def test_reminder_settings_need_days_from_1_3_7(self):
+        self.assert_payload("NotificationSettingsUpdate", {"emailEnabled": False, "daysBefore": [1, 3, 7]}, valid=True)
+        self.assert_payload("NotificationSettingsUpdate", {"email": "a@example.com", "emailEnabled": True, "daysBefore": [3]}, valid=True)
+        for days in [[], [2], [1, 1], "1"]:
+            with self.subTest(days=days):
+                self.assert_payload("NotificationSettingsUpdate", {"emailEnabled": False, "daysBefore": days}, valid=False)
+        self.assert_payload("NotificationSettingsUpdate", {"daysBefore": [1]}, valid=False)
 
     def test_category_and_trial_are_optional_on_create(self):
         self.assert_payload("NewSubscription", {**self.new_subscription, "category": "MUSIC"}, valid=True)

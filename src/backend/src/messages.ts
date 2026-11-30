@@ -56,7 +56,9 @@ export type DetailKey =
   | "budgetAmount"
   | "budgetNotFound"
   | "months"
-  | "excludeIds";
+  | "excludeIds"
+  | "notificationEmail"
+  | "notificationSettings";
 
 const details: Record<Locale, Record<DetailKey, string>> = {
   "en-US": {
@@ -82,6 +84,8 @@ const details: Record<Locale, Record<DetailKey, string>> = {
     budgetNotFound: "No monthly budget has been set.",
     months: "Months must be a whole number from 1 to 24.",
     excludeIds: "excludeIds must be a list of subscription ids.",
+    notificationEmail: "Enter a valid e-mail address for e-mail reminders.",
+    notificationSettings: "Send emailEnabled (true or false), daysBefore (a non-empty list of 1, 3 and 7) and optionally email.",
   },
   "tr-TR": {
     price: "Fiyat sıfır veya pozitif bir sayı olmalıdır.",
@@ -106,6 +110,8 @@ const details: Record<Locale, Record<DetailKey, string>> = {
     budgetNotFound: "Aylık bütçe belirlenmemiş.",
     months: "Ay sayısı 1 ile 24 arasında bir tam sayı olmalıdır.",
     excludeIds: "excludeIds bir abonelik kimliği listesi olmalıdır.",
+    notificationEmail: "E-posta hatırlatmaları için geçerli bir e-posta adresi girin.",
+    notificationSettings: "emailEnabled (true veya false), daysBefore (1, 3 ve 7 değerlerinden oluşan boş olmayan bir liste) ve isteğe bağlı email gönderin.",
   },
 };
 

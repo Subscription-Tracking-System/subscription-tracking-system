@@ -223,6 +223,18 @@ async def main():
         await nav(1)
         check('6 simulation stored nothing', await total() == 'TRY 239.99', await total())
 
+        # #69: reminder settings and test e-mail (server without SMTP writes it to its log)
+        await pg.click('button[aria-label="Notifications"]'); await settle(300)
+        await pg.check('text=Remind me by e-mail'); await pg.fill('#n-email', 'furkan@example.com')
+        await pg.click('.modal button[type=submit]'); await settle()
+        check('69 reminder settings saved', 'Reminder settings saved' in await pg.inner_text('body'))
+        await pg.click('button[aria-label="Notifications"]'); await settle(300)
+        check('69 saved address is shown again', await pg.input_value('#n-email') == 'furkan@example.com')
+        await pg.click('text=Send a test e-mail'); await settle()
+        check('69 test e-mail accepted', 'furkan@example.com' in await pg.inner_text('.modal'), await pg.inner_text('.modal'))
+        await shot('reminders-dialog')
+        await pg.keyboard.press('Escape'); await settle(200)
+
         # ---------- responsive: no horizontal overflow on a phone ----------
         await pg.set_viewport_size({'width': 390, 'height': 844}); await nav(2); await settle(200)
         check('mobile 390 px: no horizontal scroll', await pg.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'))

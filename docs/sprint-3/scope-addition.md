@@ -21,7 +21,7 @@ database, #66 categories, #67 free trial, #68 calendar and in-app reminders, #69
 |---|---|---|---|
 | 1 | Dashboard and spending analysis | Monthly and yearly total, active/paused/cancelled counts, spending by category (donut chart) | — |
 | 2 | Advanced subscription management | Category per subscription; free-trial end date with "n days left" in the list | — |
-| 3 | Payment calendar and reminders | Month calendar of planned payments; in-app list of payments and trial ends in the next 7 days (covers 1, 3 and 7 days ahead) | E-mail or push notifications: tracked separately in #69 |
+| 3 | Payment calendar and reminders | Month calendar of planned payments; in-app list of payments and trial ends in the next 7 days (covers 1, 3 and 7 days ahead) | E-mail and browser notifications 1/3/7 days before: done in #69, see `reminders.md` |
 | 4 | Savings assistant | Rule-based suggestions: trial ending, budget exceeded, price increase, several subscriptions in one category, one subscription above 40% of the total | Usage tracking ("not used for 30 days"): the app has no usage data |
 | 5 | 12-month forecast | Planned payments per calendar month for 12 months (bar chart); yearly plans in their renewal month | — |
 | 6 | Scenario simulator | Switch subscriptions off and see the monthly/yearly saving; nothing is stored | — |

@@ -6,6 +6,9 @@ import {
   STATUSES,
   type BillingCycle,
   type Budget,
+  REMINDER_DAYS,
+  type NotificationSettings,
+  type ReminderDay,
   type Category,
   type Currency,
   type NewSubscription,
@@ -125,4 +128,24 @@ export function parseBaseCurrency(v: unknown): Currency {
   if (v === undefined) return "TRY";
   if (typeof v !== "string" || !(CURRENCIES as readonly string[]).includes(v)) throw invalidCurrency();
   return v as Currency;
+}
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** PUT /notifications/settings body (#69): { email?, emailEnabled, daysBefore }. */
+export function parseNotificationSettings(body: unknown): Omit<NotificationSettings, "locale"> {
+  if (!isObject(body)) throw invalidInput("body");
+  assertKnownFields(body, ["email", "emailEnabled", "daysBefore"]);
+  const { emailEnabled, daysBefore } = body;
+  if (typeof emailEnabled !== "boolean") throw invalidInput("notificationSettings");
+  if (!Array.isArray(daysBefore) || daysBefore.length === 0 || daysBefore.some((d) => !(REMINDER_DAYS as readonly unknown[]).includes(d)) || new Set(daysBefore).size !== daysBefore.length) {
+    throw invalidInput("notificationSettings");
+  }
+  let email: string | null = null;
+  if (body.email !== undefined && body.email !== null) {
+    if (typeof body.email !== "string" || body.email.trim().length > 254 || !EMAIL.test(body.email.trim())) throw invalidInput("notificationEmail");
+    email = body.email.trim();
+  }
+  if (emailEnabled && !email) throw invalidInput("notificationEmail");
+  return { email, emailEnabled, daysBefore: [...(daysBefore as ReminderDay[])].sort((a, b) => a - b) };
 }

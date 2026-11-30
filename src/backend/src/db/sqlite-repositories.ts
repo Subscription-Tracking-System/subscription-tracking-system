@@ -1,7 +1,8 @@
 import { normalizeName } from "../domain/name-normalizer.js";
 import type { BudgetRepository } from "../repository/budget-repository.js";
+import type { NotificationRepository, SentReminderKey } from "../repository/notification-repository.js";
 import { DuplicateNameError, type SubscriptionRepository } from "../repository/subscription-repository.js";
-import type { Budget, Category, Currency, PriceChange, Subscription, SubscriptionStatus } from "../types.js";
+import type { Budget, Category, Currency, Locale, NotificationSettings, PriceChange, ReminderDay, Subscription, SubscriptionStatus } from "../types.js";
 import { ensureUser, transaction, type Database } from "./database.js";
 
 type Row = Record<string, string | number | null>;
@@ -127,5 +128,52 @@ export class SqliteBudgetRepository implements BudgetRepository {
 
   delete(userId: string) {
     return Number(this.db.prepare("DELETE FROM budgets WHERE user_id = ?").run(userId).changes) > 0;
+  }
+}
+
+const toSettings = (r: Row): NotificationSettings => ({
+  email: r.email as string | null,
+  emailEnabled: r.email_enabled === 1,
+  daysBefore: String(r.days_before).split(",").filter(Boolean).map(Number) as ReminderDay[],
+  locale: r.locale as Locale,
+});
+
+/** Reminder settings and sent reminders on SQLite (#69). */
+export class SqliteNotificationRepository implements NotificationRepository {
+  constructor(private readonly db: Database, private readonly now: () => Date = () => new Date()) {}
+
+  find(userId: string) {
+    const r = this.db.prepare("SELECT * FROM notification_settings WHERE user_id = ?").get(userId) as Row | undefined;
+    return r ? toSettings(r) : undefined;
+  }
+
+  save(userId: string, s: NotificationSettings) {
+    const now = this.now().toISOString();
+    transaction(this.db, () => {
+      ensureUser(this.db, userId, now);
+      this.db.prepare(`
+        INSERT INTO notification_settings (user_id, email, email_enabled, days_before, locale, updated_at) VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT (user_id) DO UPDATE SET email = excluded.email, email_enabled = excluded.email_enabled,
+          days_before = excluded.days_before, locale = excluded.locale, updated_at = excluded.updated_at
+      `).run(userId, s.email, s.emailEnabled ? 1 : 0, s.daysBefore.join(","), s.locale, now);
+    });
+    return this.find(userId)!;
+  }
+
+  listEmailEnabled() {
+    return (this.db.prepare("SELECT * FROM notification_settings WHERE email_enabled = 1 AND email IS NOT NULL ORDER BY user_id").all() as Row[])
+      .map((r) => ({ userId: r.user_id as string, settings: toSettings(r) }));
+  }
+
+  wasSent(k: SentReminderKey) {
+    return this.db.prepare(
+      "SELECT 1 AS x FROM sent_reminders WHERE user_id = ? AND subscription_id = ? AND kind = ? AND due_date = ? AND days_before = ?",
+    ).get(k.userId, k.subscriptionId, k.kind, k.dueDate, k.daysBefore) !== undefined;
+  }
+
+  markSent(k: SentReminderKey, sentAt: string) {
+    this.db.prepare(
+      "INSERT OR IGNORE INTO sent_reminders (user_id, subscription_id, kind, due_date, days_before, sent_at) VALUES (?, ?, ?, ?, ?, ?)",
+    ).run(k.userId, k.subscriptionId, k.kind, k.dueDate, k.daysBefore, sentAt);
   }
 }

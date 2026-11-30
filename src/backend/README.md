@@ -35,6 +35,8 @@ Try it: `curl -H "Authorization: Bearer test-token-user-1" "localhost:8000/dashb
 | Budget Controller, Budget Service, Budget Repository | `src/http/budget-controller.ts`, `src/services/budget-service.ts`, `src/repository/budget-repository.ts` |
 | Insight Service (savings suggestions) | `src/services/insight-service.ts` |
 | Payment schedule, exact money arithmetic | `src/domain/schedule.ts`, `src/domain/money.ts` |
+| Notification Controller, Notification Service, reminder run (#69) | `src/http/notification-controller.ts`, `src/services/notification-service.ts`, `src/repository/notification-repository.ts` |
+| Mailer (SMTP via nodemailer, or log), e-mail texts | `src/mail/mailer.ts`, `src/mail/reminder-email.ts` |
 | Wiring | `src/app.ts` · start-up and shutdown `src/server.ts` · settings `src/config.ts` |
 
 Request order: Locale Resolver (400, English) → Auth Filter (401, localized) → JSON body → controller.
@@ -57,6 +59,9 @@ arithmetic on 3000 random portfolios.
 | `STATIC_DIR` | unset | Folder with the built UI (`src/frontend/dist`). When set, the API also serves the UI on the same origin |
 | `DB_PATH` | unset | SQLite database file, e.g. `/data/subscriptions.db`. Unset = in-memory storage (data is lost on restart) |
 | `CORS_ORIGINS` | unset | Comma-separated browser origins allowed to call the API when the UI is hosted elsewhere |
+| `SMTP_URL` | unset | Mail server for reminder e-mails, e.g. `smtp://mailpit:1025` or `smtps://user:pass@smtp.example.com:465`. Unset = e-mails are written to the server log |
+| `MAIL_FROM` | `Subscription Tracking System <no-reply@subscription-tracker.local>` | Sender of reminder e-mails |
+| `REMINDER_INTERVAL_MINUTES` | `60` | How often the reminder run checks for due reminders (0 turns it off, max 1440) |
 
 ## Tests
 
@@ -72,3 +77,4 @@ Every test file runs twice (`vitest.workspace.ts`): with the in-memory repositor
 | `tests/ops.test.ts` | Health check, CORS, serving the UI, 500 without internals, configuration |
 | `tests/database.test.ts` | SQLite: same repository contract as in memory, restart keeps data, migrations, constraints, rollback |
 | `tests/features.test.ts` | v0.5.0: categories, trials, payment schedule, forecast, budget, simulation, insights |
+| `tests/reminders.test.ts` | #69: due reminders (1/3/7 days, trial end), e-mail texts TR/EN, settings API, test e-mail, one e-mail per user, no repeats, retry after SMTP failure |

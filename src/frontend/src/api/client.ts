@@ -1,4 +1,4 @@
-import type { Budget, Currency, DashboardSummary, Forecast, Insight, Locale, NewSubscription, Problem, Simulation, Subscription, SubscriptionStatus, UpdateSubscription } from "./types";
+import type { Budget, Currency, NotificationSettings, NotificationSettingsUpdate, TestNotificationResult, DashboardSummary, Forecast, Insight, Locale, NewSubscription, Problem, Simulation, Subscription, SubscriptionStatus, UpdateSubscription } from "./types";
 
 /** Local auth stub token (docs/sprint-1/auth-stub.md). Development only. */
 const TOKEN = import.meta.env.VITE_API_TOKEN ?? "test-token-user-1";
@@ -73,4 +73,8 @@ export const api = {
   },
   setBudget: (l: Locale, b: Budget) => call<Budget>(l, "PUT", "/budget", b),
   deleteBudget: (l: Locale) => call<void>(l, "DELETE", "/budget"),
+  // e-mail reminders (#69)
+  getNotificationSettings: (l: Locale) => call<NotificationSettings>(l, "GET", "/notifications/settings"),
+  updateNotificationSettings: (l: Locale, s: NotificationSettingsUpdate) => call<NotificationSettings>(l, "PUT", "/notifications/settings", s),
+  sendTestNotification: (l: Locale) => call<TestNotificationResult>(l, "POST", "/notifications/test"),
 };

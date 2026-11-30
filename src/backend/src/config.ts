@@ -1,3 +1,5 @@
+import { DEFAULT_FROM } from "./mail/mailer.js";
+
 /** Runtime settings from environment variables (12-factor; set them in Docker / the hosting platform). */
 export interface Config {
   /** Port to listen on. PORT, default 8000 (api/openapi.yaml servers entry). */
@@ -10,9 +12,20 @@ export interface Config {
   staticDir: string | undefined;
   /** SQLite database file. DB_PATH, unset = in-memory storage (data is lost on restart). */
   dbPath: string | undefined;
+  /** SMTP server for reminder e-mails, e.g. smtp://mailpit:1025. SMTP_URL, unset = e-mails go to the log. */
+  smtpUrl: string | undefined;
+  /** Sender of reminder e-mails. MAIL_FROM. */
+  mailFrom: string;
+  /** Minutes between reminder runs. REMINDER_INTERVAL_MINUTES, default 60; 0 switches the scheduler off. */
+  reminderIntervalMinutes: number;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
+  const rawInterval = env.REMINDER_INTERVAL_MINUTES?.trim();
+  const interval = rawInterval === undefined || rawInterval === "" ? 60 : Number(rawInterval);
+  if (!Number.isInteger(interval) || interval < 0 || interval > 1440) {
+    throw new Error(`REMINDER_INTERVAL_MINUTES must be a whole number from 0 to 1440, got "${env.REMINDER_INTERVAL_MINUTES}"`);
+  }
   const port = env.PORT === undefined || env.PORT === "" ? 8000 : Number(env.PORT);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error(`PORT must be an integer from 1 to 65535, got "${env.PORT}"`);
   return {
@@ -21,5 +34,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     corsOrigins: (env.CORS_ORIGINS ?? "").split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean),
     staticDir: env.STATIC_DIR?.trim() || undefined,
     dbPath: env.DB_PATH?.trim() || undefined,
+    smtpUrl: env.SMTP_URL?.trim() || undefined,
+    mailFrom: env.MAIL_FROM?.trim() || DEFAULT_FROM,
+    reminderIntervalMinutes: interval,
   };
 }

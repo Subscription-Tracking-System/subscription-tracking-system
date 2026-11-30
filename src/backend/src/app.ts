@@ -1,6 +1,10 @@
 import express from "express";
 import { authFilter, LocalAuthStub, type AuthStub } from "./http/auth.js";
 import { budgetController } from "./http/budget-controller.js";
+import { notificationController } from "./http/notification-controller.js";
+import { LogMailer, type Mailer } from "./mail/mailer.js";
+import { InMemoryNotificationRepository, type NotificationRepository } from "./repository/notification-repository.js";
+import { NotificationService } from "./services/notification-service.js";
 import { dashboardController } from "./http/dashboard-controller.js";
 import { localeResolver } from "./http/locale.js";
 import { cors, healthRoute, securityHeaders, staticUi } from "./http/ops.js";
@@ -17,6 +21,9 @@ import { SubscriptionService } from "./services/subscription-service.js";
 export interface AppOptions {
   repo?: SubscriptionRepository;
   budgets?: BudgetRepository;
+  notifications?: NotificationRepository;
+  /** E-mail delivery for reminders (#69); defaults to writing them to the log. */
+  mailer?: Mailer;
   rates?: ExchangeRateProvider;
   /** Clock for the forecast, trials and price history (tests pass a fixed date). */
   now?: () => Date;
@@ -35,6 +42,11 @@ export interface AppOptions {
  * Exchange Rate Provider, with the Problem Mapper for every error.
  */
 export function createApp(options: AppOptions = {}) {
+  return buildApp(options).app;
+}
+
+/** createApp() plus the services the server needs outside HTTP (the reminder scheduler). */
+export function buildApp(options: AppOptions = {}) {
   const repo = options.repo ?? new InMemorySubscriptionRepository();
   const budgets = options.budgets ?? new InMemoryBudgetRepository();
   const rates = options.rates ?? new FixedRateProvider();
@@ -42,6 +54,7 @@ export function createApp(options: AppOptions = {}) {
   const subscriptions = new SubscriptionService(repo, now);
   const dashboard = new DashboardService(repo, rates, budgets, now);
   const insights = new InsightService(repo, rates, budgets, now);
+  const notifications = new NotificationService(options.notifications ?? new InMemoryNotificationRepository(), repo, options.mailer ?? new LogMailer(), now);
 
   const app = express();
   app.disable("x-powered-by");
@@ -61,8 +74,9 @@ export function createApp(options: AppOptions = {}) {
   app.use(subscriptionsController(subscriptions));
   app.use(dashboardController(dashboard, insights));
   app.use(budgetController(new BudgetService(budgets)));
+  app.use(notificationController(notifications));
 
   app.use(routeNotFound);
   app.use(problemMapper);
-  return app;
+  return { app, notifications };
 }

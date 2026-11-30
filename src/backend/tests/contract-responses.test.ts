@@ -5,6 +5,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import request, { type Response } from "supertest";
 import { beforeAll, describe, expect, it } from "vitest";
+import { LogMailer } from "../src/mail/mailer.js";
 import { createTestApp as createApp } from "./helpers.js";
 
 /**
@@ -49,7 +50,7 @@ describe.skipIf(!specPath)("responses conform to api/openapi.yaml", () => {
   }
 
   it("covers every operation with success and error responses", async () => {
-    const app = createApp({ now: () => new Date("2026-11-30T12:00:00Z") });
+    const app = createApp({ now: () => new Date("2026-11-30T12:00:00Z"), mailer: new LogMailer(() => undefined) });
     const U1 = { Authorization: "Bearer test-token-user-1", "Accept-Language": "tr-TR" };
     const body = { name: "Netflix", price: 15.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z" };
 
@@ -109,6 +110,17 @@ describe.skipIf(!specPath)("responses conform to api/openapi.yaml", () => {
     conforms("listInsights", await request(app).get("/dashboard/insights?baseCurrency=USD").set(U1));
     conforms("listInsights", await request(app).get("/dashboard/insights?baseCurrency=GBP").set(U1));
     conforms("listInsights", await request(app).get("/dashboard/insights"));
+    // e-mail reminders (#69)
+    conforms("getNotificationSettings", await request(app).get("/notifications/settings").set(U1));
+    conforms("getNotificationSettings", await request(app).get("/notifications/settings").set("Accept-Language", "xx"));
+    conforms("getNotificationSettings", await request(app).get("/notifications/settings"));
+    conforms("sendTestNotification", await request(app).post("/notifications/test").set(U1));
+    conforms("updateNotificationSettings", await request(app).put("/notifications/settings").set(U1).send({ emailEnabled: true, daysBefore: [1] }));
+    conforms("updateNotificationSettings", await request(app).put("/notifications/settings").send({ emailEnabled: false, daysBefore: [1] }));
+    conforms("updateNotificationSettings", await request(app).put("/notifications/settings").set(U1).send({ email: "a@example.com", emailEnabled: true, daysBefore: [7, 1] }));
+    conforms("sendTestNotification", await request(app).post("/notifications/test").set(U1));
+    conforms("sendTestNotification", await request(app).post("/notifications/test"));
+
     conforms("deleteBudget", await request(app).delete("/budget").set(U1));
     conforms("deleteBudget", await request(app).delete("/budget").set("Accept-Language", "xx"));
     conforms("deleteBudget", await request(app).delete("/budget"));

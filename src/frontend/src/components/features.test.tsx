@@ -24,6 +24,7 @@ function fakeFetch(url: string, init: RequestInit = {}) {
   if (url.startsWith("/dashboard/summary")) return json(200, summary);
   if (url.startsWith("/dashboard/forecast")) return json(200, forecast);
   if (url.startsWith("/dashboard/insights")) return json(200, insights);
+  if (url === "/notifications/settings" && method === "GET") return json(200, { email: null, emailEnabled: false, daysBefore: [1, 3, 7], locale: "en-US" });
   if (url === "/dashboard/simulation") {
     const saving = (body.excludeIds as string[]).length * 100;
     return json(200, {

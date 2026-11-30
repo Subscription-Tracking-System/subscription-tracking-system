@@ -68,3 +68,10 @@ export interface Problem {
   code: string;
   detail?: string;
 }
+
+// e-mail reminders (#69)
+export type ReminderDay = 1 | 3 | 7;
+export const REMINDER_DAYS: readonly ReminderDay[] = [1, 3, 7];
+export interface NotificationSettings { email: string | null; emailEnabled: boolean; daysBefore: ReminderDay[]; locale: Locale }
+export type NotificationSettingsUpdate = Omit<NotificationSettings, "locale">;
+export interface TestNotificationResult { to: string; transport: "smtp" | "log" }

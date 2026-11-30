@@ -284,3 +284,10 @@ ul.plain{list-style:none;margin:0;padding:0}
   .up-row{flex-wrap:wrap}
   .up-row .up-meta{text-align:left;flex-basis:100%}
 }
+
+/* notifications (#69) */
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink-700);cursor:pointer;flex:none}
+.icon-btn:hover{background:var(--primary-50);color:var(--primary-700)}
+fieldset.days{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;min-width:0}
+fieldset.days legend{padding:0;margin-bottom:2px;width:100%}
+.ok-text{color:var(--green-700);font-weight:700;font-size:13.5px;overflow-wrap:anywhere}

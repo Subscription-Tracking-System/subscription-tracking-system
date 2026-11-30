@@ -1,6 +1,6 @@
 import { createApp, type AppOptions } from "../src/app.js";
 import { openDatabase } from "../src/db/database.js";
-import { SqliteBudgetRepository, SqliteSubscriptionRepository } from "../src/db/sqlite-repositories.js";
+import { SqliteBudgetRepository, SqliteNotificationRepository, SqliteSubscriptionRepository } from "../src/db/sqlite-repositories.js";
 
 /** Storage the HTTP test suites run on: the vitest project "sqlite" sets TEST_STORAGE=sqlite. */
 export const storage = process.env.TEST_STORAGE === "sqlite" ? "sqlite" : "memory";
@@ -12,7 +12,12 @@ export const storage = process.env.TEST_STORAGE === "sqlite" ? "sqlite" : "memor
 export function createTestApp(options: AppOptions = {}) {
   if (storage === "sqlite" && !options.repo && !options.budgets) {
     const db = openDatabase(":memory:");
-    return createApp({ ...options, repo: new SqliteSubscriptionRepository(db, options.now), budgets: new SqliteBudgetRepository(db, options.now) });
+    return createApp({
+      ...options,
+      repo: new SqliteSubscriptionRepository(db, options.now),
+      budgets: new SqliteBudgetRepository(db, options.now),
+      notifications: new SqliteNotificationRepository(db, options.now),
+    });
   }
   return createApp(options);
 }
