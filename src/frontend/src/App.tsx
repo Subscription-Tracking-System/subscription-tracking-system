@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
 import { api } from "./api/client";
 import { localDetailKey, localTitleKey } from "./api/problemText";
-import { CURRENCIES, type Currency, type NewSubscription, type Subscription, type SubscriptionStatus, type UpdateSubscription } from "./api/types";
+import { CURRENCIES, type Budget, type Currency, type NewSubscription, type Subscription, type SubscriptionStatus, type UpdateSubscription } from "./api/types";
+import { BudgetDialog } from "./components/BudgetDialog";
+import { CalendarView } from "./components/CalendarView";
 import { Dashboard } from "./components/Dashboard";
 import { DeleteDialog } from "./components/DeleteDialog";
 import { Header, type View } from "./components/Header";
+import { SimulatorView } from "./components/SimulatorView";
 import { EmptyState, SubscriptionList } from "./components/SubscriptionList";
 import { SubscriptionForm } from "./components/SubscriptionForm";
 import { FOCUS_FALLBACK_ID } from "./components/useDialog";
 import { toLoadError, useSubscriptionData } from "./hooks";
-import { useI18n } from "./i18n";
+import { useI18n, type MessageKey } from "./i18n";
 
 const BASE_KEY = "sts.base";
 const readBase = (): Currency => {
@@ -17,7 +20,14 @@ const readBase = (): Currency => {
   return "TRY"; // US-06 / FR-09 default
 };
 
-type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | null;
+type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | { type: "budget" } | null;
+
+const TITLES: Record<View, [MessageKey, MessageKey]> = {
+  dashboard: ["dashboard.title", "dashboard.subtitle"],
+  subscriptions: ["list.title", "list.subtitle"],
+  calendar: ["calendar.title", "calendar.subtitle"],
+  simulator: ["simulator.title", "simulator.subtitle"],
+};
 
 export function App() {
   const { t, locale } = useI18n();
@@ -26,14 +36,14 @@ export function App() {
   const [modal, setModal] = useState<Modal>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
-  const { subs, summary, error, setError, refresh } = useSubscriptionData(base);
+  const { data, subs, error, setError, refresh } = useSubscriptionData(base);
 
   useEffect(() => { document.title = t("app.name"); }, [t]);
   useEffect(() => { if (toast) { const id = setTimeout(() => setToast(null), 2600); return () => clearTimeout(id); } }, [toast]);
 
   const chooseBase = (c: Currency) => { setBase(c); try { localStorage.setItem(BASE_KEY, c); } catch { /* ignore */ } };
 
-  // After a write the list is refreshed BEFORE the dialog closes, so focus can return to a control
+  // After a write the data is refreshed BEFORE the dialog closes, so focus can return to a control
   // that still exists (or to the page heading if the row is gone, #55).
 
   const save = async (body: NewSubscription | UpdateSubscription) => {
@@ -43,6 +53,24 @@ export function App() {
     await refresh();
     setModal(null);
     setToast(t(editing ? "toast.updated" : "toast.created"));
+  };
+
+  const saveBudget = async (b: Budget) => {
+    await api.setBudget(locale, b);
+    await refresh();
+    setModal(null);
+    setToast(t("toast.budgetSaved"));
+  };
+
+  const removeBudget = async () => {
+    try {
+      await api.deleteBudget(locale);
+      await refresh();
+      setToast(t("toast.budgetRemoved"));
+    } catch (e) {
+      await refresh();
+      setError(toLoadError(e));
+    }
   };
 
   const changeStatus = async (s: Subscription, status: SubscriptionStatus) => {
@@ -80,13 +108,14 @@ export function App() {
   };
 
   const add = () => setModal({ type: "add" });
+  const loaded = data !== null;
+  const empty = loaded && data.subs.length === 0;
   // Texts the UI knows are rendered from the code, so the banner follows a language switch.
   const titleKey = error?.kind === "api" ? localTitleKey(error.code) : undefined;
   const detailKey = error?.kind === "api" ? localDetailKey(error.code) : undefined;
   const bannerTitle = !error ? "" : error.kind === "network" ? t("banner.networkTitle") : titleKey ? t(titleKey) : error.title;
   const bannerDetail = !error ? "" : error.kind === "network" ? t("api.NETWORK.detail") : detailKey ? t(detailKey) : error.detail;
-  const loaded = subs !== null && summary !== null;
-  const empty = loaded && subs.length === 0;
+  const [title, subtitle] = TITLES[view];
 
   return (
     <>
@@ -105,17 +134,21 @@ export function App() {
           )}
           <div className="page-head">
             <div>
-              <h1 id={FOCUS_FALLBACK_ID} tabIndex={-1}>{view === "dashboard" ? t("dashboard.title") : t("list.title")}</h1>
-              <p>{view === "dashboard" ? t("dashboard.subtitle") : t("list.subtitle")}</p>
+              <h1 id={FOCUS_FALLBACK_ID} tabIndex={-1}>{t(title)}</h1>
+              <p>{t(subtitle)}</p>
             </div>
             <button type="button" className="btn primary" onClick={add}>+ {t("action.add")}</button>
           </div>
           {!loaded && !error && <p className="help" role="status" aria-busy="true">{t("loading.text")}</p>}
           {loaded && empty && <EmptyState onAdd={add} />}
-          {loaded && !empty && view === "dashboard" && <Dashboard summary={summary} subs={subs} onViewAll={() => setView("subscriptions")} />}
-          {loaded && !empty && view === "subscriptions" && (
-            <SubscriptionList subs={subs} busyId={busyId} onAdd={add} onEdit={(sub) => setModal({ type: "edit", sub })} onStatus={(sub, st) => void changeStatus(sub, st)} onDelete={(sub) => setModal({ type: "delete", sub })} />
+          {loaded && !empty && view === "dashboard" && (
+            <Dashboard data={data} onBudget={() => setModal({ type: "budget" })} onRemoveBudget={() => void removeBudget()} />
           )}
+          {loaded && !empty && view === "subscriptions" && (
+            <SubscriptionList subs={data.subs} busyId={busyId} onAdd={add} onEdit={(sub) => setModal({ type: "edit", sub })} onStatus={(sub, st) => void changeStatus(sub, st)} onDelete={(sub) => setModal({ type: "delete", sub })} />
+          )}
+          {loaded && !empty && view === "calendar" && <CalendarView forecast={data.forecast} />}
+          {loaded && !empty && view === "simulator" && <SimulatorView subs={data.subs} base={base} onError={setError} />}
         </div>
       </main>
       {(modal?.type === "add" || modal?.type === "edit") && (
@@ -123,6 +156,9 @@ export function App() {
       )}
       {modal?.type === "delete" && (
         <DeleteDialog sub={modal.sub} busy={busyId === modal.sub.id} onKeep={() => setModal(null)} onMarkCancelled={() => void changeStatus(modal.sub, "CANCELLED")} onDelete={() => void remove(modal.sub)} />
+      )}
+      {modal?.type === "budget" && data && (
+        <BudgetDialog initial={data.budget} defaultCurrency={base} onCancel={() => setModal(null)} onSubmit={saveBudget} />
       )}
       {toast && <div className="toast" role="status">{toast}</div>}
     </>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { STATUSES, type Subscription, type SubscriptionStatus } from "../api/types";
 import { useI18n } from "../i18n";
+import { daysBetween, todayKey } from "../lib/dates";
 import { formatDate, formatMoney } from "../lib/money";
 import { FOCUS_FALLBACK_ID } from "./useDialog";
 
@@ -18,6 +19,14 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
   const { t, locale } = useI18n();
   const [filter, setFilter] = useState<"ALL" | SubscriptionStatus>("ALL");
   const shown = subs.filter((s) => filter === "ALL" || s.status === filter);
+  const today = todayKey();
+  /** Feature 2: "Trial: 5 days left" while a free trial runs. */
+  const trialText = (s: Subscription) => {
+    if (!s.trialEndsAt) return null;
+    const left = daysBetween(today, s.trialEndsAt.slice(0, 10));
+    if (left < 0) return null;
+    return left === 0 ? t("list.trialToday") : left === 1 ? t("list.trialTomorrow") : t("list.trialDays", { n: left });
+  };
   // The Pause/Resume button that was pressed is replaced after the change; keep keyboard focus in
   // the same row (on its Edit button) instead of losing it to the page body.
   const lastRow = useRef<string | null>(null);
@@ -48,7 +57,11 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
         <div className="list">
           {shown.map((s) => (
             <article className="sub" key={s.id} data-testid={`sub-${s.id}`} aria-busy={busyId === s.id}>
-              <div><h3 className="sub-name">{s.name}</h3><p className="sub-meta">{t(`cycle.${s.billingCycle}`)}</p></div>
+              <div>
+                <h3 className="sub-name">{s.name}</h3>
+                <p className="sub-meta">{t(`cycle.${s.billingCycle}`)} · <span className={`cat-text cat-${s.category}`}>{t(`category.${s.category}`)}</span></p>
+                {trialText(s) && <span className="badge TRIAL">{trialText(s)}</span>}
+              </div>
               <div className="sub-price"><strong>{formatMoney(s.price, locale, s.currency)}</strong><span>{t(s.billingCycle === "YEARLY" ? "cycle.perYear" : "cycle.perMonth")}</span></div>
               <div className="sub-renew"><span className="lbl">{t("list.renews")}</span>{formatDate(s.renewalDate, locale)}</div>
               <span className={`badge sub-status ${s.status}`}>{t(`status.${s.status}`)}</span>

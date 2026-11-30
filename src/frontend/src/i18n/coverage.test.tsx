@@ -3,15 +3,17 @@
 // may remain on any screen or dialog, and vice versa.
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { v05Route } from "../test/fakeApi";
 import { App } from "../App";
 import type { Subscription } from "../api/types";
 import en from "./en.json";
 import tr from "./tr.json";
+import { CATALOG } from "../lib/catalog";
 import { I18nProvider } from "./index";
 
 const subs: Subscription[] = [
-  { id: "SUB-1", name: "Netflix", price: 15.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", status: "ACTIVE" },
-  { id: "SUB-2", name: "Gym", price: 600, currency: "TRY", billingCycle: "YEARLY", renewalDate: "2027-01-15T00:00:00Z", status: "PAUSED" },
+  { id: "SUB-1", name: "Netflix", price: 15.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", status: "ACTIVE", category: "VIDEO" },
+  { id: "SUB-2", name: "Gym", price: 600, currency: "TRY", billingCycle: "YEARLY", renewalDate: "2027-01-15T00:00:00Z", status: "PAUSED", category: "VIDEO" },
 ];
 let failList = false;
 
@@ -21,6 +23,8 @@ beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn((url: string, init: RequestInit = {}) => {
     const lang = (init.headers as Record<string, string>)["Accept-Language"];
     const json = (status: number, body: unknown) => Promise.resolve(new Response(JSON.stringify(body), { status }));
+    const extra = v05Route(url, init);
+    if (extra) return extra;
     if (url.startsWith("/dashboard/summary")) return json(200, { totalMonthlyExpense: 849.5, baseCurrency: "TRY", activeSubscriptionsCount: 1 });
     if (failList) return json(401, { type: "about:blank", title: lang === "tr-TR" ? "Yetkisiz" : "Unauthorized", status: 401, code: "UNAUTHORIZED", detail: "x" });
     return json(200, subs);
@@ -30,7 +34,9 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 /** Words of the other language that must not be visible. Short or shared strings are skipped. */
 function leftovers(other: Record<string, string>, own: Record<string, string>) {
-  const text = document.body.textContent ?? "";
+  // Brand names of popular services (e.g. "Apple Music") are not UI text.
+  let text = document.body.textContent ?? "";
+  for (const s of CATALOG) text = text.replaceAll(s.name, "");
   const ownValues = new Set(Object.values(own));
   return Object.entries(other)
     .filter(([k, v]) => !k.startsWith("proto.") && v.length > 3 && !ownValues.has(v) && !v.includes("{"))
@@ -56,6 +62,25 @@ async function visitEverything(langButton: "TR" | "EN") {
   fireEvent.click(within(screen.getByTestId("sub-SUB-1")).getAllByRole("button").at(-1)!); // delete dialog
   check();
   fireEvent.keyDown(document, { key: "Escape" });
+
+  // add form with popular services and the free-trial fields, after a failed save
+  fireEvent.click(screen.getAllByRole("button", { name: new RegExp(langButton === "TR" ? "Abonelik ekle" : "Add subscription") })[0]!);
+  const form = within(screen.getByRole("dialog"));
+  fireEvent.click(form.getByRole("checkbox"));
+  fireEvent.click(form.getByRole("button", { name: langButton === "TR" ? "Kaydet" : "Save" }));
+  check();
+  fireEvent.keyDown(document, { key: "Escape" });
+
+  fireEvent.click(nav.getAllByRole("button")[0]!); // dashboard -> budget dialog
+  fireEvent.click(screen.getByRole("button", { name: langButton === "TR" ? "Bütçe belirle" : "Set budget" }));
+  check();
+  fireEvent.keyDown(document, { key: "Escape" });
+
+  fireEvent.click(nav.getAllByRole("button")[2]!); // calendar
+  check();
+  fireEvent.click(nav.getAllByRole("button")[3]!); // simulator
+  await screen.findByRole("table");
+  check();
   return seen.flat();
 }
 

@@ -10,7 +10,9 @@ Start a FRESH backend (in-memory data), then run this script. Either
 
 Optional: E2E_SHOTS=<folder> saves a screenshot per step (evidence), CHROME_PATH=<chrome> uses an installed Chrome.
 Requires: pip install playwright (and `playwright install chromium` unless CHROME_PATH is set).
-Covers US-01..US-06, the CRUD operations and status changes, the dashboard maths, and issues #53, #54, #55."""
+Covers US-01..US-06, the CRUD operations and status changes, the dashboard maths, issues #53, #54, #55
+and the Sprint 3 features 1-8 (categories, trials, calendar and reminders, savings assistant, forecast,
+simulator, budget, popular services)."""
 import asyncio, os, pathlib, sys
 from playwright.async_api import async_playwright
 
@@ -160,6 +162,66 @@ async def main():
         check('#55 focus moves to the page heading after the row is gone', await pg.evaluate("document.activeElement.id") == 'page-title')
         await nav(1)
         check('dashboard after delete: TRY 0.00, count 0', await total() == 'TRY 0.00' and await text('[data-testid=active-count]') == '0', await total())
+
+        # ---------- Sprint 3 features 1-8 (contract v0.5.0) ----------
+        import datetime
+        today = datetime.date.today()
+        day = lambda n: (today + datetime.timedelta(days=n)).isoformat()
+        await nav(1)
+        # 8: popular service fills name/category/currency; 2: free trial
+        await pg.click('.page-head .btn.primary')
+        await pg.fill('.picker input[type=search]', 'spot'); await pg.click('.svc >> text=Spotify')
+        check('8 popular service fills the name', await pg.input_value('#f-name') == 'Spotify')
+        check('8 and sets the category', await pg.input_value('#f-category') == 'MUSIC')
+        await pg.fill('#f-price', '59.99'); await pg.fill('#f-date', day(1))
+        await pg.check('.check input'); await pg.fill('#f-trial-date', day(1))
+        await pg.click('.modal button[type=submit]'); await settle()
+        await add('Apple Music', '80', 'TRY', 'MONTHLY', day(3))
+        await pg.click('.page-head .btn.primary'); await pg.fill('#f-name', 'Microsoft 365'); await pg.fill('#f-price', '1200')
+        await pg.select_option('#f-currency', 'TRY'); await pg.select_option('#f-cycle', 'YEARLY'); await pg.select_option('#f-category', 'SOFTWARE'); await pg.fill('#f-date', day(40))
+        await pg.click('.modal button[type=submit]'); await settle()
+        # Apple Music was added without a category: set it to MUSIC via edit
+        await nav(2)
+        await row('Apple Music').get_by_role('button', name='Edit').click()
+        await pg.select_option('#f-category', 'MUSIC'); await pg.click('.modal button[type=submit]'); await settle()
+        check('2 trial badge in the list', 'Trial ends tomorrow' in await row('Spotify').inner_text(), await row('Spotify').inner_text())
+        await nav(1)
+        # 1: totals and category split; monthly = 59.99 + 80 + 1200/12 = 239.99
+        check('1 total TRY 239.99', await total() == 'TRY 239.99', await total())
+        check('1 yearly TRY 2,879.88', (await text('[data-testid=yearly]')).replace('\xa0', ' ') == 'TRY 2,879.88 per year', await text('[data-testid=yearly]'))
+        legend = await pg.inner_text('.legend')
+        check('1 category split shows Music and Software', 'Music' in legend and 'Software' in legend, legend)
+        # 5: forecast includes the yearly plan in its month
+        check('5 forecast total shown', 'Next 12 months' in await text('[data-testid=forecast-total]'))
+        # 3: reminders for the next 7 days, including the trial
+        rem = (await pg.inner_text('article:has(#rm-title)')).upper()
+        check('3 reminder for Apple Music in 3 days', 'IN 3 DAYS' in rem and 'APPLE MUSIC' in rem, rem)
+        check('3 reminder for the ending trial', 'FREE TRIAL ENDS' in rem, rem)
+        # 4: savings assistant: two music subscriptions
+        check('4 same-category suggestion', await pg.locator('[data-testid=insight-SAME_CATEGORY]').count() == 1)
+        # 7: budget warning and exceeded
+        await pg.click('button:has-text("Set budget")'); await pg.fill('#b-amount', '250'); await pg.click('.modal button[type=submit]'); await settle()
+        check('7 budget warning from 80%', 'close to your budget' in await text('[data-testid=budget]'), await text('[data-testid=budget]'))
+        await pg.click('[data-testid=budget] >> text=Change'); await pg.fill('#b-amount', '200'); await pg.click('.modal button[type=submit]'); await settle()
+        check('7 budget exceeded', 'Budget exceeded' in await text('[data-testid=budget]'))
+        check('4 budget exceeded suggestion', await pg.locator('[data-testid=insight-BUDGET_EXCEEDED]').count() == 1)
+        await shot('features-dashboard')
+        # 3: calendar
+        await nav(3)
+        found = False
+        for _ in range(3):
+            if await pg.locator(f'[data-day="{day(3)}"]').count():
+                found = 'Apple Music' in await pg.inner_text(f'[data-day="{day(3)}"]'); break
+            await pg.click('.cal-head .btn >> nth=1'); await settle(200)
+        check('3 calendar shows the payment on its day', found)
+        await shot('features-calendar')
+        # 6: simulator, nothing stored
+        await nav(4); await settle(400)
+        await pg.click('.sim-row:has-text("Apple Music") .switch'); await settle(400)
+        check('6 simulator saving TRY 80.00 per month', (await text('[data-testid=sim-month]')).replace('\xa0', ' ') == 'TRY 80.00', await text('[data-testid=sim-month]'))
+        await shot('features-simulator')
+        await nav(1)
+        check('6 simulation stored nothing', await total() == 'TRY 239.99', await total())
 
         # ---------- responsive: no horizontal overflow on a phone ----------
         await pg.set_viewport_size({'width': 390, 'height': 844}); await nav(2); await settle(200)

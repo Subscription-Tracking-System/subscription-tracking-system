@@ -1,4 +1,4 @@
-import type { Currency, DashboardSummary, Locale, NewSubscription, Problem, Subscription, SubscriptionStatus, UpdateSubscription } from "./types";
+import type { Budget, Currency, DashboardSummary, Forecast, Insight, Locale, NewSubscription, Problem, Simulation, Subscription, SubscriptionStatus, UpdateSubscription } from "./types";
 
 /** Local auth stub token (docs/sprint-1/auth-stub.md). Development only. */
 const TOKEN = import.meta.env.VITE_API_TOKEN ?? "test-token-user-1";
@@ -56,4 +56,21 @@ export const api = {
   deleteSubscription: (l: Locale, id: string) => call<void>(l, "DELETE", `/subscriptions/${encodeURIComponent(id)}`),
   getDashboardSummary: (l: Locale, baseCurrency: Currency) =>
     call<DashboardSummary>(l, "GET", `/dashboard/summary?baseCurrency=${baseCurrency}`),
+  // contract v0.5.0
+  getForecast: (l: Locale, baseCurrency: Currency, months = 12) =>
+    call<Forecast>(l, "GET", `/dashboard/forecast?baseCurrency=${baseCurrency}&months=${months}`),
+  simulateDashboard: (l: Locale, baseCurrency: Currency, excludeIds: string[]) =>
+    call<Simulation>(l, "POST", "/dashboard/simulation", { baseCurrency, excludeIds }),
+  listInsights: (l: Locale, baseCurrency: Currency) => call<Insight[]>(l, "GET", `/dashboard/insights?baseCurrency=${baseCurrency}`),
+  /** Resolves to null when no budget is set (404 BUDGET_NOT_FOUND). */
+  getBudget: async (l: Locale): Promise<Budget | null> => {
+    try {
+      return await call<Budget>(l, "GET", "/budget");
+    } catch (e) {
+      if (e instanceof ApiProblem && e.problem.code === "BUDGET_NOT_FOUND") return null;
+      throw e;
+    }
+  },
+  setBudget: (l: Locale, b: Budget) => call<Budget>(l, "PUT", "/budget", b),
+  deleteBudget: (l: Locale) => call<void>(l, "DELETE", "/budget"),
 };
