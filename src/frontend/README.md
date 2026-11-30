@@ -1,16 +1,36 @@
-# Frontend scaffold
+# Frontend: web UI
 
-React 18 + Vite + TypeScript. Dev server proxies `/subscriptions` and `/dashboard` to `VITE_API_URL` (default `http://localhost:8000`).
+React 18 + Vite + TypeScript. TR/EN interface, multi-currency dashboard, subscription management.
+Talks to the API in `src/backend` (contract `api/openapi.yaml` v0.4.0); one function per `operationId` in `src/api/client.ts`.
 
 ```sh
-npm install
-npm run dev     # http://localhost:5173
-npm test        # money formatting + TR/EN key parity
-npm run build
+npm ci
+npm run dev       # http://localhost:5173, API calls are proxied to http://localhost:8000
+npm test          # vitest + Testing Library
+npm run build     # type check, then production build in dist/
+npm run preview   # serve dist/ on http://localhost:4173 with the same proxy
 ```
 
-* `src/i18n/*.json` – shared EN/TR strings (also inlined into the prototype by `prototype/build.py`)
-* `src/api/client.ts` – one function per `operationId`; sends `Authorization` and `Accept-Language`
-* `src/lib/money.ts` – `Intl.NumberFormat` reference formatter
-* `src/styles.css` – copied from the prototype so design and code stay identical
-Env: `VITE_API_TOKEN` (default `test-token-user-1`), `VITE_API_BASE` (empty = same origin via proxy).
+## Structure
+
+| Path | Purpose |
+|---|---|
+| `src/App.tsx` | Screens, dialogs and every API operation (create, list, edit, pause/resume/cancel, delete, dashboard) |
+| `src/hooks.ts` | Loads list + dashboard summary together; refreshed after each write |
+| `src/api/client.ts` | `Authorization: Bearer` and exact `Accept-Language` (`tr-TR` / `en-US`) on every call; RFC 9457 problems |
+| `src/api/problemText.ts` | Problem codes the UI translates itself, so shown errors follow a language switch |
+| `src/components/useDialog.ts` | Modal behaviour: inert background, Tab trap, Escape, focus return (#54, #55) |
+| `src/components/LangSwitch.tsx` | TR/EN switch in the header and inside the form (#53) |
+| `src/i18n/*.json` | EN/TR texts (also inlined into the prototype by `prototype/build.py`) |
+| `src/lib/money.ts` | `Intl.NumberFormat` money and date format, price parsing |
+| `e2e/smoke_test.py` | End-to-end acceptance run against the real API in a browser |
+
+## Environment (build time)
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `VITE_API_BASE` | empty | Empty = same origin (proxy in dev, or the API serves the UI). Set to the API URL when hosted separately |
+| `VITE_API_TOKEN` | `test-token-user-1` | Local auth stub token (development and demo only) |
+| `VITE_API_URL` | `http://localhost:8000` | Proxy target for `dev` and `preview` |
+
+See `docs/sprint-3/mvp-integration.md` for running UI and API together and the deployment options.
