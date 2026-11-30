@@ -28,8 +28,9 @@ database, #66 categories, #67 free trial, #68 calendar and in-app reminders, #69
 | 7 | Budget alarm and limit | One monthly budget per user in any currency; warning from 80%, alarm above 100% | — |
 | 8 | One-click adding | Search 28 popular services; name, category, currency and cycle are filled in, the user enters price and date | Brand logos and prices (logos are trademarks, prices change); the badge shows the initials |
 
-Still out of scope, as in the Sprint 1 proposal: banking APIs, payment processing, cancellation automation, notification
-delivery, live exchange rates, a real identity provider. The optional features of the overview are not part of this change.
+Still out of scope, as in the Sprint 1 proposal: banking APIs, payment processing, cancellation automation,
+live exchange rates, a real identity provider. Notification delivery was added later in Sprint 3 by the Scrum Master's
+issue #69 (e-mail and browser reminders, `reminders.md`). The optional features of the overview are not part of this change.
 
 ## 2. Draft user stories for the SRS (for Berrin)
 

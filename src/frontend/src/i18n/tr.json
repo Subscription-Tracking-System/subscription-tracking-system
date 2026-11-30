@@ -13,7 +13,7 @@
   "dashboard.activeCount": "Aktif abonelikler",
   "dashboard.pausedCount": "Duraklatılan",
   "dashboard.cancelledCount": "İptal edilen",
-  "dashboard.rates": "Sahte döviz kurlarıyla çevrildi (sprint-1-fixed-v2). Bunlar test değerleridir, piyasa kuru değildir.",
+  "dashboard.rates": "Kurlar: 1 USD = 50 ₺, 1 EUR = 56 ₺ (sabit, güncel değil)",
   "dashboard.upcoming": "Yaklaşan yenilemeler",
   "dashboard.upcomingEmpty": "Yenilenecek aktif abonelik yok.",
   "dashboard.viewAll": "Tüm abonelikleri gör",

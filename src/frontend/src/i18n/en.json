@@ -13,7 +13,7 @@
   "dashboard.activeCount": "Active subscriptions",
   "dashboard.pausedCount": "Paused",
   "dashboard.cancelledCount": "Cancelled",
-  "dashboard.rates": "Converted with mock exchange rates (sprint-1-fixed-v2). These are test values, not market rates.",
+  "dashboard.rates": "Rates: 1 USD = 50 ₺, 1 EUR = 56 ₺ (fixed, not live)",
   "dashboard.upcoming": "Upcoming renewals",
   "dashboard.upcomingEmpty": "No active subscriptions to renew.",
   "dashboard.viewAll": "View all subscriptions",
