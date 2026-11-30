@@ -49,7 +49,7 @@ describe.skipIf(!specPath)("responses conform to api/openapi.yaml", () => {
   }
 
   it("covers every operation with success and error responses", async () => {
-    const app = createApp();
+    const app = createApp({ now: () => new Date("2026-11-30T12:00:00Z") });
     const U1 = { Authorization: "Bearer test-token-user-1", "Accept-Language": "tr-TR" };
     const body = { name: "Netflix", price: 15.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z" };
 
@@ -82,6 +82,36 @@ describe.skipIf(!specPath)("responses conform to api/openapi.yaml", () => {
     conforms("getDashboardSummary", await request(app).get("/dashboard/summary").set(U1));
     conforms("getDashboardSummary", await request(app).get("/dashboard/summary?baseCurrency=GBP").set(U1));
     conforms("getDashboardSummary", await request(app).get("/dashboard/summary"));
+
+    // v0.5.0: category, trial, budget, forecast, simulation, insights
+    const music = await request(app).post("/subscriptions").set(U1).send({ ...body, name: "Music A", currency: "TRY", price: 60, category: "MUSIC", trialEndsAt: "2026-12-03T00:00:00Z" });
+    conforms("createSubscription", music);
+    await request(app).post("/subscriptions").set(U1).send({ ...body, name: "Music B", currency: "TRY", price: 80, category: "MUSIC" });
+    conforms("updateSubscription", await request(app).patch(`/subscriptions/${music.body.id}`).set(U1).send({ trialEndsAt: null, price: 70 }));
+    conforms("updateSubscription", await request(app).patch(`/subscriptions/${music.body.id}`).set(U1).send({ category: "FOOD" }));
+    conforms("getBudget", await request(app).get("/budget").set(U1));
+    conforms("deleteBudget", await request(app).delete("/budget").set(U1));
+    conforms("setBudget", await request(app).put("/budget").set(U1).send({ amount: 0, currency: "TRY" }));
+    conforms("setBudget", await request(app).put("/budget").set(U1).send({ amount: 100, currency: "TRY" }));
+    conforms("setBudget", await request(app).put("/budget").send({ amount: 100, currency: "TRY" }));
+    conforms("getBudget", await request(app).get("/budget").set(U1));
+    conforms("getBudget", await request(app).get("/budget").set("Accept-Language", "xx"));
+    conforms("getBudget", await request(app).get("/budget"));
+    conforms("getDashboardSummary", await request(app).get("/dashboard/summary?baseCurrency=USD").set(U1));
+    conforms("getForecast", await request(app).get("/dashboard/forecast?baseCurrency=EUR&months=24").set(U1));
+    conforms("getForecast", await request(app).get("/dashboard/forecast").set(U1));
+    conforms("getForecast", await request(app).get("/dashboard/forecast?months=25").set(U1));
+    conforms("getForecast", await request(app).get("/dashboard/forecast"));
+    conforms("simulateDashboard", await request(app).post("/dashboard/simulation").set(U1).send({ excludeIds: [music.body.id] }));
+    conforms("simulateDashboard", await request(app).post("/dashboard/simulation").set(U1).send({ excludeIds: "x" }));
+    conforms("simulateDashboard", await request(app).post("/dashboard/simulation").set(U1).send({ excludeIds: ["SUB-0"] }));
+    conforms("simulateDashboard", await request(app).post("/dashboard/simulation").send({ excludeIds: [] }));
+    conforms("listInsights", await request(app).get("/dashboard/insights?baseCurrency=USD").set(U1));
+    conforms("listInsights", await request(app).get("/dashboard/insights?baseCurrency=GBP").set(U1));
+    conforms("listInsights", await request(app).get("/dashboard/insights"));
+    conforms("deleteBudget", await request(app).delete("/budget").set(U1));
+    conforms("deleteBudget", await request(app).delete("/budget").set("Accept-Language", "xx"));
+    conforms("deleteBudget", await request(app).delete("/budget"));
 
     conforms("deleteSubscription", await request(app).delete(`/subscriptions/${id}`).set(U1));
     conforms("deleteSubscription", await request(app).delete(`/subscriptions/${id}`).set(U1));

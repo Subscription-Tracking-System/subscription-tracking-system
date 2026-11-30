@@ -8,7 +8,10 @@ import type { NewSubscription, Subscription, SubscriptionStatus, UpdateSubscript
  * delete. Inputs are already validated by the Request Validator; identity comes from the Auth Filter.
  */
 export class SubscriptionService {
-  constructor(private readonly repo: SubscriptionRepository) {}
+  constructor(
+    private readonly repo: SubscriptionRepository,
+    private readonly now: () => Date = () => new Date(),
+  ) {}
 
   list(userId: string, status?: SubscriptionStatus): Subscription[] {
     return this.repo.findByUser(userId, status);
@@ -27,11 +30,23 @@ export class SubscriptionService {
     return this.save(userId, { id: this.repo.nextId(), ...data, status: "ACTIVE" });
   }
 
-  /** Partial update; renaming to the subscription's own name is allowed. */
+  /**
+   * Partial update; renaming to the subscription's own name is allowed. `trialEndsAt: null` removes
+   * the trial. A price change in the same currency is remembered for the savings assistant.
+   */
   update(userId: string, id: string, patch: UpdateSubscription): Subscription {
     const current = this.get(userId, id);
     if (patch.name !== undefined && this.repo.existsByNormalizedName(userId, normalizeName(patch.name), id)) throw duplicate();
-    return this.save(userId, { ...current, ...patch, id });
+    const { trialEndsAt, ...rest } = patch;
+    const next: Subscription = { ...current, ...rest, id };
+    if (trialEndsAt === null) delete next.trialEndsAt;
+    else if (trialEndsAt !== undefined) next.trialEndsAt = trialEndsAt;
+    const saved = this.save(userId, next);
+    if (saved.currency !== current.currency) this.repo.clearPriceChange(userId, id);
+    else if (saved.price !== current.price) {
+      this.repo.recordPriceChange(userId, { subscriptionId: id, oldPrice: current.price, newPrice: saved.price, currency: saved.currency, changedAt: this.now().toISOString() });
+    }
+    return saved;
   }
 
   /** Permanent removal (FR-05, BR-07). */

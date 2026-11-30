@@ -1,9 +1,12 @@
 import { invalidCurrency, invalidInput } from "../errors.js";
 import {
   BILLING_CYCLES,
+  CATEGORIES,
   CURRENCIES,
   STATUSES,
   type BillingCycle,
+  type Budget,
+  type Category,
   type Currency,
   type NewSubscription,
   type SubscriptionStatus,
@@ -11,7 +14,9 @@ import {
 } from "../types.js";
 
 /** Request Validator (architecture.md, C4 level 3): request rules of api/openapi.yaml v0.4.0. */
-const FIELDS = ["name", "price", "currency", "billingCycle", "renewalDate", "status"] as const;
+const REQUIRED = ["name", "price", "currency", "billingCycle", "renewalDate"] as const;
+const OPTIONAL = ["category", "trialEndsAt"] as const;
+const UPDATABLE = [...REQUIRED, "status", ...OPTIONAL] as const;
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -33,9 +38,18 @@ const parseCycle = (v: unknown): BillingCycle => {
   if (typeof v !== "string" || !(BILLING_CYCLES as readonly string[]).includes(v)) throw invalidInput("billingCycle");
   return v as BillingCycle;
 };
+const isDateTime = (v: unknown): v is string => typeof v === "string" && DATE_TIME.test(v) && !Number.isNaN(Date.parse(v));
 const parseDate = (v: unknown): string => {
-  if (typeof v !== "string" || !DATE_TIME.test(v) || Number.isNaN(Date.parse(v))) throw invalidInput("renewalDate");
+  if (!isDateTime(v)) throw invalidInput("renewalDate");
   return v;
+};
+const parseTrialEnd = (v: unknown): string => {
+  if (!isDateTime(v)) throw invalidInput("trialEndsAt");
+  return v;
+};
+const parseCategory = (v: unknown): Category => {
+  if (typeof v !== "string" || !(CATEGORIES as readonly string[]).includes(v)) throw invalidInput("category");
+  return v as Category;
 };
 export const parseStatus = (v: unknown): SubscriptionStatus => {
   if (typeof v !== "string" || !(STATUSES as readonly string[]).includes(v)) throw invalidInput("status");
@@ -48,20 +62,23 @@ function assertKnownFields(body: Record<string, unknown>, allowed: readonly stri
 
 export function parseNewSubscription(body: unknown): NewSubscription {
   if (!isObject(body)) throw invalidInput("body");
-  assertKnownFields(body, FIELDS.slice(0, 5));
-  for (const key of FIELDS.slice(0, 5)) if (!(key in body)) throw invalidInput("body");
-  return {
+  assertKnownFields(body, [...REQUIRED, ...OPTIONAL]);
+  for (const key of REQUIRED) if (!(key in body)) throw invalidInput("body");
+  const out: NewSubscription = {
     name: parseName(body.name),
     price: parsePrice(body.price),
     currency: parseCurrency(body.currency),
     billingCycle: parseCycle(body.billingCycle),
     renewalDate: parseDate(body.renewalDate),
+    category: "category" in body ? parseCategory(body.category) : "OTHER",
   };
+  if ("trialEndsAt" in body && body.trialEndsAt !== null) out.trialEndsAt = parseTrialEnd(body.trialEndsAt);
+  return out;
 }
 
 export function parseUpdate(body: unknown): UpdateSubscription {
   if (!isObject(body)) throw invalidInput("body");
-  assertKnownFields(body, FIELDS);
+  assertKnownFields(body, UPDATABLE);
   if (Object.keys(body).length === 0) throw invalidInput("emptyUpdate");
   const out: UpdateSubscription = {};
   if ("name" in body) out.name = parseName(body.name);
@@ -70,7 +87,37 @@ export function parseUpdate(body: unknown): UpdateSubscription {
   if ("billingCycle" in body) out.billingCycle = parseCycle(body.billingCycle);
   if ("renewalDate" in body) out.renewalDate = parseDate(body.renewalDate);
   if ("status" in body) out.status = parseStatus(body.status);
+  if ("category" in body) out.category = parseCategory(body.category);
+  if ("trialEndsAt" in body) out.trialEndsAt = body.trialEndsAt === null ? null : parseTrialEnd(body.trialEndsAt);
   return out;
+}
+
+/** PUT /budget body: { amount > 0, currency }. */
+export function parseBudget(body: unknown): Budget {
+  if (!isObject(body)) throw invalidInput("body");
+  assertKnownFields(body, ["amount", "currency"]);
+  if (!("amount" in body) || !("currency" in body)) throw invalidInput("body");
+  const amount = body.amount;
+  if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) throw invalidInput("budgetAmount");
+  return { amount, currency: parseCurrency(body.currency) };
+}
+
+/** `months` query parameter of getForecast: whole number 1..24, default 12. */
+export function parseMonths(v: unknown): number {
+  if (v === undefined) return 12;
+  if (typeof v !== "string" || !/^\d{1,2}$/.test(v)) throw invalidInput("months");
+  const n = Number(v);
+  if (n < 1 || n > 24) throw invalidInput("months");
+  return n;
+}
+
+/** POST /dashboard/simulation body: { baseCurrency?, excludeIds: string[] }. */
+export function parseSimulation(body: unknown): { baseCurrency: Currency; excludeIds: string[] } {
+  if (!isObject(body)) throw invalidInput("body");
+  assertKnownFields(body, ["baseCurrency", "excludeIds"]);
+  const ids = body.excludeIds;
+  if (!Array.isArray(ids) || ids.some((x) => typeof x !== "string" || x.length === 0)) throw invalidInput("excludeIds");
+  return { baseCurrency: parseBaseCurrency(body.baseCurrency), excludeIds: [...new Set(ids as string[])] };
 }
 
 /** `baseCurrency` query parameter of getDashboardSummary: optional, TRY by default (FR-09, BR-02). */

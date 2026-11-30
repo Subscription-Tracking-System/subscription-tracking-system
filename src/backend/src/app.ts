@@ -1,18 +1,25 @@
 import express from "express";
 import { authFilter, LocalAuthStub, type AuthStub } from "./http/auth.js";
+import { budgetController } from "./http/budget-controller.js";
 import { dashboardController } from "./http/dashboard-controller.js";
 import { localeResolver } from "./http/locale.js";
 import { cors, healthRoute, securityHeaders, staticUi } from "./http/ops.js";
 import { problemMapper, routeNotFound } from "./http/problem.js";
 import { subscriptionsController } from "./http/subscriptions-controller.js";
 import { FixedRateProvider, type ExchangeRateProvider } from "./rates/exchange-rate-provider.js";
+import { InMemoryBudgetRepository, type BudgetRepository } from "./repository/budget-repository.js";
 import { InMemorySubscriptionRepository, type SubscriptionRepository } from "./repository/subscription-repository.js";
+import { BudgetService } from "./services/budget-service.js";
 import { DashboardService } from "./services/dashboard-service.js";
+import { InsightService } from "./services/insight-service.js";
 import { SubscriptionService } from "./services/subscription-service.js";
 
 export interface AppOptions {
   repo?: SubscriptionRepository;
+  budgets?: BudgetRepository;
   rates?: ExchangeRateProvider;
+  /** Clock for the forecast, trials and price history (tests pass a fixed date). */
+  now?: () => Date;
   auth?: AuthStub;
   /** Origins allowed for cross-origin browser calls (see http/ops.ts). */
   corsOrigins?: readonly string[];
@@ -27,9 +34,12 @@ export interface AppOptions {
  */
 export function createApp(options: AppOptions = {}) {
   const repo = options.repo ?? new InMemorySubscriptionRepository();
+  const budgets = options.budgets ?? new InMemoryBudgetRepository();
   const rates = options.rates ?? new FixedRateProvider();
-  const subscriptions = new SubscriptionService(repo);
-  const dashboard = new DashboardService(repo, rates);
+  const now = options.now ?? (() => new Date());
+  const subscriptions = new SubscriptionService(repo, now);
+  const dashboard = new DashboardService(repo, rates, budgets, now);
+  const insights = new InsightService(repo, rates, budgets, now);
 
   const app = express();
   app.disable("x-powered-by");
@@ -47,7 +57,8 @@ export function createApp(options: AppOptions = {}) {
   app.use(express.json());
 
   app.use(subscriptionsController(subscriptions));
-  app.use(dashboardController(dashboard));
+  app.use(dashboardController(dashboard, insights));
+  app.use(budgetController(new BudgetService(budgets)));
 
   app.use(routeNotFound);
   app.use(problemMapper);

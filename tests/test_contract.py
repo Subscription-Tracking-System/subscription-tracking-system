@@ -33,7 +33,39 @@ class ContractAcceptanceTests(unittest.TestCase):
         self.assertEqual(set(result["operations"]), {
             "GET /subscriptions", "POST /subscriptions", "GET /subscriptions/{id}",
             "PATCH /subscriptions/{id}", "DELETE /subscriptions/{id}", "GET /dashboard/summary",
+            # v0.5.0 Sprint 3 scope addition: forecast/calendar, simulator, insights, budget
+            "GET /dashboard/forecast", "POST /dashboard/simulation", "GET /dashboard/insights",
+            "GET /budget", "PUT /budget", "DELETE /budget",
         })
+
+    def test_category_and_trial_are_optional_on_create(self):
+        self.assert_payload("NewSubscription", {**self.new_subscription, "category": "MUSIC"}, valid=True)
+        self.assert_payload("NewSubscription", {**self.new_subscription, "trialEndsAt": "2026-12-15T00:00:00Z"}, valid=True)
+        self.assert_payload("NewSubscription", {**self.new_subscription, "trialEndsAt": None}, valid=True)
+
+    def test_unknown_category_is_rejected(self):
+        self.assert_payload("NewSubscription", {**self.new_subscription, "category": "FOOD"}, valid=False)
+
+    def test_trial_can_be_removed_with_null_on_update(self):
+        self.assert_payload("UpdateSubscription", {"trialEndsAt": None}, valid=True)
+        self.assert_payload("UpdateSubscription", {"trialEndsAt": "tomorrow"}, valid=False)
+
+    def test_budget_must_be_positive(self):
+        self.assert_payload("Budget", {"amount": 1500, "currency": "TRY"}, valid=True)
+        for amount in [0, -1]:
+            with self.subTest(amount=amount):
+                self.assert_payload("Budget", {"amount": amount, "currency": "TRY"}, valid=False)
+        self.assert_payload("Budget", {"amount": 10, "currency": "GBP"}, valid=False)
+
+    def test_simulation_needs_a_list_of_ids(self):
+        self.assert_payload("SimulationRequest", {"excludeIds": ["SUB-8091"]}, valid=True)
+        self.assert_payload("SimulationRequest", {"excludeIds": "SUB-8091"}, valid=False)
+        self.assert_payload("SimulationRequest", {}, valid=False)
+
+    def test_responses_always_carry_the_category(self):
+        sub = {"id": "SUB-1", **self.new_subscription, "status": "ACTIVE"}
+        self.assert_payload("Subscription", sub, valid=False)
+        self.assert_payload("Subscription", {**sub, "category": "OTHER"}, valid=True)
 
     def test_all_supported_original_currencies_are_accepted(self):
         for currency in ["TRY", "USD", "EUR"]:

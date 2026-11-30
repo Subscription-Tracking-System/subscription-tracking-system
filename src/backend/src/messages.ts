@@ -7,6 +7,7 @@ export type ErrorCode =
   | "SUBSCRIPTION_NOT_FOUND"
   | "DUPLICATE_SUBSCRIPTION"
   | "NOT_FOUND"
+  | "BUDGET_NOT_FOUND"
   | "INTERNAL_ERROR";
 
 /** Stable codes with localized title/detail. The code never changes with the locale. */
@@ -18,6 +19,7 @@ const titles: Record<Locale, Record<ErrorCode, string>> = {
     SUBSCRIPTION_NOT_FOUND: "Not Found",
     DUPLICATE_SUBSCRIPTION: "Conflict",
     NOT_FOUND: "Not Found",
+    BUDGET_NOT_FOUND: "Not Found",
     INTERNAL_ERROR: "Internal Server Error",
   },
   "tr-TR": {
@@ -27,6 +29,7 @@ const titles: Record<Locale, Record<ErrorCode, string>> = {
     SUBSCRIPTION_NOT_FOUND: "Bulunamadı",
     DUPLICATE_SUBSCRIPTION: "Çakışma",
     NOT_FOUND: "Bulunamadı",
+    BUDGET_NOT_FOUND: "Bulunamadı",
     INTERNAL_ERROR: "Sunucu Hatası",
   },
 };
@@ -47,7 +50,13 @@ export type DetailKey =
   | "notFound"
   | "duplicate"
   | "route"
-  | "internal";
+  | "internal"
+  | "category"
+  | "trialEndsAt"
+  | "budgetAmount"
+  | "budgetNotFound"
+  | "months"
+  | "excludeIds";
 
 const details: Record<Locale, Record<DetailKey, string>> = {
   "en-US": {
@@ -67,6 +76,12 @@ const details: Record<Locale, Record<DetailKey, string>> = {
     duplicate: "A subscription with this name already exists for this user.",
     route: "The requested resource was not found.",
     internal: "An unexpected error occurred.",
+    category: "Category must be one of VIDEO, MUSIC, GAMING, SOFTWARE, CLOUD, NEWS, EDUCATION, FITNESS, or OTHER.",
+    trialEndsAt: "Trial end must be an ISO 8601 date-time with a UTC offset, or null to remove the trial.",
+    budgetAmount: "The budget amount must be a number greater than zero.",
+    budgetNotFound: "No monthly budget has been set.",
+    months: "Months must be a whole number from 1 to 24.",
+    excludeIds: "excludeIds must be a list of subscription ids.",
   },
   "tr-TR": {
     price: "Fiyat sıfır veya pozitif bir sayı olmalıdır.",
@@ -85,6 +100,12 @@ const details: Record<Locale, Record<DetailKey, string>> = {
     duplicate: "Bu isimde bir aboneliğiniz zaten var.",
     route: "İstenen kaynak bulunamadı.",
     internal: "Beklenmeyen bir hata oluştu.",
+    category: "Kategori VIDEO, MUSIC, GAMING, SOFTWARE, CLOUD, NEWS, EDUCATION, FITNESS veya OTHER olmalıdır.",
+    trialEndsAt: "Deneme bitişi UTC farkı içeren bir ISO 8601 tarih-saat değeri ya da denemeyi kaldırmak için null olmalıdır.",
+    budgetAmount: "Bütçe tutarı sıfırdan büyük bir sayı olmalıdır.",
+    budgetNotFound: "Aylık bütçe belirlenmemiş.",
+    months: "Ay sayısı 1 ile 24 arasında bir tam sayı olmalıdır.",
+    excludeIds: "excludeIds bir abonelik kimliği listesi olmalıdır.",
   },
 };
 

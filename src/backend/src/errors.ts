@@ -15,3 +15,4 @@ export const invalidCurrency = () => new ApiError(400, "INVALID_CURRENCY", "curr
 export const unauthorized = () => new ApiError(401, "UNAUTHORIZED", "unauthorized");
 export const notFound = () => new ApiError(404, "SUBSCRIPTION_NOT_FOUND", "notFound");
 export const duplicate = () => new ApiError(409, "DUPLICATE_SUBSCRIPTION", "duplicate");
+export const budgetNotFound = () => new ApiError(404, "BUDGET_NOT_FOUND", "budgetNotFound");

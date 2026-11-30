@@ -5,7 +5,7 @@ import { DuplicateNameError, InMemorySubscriptionRepository } from "../src/repos
 import { SubscriptionService } from "../src/services/subscription-service.js";
 import type { NewSubscription } from "../src/types.js";
 
-const data = (name: string): NewSubscription => ({ name, price: 10, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z" });
+const data = (name: string): NewSubscription => ({ name, price: 10, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", category: "OTHER" });
 const code = (fn: () => unknown) => { try { fn(); } catch (e) { return e instanceof ApiError ? `${e.status} ${e.code}` : String(e); } return "no error"; };
 
 describe("Name Normalizer (BR-05)", () => {

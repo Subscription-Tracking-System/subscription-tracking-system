@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Subscription Tracking System API
-  version: 0.4.0
+  version: 0.5.0
   description: |
     Sprint 1 contract draft for the subscription-only first release.
     This document describes planned behavior; an API server is not delivered here.
@@ -25,6 +25,13 @@ info:
     Accept-Language supports tr-TR and en-US, defaulting to en-US when omitted.
     Error title and detail are localized; machine-readable code is stable.
     DELETE permanently removes a subscription. PATCH status=CANCELLED keeps it.
+
+    v0.5.0 (Sprint 3 scope addition, additive): subscription category and free
+    trial end, a monthly budget with a dashboard budget status, the dashboard
+    split by category, a 12-month payment forecast (also used for the payment
+    calendar), a what-if simulation and rule-based savings insights. Every new
+    amount uses the same fixed rates and is rounded to two decimals half up
+    after exact arithmetic. Fields added to existing requests are optional.
 servers:
   - url: http://localhost:8000
     description: Planned local API address; no running service is implied
@@ -33,6 +40,8 @@ tags:
     description: User-owned subscription lifecycle
   - name: Dashboard
     description: Consolidated monthly equivalents using mock exchange rates
+  - name: Budget
+    description: The user's monthly spending limit
 security:
   - BearerAuth: []
 paths:
@@ -70,6 +79,7 @@ paths:
                       billingCycle: MONTHLY
                       renewalDate: '2026-11-01T09:00:00Z'
                       status: ACTIVE
+                      category: VIDEO
                 empty:
                   value: []
         '400':
@@ -81,7 +91,8 @@ paths:
       operationId: createSubscription
       summary: Add a subscription in its original currency
       description: |
-        Creates an ACTIVE subscription. A name already used by this user returns
+        Creates an ACTIVE subscription. category defaults to OTHER; trialEndsAt
+        is optional (null or omitted = no trial). A name already used by this user returns
         409. Names are compared after trimming leading and trailing whitespace and ignoring case, so "Netflix" and " netflix " conflict. Other users may use the same name. TRY, USD, and EUR are accepted
         regardless of the user's dashboard base currency.
       requestBody:
@@ -105,6 +116,16 @@ paths:
                   currency: TRY
                   billingCycle: YEARLY
                   renewalDate: '2027-01-15T09:00:00Z'
+              withCategoryAndTrial:
+                summary: v0.5.0 optional fields
+                value:
+                  name: Spotify
+                  price: 99.99
+                  currency: TRY
+                  billingCycle: MONTHLY
+                  renewalDate: '2026-12-15T00:00:00Z'
+                  category: MUSIC
+                  trialEndsAt: '2026-12-15T00:00:00Z'
       responses:
         '201':
           description: Subscription created with status ACTIVE
@@ -161,6 +182,7 @@ paths:
         creation and returns 409 on a conflict. Price and billingCycle
         changes affect subsequent dashboard calculations. Setting CANCELLED
         preserves the record but excludes it from the monthly equivalent.
+        Exception to the null rule: trialEndsAt null removes the trial.
       requestBody:
         required: true
         content:
@@ -175,6 +197,9 @@ paths:
                 value:
                   price: 17.99
                   currency: USD
+              endTrial:
+                value:
+                  trialEndsAt: null
       responses:
         '200':
           description: Updated subscription
@@ -192,6 +217,7 @@ paths:
                     billingCycle: MONTHLY
                     renewalDate: '2026-11-01T09:00:00Z'
                     status: PAUSED
+                    category: VIDEO
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -228,6 +254,10 @@ paths:
         month. Include only this user's ACTIVE subscriptions. A yearly price is
         divided by 12 even when its renewal occurs in another month. With no
         active subscriptions, return a zero total and zero active count.
+        byCategory splits the same total by category (each rounded on its own,
+        largest first). budget is present only when the user has set one; its
+        limit is converted to the base currency, WARNING starts at 80 percent
+        and EXCEEDED means the monthly total is above the limit.
       parameters:
         - name: baseCurrency
           in: query
@@ -250,15 +280,280 @@ paths:
                     totalMonthlyExpense: 899.5
                     baseCurrency: TRY
                     activeSubscriptionsCount: 2
+                    byCategory:
+                      - category: VIDEO
+                        monthlyTotal: 799.5
+                        count: 1
+                      - category: CLOUD
+                        monthlyTotal: 100
+                        count: 1
+                withBudget:
+                  summary: Budget of TRY 1000 with TRY 899.50 spent
+                  value:
+                    totalMonthlyExpense: 899.5
+                    baseCurrency: TRY
+                    activeSubscriptionsCount: 2
+                    byCategory:
+                      - category: VIDEO
+                        monthlyTotal: 799.5
+                        count: 1
+                      - category: CLOUD
+                        monthlyTotal: 100
+                        count: 1
+                    budget:
+                      limit: 1000
+                      spent: 899.5
+                      remaining: 100.5
+                      usedPercent: 90
+                      status: WARNING
                 empty:
                   value:
                     totalMonthlyExpense: 0
                     baseCurrency: TRY
                     activeSubscriptionsCount: 0
+                    byCategory: []
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+  /dashboard/forecast:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    get:
+      tags: [Dashboard]
+      operationId: getForecast
+      summary: Planned payments per calendar month (forecast and payment calendar)
+      description: |
+        Starts with the current calendar month (UTC). Only ACTIVE subscriptions.
+        A subscription pays on renewalDate and every month (MONTHLY) or every 12
+        months (YEARLY) after it, never before it; a missing day (e.g. the 31st)
+        falls on the month's last day. Payments before trialEndsAt are free and
+        not listed. Unlike the summary, a YEARLY price is placed in its renewal
+        month in full. Payment amounts are converted and rounded one by one;
+        month totals and the overall total are exact sums rounded once.
+      parameters:
+        - $ref: '#/components/parameters/BaseCurrencyQuery'
+        - name: months
+          in: query
+          required: false
+          description: Number of months, 1 to 24. Defaults to 12.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 24
+            default: 12
+      responses:
+        '200':
+          description: Months in order, each with its payments
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forecast'
+              examples:
+                twoMonths:
+                  value:
+                    baseCurrency: TRY
+                    months:
+                      - month: '2026-12'
+                        total: 799.5
+                        payments:
+                          - subscriptionId: SUB-8091
+                            name: Netflix
+                            category: VIDEO
+                            date: '2026-12-01'
+                            price: 15.99
+                            currency: USD
+                            amount: 799.5
+                      - month: '2027-01'
+                        total: 1999.5
+                        payments:
+                          - subscriptionId: SUB-8091
+                            name: Netflix
+                            category: VIDEO
+                            date: '2027-01-01'
+                            price: 15.99
+                            currency: USD
+                            amount: 799.5
+                          - subscriptionId: SUB-8092
+                            name: Annual Cloud Plan
+                            category: CLOUD
+                            date: '2027-01-15'
+                            price: 1200
+                            currency: TRY
+                            amount: 1200
+                    total: 2799
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /dashboard/simulation:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Dashboard]
+      operationId: simulateDashboard
+      summary: What-if totals without some subscriptions (nothing is stored)
+      description: |
+        Returns the monthly and yearly totals of the ACTIVE subscriptions now and
+        without the listed ones, and the saving. yearly = monthly x 12. Ids that
+        are not ACTIVE change nothing; an id that is missing or belongs to
+        another user returns 404.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationRequest'
+            examples:
+              cancelNetflix:
+                value:
+                  baseCurrency: TRY
+                  excludeIds: [SUB-8091]
+      responses:
+        '200':
+          description: Current and simulated totals
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Simulation'
+              examples:
+                cancelNetflix:
+                  value:
+                    baseCurrency: TRY
+                    current:
+                      monthly: 899.5
+                      yearly: 10794
+                      activeSubscriptionsCount: 2
+                    simulated:
+                      monthly: 100
+                      yearly: 1200
+                      activeSubscriptionsCount: 1
+                    monthlySaving: 799.5
+                    yearlySaving: 9594
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dashboard/insights:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    get:
+      tags: [Dashboard]
+      operationId: listInsights
+      summary: Rule-based savings suggestions
+      description: |
+        Only ACTIVE subscriptions. amount is always a yearly amount in the base
+        currency: TRIAL_ENDING (a trial ends within 7 days) = yearly cost after
+        the trial; BUDGET_EXCEEDED = yearly overspend; PRICE_INCREASE (last price
+        change was an increase) = extra cost per year; SAME_CATEGORY (two or more
+        in one category other than OTHER) = saving if only the cheapest is kept;
+        HIGH_SHARE (one subscription above 40 percent of the monthly total, with
+        at least two active) = its yearly cost. Sorted by amount, largest first.
+        The client words the message from type and fields.
+      parameters:
+        - $ref: '#/components/parameters/BaseCurrencyQuery'
+      responses:
+        '200':
+          description: Suggestions; an empty array when there is nothing to suggest
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Insight'
+              examples:
+                twoSuggestions:
+                  value:
+                    - type: HIGH_SHARE
+                      subscriptionIds: [SUB-8091]
+                      amount: 10794
+                      baseCurrency: TRY
+                      sharePercent: 90
+                    - type: PRICE_INCREASE
+                      subscriptionIds: [SUB-8091]
+                      amount: 1200
+                      baseCurrency: TRY
+                      oldPrice: 15.99
+                      newPrice: 17.99
+                      currency: USD
+                empty:
+                  value: []
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /budget:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    get:
+      tags: [Budget]
+      operationId: getBudget
+      summary: Get the user's monthly budget
+      responses:
+        '200':
+          description: The budget
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+              examples:
+                budget:
+                  value:
+                    amount: 1500
+                    currency: TRY
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/BudgetNotFound'
+    put:
+      tags: [Budget]
+      operationId: setBudget
+      summary: Set or replace the monthly budget
+      description: The amount must be greater than zero, in any supported currency.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Budget'
+            examples:
+              budget:
+                value:
+                  amount: 1500
+                  currency: TRY
+      responses:
+        '200':
+          description: The stored budget
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+              examples:
+                budget:
+                  value:
+                    amount: 1500
+                    currency: TRY
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    delete:
+      tags: [Budget]
+      operationId: deleteBudget
+      summary: Remove the monthly budget
+      responses:
+        '204':
+          description: Removed; no response body
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/BudgetNotFound'
 components:
   securitySchemes:
     BearerAuth:
@@ -292,6 +587,14 @@ components:
         enum: [tr-TR, en-US]
         default: en-US
       example: tr-TR
+    BaseCurrencyQuery:
+      name: baseCurrency
+      in: query
+      required: false
+      description: Defaults to TRY. Unsupported values return 400.
+      schema:
+        $ref: '#/components/schemas/BaseCurrency'
+      example: TRY
   schemas:
     Currency:
       type: string
@@ -325,6 +628,16 @@ components:
       format: date-time
       description: Renewal timestamp with an explicit UTC offset
       examples: ['2026-11-01T09:00:00Z']
+    Category:
+      type: string
+      enum: [VIDEO, MUSIC, GAMING, SOFTWARE, CLOUD, NEWS, EDUCATION, FITNESS, OTHER]
+      description: Spending category; OTHER when the client sends none
+      examples: [VIDEO]
+    TrialEndsAt:
+      type: string
+      format: date-time
+      description: End of a free trial; payments before it are free
+      examples: ['2026-12-15T00:00:00Z']
     NewSubscription:
       type: object
       additionalProperties: false
@@ -340,6 +653,13 @@ components:
           $ref: '#/components/schemas/BillingCycle'
         renewalDate:
           $ref: '#/components/schemas/RenewalDate'
+        category:
+          $ref: '#/components/schemas/Category'
+        trialEndsAt:
+          description: Omitted or null = no trial
+          oneOf:
+            - $ref: '#/components/schemas/TrialEndsAt'
+            - type: 'null'
     UpdateSubscription:
       type: object
       additionalProperties: false
@@ -357,10 +677,17 @@ components:
           $ref: '#/components/schemas/RenewalDate'
         status:
           $ref: '#/components/schemas/SubscriptionStatus'
+        category:
+          $ref: '#/components/schemas/Category'
+        trialEndsAt:
+          description: null removes the trial
+          oneOf:
+            - $ref: '#/components/schemas/TrialEndsAt'
+            - type: 'null'
     Subscription:
       type: object
       additionalProperties: false
-      required: [id, name, price, currency, billingCycle, renewalDate, status]
+      required: [id, name, price, currency, billingCycle, renewalDate, status, category]
       properties:
         id:
           type: string
@@ -377,6 +704,10 @@ components:
           $ref: '#/components/schemas/RenewalDate'
         status:
           $ref: '#/components/schemas/SubscriptionStatus'
+        category:
+          $ref: '#/components/schemas/Category'
+        trialEndsAt:
+          $ref: '#/components/schemas/TrialEndsAt'
     DashboardSummary:
       type: object
       additionalProperties: false
@@ -391,6 +722,189 @@ components:
         activeSubscriptionsCount:
           type: integer
           minimum: 0
+        byCategory:
+          type: array
+          description: Always sent by a v0.5.0 server; optional so v0.4.0 payloads stay valid
+          items:
+            $ref: '#/components/schemas/CategoryTotal'
+        budget:
+          $ref: '#/components/schemas/BudgetStatus'
+    CategoryTotal:
+      type: object
+      additionalProperties: false
+      required: [category, monthlyTotal, count]
+      properties:
+        category:
+          $ref: '#/components/schemas/Category'
+        monthlyTotal:
+          type: number
+          minimum: 0
+        count:
+          type: integer
+          minimum: 1
+    Budget:
+      type: object
+      additionalProperties: false
+      required: [amount, currency]
+      properties:
+        amount:
+          type: number
+          exclusiveMinimum: 0
+          description: Monthly limit in the given currency
+        currency:
+          $ref: '#/components/schemas/Currency'
+    BudgetStatus:
+      type: object
+      additionalProperties: false
+      required: [limit, spent, remaining, usedPercent, status]
+      description: Budget compared with the monthly total, in the base currency
+      properties:
+        limit:
+          type: number
+        spent:
+          type: number
+          minimum: 0
+        remaining:
+          type: number
+          description: Negative when the budget is exceeded
+        usedPercent:
+          type: number
+          minimum: 0
+          description: spent / limit x 100, one decimal
+        status:
+          type: string
+          enum: [OK, WARNING, EXCEEDED]
+    Payment:
+      type: object
+      additionalProperties: false
+      required: [subscriptionId, name, category, date, price, currency, amount]
+      properties:
+        subscriptionId:
+          type: string
+          minLength: 1
+        name:
+          $ref: '#/components/schemas/SubscriptionName'
+        category:
+          $ref: '#/components/schemas/Category'
+        date:
+          type: string
+          format: date
+        price:
+          $ref: '#/components/schemas/Price'
+        currency:
+          $ref: '#/components/schemas/Currency'
+        amount:
+          type: number
+          minimum: 0
+          description: price in the base currency, rounded to two decimals
+    ForecastMonth:
+      type: object
+      additionalProperties: false
+      required: [month, total, payments]
+      properties:
+        month:
+          type: string
+          pattern: '^[0-9]{4}-(0[1-9]|1[0-2])$'
+        total:
+          type: number
+          minimum: 0
+        payments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Payment'
+    Forecast:
+      type: object
+      additionalProperties: false
+      required: [baseCurrency, months, total]
+      properties:
+        baseCurrency:
+          $ref: '#/components/schemas/BaseCurrency'
+        months:
+          type: array
+          minItems: 1
+          maxItems: 24
+          items:
+            $ref: '#/components/schemas/ForecastMonth'
+        total:
+          type: number
+          minimum: 0
+    SimulationRequest:
+      type: object
+      additionalProperties: false
+      required: [excludeIds]
+      properties:
+        baseCurrency:
+          $ref: '#/components/schemas/BaseCurrency'
+        excludeIds:
+          type: array
+          items:
+            type: string
+            minLength: 1
+    SimulationTotals:
+      type: object
+      additionalProperties: false
+      required: [monthly, yearly, activeSubscriptionsCount]
+      properties:
+        monthly:
+          type: number
+          minimum: 0
+        yearly:
+          type: number
+          minimum: 0
+        activeSubscriptionsCount:
+          type: integer
+          minimum: 0
+    Simulation:
+      type: object
+      additionalProperties: false
+      required: [baseCurrency, current, simulated, monthlySaving, yearlySaving]
+      properties:
+        baseCurrency:
+          $ref: '#/components/schemas/BaseCurrency'
+        current:
+          $ref: '#/components/schemas/SimulationTotals'
+        simulated:
+          $ref: '#/components/schemas/SimulationTotals'
+        monthlySaving:
+          type: number
+          minimum: 0
+        yearlySaving:
+          type: number
+          minimum: 0
+    Insight:
+      type: object
+      additionalProperties: false
+      required: [type, subscriptionIds, amount, baseCurrency]
+      properties:
+        type:
+          type: string
+          enum: [TRIAL_ENDING, BUDGET_EXCEEDED, PRICE_INCREASE, SAME_CATEGORY, HIGH_SHARE]
+        subscriptionIds:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        amount:
+          type: number
+          minimum: 0
+          description: Yearly amount in the base currency (meaning per type in listInsights)
+        baseCurrency:
+          $ref: '#/components/schemas/BaseCurrency'
+        date:
+          type: string
+          format: date
+          description: TRIAL_ENDING only
+        category:
+          $ref: '#/components/schemas/Category'
+        oldPrice:
+          $ref: '#/components/schemas/Price'
+        newPrice:
+          $ref: '#/components/schemas/Price'
+        currency:
+          $ref: '#/components/schemas/Currency'
+        sharePercent:
+          type: number
+          description: HIGH_SHARE only
     Problem:
       type: object
       description: RFC 9457 problem details with a stable application error code
@@ -425,6 +939,7 @@ components:
         billingCycle: MONTHLY
         renewalDate: '2026-11-01T09:00:00Z'
         status: ACTIVE
+        category: VIDEO
   responses:
     BadRequest:
       description: Invalid body, filter, base currency, or locale
@@ -513,6 +1028,23 @@ components:
                 status: 409
                 code: DUPLICATE_SUBSCRIPTION
                 detail: A subscription with this name already exists for this user.
+    BudgetNotFound:
+      description: The user has not set a monthly budget
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            budgetNotFound:
+              value:
+                type: about:blank
+                title: Not Found
+                status: 404
+                code: BUDGET_NOT_FOUND
+                detail: No monthly budget has been set.
   headers:
     ContentLanguage:
       description: Language used for the localized error title and detail
