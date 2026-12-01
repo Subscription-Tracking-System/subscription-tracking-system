@@ -424,3 +424,195 @@ Each functional requirement shall be traceable to a user story or issue.
 QA shall verify the implemented functionality against the approved acceptance criteria.
 
 The SRS shall be updated when Sprint 2 requirements are refined or approved.
+
+---
+
+# 12. Sprint 3 — First Release MVP Scope
+
+## 12.1 Sprint 3 Scope Overview
+
+Sprint 3 expands the Subscription Tracking System with additional subscription management, financial planning, reminder, and data persistence capabilities.
+
+The First Release MVP includes the following features:
+
+- Subscription categories and category-based charts
+- Free-trial tracking
+- Payment calendar and reminders
+- Email and browser notification support
+- 12-month spending forecast
+- Monthly budget limits and warnings
+- One-click subscription creation from a predefined list
+- Scenario simulation
+- Smart savings assistant
+- Persistent database storage and user-scoped data management
+
+All features shall follow the existing authentication, resource ownership, localization, and currency rules defined in this SRS.
+
+## 12.2 Sprint 3 User Stories and Acceptance Criteria
+
+### US-07: Subscription Categories and Category Chart
+
+**User Story:**
+
+As a user, I want to organize my subscriptions into categories and view category-based spending so that I can understand where my money is going.
+
+**Acceptance Criteria:**
+
+- Users shall be able to assign a category to a subscription.
+- Users shall be able to view their subscriptions grouped by category.
+- The dashboard shall display a category-based spending chart.
+- Category totals shall be calculated using the monthly equivalent of subscriptions.
+- Only ACTIVE subscriptions shall contribute to spending totals.
+- Category information shall be stored persistently.
+
+### US-08: Free-Trial Tracking
+
+**User Story:**
+
+As a user, I want to track free trials so that I can identify trials that are approaching their end dates.
+
+**Acceptance Criteria:**
+
+- Users shall be able to mark a subscription as a free trial.
+- Users shall be able to specify the trial end date.
+- The system shall display trial information and its end date.
+- The system shall identify trials approaching their end date.
+- Trial information shall remain available after an application restart.
+
+### US-09: Payment Calendar and Reminders
+
+**User Story:**
+
+As a user, I want to view upcoming subscription payments in a calendar and receive reminders so that I do not miss payment dates.
+
+**Acceptance Criteria:**
+
+- The system shall display upcoming subscription payment dates in a calendar.
+- Users shall be able to identify which subscription is associated with each payment.
+- The system shall provide in-app reminders for upcoming payments.
+- The system shall support the configured email or browser notification mechanism.
+- Reminder information shall be associated with the relevant user.
+- The system shall not claim that an email or push notification was delivered unless the configured service confirms it.
+
+### US-10: 12-Month Spending Forecast
+
+**User Story:**
+
+As a user, I want to see a 12-month subscription spending forecast so that I can plan my future expenses.
+
+**Acceptance Criteria:**
+
+- The system shall calculate a forecast for the next 12 months.
+- The forecast shall use subscription prices, billing cycles, renewal dates, and statuses.
+- Only ACTIVE subscriptions shall be included in the forecast.
+- Yearly subscriptions shall be represented according to their billing dates and monthly equivalent calculations.
+- The forecast shall be displayed in the selected base currency using the configured mock exchange rates.
+- The forecast shall be recalculated when relevant subscription information changes.
+
+### US-11: Monthly Budget Limit and Warning
+
+**User Story:**
+
+As a user, I want to define a monthly subscription budget and receive a warning when my spending exceeds it.
+
+**Acceptance Criteria:**
+
+- Users shall be able to define a monthly budget limit.
+- The system shall compare monthly subscription spending against the configured budget.
+- The dashboard shall display the current budget status.
+- The system shall show a warning when spending exceeds the budget limit.
+- Budget information shall be stored persistently and associated with the relevant user.
+
+### US-12: Scenario Simulator
+
+**User Story:**
+
+As a user, I want to simulate subscription cancellation scenarios so that I can understand potential savings before making a decision.
+
+**Acceptance Criteria:**
+
+- Users shall be able to select subscriptions for a cancellation scenario.
+- The simulator shall calculate the estimated monthly savings.
+- The simulator shall calculate the estimated yearly savings.
+- The results shall be displayed without modifying actual subscription records.
+- Users shall be able to review the scenario results before taking any real action.
+
+### US-13: Smart Savings Assistant
+
+**User Story:**
+
+As a user, I want to receive rule-based savings suggestions so that I can identify opportunities to reduce subscription expenses.
+
+**Acceptance Criteria:**
+
+- The system shall evaluate subscription information using predefined savings rules.
+- The assistant shall identify when a yearly plan is cheaper than paying monthly, when sufficient pricing information is available.
+- The assistant shall identify subscriptions that have remained paused for three months.
+- The assistant may identify other configured opportunities, such as approaching trial end dates, budget limit warnings, and price increases.
+- Suggestions shall explain the reason behind each recommendation.
+- Suggestions shall not automatically cancel, pause, or modify subscriptions.
+
+### US-14: One-Click Subscription Creation
+
+**User Story:**
+
+As a user, I want to select a subscription from a predefined list so that I can create a subscription more quickly.
+
+**Acceptance Criteria:**
+
+- The system shall provide a predefined list of popular subscription services.
+- Each predefined item shall contain a service name and a color.
+- Real service logos shall not be required for the MVP.
+- Selecting an item shall prefill the subscription name and applicable predefined information.
+- Users shall be able to enter or edit the remaining required subscription details.
+- The user shall confirm the information before creating the subscription.
+
+## 12.3 Persistent Database and Data Management
+
+The First Release MVP shall use persistent database storage instead of temporary in-memory storage.
+
+**Requirements:**
+
+- User data shall be stored persistently.
+- Subscription records shall remain available after application restarts.
+- Data shall be associated with the authenticated user.
+- Users shall only access and modify their own records.
+- The database shall support the data required for subscriptions, categories, budgets, free trials, payment calendar entries, predefined templates, savings rules, and scenario results.
+- Database operations shall preserve data consistency.
+- Existing authentication and resource ownership rules shall apply to all user-scoped data.
+
+## 12.4 First Release MVP Scope Boundaries
+
+The First Release MVP shall use the project's configured mock exchange-rate values.
+
+The system shall not perform real banking transactions or connect to users' bank accounts.
+
+The scenario simulator shall provide estimates only and shall not modify actual subscription records.
+
+The smart savings assistant shall use predefined rules rather than unrestricted autonomous financial decisions.
+
+Predefined subscription items shall use names and colors; real brand logos are not required.
+
+Notification delivery shall depend on the configured email or browser notification integration.
+
+## 12.5 Known Limitations
+
+The following limitations shall be documented and verified against the final deployed MVP:
+
+- Exchange-rate values are fixed test values and do not represent live market rates.
+- Password reset is not included in the First Release MVP.
+- Email verification is not included in the First Release MVP.
+- Real banking API integration is not included.
+- Automated subscription cancellation is not supported.
+- Savings suggestions are rule-based and do not constitute financial advice.
+- Email or browser notification delivery depends on the configured notification service.
+
+Persistent database storage is included in the Sprint 3 MVP; data shall no longer be lost merely because the application restarts.
+
+## 12.6 Sprint 3 Requirements Verification
+
+Each Sprint 3 feature shall be validated against its corresponding user story and acceptance criteria.
+
+The Product Owner shall review the deployed MVP after the live URL is provided and document the validation results in a separate MVP Validation Report.
+
+The SRS and Product Backlog shall be updated to reflect the final implemented and approved First Release MVP scope.
