@@ -1,19 +1,21 @@
-# Mona Hamdane Sprint 3 Contribution (#44, #59, #86)
+# Mona Hamdane Sprint 3 Contribution (#64, #69, #86, #59, #44)
 
 **Role:** DevOps & CI/CD Engineer  
 **Project:** Subscription Tracking System (SENG 321)  
 **Sprint:** Sprint 3  
+**Assigned GitHub Issues:** `#86` (primary DevOps), `#64` (DB Docker volume & persistence deployment), `#69` (Mailpit / SMTP infrastructure), `#59`, `#44`
 
 ---
 
 ## 1. Assigned Tasks & Deliverables
 
-| Task | Deliverable | Verification |
+| Issue / Task | Deliverable | Verification |
 | :--- | :--- | :--- |
-| Dockerize frontend + backend (`node:22-alpine`, build frontend first then backend, `STATIC_DIR=frontend/dist`, `PORT=8000`, `DB_PATH=/data/subscriptions.db`, `/health` check) | [Dockerfile](../../Dockerfile), [.dockerignore](../../.dockerignore) | Built and smoke-tested in GitHub Actions `App CI` (`docker` job) |
-| Orchestrate app + persistent `/data` volume + Mailpit (`SMTP_URL=smtp://mailpit:1025`, UI `:8025`) | [docker-compose.yml](../../docker-compose.yml), [.env.example](../../.env.example) | Validated via `docker compose --env-file .env.example config` in CI |
-| Update GitHub Actions CI for tests, builds, and **>= 50% test coverage gate** | [.github/workflows/app-ci.yml](../../.github/workflows/app-ci.yml) | Runs automatically on push/PR; fails build if line, statement, function, or branch coverage < 50% |
-| Configure production environment & persistent-disk hosting templates (`NODE_ENV=production`, `JWT_SECRET`, `/data`) | [render.yaml](../../render.yaml), [fly.toml](../../fly.toml), [deployment.md](deployment.md) | Automated CI check confirms `NODE_ENV=production` returns `401` for `test-token-user-1` and SQLite persists across container restart |
+| **#86 / #44** — Dockerize frontend + backend (`node:22-alpine`, build frontend first then backend, `STATIC_DIR=frontend/dist`, `PORT=8000`, `DB_PATH=/data/subscriptions.db`, `/health` check) | [Dockerfile](../../Dockerfile), [.dockerignore](../../.dockerignore) | Built and smoke-tested in GitHub Actions `App CI` (`docker` job) |
+| **#64** — Persistent DB infrastructure, `/data` volume, backup/recovery docs, and container restart persistence | [docker-compose.yml](../../docker-compose.yml), [deployment.md](deployment.md), [database.md](database.md) | Automated CI `docker` job verifies SQLite `/data/subscriptions.db` survives container stop/recreate |
+| **#69** — Email reminder infrastructure via Mailpit (`SMTP_URL=smtp://mailpit:1025`, web UI `:8025`, `MAIL_FROM`, `REMINDER_INTERVAL_MINUTES`) | [docker-compose.yml](../../docker-compose.yml), [.env.example](../../.env.example), [deployment.md](deployment.md) | Validated via `docker compose --env-file .env.example config` in CI |
+| **#86 / #59** — Update GitHub Actions CI for tests, builds, and **>= 50% test coverage gate** | [.github/workflows/app-ci.yml](../../.github/workflows/app-ci.yml) | Runs automatically on push/PR; fails build if line, statement, function, or branch coverage < 50% |
+| **#86 / #59** — Configure production environment & persistent-disk hosting templates (`NODE_ENV=production`, `JWT_SECRET`, `/data`) | [render.yaml](../../render.yaml), [fly.toml](../../fly.toml), [deployment.md](deployment.md) | Automated CI check confirms `NODE_ENV=production` returns `401` for `test-token-user-1` |
 
 ---
 
