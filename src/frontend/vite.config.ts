@@ -1,5 +1,5 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { configDefaults, defineConfig } from "vitest/config";
 
 // The UI calls the API on the same origin. In `npm run dev` and `npm run preview`, Vite forwards the
 // API paths to VITE_API_URL. In production the API serves the built UI (STATIC_DIR), or the UI is
@@ -10,5 +10,14 @@ export default defineConfig({
   plugins: [react()],
   server: { port: 5173, proxy },
   preview: { port: 4173, proxy },
-  test: { include: ["src/**/*.test.{ts,tsx}"] },
+  test: {
+    include: ["src/**/*.test.{ts,tsx}"],
+    coverage: {
+      provider: "v8",
+      all: true,
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: [...configDefaults.exclude, "src/**/*.test.{ts,tsx}", "src/test/**", "src/**/*.d.ts"],
+      reporter: ["text", "html", "json-summary"],
+    },
+  },
 });

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Local accounts (contract v0.6.0): sign-in / sign-up screen, session, sign-out.
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
 import type { Subscription } from "../api/types";
@@ -13,7 +13,7 @@ let authReply: Reply;
 let calls: { url: string; method: string; auth?: string; body?: unknown }[];
 const subsByToken: Record<string, Subscription[]> = {
   "tok-a": [{ id: "SUB-1", name: "Spotify", price: 60, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", status: "ACTIVE", category: "MUSIC" }],
-  "tok-b": [],
+  "tok-b": [{ id: "SUB-2", name: "QA Cloud B", price: 90, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-03T00:00:00Z", status: "ACTIVE", category: "CLOUD" }],
 };
 
 function fakeFetch(url: string, init: RequestInit = {}) {
@@ -119,12 +119,15 @@ describe("sign-in screen", () => {
 });
 
 describe("session", () => {
-  it("survives a reload and ends with sign-out, without the previous user's data", async () => {
+  it("FE-AUTH-01 (S3-AUTH-01): restores a stored session and shows only B's subscription after switching accounts", async () => {
+    // Arrange
     signIn({ token: "tok-a", email: "a@example.com" });
     renderApp();
     await screen.findByTestId("total");
     fireEvent.click(screen.getByRole("button", { name: "Subscriptions" }));
     await screen.findByText("Spotify");
+
+    // Act
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sign in");
     expect(localStorage.getItem("sts.session")).toBeNull();
@@ -136,7 +139,85 @@ describe("session", () => {
     await screen.findByRole("button", { name: "Sign out" });
     await waitFor(() => expect(calls.some((c) => c.auth === "Bearer tok-b" && c.url === "/subscriptions")).toBe(true));
     expect(screen.getByRole("button", { name: "Dashboard" }).getAttribute("aria-current")).toBe("page"); // fresh workspace
-    expect(screen.queryByText("Spotify")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Subscriptions" }));
+
+    // Assert
+    expect(await screen.findByRole("heading", { name: "QA Cloud B" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Spotify" })).toBeNull();
+  });
+
+  it("FE-AUTH-02: ignores a late subscription response from the signed-out account", async () => {
+    // Arrange
+    let deliverA!: (response: Response) => void;
+    const delayedA = new Promise<Response>((resolve) => { deliverA = resolve; });
+    const requests = vi.fn((url: string, init?: RequestInit) => {
+      const headers = new Headers(init?.headers);
+      if (url === "/subscriptions" && headers.get("Authorization") === "Bearer tok-a") return delayedA;
+      return fakeFetch(url, init);
+    });
+    vi.stubGlobal("fetch", requests);
+    signIn({ token: "tok-a", email: "a@example.com" });
+    renderApp();
+    expect(requests).toHaveBeenCalledWith("/subscriptions", expect.objectContaining({
+      headers: expect.objectContaining({ Authorization: "Bearer tok-a" }),
+    }));
+
+    // Act
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    authReply = ok("tok-b", "b@example.com");
+    fill("b@example.com", "12345678");
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    await screen.findByTestId("total");
+    fireEvent.click(screen.getByRole("button", { name: "Subscriptions" }));
+    await screen.findByRole("heading", { name: "QA Cloud B" });
+    const response = Response.json(subsByToken["tok-a"]);
+    const readBody = vi.spyOn(response, "text");
+    await act(async () => { deliverA(response); });
+
+    // Assert
+    expect(readBody).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("heading", { name: "QA Cloud B" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Spotify" })).toBeNull();
+    expect(getSession()?.token).toBe("tok-b");
+  });
+
+  it("FE-NOT-02: loads the new account's own notification preferences", async () => {
+    // Arrange
+    const requests = vi.fn((url: string, init?: RequestInit) => {
+      if (url === "/notifications/settings") {
+        const isA = new Headers(init?.headers).get("Authorization") === "Bearer tok-a";
+        return Promise.resolve(Response.json({
+          email: isA ? "alerts-a@example.com" : "alerts-b@example.com",
+          emailEnabled: isA, daysBefore: isA ? [1] : [7], locale: "en-US",
+        }));
+      }
+      return fakeFetch(url, init);
+    });
+    vi.stubGlobal("fetch", requests);
+    signIn({ token: "tok-a", email: "a@example.com" });
+    renderApp();
+    await screen.findByTestId("total");
+    fireEvent.click(screen.getByRole("button", { name: "Notifications" }));
+    const accountA = within(await screen.findByRole("dialog", { name: "Reminders" }));
+    await waitFor(() => expect(accountA.getByLabelText<HTMLInputElement>("E-mail address").value).toBe("alerts-a@example.com"));
+    expect(accountA.getByLabelText<HTMLInputElement>("Remind me by e-mail").checked).toBe(true);
+    expect(accountA.getByLabelText<HTMLInputElement>("1 day before").checked).toBe(true);
+
+    // Act
+    fireEvent.click(accountA.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    authReply = ok("tok-b", "b@example.com");
+    fill("b@example.com", "12345678");
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    await screen.findByTestId("total");
+    fireEvent.click(screen.getByRole("button", { name: "Notifications" }));
+
+    // Assert
+    const accountB = within(await screen.findByRole("dialog", { name: "Reminders" }));
+    await waitFor(() => expect(accountB.getByLabelText<HTMLInputElement>("E-mail address").value).toBe("alerts-b@example.com"));
+    expect(accountB.getByLabelText<HTMLInputElement>("Remind me by e-mail").checked).toBe(false);
+    expect(accountB.getByLabelText<HTMLInputElement>("1 day before").checked).toBe(false);
+    expect(accountB.getByLabelText<HTMLInputElement>("7 days before").checked).toBe(true);
   });
 
   it("goes back to sign-in with a notice when the server no longer accepts the token", async () => {

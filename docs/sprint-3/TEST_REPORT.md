@@ -1,0 +1,97 @@
+# Sprint 3 Frontend Test Report
+
+**Owner** · Pelin Yüksel (`pelinyuksel2016-gif`)
+
+**Work items** · [#84 Frontend automated tests and coverage](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/84) · [#58 Shared unit test, coverage and regression task](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/58)
+
+**Implementation commit** · `653a5cdfbd26045b11bec85e45a85551fc4c6dd5`
+
+**Test revision** · Local `feature/sprint-3-frontend-qa` working tree on that commit, including the uncommitted frontend QA tests and coverage configuration
+
+**Requirements baseline** · [Sprint 3 SRS v0.2 draft at `a10dbf6`](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/a10dbf6/docs/sprint-3/SRS.md)
+
+## Scope and objectives
+
+Verify the React UI against Sprint 3 acceptance criteria and inherited Sprint 2 behaviors. The work covers forms and validation, dashboard refresh and financial presentation, budget controls, trial tracking, reminders, catalog overrides, simulation, localization, authentication, and keyboard regressions #53–#55. This report records Pelin's frontend portion of #58 and #84. Backend test ownership and results remain with Baran. See the [requirements traceability matrix](FRONTEND_RTM.md) for individual assertions, evidence, and gaps.
+
+## Environment and test methods
+
+| Method | Environment and scope |
+|---|---|
+| Local frontend automation | Windows 11, Node.js 22.23.5, Vitest 2.1.9, React Testing Library 16.3.3, jsdom 25.0.1 and the V8 coverage provider 2.1.9. Uses mocked fetch responses, callbacks, and browser notification objects as applicable. |
+| Production build | `npm run build` in `src/frontend` runs TypeScript 5.9.3 type checking and Vite 5.4.21 production bundling. |
+| Real browser and real API | Installed Google Chrome **158.0.8127.37** in headless mode, Playwright **1.65.2**, Python **3.12.10**, fresh browser context, en-US browser locale. Express served the production frontend on loopback with a temporary isolated SQLite database. Main viewport 1366 × 768, mobile smoke viewport 390 × 844. |
+| Real browser with request interception | Chrome and Playwright as above. Only the notification settings GET was aborted for BUG-NOT-01. The dialog was subsequently reopened with interception removed. |
+
+[Environment record](evidence/frontend-qa/environment.json) · [Existing browser smoke script](../../src/frontend/e2e/smoke_test.py)
+
+## Results
+
+| Check | Result |
+|---|---|
+| `npm test` | **127 passed, 0 failed** across 10 files. 92 existing team cases + 35 new QA cases. |
+| `npm run test:coverage` | **127 passed, 0 failed**. No React `act` warnings were observed in the final run. |
+| `npm run build` | **Pass**. Type checking and production bundling succeeded. |
+| Existing browser smoke script with real API | **57 passed, 0 failed**. |
+| Supplemental browser regression with real API | **REG-53 Pass, REG-54 Pass, REG-55 Pass**. |
+| Supplemental browser fault injection | **BUG-NOT-01 Fail**. The dialog retained `aria-busy="true"` after presenting the connection error. |
+| GitHub Actions on the final QA changes | **Pending**. The results above are local. Coverage configuration and reporting scope are still being coordinated with Mona. |
+
+### Local frontend coverage
+
+| Metric | Covered / total | Coverage |
+|---|---:|---:|
+| Statements | 1,348 / 1,373 | **98.17%** |
+| Branches | 686 / 751 | **91.34%** |
+| Functions | 162 / 171 | **94.73%** |
+| Lines | 1,348 / 1,373 | **98.17%** |
+
+The local V8 report includes production TypeScript and TSX under `src`, including unexecuted files and `src/main.tsx`. Test files, test helpers under `src/test`, and declaration files are excluded. The local results exceed the task's 50% target. The proposed workflow in [Mona's CI PR #94](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/94) excludes `src/main.tsx`, so the figures may use different denominators. [Coverage HTML screenshot](evidence/frontend-qa/coverage-html.png) · [Machine-readable summary](evidence/frontend-qa/coverage-summary.json)
+
+## Contribution and case accounting
+
+| New cases | Scenario IDs | Count |
+|---|---|---:|
+| Monthly budget | FE-BUD-01–07 | 10 |
+| Dashboard, category chart and forecast | FE-DASH-01–02, FE-CAT-01, FE-FOR-01–02 | 6 |
+| CRUD and form validation | FE-CRUD-01–02, FE-VAL-01–02 | 5 |
+| Session race and notifications | FE-AUTH-02, FE-NOT-01–03 | 5 |
+| Trial, savings, localization, simulator and catalogue | FE-TRIAL-01, FE-SAV-01 (empty response), FE-LANG-01, FE-SIM-01, FE-CATADD-01 | 9 |
+| **Total** | Parameterized inputs count as individual Vitest cases. | **35** |
+
+Two existing team cases were extended within the original 92: **FE-AUTH-01** adds a positive assertion for the new user's subscription after switching accounts, and **FE-SAV-01** adds assertions that displaying suggestions only reads data. **FE-CUR-01** extends the previously added FE-DASH-01 EUR case with both locales and verifies that language and base currency remain independent. It is already counted in the 35.
+
+Pelin's deliverables cover the local V8 configuration and reports, frontend QA cases, the traceability matrix, Chrome regression evidence, and the notification accessibility issue draft. #58 also includes backend and CI acceptance criteria outside this frontend handoff.
+
+## Browser evidence
+
+| Scenario | Expected | Actual | Result | Evidence |
+|---|---|---|---|---|
+| REG-53 · real API | Language changes while entered data survives. | Turkish title appeared. Name, price, currency and date were preserved. The existing smoke run also checked translation of the duplicate-name error. | **Pass** | [Form](evidence/frontend-qa/REG-53-form-tr.png) |
+| REG-54 · real API | Tab and Shift+Tab wrap within the dialog. | Both boundary transitions wrapped. All 20 Tab and 20 Shift+Tab observations stayed inside. | **Pass** | [Tab](evidence/frontend-qa/REG-54-tab.png) · [Shift+Tab](evidence/frontend-qa/REG-54-shift-tab.png) |
+| REG-55 · real API | Escape closes the dialog and restores its trigger focus. | No dialog remained. Focus returned to the Add subscription trigger. | **Pass** | [Restored focus](evidence/frontend-qa/REG-55-focus-restored.png) |
+| BUG-NOT-01 · intercepted GET | Show the error and clear the busy state while Save stays unavailable. | Connection error visible, Save disabled, `aria-busy="true"`. Reopening after unblocking the GET loaded settings and cleared the flag. | **Fail** | [Error](evidence/frontend-qa/BUG-NOT-01-load-error.png) · [Recovery](evidence/frontend-qa/BUG-NOT-01-reopened.png) · [Issue draft](BUG-NOT-01.md) |
+
+[Smoke log](evidence/frontend-qa/smoke.log) · [Regression DOM observations](evidence/frontend-qa/regression-results.json) · [Smoke screenshots](evidence/frontend-qa/smoke/)
+
+The 19 original browser screenshots were visually reviewed. The retained evidence shows synthetic test data and `example.com` addresses. The selected log and JSON files contain no password, session token or private account data. The exported environment record omits local machine paths. Temporary database files and raw backend logs are outside the repository.
+
+## Dependency audit
+
+The frontend `npm audit --json` query reported **10 affected package entries: 3 critical, 1 high and 6 moderate**. The command returned exit code 1. Direct findings are development dependencies. Package counts include findings inherited through dependency chains and are not a count of distinct advisories.
+
+| Severity | Package entries | Audit remediation reported |
+|---|---|---|
+| Critical | `vitest` (direct), `@vitest/coverage-v8` (direct), `tinypool` (transitive) | Major upgrade to Vitest and its V8 provider, reported target 5.1.2. |
+| High | `vite` (direct) | Major Vite upgrade, reported target 8.4.0. |
+| Moderate | `@vitest/mocker`, `esbuild`, `glob`, `minimatch`, `test-exclude`, `vite-node` (transitive) | Audit associates these fixes with the direct dependency upgrades above. |
+
+These results describe the dependency tree, with production bundle impact unassessed. Review the major upgrades together with CI and rerun the targeted tests, full suite, coverage and build on the proposed versions. Dependencies and the lockfile were preserved during this audit. [Raw audit findings and advisory links](evidence/frontend-qa/npm-audit.json)
+
+## Limitations and outstanding work
+
+- Mock API tests verify UI behavior, requests and displayed responses. Real financial calculation, persistent data isolation and SMTP delivery require their respective integration environments. The real-API smoke checks cover selected financial scenarios. Browser notifications are mocked in the component tests.
+- SMTP was disabled and the scheduler was off. The smoke test verified that the test-email request was accepted and recorded by the log transport. Actual email delivery was not verified.
+- BUG-NOT-01 remains open as a QA finding. The issue draft and reproduction evidence are ready for submission. Screen-reader behavior has not been checked.
+- The SRS v0.2 draft leaves final FR numbering and catalogue prefill fields pending confirmation. Clarify US-07's grouped-list interpretation and align the draft with the approved API and deployed MVP before final sign-off.
+- Coordinate the coverage command and denominator with Mona and confirm the QA revision in GitHub Actions once integrated. This local evidence does not constitute deployed MVP validation or Product Owner acceptance.
