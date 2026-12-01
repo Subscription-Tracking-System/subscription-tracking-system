@@ -44,6 +44,11 @@ The updated `.github/workflows/app-ci.yml` executes three jobs on every push to 
 
 ---
 
-## 4. Live Deployment Status
+## 4. Live Deployment Verification
 
-Deployment configurations with persistent `/data` disk mounting (`render.yaml`, `fly.toml`, and Railway instructions in [deployment.md](deployment.md)) are ready. Live deployment requires signing into the chosen cloud provider (Render, Fly.io, or Railway), provisioning the `/data` persistent disk, setting `NODE_ENV=production` and a 32+ character `JWT_SECRET`, and verifying `curl -i <live-url>/subscriptions -H "Authorization: Bearer test-token-user-1"` returns `401`.
+- **Live URL:** https://subscription-tracking-system.onrender.com (Render Web Service, Docker runtime from `Dockerfile`)
+- **Post-deployment verification (1 December 2026):**
+  - `GET https://subscription-tracking-system.onrender.com/health` -> **`200 OK`** (`{"status":"ok"}`)
+  - `GET https://subscription-tracking-system.onrender.com/` -> **`200 OK`** (serves built React UI via `STATIC_DIR=frontend/dist`)
+  - `GET https://subscription-tracking-system.onrender.com/subscriptions` with `Authorization: Bearer test-token-user-1` -> **`401 Unauthorized`** (`UNAUTHORIZED`, confirming `NODE_ENV=production` disables Sprint 1 dev test tokens)
+- **Known limitation of free hosting tier:** Render's `$0` Free instance spins down after ~15 minutes of inactivity (first request wakes it up in ~50s) and uses ephemeral storage instead of a paid persistent disk; persistent `/data` storage across container restarts is verified in `docker-compose.yml` (`sts-data:/data`), `render.yaml`, `fly.toml`, and the automated GitHub Actions `docker` job.
