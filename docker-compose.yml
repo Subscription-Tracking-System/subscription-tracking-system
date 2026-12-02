@@ -21,7 +21,7 @@ services:
       mailpit:
         condition: service_started
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      test: [ "CMD", "node", "-e", "fetch('http://127.0.0.1:8000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))" ]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -31,9 +31,10 @@ services:
   mailpit:
     image: axllent/mailpit
     ports:
-      - "8025:8025"   # Web UI: http://localhost:8025
-      - "1025:1025"   # SMTP server
+      - "8025:8025" # Web UI: http://localhost:8025
+      - "1025:1025" # SMTP server
     restart: unless-stopped
 
 volumes:
   sts-data:
+

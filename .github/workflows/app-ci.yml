@@ -147,7 +147,7 @@ jobs:
         run: |
           set -e
           docker volume create sts-ci-data
-          docker run -d --name sts-ci-test -p 18000:8000 \
+          docker run -d --name sts-ci-test -p 8000:8000 \
             -e NODE_ENV=production \
             -e JWT_SECRET=ci-smoke-test-secret-key-at-least-32-chars \
             -e DB_PATH=/data/subscriptions.db \
@@ -157,33 +157,33 @@ jobs:
             sts-app:ci
 
           for i in $(seq 1 20); do
-            if curl -fsS http://127.0.0.1:18000/health | grep -q '"status":"ok"'; then
+            if curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'; then
               echo "Health check passed."
               break
             fi
             sleep 1
           done
-          curl -fsS http://127.0.0.1:18000/health | grep -q '"status":"ok"'
+          curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'
 
           # Verify built frontend UI is served via STATIC_DIR
-          curl -fsS http://127.0.0.1:18000/ | grep -q "Subscription Tracking System"
+          curl -fsS http://127.0.0.1:8000/ | grep -q "Subscription Tracking System"
 
           # Verify NODE_ENV=production disables Sprint 1 test tokens (must return 401)
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:18000/subscriptions -H "Authorization: Bearer test-token-user-1")
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/subscriptions -H "Authorization: Bearer test-token-user-1")
           echo "Test token status in production mode: $STATUS"
           test "$STATUS" = "401"
 
           # Verify SQLite persistence across container restart
-          TOKEN=$(curl -fsS -X POST http://127.0.0.1:18000/auth/register \
+          TOKEN=$(curl -fsS -X POST http://127.0.0.1:8000/auth/register \
             -H "Content-Type: application/json" -H "Accept-Language: en-US" \
             -d '{"email":"ci-persist@example.com","password":"StrongPassword123"}' \
             | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>console.log(JSON.parse(d).token))')
-          curl -fsS -X POST http://127.0.0.1:18000/subscriptions \
+          curl -fsS -X POST http://127.0.0.1:8000/subscriptions \
             -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -H "Accept-Language: en-US" \
             -d '{"name":"CI Persist Check","price":99.9,"currency":"TRY","billingCycle":"MONTHLY","renewalDate":"2026-12-15T00:00:00Z","category":"SOFTWARE"}' > /dev/null
 
           docker rm -f sts-ci-test
-          docker run -d --name sts-ci-test -p 18000:8000 \
+          docker run -d --name sts-ci-test -p 8000:8000 \
             -e NODE_ENV=production \
             -e JWT_SECRET=ci-smoke-test-secret-key-at-least-32-chars \
             -e DB_PATH=/data/subscriptions.db \
@@ -193,16 +193,19 @@ jobs:
             sts-app:ci
 
           for i in $(seq 1 20); do
-            if curl -fsS http://127.0.0.1:18000/health | grep -q '"status":"ok"'; then
+            if curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'; then
               break
             fi
             sleep 1
           done
-          curl -fsS http://127.0.0.1:18000/subscriptions -H "Authorization: Bearer $TOKEN" | grep -q "CI Persist Check"
+          curl -fsS http://127.0.0.1:8000/subscriptions -H "Authorization: Bearer $TOKEN" | grep -q "CI Persist Check"
           echo "SQLite persistence across container restart verified."
       - name: Print container logs on failure
         if: failure()
-        run: docker logs sts-ci-test 2>&1 || true
+        run: |
+          docker ps -a --filter "name=sts-ci-test" --format "table {{.Names}}\t{{.Status}}\t{{.State}}" || true
+          docker inspect sts-ci-test --format '{{.State.ExitCode}} {{.State.Error}}' 2>&1 || true
+          docker logs --tail all sts-ci-test 2>&1 || true
       - name: Clean up smoke-test container and volume
         if: always()
         run: |
