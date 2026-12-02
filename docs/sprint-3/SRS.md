@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 ## Subscription Tracking System – Sprint 3 Addendum
 
-**Document Version:** 0.2  
+**Document Version:** 0.3  
 **Status:** Draft – For Team Review  
 **Team:** Team 5 – SENG 321  
 **Project:** Subscription Tracking System  
@@ -122,17 +122,19 @@ As a user, I want to receive rule-based savings suggestions so that I can identi
 ### US-14: One-Click Subscription Addition
 
 **User Story:**  
-As a user, I want to select a subscription from a predefined list so that I can add commonly used services more easily.
+As a user, I want to select a subscription from a predefined list so that I can add commonly used services more easily and quickly.
 
 **Acceptance Criteria:**
 - The system provides a predefined list of popular subscription services.
-- Users can select a service from the list.
-- The selected service's supported predefined information is used to simplify the addition process.
-- Users can enter or confirm the remaining subscription details.
-- Users can review the information before saving the subscription.
+- Each predefined service contains only its name and display color.
+- Users can select a service from the predefined list.
+- When a service is selected, its name and display color are automatically prefilled in the subscription form.
+- Users must manually enter or confirm all other subscription details, including price, currency, and billing cycle.
+- Users can review and edit the subscription information before saving.
+- Selecting a predefined service does not automatically save the subscription.
 - Real service logos are not required for this release.
 
-**Scope clarification:** The detailed feature specification should be confirmed by the team regarding which fields are prefilled. The Product Owner's task notes specify service name and color only, while the feature scope document describes additional predefined information.
+**Scope Clarification:** The predefined subscription list is limited to the service name and display color. No other subscription details are predefined or automatically populated. Users are responsible for entering or confirming all remaining information, such as price, currency, and billing cycle.
 
 ## 4. Persistent Database Requirements
 
@@ -177,6 +179,8 @@ The system shall support user registration and sign-in.
 - Savings suggestions must not automatically cancel or change subscriptions.
 - User-specific subscription data must remain isolated between accounts.
 - Reminder schedules must be associated with the correct user's subscriptions.
+- The predefined subscription list contains only the service name and display color.
+- Other subscription details must be entered or confirmed by the user.
 
 ## 7. Known Limitations
 
@@ -213,27 +217,4 @@ A separate **MVP Validation Report** shall be prepared after testing the deploye
 
 | User Story | Feature |
 |---|---|
-| US-07 | Categories and category chart |
-| US-08 | Free-trial tracking |
-| US-09 | Payment calendar and reminders |
-| US-10 | Twelve-month forecast |
-| US-11 | Monthly budget and warning |
-| US-12 | Scenario simulator |
-| US-13 | Smart savings assistant |
-| US-14 | One-click subscription addition |
-
-Persistent database and authentication requirements are documented separately in Sections 4 and 5.
-
-**Requirement numbering note:** The team announcement refers to FR-14 through FR-19, while the scope-addition document uses a different starting point for the new functional requirement numbering. The final FR identifiers and their traceability mapping must be confirmed against the team's agreed scope and OpenAPI specification before approval.
-
-## 10. Approval Status
-
-This document is a Sprint 3 requirements addendum submitted for team review.
-
-Final approval requires confirmation of:
-- Functional requirement numbering.
-- One-click subscription predefined fields.
-- Consistency with the agreed Sprint 3 scope.
-- Consistency with the implemented API and deployed MVP.
-
-**Document Status:** Draft – Pending Team Review
+| US-
