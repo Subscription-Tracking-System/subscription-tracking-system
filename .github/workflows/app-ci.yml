@@ -200,6 +200,9 @@ jobs:
           done
           curl -fsS http://127.0.0.1:18000/subscriptions -H "Authorization: Bearer $TOKEN" | grep -q "CI Persist Check"
           echo "SQLite persistence across container restart verified."
+      - name: Print container logs on failure
+        if: failure()
+        run: docker logs sts-ci-test 2>&1 || true
       - name: Clean up smoke-test container and volume
         if: always()
         run: |
