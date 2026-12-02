@@ -18,7 +18,7 @@ reminders and sign-in, and what is still open. Every number below comes from a r
 | NFR-PRF-01: 95% of requests under 500 ms with 1,000 subscriptions | Requirements | Met: section 5 |
 | Test plan and regression notes for the database, reminders and sign-in | #85 | Section 6 and 7 |
 | Regression plan for #53, #54, #55 | Sprint 3 plan | Section 8 |
-| Review of the data management part of #64 (backup and restore) | #85 | Open point, section 9 |
+| Review of the data management part of #64 (backup and restore) | #85 | Done: answered by Ece on #64, restore drill recorded on #85, section 9 |
 
 ## 2. How to run the tests
 
@@ -41,8 +41,10 @@ once on in-memory storage and once on SQLite (`TEST_STORAGE=sqlite`). `createTes
 |---|---|
 | Test files | 10 (each runs on memory and on SQLite, so Vitest reports 20 file runs) |
 | Test cases per storage | 149 (api 27, auth 17, contract-responses 1, contract 2, dashboard-service 19, database 19, features 24, ops 15, reminders 15, subscription-service 10) |
-| Total test runs | 298 passed, 0 failed (149 × 2 storages). After `tests/performance.test.ts` was added: 300 passed, 0 failed 
+| Total test runs | 298 passed, 0 failed (149 × 2 storages) |
 | Duration | about 6 seconds |
+
+Final run after `tests/performance.test.ts` was added: 22 test file runs and 300 test runs passed (150 test cases × 2 storages), 0 failed, duration 18.7 seconds.
 
 ### 3.2 Coverage (v8)
 
@@ -146,13 +148,15 @@ SQLite storage
 Conclusion: NFR-PRF-01 is met. The overall p95 is 36.5 ms (memory) and 39.4 ms (SQLite), about 12 times below the limit.
 The slowest endpoints are the forecast and the insights.
 
+A second run on 2 December 2026 (screenshot on #85) gave the same overall p95 (36.5 ms memory, 39.4 ms SQLite). The values per endpoint differ by a few milliseconds from the tables above, which is normal between runs.
+
 Limits of this measurement:
 - Supertest runs in the same process as the app, so network latency is not included.
 - Requests were sent one after another, there was no parallel load.
 - Only GET endpoints were measured. Creating subscriptions, sign-up and sign-in (password hashing) were not.
 - All 1,000 subscriptions belong to one user.
 - It ran on a developer laptop, a deployed server may be faster or slower.
-- The performance test takes 10 to 14 seconds per storage mode and runs as part of `npm test` (the whole suite ran in 18.7 seco
+- The performance test takes 10 to 14 seconds per storage mode and runs as part of `npm test` (the whole suite ran in 18.7 seconds).
 
 ## 6. Test plan: database, reminders and sign-in
 
@@ -226,6 +230,7 @@ For each risk: which test protects it. Test names are the ones in the test files
 6. After changes to the database or migrations, check `database.test.ts` (restart, schema version, rollback).
 7. With `NODE_ENV=production` the test tokens must be rejected (`auth.test.ts`, line 148). `JWT_SECRET` needs at least 32 characters.
 8. Run `npx vitest run tests/performance.test.ts` after changes to the dashboard, forecast, insights or list code.
+9. After changes to the database schema or migrations, repeat the manual restore drill (steps in the comment on #85): create data, stop the app, copy `data.db`, change the data, copy the backup back, start the app and check that the data is back.
 
 ## 8. Regression plan for #53, #54, #55
 
@@ -246,12 +251,12 @@ Automated checks (not part of the backend tests): `src/frontend/src/components/d
 
 ## 9. Open points and known limits
 
-1. Backup and restore (#64). `docs/sprint-3/database.md`, section 5, describes it as manual steps: `sqlite3 .backup` while the app runs, copying the database file (and `-wal` / `-shm` files) while it is stopped, and restoring by placing the file at `DB_PATH`. The app has no backup command or endpoint, and no test restores a backup. The existing restart test (`database.test.ts`, line 91) checks persistence, not restore. Questions are on #64 for Ece: is the manual procedure enough, should a Docker image contain the `sqlite3` program (Mona, #86), and should a small restore test be added.
+1. Backup and restore (#64). `docs/sprint-3/database.md`, section 5, describes it as manual steps: `sqlite3 .backup` while the app runs, copying the database file (and `-wal` / `-shm` files) while it is stopped, and restoring by placing the file at `DB_PATH`. The app has no backup command or endpoint, and no test restores a backup. The existing restart test (`database.test.ts`, line 91) checks persistence, not restore. Ece answered on #64: the manual procedure is enough for release 1 and stays a documented limitation (no automated backup, single instance), and she asked Mona for a backup and restore section in `deployment.md`. A restore drill was done by hand on the night of 2 to 3 December 2026 and recorded on #85: two subscriptions were created, the app was stopped, `data.db` was copied, one subscription was deleted, the backup was copied back, and after the restart both subscriptions were back. The drill ran on Windows with Node.js (not in Docker) and only with the "app stopped" method, because the `sqlite3` program is not installed on that machine. Mona's commit `fix(docker,ci): install and verify sqlite3 CLI in runtime image (#64)` is on #64, its content was not reviewed in this task. An automated backup and restore test is optional and was not added.
 2. Performance test limits are listed in section 5.
 3. `npm ci` reported 11 vulnerabilities in dependencies (6 moderate, 1 high, 4 critical) and a warning about install scripts of two `esbuild` versions. They were not changed in this task.
 4. Manual verification of the features and of #53, #54, #55 in the browser is outside this report (Pelin, #84).
 
 ## 10. Evidence
 
-Screenshots are attached to issue #85: the coverage report in the browser, the terminal output with the test summary and the coverage table,
-and the performance test output.
+Screenshots and notes are attached to issue #85: the coverage report in the browser, the terminal output with the test summary and the coverage table,
+the performance test output, and the restore drill (steps, results and a screenshot of the list after the restore).
