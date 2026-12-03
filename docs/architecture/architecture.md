@@ -1,16 +1,16 @@
 # Sprint 3 Architecture: Subscription Tracking System
 
 Owner: Ece Koçak (Lead Architect). Source of truth for the API: `api/openapi.yaml` (v0.6.0).
-Items marked **[TBD]** need a team decision. Items marked **[Pending]** wait for the answer of Berrin.
+Items marked **[TBD]** need a team decision. Items marked **[Pending]** wait for the confirmation of Berrin Şule (SRS owner), see Section 9, item 8.
 
 ## What changed since Sprint 2
 
 - Contract v0.4.0 to v0.6.0, additive only: subscription category and free-trial end, monthly budget, dashboard split by category, 12-month forecast (also the payment calendar), what-if simulation, rule-based insights, reminder settings, local accounts (register, login, current user).
 - Storage: SQLite (`node:sqlite`) behind the repository interfaces; the in-memory repositories remain for tests and quick local runs.
-- Identity: local accounts (scrypt password hashes, HS256 session tokens) replace the test-token stub for real use; the Sprint 1 test tokens only work in development and in the automated tests.
+- Identity: local accounts (scrypt password hashes, HS256 session tokens) replace the test-token stub for real use; the Sprint 1 test tokens are accepted only while `AUTH_TEST_TOKENS` is on (default: on, except with `NODE_ENV=production`).
 - Reminders: a scheduler in the API process, a Mailer (SMTP or log) and browser notifications in the frontend.
 - Deployment: one Docker image serves the API and the built UI; Docker Compose adds Mailpit; Render and Fly.io configurations; App CI next to Contract CI.
-- One-click add (#80): the add form can be filled from a built-in list of popular services (name, category, currency, cycle). It is frontend-only: the subscription is created with the normal `POST /subscriptions`, and no logos or prices are stored.
+- One-click add (#80): the add form can be prefilled from a built-in list of popular services. It is frontend-only: the subscription is created with the normal `POST /subscriptions`, and no logos or prices are stored. Which fields the list prefills is defined by the SRS addendum (US-14).
 - Operational routes (`GET /health`, static UI, CORS, security headers) sit outside the contract.
 
 ## 1. C4 Level 1: System Context
@@ -28,7 +28,7 @@ flowchart TB
     Mail -.->|"delivers e-mail"| User
 ```
 
-Note: the OpenAPI server entry is `http://localhost:8000` (planned local address), so local development runs over plain HTTP. On a hosting platform the public URL is served by the platform (for example `force_https` in `fly.toml`).
+Note: the OpenAPI server entry is `http://localhost:8000` (planned local address), so local development runs over plain HTTP. On a hosting platform the public address and HTTPS are provided by the platform.
 
 Identity is part of the system now (local accounts, Section 3 and 5.4). The Sprint 1 test tokens (`test-token-user-1`, `test-token-user-2`) remain for development and tests only and are switched off with `NODE_ENV=production` (Section 8).
 
@@ -59,7 +59,7 @@ flowchart TB
     Api -->|"sends reminder e-mails (SMTP_URL)"| Mail
 ```
 
-Technology decisions: the stack follows the Sprint 2 scaffold proposed by Furkan. The repositories sit behind interfaces, so only `src/backend/src/db/` changes if the database engine is replaced (a PostgreSQL implementation would be one more class per repository). Without `DB_PATH` the API uses the in-memory repositories (tests and quick local runs); with `DB_PATH` it uses SQLite with numbered migrations recorded in `schema_version`.
+Technology decisions: the stack follows the Sprint 2 scaffold proposed by Furkan. The repositories sit behind interfaces, so only `src/backend/src/db/` changes if the database engine is replaced (a PostgreSQL implementation would be one more class, as `database.md` says). Without `DB_PATH` the API uses the in-memory repositories (tests and quick local runs); with `DB_PATH` it uses SQLite with numbered migrations recorded in `schema_version`.
 
 ### 2.1 Deployment
 
@@ -193,7 +193,7 @@ flowchart TB
 
 Order of checks (decided on PR #39 and unchanged for the existing operations): operational routes (`/health`, UI) need neither locale nor token. For the API, the Locale Resolver comes first: an unsupported `Accept-Language` returns 400 with the default English message even if the token is also bad. The two public routes (`register`, `login`) then parse and validate their own body (400, localized). Every other route goes through the Auth Filter next: a valid language with a missing or bad token returns a localized 401, and only after that the body is parsed and validated (400), the resource is looked up (404) and uniqueness is checked (409). `login` adds 401 for wrong credentials and 429 after 5 failed attempts. The contract does not define this order; it follows the implementation and the QA test cases.
 
-Auth Filter detail: `TokenAuth` verifies the session token of a local account (HS256, issuer, subject, expiry) and, only while `AUTH_TEST_TOKENS` is on, the two Sprint 1 test tokens. `LocalAuthStub` stays as the test-token implementation of the `AuthStub` interface.
+Auth Filter detail: `TokenAuth` verifies the session token of a local account (HS256, issuer, subject, expiry) and, only while `AUTH_TEST_TOKENS` is on, the two Sprint 1 test tokens. The Sprint 2 `AuthStub` interface is the abstraction the filter depends on.
 
 ## 4. UML Class Diagrams
 
@@ -377,9 +377,9 @@ classDiagram
 
     note for FixedRateProvider "Fixture sprint-1-fixed-v2, TRY per 1 unit: TRY 1, USD 50, EUR 56"
     note for ExchangeRateProvider "rate(from, to) = rate[from] / rate[to]"
-    note for DashboardService "ACTIVE only. YEARLY price / 12. No intermediate rounding. Round the final total to 2 decimals, half up. The forecast places a YEARLY price in its renewal month in full and skips payments before trialEndsAt. Method names are illustrative."
+    note for DashboardService "ACTIVE only. YEARLY price / 12. No intermediate rounding. Round the final total to 2 decimals, half up. The forecast places a YEARLY price in its renewal month in full and skips payments before trialEndsAt. Method names, and which service holds forecast, simulation and insights, are illustrative and not checked against the code."
     note for Subscription "trialEndsAt is optional. category defaults to OTHER."
-    note for SubscriptionRepository "Uniqueness of (userId, normalized name) is also enforced atomically by UNIQUE (user_id, name_key) in the database; a violation becomes a 409."
+    note for SubscriptionRepository "Uniqueness of (userId, normalized name) is also enforced atomically by UNIQUE (user_id, name_key) in the database."
 
     Subscription --> Currency
     Subscription --> BillingCycle
@@ -435,7 +435,6 @@ classDiagram
         <<interface>>
         +resolveUser(token) UserId
     }
-    class LocalAuthStub
     class TokenAuth
     class AuthFilter
     class NotificationSettings {
@@ -483,7 +482,7 @@ classDiagram
 
     note for AuthService "Same 401 and a dummy hash check for an unknown e-mail. After 5 failed sign-ins for an e-mail within 15 minutes: 429 until the 15 minutes are over. The counter is kept in memory."
     note for TokenService "HS256 JWT with iss, sub, iat, exp (7 days). Secret from JWT_SECRET, at least 32 bytes."
-    note for TokenAuth "Verifies session tokens; accepts the two Sprint 1 test tokens only while AUTH_TEST_TOKENS is on."
+    note for TokenAuth "Verifies session tokens; accepts the two Sprint 1 test tokens only while AUTH_TEST_TOKENS is on. That it implements AuthStub is an assumption. Method names in this diagram are illustrative."
     note for NotificationService "runOnce: at most one e-mail per user and run; a reminder is marked as sent only after a successful send, so a failed send is retried by the next run."
     note for DueReminder "Illustrative: the fields only show what a reminder e-mail needs."
     note for ReminderScheduler "Implemented in server.ts: one run at start-up, then every REMINDER_INTERVAL_MINUTES; a run never overlaps the previous one."
@@ -492,7 +491,6 @@ classDiagram
     AuthService --> AccountRepository
     AuthService --> TokenService
     AccountRepository ..> Account
-    AuthStub <|.. LocalAuthStub
     AuthStub <|.. TokenAuth
     TokenAuth --> TokenService
     AuthFilter --> AuthStub
@@ -733,7 +731,7 @@ stateDiagram-v2
     CANCELLED --> [*]: DELETE (permanent)
 ```
 
-**[Pending]** In release 1 any status can change to any other status (covered by a test, question Q5 for Berrin). Only ACTIVE subscriptions count in the monthly total, the forecast, the simulation, the insights and the reminders. `CANCELLED` keeps the record; `DELETE` removes it and its price history.
+**[Pending]** In release 1 any status can change to any other status (Q5, to be confirmed by Berrin Şule; a test exists, PR #40). Only ACTIVE subscriptions count in the monthly total, the forecast, the simulation, the insights and the reminders. `CANCELLED` keeps the record; `DELETE` removes it and its price history.
 
 ## 7. Data model (ERD)
 
@@ -844,7 +842,7 @@ Further deliberate differences between the architecture and the integration are 
 - **Accounts:** no password reset, e-mail verification, password change, account deletion or server-side sign-out (a token stays valid for 7 days). The failed-sign-in counter is kept in memory per process, so it restarts with the server, and anyone can block an e-mail address for 15 minutes with 5 wrong attempts. The session token is kept in the browser's `localStorage`.
 - **Test tokens:** they are on unless `NODE_ENV=production` or `AUTH_TEST_TOKENS=off`. After every deployment `curl <url>/subscriptions -H "Authorization: Bearer test-token-user-1"` must answer 401.
 - **Secret:** without `JWT_SECRET` the server makes a random secret at each start, so all sign-ins end on a restart.
-- **Storage:** one SQLite file means one API instance. Backup and restore are manual (`docs/sprint-3/database.md`, section 5). The Dockerfile does not install the `sqlite3` program, so the online `.backup` command of `database.md` needs an addition to `deployment.md` (discussed on #64). A restore drill still has to be done once and recorded.
+- **Storage:** one SQLite file means one API instance. Backup and restore are manual (`docs/sprint-3/database.md`, section 5): there is no backup command or endpoint and no automated restore test. The manual procedure is accepted for release 1 as a documented limitation (decision on #64). A restore drill was done once by hand with the app stopped, on Windows and not in Docker, and recorded on #85 (`docs/sprint-3/backend-test-report.md`, section 9). The online `.backup` method needs the `sqlite3` program in the image; a commit for it is on #64 and was not reviewed here, so it is not claimed as done.
 - **Reminders:** the job runs inside the API process, so the service has to keep running (`fly.toml` keeps one machine running). Delivery depends on the SMTP configuration; without `SMTP_URL` the e-mails are only written to the server log. Browser notifications only appear while the app is open in that browser.
 - **Currency:** fixed mock rates (TRY 1, USD 50, EUR 56), not market rates.
 - **Dependencies:** `npm ci` reports 11 vulnerabilities (6 moderate, 1 high, 4 critical); they were not changed in Sprint 3 (backend test report, section 9).
@@ -857,7 +855,7 @@ Further deliberate differences between the architecture and the integration are 
 4. **Known limitation:** the contract accepts only the exact values `tr-TR` and `en-US` (400 otherwise), while browsers send values like `tr-TR,tr;q=0.9`. The frontend sets the header explicitly.
 5. **Decided:** `renewalDate` stays `date-time`; the UI sends `T00:00:00Z` and shows the UTC day.
 6. **Decided:** cross-origin handling. UI and API share one origin in production, so no CORS setup is needed. The API also has an optional CORS setting for a separately hosted frontend.
-7. **[TBD] Contract follow-ups, tracked in a separate issue:** a 500 `INTERNAL_ERROR` response (and its `Problem.status` value), the `NOT_FOUND` code of unknown routes, and a `price` maximum with two decimal places (the contract only has a minimum of 0).
-8. **[Pending]** Q4: whether Turkish dotted and dotless I fold together in the name uniqueness rule (today they do not). Q5: whether status changes need rules (today any status can change to any other, Section 6). Both need Berrin's answer; tests record the current rules.
-9. **[TBD]** Backup and restore: add working steps for the Docker volume to `deployment.md` (Mona) and record one restore drill (Section 8.2).
+7. **[TBD] Contract follow-ups** (the 500 response and the `price` rule were already tracked in a separate issue in Sprint 2): a 500 `INTERNAL_ERROR` response (and its `Problem.status` value), the `NOT_FOUND` code of unknown routes, and a `price` maximum with two decimal places (the contract only has a minimum of 0).
+8. **[Pending]** Two questions from the Sprint 2 consultation notes (`docs/sprint-2/ece-consultation.md`, section F, status of 18 Nov 2026), both owned by Berrin Şule for the SRS. Q4: the name uniqueness rule uses standard Unicode case folding after trimming, so "İstanbul" and "istanbul" do not collide; Berrin has to confirm the rule. Q5: in release 1 any status may change to any other status (Section 6); Berrin has to confirm. For both, a test was added in PR #40. The Sprint 3 SRS addendum (v0.3) does not mention either rule.
+9. **[TBD]** Backup and restore: a backup and restore section in `deployment.md` for the Docker volume (Mona, requested on #64). A restore drill inside Docker and with the online `.backup` method is not done yet (Section 8.2).
 10. Backlog mapping: the diagrams of Sprint 2 (C4 levels 1 to 3, class diagram, sequence diagrams 5.1 to 5.3) are delivered under issue #32 "[Arch] Create C4 Models & UML Diagrams". The ERD and the data management model are covered by #64. Mapping of individual sequence diagrams to implementation issues is added when those issues exist.
