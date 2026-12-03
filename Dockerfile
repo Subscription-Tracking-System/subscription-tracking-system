@@ -34,16 +34,7 @@ FROM node:22-alpine AS runtime
 
 WORKDIR /app
 
-FROM node:22-alpine AS runtime
-
-WORKDIR /app
-
 RUN apk add --no-cache sqlite
-
-ENV NODE_ENV=production \
-    PORT=8000 \
-    STATIC_DIR=frontend/dist \
-    DB_PATH=/data/subscriptions.db
 
 ENV NODE_ENV=production \
     PORT=8000 \
