@@ -34,7 +34,8 @@ FROM node:22-alpine AS runtime
 
 WORKDIR /app
 
-RUN apk add --no-cache sqlite
+RUN apk add --no-cache sqlite \
+    && sqlite3 --version
 
 ENV NODE_ENV=production \
     PORT=8000 \
