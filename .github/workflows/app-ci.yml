@@ -161,7 +161,7 @@ jobs:
             if curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'; then
               echo "Health check passed."
               break
-            if
+            fi
             sleep 1
           done
           curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'
@@ -201,18 +201,19 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8000/subscriptions -H "Authorization: Bearer $TOKEN" | grep -q "CI Persist Check"
           echo "SQLite persistence across container restart verified."
-       - name: Verify sqlite3 CLI can run a query in image
+        - name: Verify sqlite3 CLI can run a query in image
         run: |
           RESULT=$(docker run --rm --entrypoint sqlite3 sts-app:ci :memory: "CREATE TABLE t(x); INSERT INTO t VALUES (1); SELECT x FROM t;")
           echo "sqlite3 query result: $RESULT"
           test "$RESULT" = "1"
-      - name: Print container logs on failure
+        - name: Smoke-test container health, static UI, production auth (401), and SQLite persistence
+        - name: Print container logs on failure
         if: failure()
         run: |
           docker ps -a --filter "name=sts-ci-test" --format "table {{.Names}}\t{{.Status}}\t{{.State}}" || true
           docker inspect sts-ci-test --format '{{.State.ExitCode}} {{.State.Error}}' 2>&1 || true
           docker logs --tail all sts-ci-test 2>&1 || true
-      - name: Clean up smoke-test container and volume
+        - name: Clean up smoke-test container and volume
         if: always()
         run: |
           docker rm -f sts-ci-test 2>/dev/null || true
