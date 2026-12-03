@@ -143,7 +143,7 @@ jobs:
           node -e "const [maj, min] = '$NODE_VER'.split('.').map(Number); if (maj < 22 || (maj === 22 && min < 13)) process.exit(1);"
       - name: Verify sqlite3 CLI is available in image
         run: |
-        docker run --rm --entrypoint sqlite3 sts-app:ci --version
+          docker run --rm --entrypoint sqlite3 sts-app:ci --version
       - name: Smoke-test container health, static UI, production auth (401), and SQLite persistence
         run: |
           set -e
@@ -161,7 +161,7 @@ jobs:
             if curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'; then
               echo "Health check passed."
               break
-            fi
+            if
             sleep 1
           done
           curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'
@@ -201,6 +201,11 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8000/subscriptions -H "Authorization: Bearer $TOKEN" | grep -q "CI Persist Check"
           echo "SQLite persistence across container restart verified."
+       - name: Verify sqlite3 CLI can run a query in image
+        run: |
+          RESULT=$(docker run --rm --entrypoint sqlite3 sts-app:ci :memory: "CREATE TABLE t(x); INSERT INTO t VALUES (1); SELECT x FROM t;")
+          echo "sqlite3 query result: $RESULT"
+          test "$RESULT" = "1"
       - name: Print container logs on failure
         if: failure()
         run: |
