@@ -142,7 +142,8 @@ jobs:
           echo "Container Node.js version: $NODE_VER"
           node -e "const [maj, min] = '$NODE_VER'.split('.').map(Number); if (maj < 22 || (maj === 22 && min < 13)) process.exit(1);"
       - name: Verify sqlite3 CLI is available in image
-        run: docker run --rm --entrypoint sqlite3 sts-app:ci --version
+        run: |
+        docker run --rm --entrypoint sqlite3 sts-app:ci --version
       - name: Smoke-test container health, static UI, production auth (401), and SQLite persistence
         run: |
           set -e
