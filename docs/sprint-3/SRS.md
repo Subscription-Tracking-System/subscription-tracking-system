@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 ## Subscription Tracking System – Sprint 3 Addendum
 
-**Document Version:** 0.3  
+**Document Version:** 0.4  
 **Status:** Draft – For Team Review  
 **Team:** Team 5 – SENG 321  
 **Project:** Subscription Tracking System  
@@ -34,7 +34,8 @@ Sprint 3 expands the subscription tracking system with the following capabilitie
 
 ### US-07: Subscription Categories and Category Chart
 
-**User Story:**  
+**User Story:**
+
 As a user, I want to assign categories to my subscriptions and view category-based spending so that I can understand where my money goes.
 
 **Acceptance Criteria:**
@@ -46,7 +47,8 @@ As a user, I want to assign categories to my subscriptions and view category-bas
 
 ### US-08: Free-Trial Tracking
 
-**User Story:**  
+**User Story:**
+
 As a user, I want to track free-trial periods so that I can identify trials that may soon become paid subscriptions.
 
 **Acceptance Criteria:**
@@ -58,7 +60,8 @@ As a user, I want to track free-trial periods so that I can identify trials that
 
 ### US-09: Payment Calendar and Reminders
 
-**User Story:**  
+**User Story:**
+
 As a user, I want to see upcoming subscription payments in a calendar and receive reminders so that I do not miss payment dates.
 
 **Acceptance Criteria:**
@@ -70,7 +73,8 @@ As a user, I want to see upcoming subscription payments in a calendar and receiv
 
 ### US-10: Twelve-Month Forecast
 
-**User Story:**  
+**User Story:**
+
 As a user, I want to see a twelve-month subscription expense forecast so that I can plan my future spending.
 
 **Acceptance Criteria:**
@@ -82,7 +86,8 @@ As a user, I want to see a twelve-month subscription expense forecast so that I 
 
 ### US-11: Monthly Budget Limit and Warning
 
-**User Story:**  
+**User Story:**
+
 As a user, I want to define a monthly subscription budget and receive warnings when spending exceeds it so that I can control my expenses.
 
 **Acceptance Criteria:**
@@ -94,19 +99,23 @@ As a user, I want to define a monthly subscription budget and receive warnings w
 
 ### US-12: Scenario Simulator
 
-**User Story:**  
-As a user, I want to simulate cancelling a subscription so that I can understand the potential savings.
+**User Story:**
+
+As a user, I want to simulate cancelling a subscription so that I can understand the potential savings before making a decision.
 
 **Acceptance Criteria:**
-- Users can select a subscription for simulation.
-- The system calculates the potential savings from the selected scenario.
+- Users can select an existing subscription for simulation.
+- The system uses the selected subscription's available price and billing-cycle information in the simulation.
+- The system calculates the estimated savings based on the selected subscription.
 - The result is presented in a clear and understandable format.
-- The simulation does not actually cancel or modify the subscription.
-- The simulation does not change the user's stored subscription data.
+- The simulation provides an estimate of the potential savings without actually cancelling the subscription.
+- The simulation does not modify the user's stored subscription data.
+- Users can review the simulation result without committing to any changes.
 
 ### US-13: Smart Savings Assistant
 
-**User Story:**  
+**User Story:**
+
 As a user, I want to receive rule-based savings suggestions so that I can identify opportunities to reduce subscription expenses.
 
 **Acceptance Criteria:**
@@ -116,12 +125,16 @@ As a user, I want to receive rule-based savings suggestions so that I can identi
   - Monthly spending exceeding the user's budget.
   - A subscription price increase.
   - High spending in a particular category.
+  - A yearly subscription plan being cheaper than paying monthly for the same service.
+  - A subscription remaining paused for three months.
+- The assistant provides a relevant savings suggestion when one of these conditions is identified.
 - Suggestions are presented to the user with understandable explanations.
-- Suggestions do not automatically modify or cancel subscriptions.
+- Suggestions do not automatically modify, pause, or cancel subscriptions.
 
 ### US-14: One-Click Subscription Addition
 
-**User Story:**  
+**User Story:**
+
 As a user, I want to select a subscription from a predefined list so that I can add commonly used services more easily and quickly.
 
 **Acceptance Criteria:**
@@ -176,11 +189,14 @@ The system shall support user registration and sign-in.
 - Subscription calculations continue to use the existing billing-cycle rules.
 - Forecasts and savings simulations are estimates, not actual financial transactions.
 - Scenario simulations must not modify stored subscription records.
-- Savings suggestions must not automatically cancel or change subscriptions.
+- Savings suggestions must not automatically cancel, pause, or change subscriptions.
 - User-specific subscription data must remain isolated between accounts.
 - Reminder schedules must be associated with the correct user's subscriptions.
 - The predefined subscription list contains only the service name and display color.
 - Other subscription details must be entered or confirmed by the user.
+- Savings suggestions are generated based on available subscription information and defined rules.
+- A yearly plan comparison must use the available monthly and yearly prices for the same service.
+- A subscription paused for three months may be identified as a potential savings opportunity.
 
 ## 7. Known Limitations
 
@@ -194,7 +210,7 @@ The following limitations are documented for the current release:
 6. The predefined subscription list does not require real service logos.
 7. The system does not automatically cancel subscriptions on behalf of users.
 
-**Database note:** Subscription data is stored persistently and should no longer be lost when the application restarts.
+**Database Note:** Subscription data is stored persistently and should remain available when the application restarts.
 
 ## 8. Validation Plan
 
@@ -217,4 +233,28 @@ A separate **MVP Validation Report** shall be prepared after testing the deploye
 
 | User Story | Feature |
 |---|---|
-| US-
+| US-07 | Categories and category chart |
+| US-08 | Free-trial tracking |
+| US-09 | Payment calendar and reminders |
+| US-10 | Twelve-month forecast |
+| US-11 | Monthly budget and warning |
+| US-12 | Scenario simulator |
+| US-13 | Smart savings assistant |
+| US-14 | One-click subscription addition |
+
+Persistent database and authentication requirements are documented separately in Sections 4 and 5.
+
+**Requirement Numbering Note:** The team announcement refers to FR-14 through FR-19, while the scope-addition document uses a different starting point for the new functional requirement numbering. The final FR identifiers and their traceability mapping must be confirmed against the team's agreed scope and OpenAPI specification before approval.
+
+## 10. Approval Status
+
+This document is a Sprint 3 requirements addendum submitted for team review.
+
+Final approval requires confirmation of:
+
+- Functional requirement numbering.
+- Consistency of the one-click subscription fields with the agreed Product Owner scope.
+- Consistency with the agreed Sprint 3 scope.
+- Consistency with the implemented API and deployed MVP.
+
+**Document Status:** Draft – Pending Team Review
