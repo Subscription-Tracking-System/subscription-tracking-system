@@ -812,6 +812,18 @@ erDiagram
 
 The exact DDL is the single source in `src/backend/src/db/migrations.ts` (v1 core tables, v2 reminders, v3 accounts). Details: `docs/sprint-3/database.md`, `reminders.md` and `authentication.md`.
 
+**How the Sprint 3 plan entities map to the schema** (the plan asked for categories, trials, payment calendar, templates, savings rules and scenario results):
+
+| Planned entity | Where it lives |
+|---|---|
+| Categories | Column `subscriptions.category` (fixed list of 9, default OTHER); no separate table |
+| Trials | Column `subscriptions.trial_ends_at` (nullable) |
+| Payment calendar | Computed from the subscriptions by the forecast; not stored |
+| Reminders | Tables `notification_settings` and `sent_reminders` |
+| Templates (one-click add) | A built-in list in the frontend; not stored (US-14) |
+| Savings rules | Rule-based insights computed on request; only `price_changes` is stored for the price-increase rule |
+| Scenario results | Computed on request, never stored |
+
 **Not stored by design:**
 
 - Monthly and yearly totals, category totals, budget status, forecast, simulation and insights are computed on each request from the stored subscriptions, the budget and the fixed rates. A simulation never changes stored data.
@@ -856,6 +868,6 @@ Further deliberate differences between the architecture and the integration are 
 5. **Decided:** `renewalDate` stays `date-time`; the UI sends `T00:00:00Z` and shows the UTC day.
 6. **Decided:** cross-origin handling. UI and API share one origin in production, so no CORS setup is needed. The API also has an optional CORS setting for a separately hosted frontend.
 7. **[TBD] Contract follow-ups** (the 500 response and the `price` rule were already tracked in a separate issue in Sprint 2): a 500 `INTERNAL_ERROR` response (and its `Problem.status` value), the `NOT_FOUND` code of unknown routes, and a `price` maximum with two decimal places (the contract only has a minimum of 0).
-8. **[Pending]** Two questions from the Sprint 2 consultation notes (`docs/sprint-2/ece-consultation.md`, section F, status of 18 Nov 2026), both owned by Berrin Şule for the SRS. Q4: the name uniqueness rule uses standard Unicode case folding after trimming, so "İstanbul" and "istanbul" do not collide; Berrin has to confirm the rule. Q5: in release 1 any status may change to any other status (Section 6); Berrin has to confirm. For both, a test was added in PR #40. The Sprint 3 SRS addendum (v0.3) does not mention either rule.
+8. **[Pending]** Two questions from the Sprint 2 consultation notes (`docs/sprint-2/ece-consultation.md`, section F, status of 18 Nov 2026), both owned by Berrin Şule for the SRS. Q4: the name uniqueness rule uses standard Unicode case folding after trimming, so "İstanbul" and "istanbul" do not collide; Berrin has to confirm the rule. Q5: in release 1 any status may change to any other status (Section 6); Berrin has to confirm. For both, a test was added in PR #40. No later decision was found in the Sprint 3 documents checked for this update (SRS addendum v0.3, backend test report, `mvp-integration.md` was not part of that check). If Berrin has decided since, this item is updated.
 9. **[TBD]** Backup and restore: a backup and restore section in `deployment.md` for the Docker volume (Mona, requested on #64). A restore drill inside Docker and with the online `.backup` method is not done yet (Section 8.2).
 10. Backlog mapping: the diagrams of Sprint 2 (C4 levels 1 to 3, class diagram, sequence diagrams 5.1 to 5.3) are delivered under issue #32 "[Arch] Create C4 Models & UML Diagrams". The ERD and the data management model are covered by #64. Mapping of individual sequence diagrams to implementation issues is added when those issues exist.
