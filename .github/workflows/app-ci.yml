@@ -1,14 +1,19 @@
 name: App CI
 
-# Builds and tests the Sprint 2 scaffold. Separate from "Contract CI" so the existing
-# required check keeps its name. Mona: add these jobs to the ruleset if the team wants them required.
+# Builds, tests, enforces >=50% test coverage, and verifies the production Docker image.
+# Separate from "Contract CI" so the existing required check keeps its name.
 on:
   push:
     branches: [develop, main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: app-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   backend:
@@ -24,9 +29,44 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: src/backend/package-lock.json
-      - run: npm ci
-      - run: npm run build
-      - run: npm run test:coverage
+      - name: Install dependencies
+        run: npm ci
+      - name: Type check and build
+        run: npm run build
+      - name: Run unit, API, DB, and contract tests with coverage (>= 50% gate)
+        run: >
+          npm run test:coverage --
+          --coverage.reporter=text
+          --coverage.reporter=json-summary
+          --coverage.reporter=lcov
+          --coverage.thresholds.lines=50
+          --coverage.thresholds.statements=50
+          --coverage.thresholds.functions=50
+          --coverage.thresholds.branches=50
+      - name: Enforce backend coverage >= 50% and publish summary
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const summary = JSON.parse(fs.readFileSync("coverage/coverage-summary.json", "utf8")).total;
+            const metrics = ["lines", "statements", "functions", "branches"];
+            const lines = ["### Backend Test Coverage", "", "| Metric | Coverage | Threshold | Status |", "| --- | ---: | ---: | :---: |"];
+            let failed = false;
+            for (const m of metrics) {
+              const pct = summary[m].pct;
+              const ok = pct >= 50;
+              if (!ok) failed = true;
+              lines.push(`| ${m} | ${pct.toFixed(2)}% | 50.00% | ${ok ? "PASS" : "FAIL"} |`);
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+            console.log(lines.join("\n"));
+            if (failed) process.exit(1);
+          '
+      - name: Upload backend coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage-report
+          path: src/backend/coverage
 
   frontend:
     name: Frontend - type check, tests and build
@@ -41,6 +81,140 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: src/frontend/package-lock.json
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
+      - name: Install dependencies
+        run: npm ci
+      - name: Install V8 coverage provider for Vitest
+        run: npm install --no-save @vitest/coverage-v8@2.1.9
+      - name: Run frontend tests with coverage (>= 50% gate)
+        run: >
+          npx vitest run --coverage
+          --coverage.include='src/**/*.{ts,tsx}'
+          --coverage.exclude='src/**/*.test.{ts,tsx}'
+          --coverage.exclude='src/test/**'
+          --coverage.exclude='src/main.tsx'
+          --coverage.reporter=text
+          --coverage.reporter=json-summary
+          --coverage.reporter=lcov
+          --coverage.thresholds.lines=50
+          --coverage.thresholds.statements=50
+          --coverage.thresholds.functions=50
+          --coverage.thresholds.branches=50
+      - name: Enforce frontend coverage >= 50% and publish summary
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const summary = JSON.parse(fs.readFileSync("coverage/coverage-summary.json", "utf8")).total;
+            const metrics = ["lines", "statements", "functions", "branches"];
+            const lines = ["### Frontend Test Coverage", "", "| Metric | Coverage | Threshold | Status |", "| --- | ---: | ---: | :---: |"];
+            let failed = false;
+            for (const m of metrics) {
+              const pct = summary[m].pct;
+              const ok = pct >= 50;
+              if (!ok) failed = true;
+              lines.push(`| ${m} | ${pct.toFixed(2)}% | 50.00% | ${ok ? "PASS" : "FAIL"} |`);
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+            console.log(lines.join("\n"));
+            if (failed) process.exit(1);
+          '
+      - name: Type check and build frontend bundle
+        run: npm run build
+      - name: Upload frontend coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage-report
+          path: src/frontend/coverage
+
+  docker:
+    name: Docker - build, persistence, and production auth check
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker-compose.yml configuration
+        run: docker compose --env-file .env.example config > /dev/null
+      - name: Build production Docker image (frontend + backend)
+        run: docker build -t sts-app:ci .
+      - name: Verify Node.js version >= 22.13 in image
+        run: |
+          NODE_VER=$(docker run --rm --entrypoint node sts-app:ci -p "process.versions.node")
+          echo "Container Node.js version: $NODE_VER"
+          node -e "const [maj, min] = '$NODE_VER'.split('.').map(Number); if (maj < 22 || (maj === 22 && min < 13)) process.exit(1);"
+      - name: Verify sqlite3 CLI is available in image
+        run: |
+          docker run --rm --entrypoint sqlite3 sts-app:ci --version
+      - name: Smoke-test container health, static UI, production auth (401), and SQLite persistence
+        run: |
+          set -e
+          docker volume create sts-ci-data
+          docker run -d --name sts-ci-test -p 8000:8000 \
+            -e NODE_ENV=production \
+            -e JWT_SECRET=ci-smoke-test-secret-key-at-least-32-chars \
+            -e DB_PATH=/data/subscriptions.db \
+            -e STATIC_DIR=frontend/dist \
+            -e PORT=8000 \
+            -v sts-ci-data:/data \
+            sts-app:ci
+
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'; then
+              echo "Health check passed."
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'
+
+          # Verify built frontend UI is served via STATIC_DIR
+          curl -fsS http://127.0.0.1:8000/ | grep -q "Subscription Tracking System"
+
+          # Verify NODE_ENV=production disables Sprint 1 test tokens (must return 401)
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/subscriptions -H "Authorization: Bearer test-token-user-1")
+          echo "Test token status in production mode: $STATUS"
+          test "$STATUS" = "401"
+
+          # Verify SQLite persistence across container restart
+          TOKEN=$(curl -fsS -X POST http://127.0.0.1:8000/auth/register \
+            -H "Content-Type: application/json" -H "Accept-Language: en-US" \
+            -d '{"email":"ci-persist@example.com","password":"StrongPassword123"}' \
+            | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>console.log(JSON.parse(d).token))')
+          curl -fsS -X POST http://127.0.0.1:8000/subscriptions \
+            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -H "Accept-Language: en-US" \
+            -d '{"name":"CI Persist Check","price":99.9,"currency":"TRY","billingCycle":"MONTHLY","renewalDate":"2026-12-15T00:00:00Z","category":"SOFTWARE"}' > /dev/null
+
+          docker rm -f sts-ci-test
+          docker run -d --name sts-ci-test -p 8000:8000 \
+            -e NODE_ENV=production \
+            -e JWT_SECRET=ci-smoke-test-secret-key-at-least-32-chars \
+            -e DB_PATH=/data/subscriptions.db \
+            -e STATIC_DIR=frontend/dist \
+            -e PORT=8000 \
+            -v sts-ci-data:/data \
+            sts-app:ci
+
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/subscriptions -H "Authorization: Bearer $TOKEN" | grep -q "CI Persist Check"
+          echo "SQLite persistence across container restart verified."
+        - name: Verify sqlite3 CLI can run a query in image
+        run: |
+          RESULT=$(docker run --rm --entrypoint sqlite3 sts-app:ci :memory: "CREATE TABLE t(x); INSERT INTO t VALUES (1); SELECT x FROM t;")
+          echo "sqlite3 query result: $RESULT"
+          test "$RESULT" = "1"
+        - name: Smoke-test container health, static UI, production auth (401), and SQLite persistence
+        - name: Print container logs on failure
+        if: failure()
+        run: |
+          docker ps -a --filter "name=sts-ci-test" --format "table {{.Names}}\t{{.Status}}\t{{.State}}" || true
+          docker inspect sts-ci-test --format '{{.State.ExitCode}} {{.State.Error}}' 2>&1 || true
+          docker logs --tail all sts-ci-test 2>&1 || true
+        - name: Clean up smoke-test container and volume
+        if: always()
+        run: |
+          docker rm -f sts-ci-test 2>/dev/null || true
+          docker volume rm sts-ci-data 2>/dev/null || true
