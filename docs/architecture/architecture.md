@@ -127,7 +127,7 @@ flowchart TB
         Tok["<b>Token Service</b><br/>HS256 JWT: issue, verify"]
         Pwd["<b>Password hashing</b><br/>scrypt, salted,<br/>constant-time check"]
         SubS["<b>Subscription Service</b><br/>uniqueness per user, status changes,<br/>price history"]
-        Norm["<b>Name Normalizer</b><br/>trim + locale-independent<br/>case folding"]
+        Norm["<b>Name Normalizer</b><br/>trim + lower case<br/>(locale-independent)"]
         DashS["<b>Dashboard Service</b><br/>ACTIVE only, yearly / 12, convert, sum,<br/>round half up; byCategory, budget status,<br/>forecast, simulation"]
         InsS["<b>Insight Service</b><br/>rule-based suggestions"]
         BudS["<b>Budget Service</b><br/>one budget per user"]
@@ -481,7 +481,7 @@ classDiagram
     class ReminderScheduler
 
     note for AuthService "Same 401 and a dummy hash check for an unknown e-mail. After 5 failed sign-ins for an e-mail within 15 minutes: 429 until the 15 minutes are over. The counter is kept in memory."
-    note for TokenService "HS256 JWT with iss, sub, iat, exp (7 days). Secret from JWT_SECRET, at least 32 bytes."
+    note for TokenService "HS256 JWT with iss, sub, iat, exp (7 days). Secret from JWT_SECRET, at least 32 characters."
     note for TokenAuth "Verifies session tokens; accepts the two Sprint 1 test tokens only while AUTH_TEST_TOKENS is on. That it implements AuthStub is an assumption. Method names in this diagram are illustrative."
     note for NotificationService "runOnce: at most one e-mail per user and run; a reminder is marked as sent only after a successful send, so a failed send is retried by the next run."
     note for DueReminder "Illustrative: the fields only show what a reminder e-mail needs."
@@ -531,7 +531,7 @@ sequenceDiagram
     else valid
         A->>S: create(userId, request)
         S->>N: normalize(name)
-        N-->>S: trimmed, case-folded name
+        N-->>S: trimmed, lower-cased name
         S->>R: existsByNormalizedName(userId, normalized)
         alt name already used by this user
             R-->>S: true
@@ -868,6 +868,6 @@ Further deliberate differences between the architecture and the integration are 
 5. **Decided:** `renewalDate` stays `date-time`; the UI sends `T00:00:00Z` and shows the UTC day.
 6. **Decided:** cross-origin handling. UI and API share one origin in production, so no CORS setup is needed. The API also has an optional CORS setting for a separately hosted frontend.
 7. **[TBD] Contract follow-ups** (the 500 response and the `price` rule were already tracked in a separate issue in Sprint 2): a 500 `INTERNAL_ERROR` response (and its `Problem.status` value), the `NOT_FOUND` code of unknown routes, and a `price` maximum with two decimal places (the contract only has a minimum of 0).
-8. **[Pending]** Two questions from the Sprint 2 consultation notes (`docs/sprint-2/ece-consultation.md`, section F, status of 18 Nov 2026), both owned by Berrin Şule for the SRS. Q4: the name uniqueness rule uses standard Unicode case folding after trimming, so "İstanbul" and "istanbul" do not collide; Berrin has to confirm the rule. Q5: in release 1 any status may change to any other status (Section 6); Berrin has to confirm. For both, a test was added in PR #40. No later decision was found in the Sprint 3 documents checked for this update (SRS addendum v0.3, backend test report, `mvp-integration.md` was not part of that check). If Berrin has decided since, this item is updated.
+8. **[Pending]** Two questions from the Sprint 2 consultation notes (`docs/sprint-2/ece-consultation.md`, section F, status of 18 Nov 2026), both owned by Berrin Şule for the SRS. Q4: the name uniqueness rule trims the name and lower-cases it (`trim().toLowerCase()`), so "İstanbul" and "istanbul" do not collide; Berrin has to confirm the rule. Q5: in release 1 any status may change to any other status (Section 6); Berrin has to confirm. For both, a test was added in PR #40. No later decision was found in the Sprint 3 documents checked for this update (SRS addendum v0.3, backend test report, `mvp-integration.md` was not part of that check). If Berrin has decided since, this item is updated.
 9. **[TBD]** Backup and restore: a backup and restore section in `deployment.md` for the Docker volume (Mona, requested on #64). A restore drill inside Docker and with the online `.backup` method is not done yet (Section 8.2).
 10. Backlog mapping: the diagrams of Sprint 2 (C4 levels 1 to 3, class diagram, sequence diagrams 5.1 to 5.3) are delivered under issue #32 "[Arch] Create C4 Models & UML Diagrams". The ERD and the data management model are covered by #64. Mapping of individual sequence diagrams to implementation issues is added when those issues exist.
