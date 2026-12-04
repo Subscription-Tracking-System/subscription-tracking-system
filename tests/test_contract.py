@@ -38,7 +38,26 @@ class ContractAcceptanceTests(unittest.TestCase):
             "GET /budget", "PUT /budget", "DELETE /budget",
             # e-mail reminders (#69)
             "GET /notifications/settings", "PUT /notifications/settings", "POST /notifications/test",
+            # v0.6.0 local accounts
+            "POST /auth/register", "POST /auth/login", "GET /auth/me",
         })
+
+    def test_only_sign_up_and_sign_in_work_without_a_token(self):
+        public = sorted(
+            f"{method.upper()} {path}"
+            for path, item in self.document["paths"].items()
+            for method, op in item.items()
+            if method in {"get", "post", "put", "patch", "delete"} and op.get("security") == []
+        )
+        self.assertEqual(public, ["POST /auth/login", "POST /auth/register"])
+        self.assertEqual(self.document["security"], [{"BearerAuth": []}])
+
+    def test_credentials_need_an_email_and_a_password_of_8_to_128_characters(self):
+        self.assert_payload("Credentials", {"email": "a@example.com", "password": "12345678"}, valid=True)
+        for body in [{"email": "a@example.com", "password": "1234567"}, {"email": "a@example.com", "password": "x" * 129},
+                     {"email": "a@example.com"}, {"email": "a@example.com", "password": "12345678", "admin": True}]:
+            with self.subTest(body=body):
+                self.assert_payload("Credentials", body, valid=False)
 
     def test_reminder_settings_need_days_from_1_3_7(self):
         self.assert_payload("NotificationSettingsUpdate", {"emailEnabled": False, "daysBefore": [1, 3, 7]}, valid=True)

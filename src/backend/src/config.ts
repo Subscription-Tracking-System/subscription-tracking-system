@@ -18,6 +18,10 @@ export interface Config {
   mailFrom: string;
   /** Minutes between reminder runs. REMINDER_INTERVAL_MINUTES, default 60; 0 switches the scheduler off. */
   reminderIntervalMinutes: number;
+  /** Secret for session tokens. JWT_SECRET, at least 32 characters; unset = random per start (sign-ins end on restart). */
+  jwtSecret: string | undefined;
+  /** Accept the Sprint 1 test tokens. AUTH_TEST_TOKENS on|off; default off when NODE_ENV=production, otherwise on. */
+  testTokens: boolean;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -28,6 +32,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   }
   const port = env.PORT === undefined || env.PORT === "" ? 8000 : Number(env.PORT);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error(`PORT must be an integer from 1 to 65535, got "${env.PORT}"`);
+  const jwtSecret = env.JWT_SECRET?.trim() || undefined;
+  if (jwtSecret && jwtSecret.length < 32) throw new Error("JWT_SECRET must be at least 32 characters long");
+  const rawTest = env.AUTH_TEST_TOKENS?.trim().toLowerCase();
+  if (rawTest && rawTest !== "on" && rawTest !== "off") throw new Error(`AUTH_TEST_TOKENS must be "on" or "off", got "${env.AUTH_TEST_TOKENS}"`);
+  const testTokens = rawTest ? rawTest === "on" : env.NODE_ENV !== "production";
   return {
     port,
     host: env.HOST?.trim() || "0.0.0.0",
@@ -37,5 +46,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     smtpUrl: env.SMTP_URL?.trim() || undefined,
     mailFrom: env.MAIL_FROM?.trim() || DEFAULT_FROM,
     reminderIntervalMinutes: interval,
+    jwtSecret,
+    testTokens,
   };
 }

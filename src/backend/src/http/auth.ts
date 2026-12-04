@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
+import type { TokenService } from "../auth/tokens.js";
 import { unauthorized } from "../errors.js";
 
 /** Auth Stub (architecture.md, class diagram): token -> user id, or undefined if unknown. */
@@ -20,6 +21,19 @@ export class LocalAuthStub implements AuthStub {
   constructor(private readonly tokens: Readonly<Record<string, string>> = TEST_TOKENS) {}
   resolveUser(token: string) {
     return Object.prototype.hasOwnProperty.call(this.tokens, token) ? this.tokens[token] : undefined;
+  }
+}
+
+/**
+ * Release 1 authentication: session tokens of local accounts, plus the Sprint 1 test tokens while they
+ * are enabled. docs/sprint-1/auth-stub.md requires the test tokens to be off on a shared or public
+ * deployment: AUTH_TEST_TOKENS=off (default off when NODE_ENV=production), see config.ts.
+ */
+export class TokenAuth implements AuthStub {
+  private readonly stub = new LocalAuthStub();
+  constructor(private readonly tokens: TokenService, private readonly testTokens: boolean) {}
+  resolveUser(token: string) {
+    return (this.testTokens ? this.stub.resolveUser(token) : undefined) ?? this.tokens.verify(token);
   }
 }
 

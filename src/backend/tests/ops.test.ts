@@ -109,18 +109,28 @@ describe("unexpected errors", () => {
 
 describe("configuration from the environment", () => {
   it("has defaults for local development", () => {
-    expect(loadConfig({})).toEqual({ port: 8000, host: "0.0.0.0", corsOrigins: [], staticDir: undefined, dbPath: undefined, smtpUrl: undefined, mailFrom: expect.stringContaining("no-reply@"), reminderIntervalMinutes: 60 });
+    expect(loadConfig({})).toEqual({ port: 8000, host: "0.0.0.0", corsOrigins: [], staticDir: undefined, dbPath: undefined, smtpUrl: undefined, mailFrom: expect.stringContaining("no-reply@"), reminderIntervalMinutes: 60, jwtSecret: undefined, testTokens: true });
   });
 
   it("reads PORT, HOST, CORS_ORIGINS and STATIC_DIR", () => {
     expect(loadConfig({ PORT: "10000", HOST: "127.0.0.1", CORS_ORIGINS: " https://a.example.com/, https://b.example.com ,", STATIC_DIR: "/app/public" }))
-      .toEqual({ port: 10000, host: "127.0.0.1", corsOrigins: ["https://a.example.com", "https://b.example.com"], staticDir: "/app/public", dbPath: undefined, smtpUrl: undefined, mailFrom: expect.any(String), reminderIntervalMinutes: 60 });
+      .toEqual({ port: 10000, host: "127.0.0.1", corsOrigins: ["https://a.example.com", "https://b.example.com"], staticDir: "/app/public", dbPath: undefined, smtpUrl: undefined, mailFrom: expect.any(String), reminderIntervalMinutes: 60, jwtSecret: undefined, testTokens: true });
   });
 
   it("reads the mail settings and the reminder interval", () => {
     expect(loadConfig({ SMTP_URL: "smtp://mailpit:1025", MAIL_FROM: "Team 5 <t5@example.com>", REMINDER_INTERVAL_MINUTES: "0" }))
       .toMatchObject({ smtpUrl: "smtp://mailpit:1025", mailFrom: "Team 5 <t5@example.com>", reminderIntervalMinutes: 0 });
     for (const REMINDER_INTERVAL_MINUTES of ["-1", "1.5", "abc", "2000"]) expect(() => loadConfig({ REMINDER_INTERVAL_MINUTES })).toThrow(/REMINDER_INTERVAL_MINUTES/);
+  });
+
+  it("reads the sign-in settings: test tokens off in production unless switched on, JWT_SECRET of 32+ characters", () => {
+    const secret = "x".repeat(32);
+    expect(loadConfig({ JWT_SECRET: ` ${secret} ` })).toMatchObject({ jwtSecret: secret, testTokens: true });
+    expect(loadConfig({ NODE_ENV: "production" }).testTokens).toBe(false);
+    expect(loadConfig({ NODE_ENV: "production", AUTH_TEST_TOKENS: "ON" }).testTokens).toBe(true);
+    expect(loadConfig({ AUTH_TEST_TOKENS: "off" }).testTokens).toBe(false);
+    expect(() => loadConfig({ AUTH_TEST_TOKENS: "yes" })).toThrow(/AUTH_TEST_TOKENS/);
+    expect(() => loadConfig({ JWT_SECRET: "short" })).toThrow(/JWT_SECRET/);
   });
 
   it("rejects an invalid PORT", () => {

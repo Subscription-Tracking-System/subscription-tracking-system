@@ -6,6 +6,7 @@ import { BudgetDialog } from "./components/BudgetDialog";
 import { CalendarView } from "./components/CalendarView";
 import { Dashboard } from "./components/Dashboard";
 import { DeleteDialog } from "./components/DeleteDialog";
+import { AuthScreen } from "./components/AuthScreen";
 import { Header, type View } from "./components/Header";
 import { NotificationsDialog } from "./components/NotificationsDialog";
 import { SimulatorView } from "./components/SimulatorView";
@@ -17,6 +18,7 @@ import { useI18n, type MessageKey } from "./i18n";
 import { dayLabel } from "./lib/dates";
 import { dueItems, notify } from "./lib/browserNotify";
 import { formatMoney } from "./lib/money";
+import { signOut, useSession, type Session } from "./lib/session";
 import type { NotificationSettings, ReminderDay } from "./api/types";
 
 const BASE_KEY = "sts.base";
@@ -34,7 +36,13 @@ const TITLES: Record<View, [MessageKey, MessageKey]> = {
   simulator: ["simulator.title", "simulator.subtitle"],
 };
 
+/** Without a session the sign-in screen; a new session starts a fresh workspace (no data of the previous user). */
 export function App() {
+  const session = useSession();
+  return session ? <Workspace key={session.token} session={session} /> : <AuthScreen />;
+}
+
+function Workspace({ session }: { session: Session }) {
   const { t, locale } = useI18n();
   const [view, setView] = useState<View>("dashboard");
   const [base, setBase] = useState<Currency>(readBase);
@@ -144,7 +152,7 @@ export function App() {
 
   return (
     <>
-      <Header view={view} onView={setView} base={base} onBase={chooseBase} onNotifications={() => setModal({ type: "notifications" })} />
+      <Header view={view} onView={setView} base={base} onBase={chooseBase} onNotifications={() => setModal({ type: "notifications" })} email={session.email} onSignOut={() => signOut()} />
       <main>
         <div className="wrap">
           {error && (
@@ -185,7 +193,7 @@ export function App() {
       {modal?.type === "budget" && data && (
         <BudgetDialog initial={data.budget} defaultCurrency={base} onCancel={() => setModal(null)} onSubmit={saveBudget} />
       )}
-      {modal?.type === "notifications" && <NotificationsDialog onClose={() => setModal(null)} onSaved={savedNotifications} />}
+      {modal?.type === "notifications" && <NotificationsDialog accountEmail={session.email} onClose={() => setModal(null)} onSaved={savedNotifications} />}
       {toast && <div className="toast" role="status">{toast}</div>}
     </>
   );

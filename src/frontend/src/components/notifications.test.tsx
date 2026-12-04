@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 // #69: reminder settings dialog (e-mail) and browser notifications on this device.
+import { signIn } from "../lib/session";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
@@ -62,6 +63,7 @@ beforeEach(() => {
   shown.length = 0;
   FakeNotification.permission = "default";
   localStorage.clear();
+  signIn({ token: "test-token-user-1", email: null });
   vi.stubGlobal("fetch", vi.fn(fakeFetch));
   vi.stubGlobal("Notification", FakeNotification);
 });
@@ -130,6 +132,19 @@ describe("reminder settings dialog (#69)", () => {
     (fetch as unknown as ReturnType<typeof vi.fn>).mockImplementationOnce(() => Promise.resolve(new Response(JSON.stringify({ type: "about:blank", title: "Bad Request", status: 400, code: "INVALID_INPUT", detail: "daysBefore is invalid." }), { status: 400 })));
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect((await screen.findByRole("alert")).textContent).toBe("daysBefore is invalid.");
+  });
+
+  it("clears aria-busy and keeps Save disabled when the settings fail to load (#95)", async () => {
+    await renderApp();
+    (fetch as unknown as ReturnType<typeof vi.fn>).mockImplementationOnce(() => Promise.reject(new TypeError("Failed to fetch")));
+    fireEvent.click(screen.getByRole("button", { name: "Notifications" }));
+    const dialog = await screen.findByRole("dialog", { name: "Reminders" });
+    expect(norm((await screen.findByRole("alert")).textContent)).toBe("Could not reach the server. Check your connection and try again.");
+    await waitFor(() => expect(dialog.getAttribute("aria-busy")).toBe("false"));
+    expect((screen.getByRole("button", { name: "Save" }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.queryByText("Loading settings…")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await openDialog();
   });
 
   it("is in Turkish when the app is", async () => {

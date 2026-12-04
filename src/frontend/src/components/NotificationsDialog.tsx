@@ -5,13 +5,13 @@ import { useI18n, type MessageKey } from "../i18n";
 import { browserEnabled, browserPermission, setBrowserEnabled } from "../lib/browserNotify";
 import { useDialog } from "./useDialog";
 
-interface Props { onClose: () => void; onSaved: (s: NotificationSettings) => void }
+interface Props { onClose: () => void; onSaved: (s: NotificationSettings) => void; accountEmail?: string | null }
 
 type Msg = { key: MessageKey; vars?: Record<string, string> } | { text: string };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** #69: e-mail reminders (server) and browser notifications (this device), 1, 3 or 7 days before. */
-export function NotificationsDialog({ onClose, onSaved }: Props) {
+export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: Props) {
   const { t, locale } = useI18n();
   const ref = useRef<HTMLFormElement>(null);
   useDialog(ref, onClose);
@@ -23,14 +23,17 @@ export function NotificationsDialog({ onClose, onSaved }: Props) {
   const [error, setError] = useState<Msg | null>(null);
   const [status, setStatus] = useState<Msg | null>(null);
   const [busy, setBusy] = useState(false);
+  // #95: the initial GET has its own flag, so a failed load clears aria-busy instead of leaving it on.
+  const [loading, setLoading] = useState(true);
   const perm = browserPermission();
 
   useEffect(() => {
     let live = true;
     api.getNotificationSettings(locale).then((s) => {
       if (!live) return;
-      setSaved(s); setEmail(s.email ?? ""); setEmailOn(s.emailEnabled); setDays(s.daysBefore);
-    }, () => { if (live) setError({ key: "api.NETWORK.detail" }); });
+      setSaved(s); setEmail(s.email ?? accountEmail ?? ""); setEmailOn(s.emailEnabled); setDays(s.daysBefore);
+      setLoading(false);
+    }, () => { if (live) { setError({ key: "api.NETWORK.detail" }); setLoading(false); } });
     return () => { live = false; };
     // load once when the dialog opens
   }, []);
@@ -74,10 +77,10 @@ export function NotificationsDialog({ onClose, onSaved }: Props) {
 
   return (
     <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
-      <form ref={ref} className="modal narrow" role="dialog" aria-modal="true" aria-labelledby="nt" aria-describedby="ni" aria-busy={!saved || busy} onSubmit={submit} noValidate>
+      <form ref={ref} className="modal narrow" role="dialog" aria-modal="true" aria-labelledby="nt" aria-describedby="ni" aria-busy={loading || busy} onSubmit={submit} noValidate>
         <h2 id="nt">{t("notify.title")}</h2>
         <p className="help" id="ni">{t("notify.intro")}</p>
-        {!saved && !error && <p className="help" role="status">{t("notify.loading")}</p>}
+        {loading && <p className="help" role="status">{t("notify.loading")}</p>}
         <div className="form-grid">
           <label className="check full">
             <input type="checkbox" checked={emailOn} onChange={(e) => setEmailOn(e.target.checked)} />

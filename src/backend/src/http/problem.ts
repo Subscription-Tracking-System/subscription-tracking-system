@@ -21,7 +21,7 @@ export function problemMapper(err: unknown, _req: Request, res: Response, _next:
     api = new ApiError(500, "INTERNAL_ERROR", "internal");
   }
   const locale = localeOf(res);
-  if (api.status === 401) res.setHeader("WWW-Authenticate", "Bearer");
+  if (api.code === "UNAUTHORIZED") res.setHeader("WWW-Authenticate", "Bearer");
   res
     .status(api.status)
     .set("Content-Language", locale)

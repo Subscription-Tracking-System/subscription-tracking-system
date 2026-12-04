@@ -29,7 +29,7 @@ database, #66 categories, #67 free trial, #68 calendar and in-app reminders, #69
 | 8 | One-click adding | Search 28 popular services; name, category, currency and cycle are filled in, the user enters price and date | Brand logos and prices (logos are trademarks, prices change); the badge shows the initials |
 
 Still out of scope, as in the Sprint 1 proposal: banking APIs, payment processing, cancellation automation,
-live exchange rates, a real identity provider. Notification delivery was added later in Sprint 3 by the Scrum Master's
+live exchange rates, an external identity provider (local accounts were added later in Sprint 3: `authentication.md`). Notification delivery was added later in Sprint 3 by the Scrum Master's
 issue #69 (e-mail and browser reminders, `reminders.md`). The optional features of the overview are not part of this change.
 
 ## 2. Draft user stories for the SRS (for Berrin)
@@ -39,11 +39,11 @@ issue #69 (e-mail and browser reminders, `reminders.md`). The optional features 
 | US-07 (#66) | As a user, I want to give each subscription a category, so that I can see where my money goes. | Categories VIDEO, MUSIC, GAMING, SOFTWARE, CLOUD, NEWS, EDUCATION, FITNESS, OTHER; OTHER when none is chosen; the dashboard shows the monthly total per category (ACTIVE only) as a chart with amounts and percentages. |
 | US-08 (#67) | As a user, I want to record a free trial, so that I do not pay for something I forgot to cancel. | Optional trial end date; the list shows "n days left"; payments before the trial end are not planned; the trial can be removed. |
 | US-09 (#68) | As a user, I want a payment calendar and reminders, so that I know what is charged and when. | A month view with the planned payments of each day; the dashboard lists payments and trial ends of the next 7 days with "today / tomorrow / in n days". |
-| US-10 (#75) | As a user, I want a 12-month spending forecast, so that I can plan ahead. | Totals for each of the next 12 calendar months, starting with the current one; YEARLY prices appear in full in their renewal month; a payment on the 31st falls on the last day of shorter months. |
+| US-10 (#75) | As a user, I want a 12-month spending forecast, so that I can plan ahead. | Totals for each of the next 12 calendar months, starting with the current one; each subscription is counted from its next payment date (`renewalDate`), so a monthly plan whose next payment is next month is counted 11 times; YEARLY prices appear in full in their renewal month; a payment on the 31st falls on the last day of shorter months. The UI names the period (e.g. December 2026 – November 2027). |
 | US-11 (#79) | As a user, I want to set a monthly budget, so that I am warned before I overspend. | Amount > 0 in TRY, USD or EUR; compared with the monthly total in the base currency; WARNING from 80%, EXCEEDED above 100%; can be changed and removed. |
 | US-12 (#76) | As a user, I want to simulate cancelling subscriptions, so that I can see the saving before I decide. | Choosing subscriptions shows the current and simulated monthly and yearly totals and the saving; no data changes. |
 | US-13 (#77) | As a user, I want savings suggestions, so that I can reduce my spending. | Suggestions for: trial ending within 7 days, budget exceeded, last price change was an increase, two or more subscriptions in one category (not OTHER), one subscription above 40% of the monthly total; each shows a yearly amount in the base currency; TR and EN. |
-| US-14 (#80) | As a user, I want to pick popular services, so that adding is quick. | Search by name; picking fills name, category, currency and billing cycle; the user enters price and date. |
+| US-14 (#80) | As a user, I want to pick popular services, so that adding is quick. | Every service has a name, display colour, category, currency and billing cycle (SRS v0.6); search by name; picking fills name, category, currency and billing cycle; the user enters price and date; nothing is saved until the user saves the form; no logos. |
 
 Suggested functional requirements: FR-13 Category (US-07), FR-14 Free trial (US-08), FR-15 Payment schedule and calendar
 (US-09, US-10), FR-16 Budget (US-11), FR-17 Simulation (US-12), FR-18 Savings insights (US-13), FR-19 Service catalog (US-14).

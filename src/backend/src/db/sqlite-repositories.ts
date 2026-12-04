@@ -1,4 +1,5 @@
 import { normalizeName } from "../domain/name-normalizer.js";
+import { EmailTakenError, emailKey, type Account, type AccountRepository } from "../repository/account-repository.js";
 import type { BudgetRepository } from "../repository/budget-repository.js";
 import type { NotificationRepository, SentReminderKey } from "../repository/notification-repository.js";
 import { DuplicateNameError, type SubscriptionRepository } from "../repository/subscription-repository.js";
@@ -175,5 +176,35 @@ export class SqliteNotificationRepository implements NotificationRepository {
     this.db.prepare(
       "INSERT OR IGNORE INTO sent_reminders (user_id, subscription_id, kind, due_date, days_before, sent_at) VALUES (?, ?, ?, ?, ?, ?)",
     ).run(k.userId, k.subscriptionId, k.kind, k.dueDate, k.daysBefore, sentAt);
+  }
+}
+
+/** Local accounts (v3). The e-mail is unique by its lower-case key; the user row is created with the account. */
+export class SqliteAccountRepository implements AccountRepository {
+  constructor(private readonly db: Database) {}
+
+  findByEmail(email: string) {
+    return this.toAccount(this.db.prepare("SELECT * FROM accounts WHERE email_key = ?").get(emailKey(email)));
+  }
+  findByUserId(userId: string) {
+    return this.toAccount(this.db.prepare("SELECT * FROM accounts WHERE user_id = ?").get(userId));
+  }
+  create(account: Account) {
+    try {
+      transaction(this.db, () => {
+        ensureUser(this.db, account.userId, account.createdAt);
+        this.db
+          .prepare("INSERT INTO accounts (user_id, email, email_key, password_hash, created_at) VALUES (?, ?, ?, ?, ?)")
+          .run(account.userId, account.email, emailKey(account.email), account.passwordHash, account.createdAt);
+      });
+    } catch (e) {
+      if (e instanceof Error && /UNIQUE constraint failed: accounts\.email_key/.test(e.message)) throw new EmailTakenError();
+      throw e;
+    }
+  }
+  private toAccount(row: unknown): Account | undefined {
+    if (!row) return undefined;
+    const r = row as { user_id: string; email: string; password_hash: string; created_at: string };
+    return { userId: r.user_id, email: r.email, passwordHash: r.password_hash, createdAt: r.created_at };
   }
 }

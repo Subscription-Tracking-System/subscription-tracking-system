@@ -1,7 +1,8 @@
 import type { Budget, Currency, NotificationSettings, NotificationSettingsUpdate, TestNotificationResult, DashboardSummary, Forecast, Insight, Locale, NewSubscription, Problem, Simulation, Subscription, SubscriptionStatus, UpdateSubscription } from "./types";
 
-/** Local auth stub token (docs/sprint-1/auth-stub.md). Development only. */
-const TOKEN = import.meta.env.VITE_API_TOKEN ?? "test-token-user-1";
+import { getToken, signOut } from "../lib/session";
+import type { AuthResult, CurrentUser, Credentials } from "./types";
+
 const BASE = import.meta.env.VITE_API_BASE ?? "";
 
 export class ApiProblem extends Error {
@@ -13,11 +14,12 @@ export class NetworkError extends Error {}
 
 async function call<T>(locale: Locale, method: string, path: string, body?: unknown): Promise<T> {
   let res: Response;
+  const token = getToken();
   try {
     res = await fetch(BASE + path, {
       method,
       headers: {
-        Authorization: `Bearer ${TOKEN}`,
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         "Accept-Language": locale,
         ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
       },
@@ -36,6 +38,8 @@ async function call<T>(locale: Locale, method: string, path: string, body?: unkn
     throw new NetworkError(`unreadable response (HTTP ${res.status})`);
   }
   if (!res.ok) {
+    // The session token expired or is no longer accepted: back to the sign-in screen.
+    if (isProblem(data) && data.code === "UNAUTHORIZED" && token && token === getToken()) signOut("expired");
     if (isProblem(data)) throw new ApiProblem(data);
     throw new NetworkError(`HTTP ${res.status} without a problem body`);
   }
@@ -47,6 +51,10 @@ const isProblem = (v: unknown): v is Problem =>
 
 /** One function per operationId in api/openapi.yaml. */
 export const api = {
+  // contract v0.6.0: local accounts
+  register: (l: Locale, c: Credentials) => call<AuthResult>(l, "POST", "/auth/register", c),
+  login: (l: Locale, c: Credentials) => call<AuthResult>(l, "POST", "/auth/login", c),
+  me: (l: Locale) => call<CurrentUser>(l, "GET", "/auth/me"),
   listSubscriptions: (l: Locale, status?: SubscriptionStatus) =>
     call<Subscription[]>(l, "GET", `/subscriptions${status ? `?status=${status}` : ""}`),
   createSubscription: (l: Locale, b: NewSubscription) => call<Subscription>(l, "POST", "/subscriptions", b),
