@@ -1,6 +1,6 @@
 import request from "supertest";
 import { beforeEach, describe, expect, it } from "vitest";
-import { createApp } from "../src/app.js";
+import { createTestApp as createApp } from "./helpers.js";
 
 const U1 = { Authorization: "Bearer test-token-user-1" };
 const U2 = { Authorization: "Bearer test-token-user-2" };
@@ -163,14 +163,14 @@ describe("US-03 / US-06 dashboard summary", () => {
     await request(app).post("/subscriptions").set(U1).send({ name: "Paused Service", price: 999, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-11-05T09:00:00Z" })
       .then((r) => request(app).patch(`/subscriptions/${r.body.id}`).set(U1).send({ status: "PAUSED" }));
     const get = (q = "") => request(app).get(`/dashboard/summary${q}`).set(U1).then((r) => r.body);
-    expect(await get()).toEqual({ totalMonthlyExpense: 899.5, baseCurrency: "TRY", activeSubscriptionsCount: 2 });
-    expect(await get("?baseCurrency=USD")).toEqual({ totalMonthlyExpense: 17.99, baseCurrency: "USD", activeSubscriptionsCount: 2 });
-    expect(await get("?baseCurrency=EUR")).toEqual({ totalMonthlyExpense: 16.06, baseCurrency: "EUR", activeSubscriptionsCount: 2 });
+    expect(await get()).toEqual({ totalMonthlyExpense: 899.5, baseCurrency: "TRY", activeSubscriptionsCount: 2, totalYearlyExpense: 10794, byCategory: [{ category: "OTHER", monthlyTotal: 899.5, count: 2 }] });
+    expect(await get("?baseCurrency=USD")).toMatchObject({ totalMonthlyExpense: 17.99, baseCurrency: "USD", activeSubscriptionsCount: 2 });
+    expect(await get("?baseCurrency=EUR")).toMatchObject({ totalMonthlyExpense: 16.06, baseCurrency: "EUR", activeSubscriptionsCount: 2 });
     await request(app).delete(`/subscriptions/${a.body.id}`).set(U1);
-    expect(await get()).toEqual({ totalMonthlyExpense: 100, baseCurrency: "TRY", activeSubscriptionsCount: 1 });
+    expect(await get()).toMatchObject({ totalMonthlyExpense: 100, baseCurrency: "TRY", activeSubscriptionsCount: 1 });
   });
   it("is zero for a user without subscriptions and 400 for an unsupported base currency", async () => {
-    expect((await request(app).get("/dashboard/summary").set(U2)).body).toEqual({ totalMonthlyExpense: 0, baseCurrency: "TRY", activeSubscriptionsCount: 0 });
+    expect((await request(app).get("/dashboard/summary").set(U2)).body).toEqual({ totalMonthlyExpense: 0, baseCurrency: "TRY", activeSubscriptionsCount: 0, totalYearlyExpense: 0, byCategory: [] });
     const bad = await request(app).get("/dashboard/summary?baseCurrency=GBP").set(U1);
     expect(bad.status).toBe(400);
     expect(bad.body.code).toBe("INVALID_CURRENCY");

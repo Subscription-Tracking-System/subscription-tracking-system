@@ -1,22 +1,46 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { STATUSES, type Subscription, type SubscriptionStatus } from "../api/types";
 import { useI18n } from "../i18n";
+import { daysBetween, todayKey } from "../lib/dates";
 import { formatDate, formatMoney } from "../lib/money";
+import { FOCUS_FALLBACK_ID } from "./useDialog";
 
 interface Props {
   subs: Subscription[];
+  /** Row whose status change or deletion is in flight; its buttons are disabled meanwhile. */
+  busyId?: string | null;
   onAdd: () => void;
   onEdit: (s: Subscription) => void;
   onStatus: (s: Subscription, status: SubscriptionStatus) => void;
   onDelete: (s: Subscription) => void;
 }
 
-export function SubscriptionList({ subs, onAdd, onEdit, onStatus, onDelete }: Props) {
+export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus, onDelete }: Props) {
   const { t, locale } = useI18n();
   const [filter, setFilter] = useState<"ALL" | SubscriptionStatus>("ALL");
   const shown = subs.filter((s) => filter === "ALL" || s.status === filter);
+  const today = todayKey();
+  /** Feature 2: "Trial: 5 days left" while a free trial runs. */
+  const trialText = (s: Subscription) => {
+    if (!s.trialEndsAt) return null;
+    const left = daysBetween(today, s.trialEndsAt.slice(0, 10));
+    if (left < 0) return null;
+    return left === 0 ? t("list.trialToday") : left === 1 ? t("list.trialTomorrow") : t("list.trialDays", { n: left });
+  };
+  // The Pause/Resume button that was pressed is replaced after the change; keep keyboard focus in
+  // the same row (on its Edit button) instead of losing it to the page body.
+  const lastRow = useRef<string | null>(null);
+  useEffect(() => {
+    if (busyId !== null || lastRow.current === null) return;
+    const id = lastRow.current;
+    lastRow.current = null;
+    if (document.activeElement && document.activeElement !== document.body) return;
+    const row = Array.from(document.querySelectorAll<HTMLElement>("article.sub")).find((el) => el.dataset.testid === `sub-${id}`);
+    // The row may be hidden by the status filter now; then fall back to the page heading.
+    (row?.querySelector<HTMLElement>(".sub-actions button") ?? document.getElementById(FOCUS_FALLBACK_ID))?.focus();
+  }, [busyId]);
   const btn = (s: Subscription, status: SubscriptionStatus, label: string) => (
-    <button type="button" className="btn ghost small" onClick={() => onStatus(s, status)}>{label}</button>
+    <button type="button" className="btn ghost small" disabled={busyId === s.id} onClick={() => { lastRow.current = s.id; onStatus(s, status); }}>{label}</button>
   );
 
   if (subs.length === 0) return <EmptyState onAdd={onAdd} />;
@@ -32,8 +56,12 @@ export function SubscriptionList({ subs, onAdd, onEdit, onStatus, onDelete }: Pr
       {shown.length === 0 ? <div className="card empty"><p>{t("empty.filtered")}</p></div> : (
         <div className="list">
           {shown.map((s) => (
-            <article className="sub" key={s.id} data-testid={`sub-${s.id}`}>
-              <div><h3 className="sub-name">{s.name}</h3><p className="sub-meta">{t(`cycle.${s.billingCycle}`)}</p></div>
+            <article className="sub" key={s.id} data-testid={`sub-${s.id}`} aria-busy={busyId === s.id}>
+              <div>
+                <h3 className="sub-name">{s.name}</h3>
+                <p className="sub-meta">{t(`cycle.${s.billingCycle}`)} · <span className={`cat-text cat-${s.category}`}>{t(`category.${s.category}`)}</span></p>
+                {trialText(s) && <span className="badge TRIAL">{trialText(s)}</span>}
+              </div>
               <div className="sub-price"><strong>{formatMoney(s.price, locale, s.currency)}</strong><span>{t(s.billingCycle === "YEARLY" ? "cycle.perYear" : "cycle.perMonth")}</span></div>
               <div className="sub-renew"><span className="lbl">{t("list.renews")}</span>{formatDate(s.renewalDate, locale)}</div>
               <span className={`badge sub-status ${s.status}`}>{t(`status.${s.status}`)}</span>
@@ -42,7 +70,7 @@ export function SubscriptionList({ subs, onAdd, onEdit, onStatus, onDelete }: Pr
                 {s.status === "ACTIVE" && btn(s, "PAUSED", t("action.pause"))}
                 {s.status !== "ACTIVE" && btn(s, "ACTIVE", t("action.resume"))}
                 {s.status !== "CANCELLED" && btn(s, "CANCELLED", t("action.markCancelled"))}
-                <button type="button" className="btn danger small" onClick={() => onDelete(s)}>{t("action.delete")}</button>
+                <button type="button" className="btn danger small" disabled={busyId === s.id} onClick={() => onDelete(s)}>{t("action.delete")}</button>
               </div>
             </article>
           ))}

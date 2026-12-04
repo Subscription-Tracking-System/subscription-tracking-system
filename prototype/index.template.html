@@ -116,6 +116,11 @@ main{padding:28px 0 96px}
 .overlay{position:fixed;inset:0;background:rgba(27,26,59,.5);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
 .modal{background:#fff;border-radius:22px;box-shadow:var(--shadow-modal);width:min(560px,100%);padding:24px;max-height:calc(100vh - 32px);overflow:auto}
 .modal h2{font-size:21px;margin-bottom:16px;overflow-wrap:anywhere}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.modal-head h2{margin-bottom:0;min-width:0}
+.seg.seg-compact{flex:none}
+.seg.seg-compact button{padding:4px 10px;min-height:30px;font-size:13px}
+h1[tabindex="-1"]:focus{outline:none}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .form-grid .full{grid-column:1 / -1}
 label.f{display:block;font-weight:700;font-size:13.5px;color:var(--ink-700);margin-bottom:6px;overflow-wrap:anywhere}
@@ -277,18 +282,24 @@ const icon = {
 };
 const currencyOpts = (sel) => CURRENCIES.map(c=>`<option value="${c}" ${c===sel?'selected':''}>${c}</option>`).join('');
 
+const modalOpen = () => Boolean(state.modal || state.dialog);
+const inertAttr = () => modalOpen() ? ' inert aria-hidden="true"' : '';
+function langSwitch(compact){
+  const id = l => compact ? ` id="m-lang-${l==='tr-TR'?'tr':'en'}"` : '';
+  return `<div class="seg${compact?' seg-compact':''}" role="group" aria-label="${esc(t('lang.label'))}">
+        <button type="button"${id('tr-TR')} data-action="lang" data-lang="tr-TR" aria-pressed="${state.lang==='tr-TR'}" lang="tr">TR</button>
+        <button type="button"${id('en-US')} data-action="lang" data-lang="en-US" aria-pressed="${state.lang==='en-US'}" lang="en">EN</button>
+      </div>`;
+}
 function header(){
-  return `<header class="topbar"><div class="wrap">
+  return `<header class="topbar"${inertAttr()}><div class="wrap">
     <div class="brand"><span class="logo">${icon.logo}</span><span class="brand-name">${esc(t('app.name'))}</span></div>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" aria-label="${esc(t('nav.label'))}">
       <button data-action="nav" data-view="dashboard" ${state.view==='dashboard'?'aria-current="page"':''}>${esc(t('nav.dashboard'))}</button>
       <button data-action="nav" data-view="subscriptions" ${state.view==='subscriptions'?'aria-current="page"':''}>${esc(t('nav.subscriptions'))}</button>
     </nav>
     <div class="controls">
-      <div class="seg" role="group" aria-label="${esc(t('lang.label'))}">
-        <button data-action="lang" data-lang="tr-TR" aria-pressed="${state.lang==='tr-TR'}" lang="tr">TR</button>
-        <button data-action="lang" data-lang="en-US" aria-pressed="${state.lang==='en-US'}" lang="en">EN</button>
-      </div>
+      ${langSwitch(false)}
       <label class="field-inline"><span>${esc(t('currency.base'))}</span>
         <select class="select" data-change="base" aria-label="${esc(t('currency.base'))}">${currencyOpts(state.base)}</select></label>
     </div></div></header>`;
@@ -305,7 +316,7 @@ function banner(){
 function dashboard(){
   const subs = state.subs, paused = subs.filter(s=>s.status==='PAUSED').length, cancelled = subs.filter(s=>s.status==='CANCELLED').length;
   const upcoming = subs.filter(s=>s.status==='ACTIVE').sort((a,b)=>a.renewalDate.localeCompare(b.renewalDate)).slice(0,4);
-  const head = `<div class="page-head"><div><h1>${esc(t('dashboard.title'))}</h1><p>${esc(t('dashboard.subtitle'))}</p></div>
+  const head = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${esc(t('dashboard.title'))}</h1><p>${esc(t('dashboard.subtitle'))}</p></div>
     <button class="btn primary" data-action="add">${icon.plus}${esc(t('action.add'))}</button></div>`;
   if (!subs.length) return head + emptyState();
   return head + `<section class="grid dash" aria-label="${esc(t('dashboard.title'))}">
@@ -352,7 +363,7 @@ function subRow(s){
 function subscriptions(){
   const shown = state.subs.filter(s=>state.filter==='ALL'||s.status===state.filter);
   const chips = ['ALL',...STATUSES].map(f=>`<button class="chip" data-action="filter" data-filter="${f}" aria-pressed="${state.filter===f}">${esc(f==='ALL'?t('filter.all'):t('status.'+f))}</button>`).join('');
-  return `<div class="page-head"><div><h1>${esc(t('list.title'))}</h1><p>${esc(t('list.subtitle'))}</p></div>
+  return `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${esc(t('list.title'))}</h1><p>${esc(t('list.subtitle'))}</p></div>
     <button class="btn primary" data-action="add">${icon.plus}${esc(t('action.add'))}</button></div>
     ${state.subs.length ? `<div class="filters" role="group" aria-label="${esc(t('list.filterLabel'))}">${chips}</div>
       ${shown.length ? `<div class="list">${shown.map(subRow).join('')}</div>` : `<div class="card empty"><p>${esc(t('empty.filtered'))}</p></div>`}` : emptyState()}`;
@@ -361,9 +372,9 @@ function modal(){
   const m = state.modal; if(!m) return '';
   const v = m.values, e = m.errors||{}, editing = m.type==='edit';
   const inv = k => e[k] ? 'invalid" aria-invalid="true" aria-describedby="err-'+k : '';
-  const err = k => e[k] ? `<div class="err-text" id="err-${k}">${esc(e[k])}</div>` : '';
+  const err = k => e[k] ? `<div class="err-text" id="err-${k}">${esc(msgText(e[k]))}</div>` : '';
   return `<div class="overlay" data-action="overlay"><form class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" data-form="sub" novalidate>
-    <h2 id="mt">${esc(t(editing?'form.editTitle':'form.addTitle'))}</h2>
+    <div class="modal-head"><h2 id="mt">${esc(t(editing?'form.editTitle':'form.addTitle'))}</h2>${langSwitch(true)}</div>
     <div class="form-grid">
       <div class="full"><label class="f" for="f-name">${esc(t('form.name'))}</label>
         <input class="input ${inv('name')}" id="f-name" name="name" value="${esc(v.name)}" placeholder="${esc(t('form.namePlaceholder'))}" autocomplete="off">${err('name')}</div>
@@ -378,7 +389,7 @@ function modal(){
         <input class="input ${inv('renewalDate')}" id="f-date" name="renewalDate" type="date" value="${esc(v.renewalDate)}">${err('renewalDate')}</div>
       ${editing?`<div class="full"><label class="f" for="f-status">${esc(t('form.status'))}</label>
         <select class="select input" id="f-status" name="status">${STATUSES.map(c=>`<option value="${c}" ${c===v.status?'selected':''}>${esc(t('status.'+c))}</option>`).join('')}</select></div>`:''}
-      ${e._form?`<div class="err-text full" role="alert">${esc(e._form)}</div>`:''}
+      ${e._form?`<div class="err-text full" role="alert">${esc(msgText(e._form))}</div>`:''}
     </div>
     <div class="modal-actions"><button type="button" class="btn ghost" data-action="close-modal">${esc(t('action.cancel'))}</button>
       <button type="submit" class="btn primary" ${m.busy?'disabled':''}>${esc(t('action.save'))}</button></div></form></div>`;
@@ -389,7 +400,7 @@ function dialog(){
   return `<div class="overlay" data-action="overlay"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dt" aria-describedby="db">
     <h2 id="dt">${esc(t('delete.title'))}</h2><p class="body" id="db">${esc(t('delete.body',{name:s.name}))}</p>
     <div class="modal-actions">
-      <button class="btn ghost" data-action="close-dialog">${esc(t('delete.keep'))}</button>
+      <button class="btn ghost" data-action="close-dialog" id="d-keep">${esc(t('delete.keep'))}</button>
       ${s.status!=='CANCELLED'?`<button class="btn ghost" data-action="status" data-id="${s.id}" data-status="CANCELLED" data-from="dialog">${esc(t('action.markCancelled'))}</button>`:''}
       <button class="btn danger-solid" data-action="confirm-delete" data-id="${s.id}">${esc(t('delete.confirm'))}</button></div></div></div>`;
 }
@@ -406,13 +417,40 @@ let protoOpen = false;
 function render(){
   document.documentElement.lang = short();
   document.title = t('app.name') + ' – Prototype';
-  const keepFocus = document.activeElement && document.activeElement.id;
-  document.getElementById('app').innerHTML = header() + `<main><div class="wrap">${banner()}${state.view==='dashboard'?dashboard():subscriptions()}</div></main>`
-    + modal() + dialog() + controls() + (state.toast?`<div class="toast" role="status">${esc(state.toast)}</div>`:'');
+  const active = document.activeElement;
+  const keepFocus = active && active.closest && active.closest('.modal') ? active.id : '';
+  const pageFocus = focusKey(active);
+  document.getElementById('app').innerHTML = header() + `<main${inertAttr()}><div class="wrap">${banner()}${state.view==='dashboard'?dashboard():subscriptions()}</div></main>`
+    + modal() + dialog() + `<div${inertAttr()}>${controls()}</div>` + (state.toast?`<div class="toast" role="status">${esc(state.toast)}</div>`:'');
   const p = document.querySelector('.proto'); if(p && protoOpen) p.open = true;
-  const first = document.querySelector('.modal [aria-invalid="true"]') || document.querySelector('.modal input[name="name"]') || document.querySelector('.modal button');
-  if (first && (state.modal || state.dialog) && keepFocus !== first.id) first.focus();
+  if (!modalOpen()) {
+    // innerHTML replaces every element, so put focus back on the matching control after each render.
+    if (state.opener) restoreFocus();
+    else if (pageFocus) { const el = document.querySelector(pageFocus); if (el) el.focus(); }
+    return;
+  }
+  const same = keepFocus && document.getElementById(keepFocus);
+  if (same && !state.focusInvalid) { same.focus(); return; }
+  state.focusInvalid = false;
+  const first = document.querySelector('.modal [aria-invalid="true"]') || document.querySelector('.modal input[name="name"]') || document.getElementById('d-keep') || document.querySelector('.modal button');
+  if (first) first.focus();
 }
+/* Focus goes back to the control that opened the dialog, or to the page heading if it is gone (#55). */
+function rememberOpener(el){ state.opener = `[data-action="${el.dataset.action}"]` + (el.dataset.id ? `[data-id="${el.dataset.id}"]` : ''); }
+function restoreFocus(){
+  if (!state.opener) return;
+  const target = document.querySelector(state.opener) || document.getElementById('page-title');
+  state.opener = null;
+  if (target) target.focus();
+}
+function focusKey(el){
+  if (!el || el === document.body || !el.closest || el.closest('.modal')) return '';
+  if (el.id) return '#' + CSS.escape(el.id);
+  const d = el.dataset || {}; const parts = [];
+  for (const k of ['action','change','id','view','lang','filter','status']) if (d[k]) parts.push(`[data-${k}="${CSS.escape(d[k])}"]`);
+  return parts.length ? el.tagName.toLowerCase() + parts.join('') : '';
+}
+const msgText = m => typeof m === 'string' ? m : (m.key ? t(m.key) : m.text);
 function toast(msg){ state.toast = msg; render(); clearTimeout(toast.t); toast.t = setTimeout(()=>{state.toast=null;render();},2600); }
 
 /* ===== Form logic ===== */
@@ -422,16 +460,16 @@ function openEdit(id){ const s = state.subs.find(x=>x.id===id); if(!s) return;
   state.modal = {type:'edit',id,errors:{},original:s,values:{name:s.name,price:String(s.price),currency:s.currency,billingCycle:s.billingCycle,renewalDate:s.renewalDate.slice(0,10),status:s.status}}; render(); }
 function readForm(form){ const fd = new FormData(form); const v = {}; for (const [k,val] of fd.entries()) v[k]=val; return v; }
 function validate(v){
-  const e = {}; if(!v.name.trim()) e.name = t('validation.nameRequired');
+  const e = {}; if(!v.name.trim()) e.name = {key:'validation.nameRequired'};
   const p = Number(String(v.price).replace(',','.'));
-  if (String(v.price).trim()==='' || !Number.isFinite(p) || p<0) e.price = t('validation.priceInvalid');
-  if(!v.renewalDate) e.renewalDate = t('validation.dateRequired'); return e;
+  if (String(v.price).trim()==='' || !Number.isFinite(p) || p<0) e.price = {key:'validation.priceInvalid'};
+  if(!v.renewalDate) e.renewalDate = {key:'validation.dateRequired'}; return e;
 }
 async function submitForm(form){
   const m = state.modal; const v = readForm(form); if(m.type==='edit') v.status = v.status || m.values.status; m.values = Object.assign({},m.values,v);
   const errors = validate(v);
-  if (m.type==='edit'){ const body = diff(m.original,v); if(!Object.keys(body).length && !Object.keys(errors).length) errors._form = t('validation.nothingChanged'); }
-  if (Object.keys(errors).length){ m.errors = errors; render(); return; }
+  if (m.type==='edit'){ const body = diff(m.original,v); if(!Object.keys(body).length && !Object.keys(errors).length) errors._form = {key:'validation.nothingChanged'}; }
+  if (Object.keys(errors).length){ m.errors = errors; state.focusInvalid = true; render(); return; }
   m.busy = true; render();
   const price = Number(String(v.price).replace(',','.'));
   try {
@@ -440,14 +478,14 @@ async function submitForm(form){
     else r = await API.patch(m.id, diff(m.original,v));
     m.busy = false;
     if (!r.ok){
-      if (r.status===409) m.errors = {name:r.body.detail};
-      else if (r.status===400) m.errors = {_form:r.body.detail};
+      if (r.status===409){ m.errors = {name:{key:'api.DUPLICATE_SUBSCRIPTION.detail'}}; state.focusInvalid = true; }
+      else if (r.status===400) m.errors = {_form:{text:r.body.detail}};
       else if (r.status===404){ state.modal=null; state.banner={kind:'api',...r.body}; await refresh(); return; }
       else { state.modal=null; state.banner={kind:'api',...r.body}; render(); return; }
       render(); return;
     }
     const wasAdd = m.type==='add'; state.modal = null; await refresh(); toast(t(wasAdd?'toast.created':'toast.updated'));
-  } catch(err){ m.busy=false; m.errors={_form:t('api.NETWORK.detail')}; render(); }
+  } catch(err){ m.busy=false; m.errors={_form:{key:'api.NETWORK.detail'}}; render(); }
 }
 function diff(orig,v){
   const b = {}; const p = Number(String(v.price).replace(',','.'));
@@ -468,13 +506,14 @@ async function changeStatus(id,status){
 /* ===== Events ===== */
 document.addEventListener('click', async ev => {
   const el = ev.target.closest('[data-action]'); if(!el) return; const a = el.dataset.action;
-  if (a==='overlay'){ if(ev.target===el){ state.modal=null; state.dialog=null; render(); } return; }
+  // A backdrop click only closes a form without unsaved input (#53); Cancel and Escape always close.
+  if (a==='overlay'){ if(ev.target===el && !(state.modal && (state.modal.dirty || state.modal.busy))){ state.modal=null; state.dialog=null; render(); } return; }
   if (a==='nav'){ state.view = el.dataset.view; render(); }
   else if (a==='lang'){ state.lang = el.dataset.lang; store.set('sts.lang',state.lang); render(); }
   else if (a==='filter'){ state.filter = el.dataset.filter; render(); }
-  else if (a==='add') openAdd();
-  else if (a==='edit') openEdit(el.dataset.id);
-  else if (a==='delete'){ state.dialog = {id:el.dataset.id}; render(); }
+  else if (a==='add'){ rememberOpener(el); openAdd(); }
+  else if (a==='edit'){ rememberOpener(el); openEdit(el.dataset.id); }
+  else if (a==='delete'){ rememberOpener(el); state.dialog = {id:el.dataset.id}; render(); }
   else if (a==='close-modal'){ state.modal=null; render(); }
   else if (a==='close-dialog'){ state.dialog=null; render(); }
   else if (a==='confirm-delete'){
@@ -496,13 +535,31 @@ document.addEventListener('change', async ev => {
   if (c==='simNet'){ state.sim.network = ev.target.checked; protoOpen=true; await refresh(); }
 });
 document.addEventListener('toggle', ev => { if(ev.target.classList && ev.target.classList.contains('proto')) protoOpen = ev.target.open; }, true);
-document.addEventListener('keydown', ev => { if(ev.key==='Escape' && (state.modal||state.dialog)){ state.modal=null; state.dialog=null; render(); } });
+/* Typed values are kept in state on every keystroke, so any re-render (e.g. a language switch) keeps them (#53). */
+function captureField(ev){
+  const f = ev.target.form; if(!f || f.dataset.form!=='sub' || !state.modal || !ev.target.name) return;
+  state.modal.values[ev.target.name] = ev.target.value; state.modal.dirty = true;
+}
+document.addEventListener('input', captureField);
+document.addEventListener('change', captureField, true);
+/* Escape closes the open dialog; Tab and Shift+Tab stay inside it (#54, #55). */
+document.addEventListener('keydown', ev => {
+  if (!modalOpen()) return;
+  if (ev.key==='Escape'){ ev.preventDefault(); state.modal=null; state.dialog=null; render(); return; }
+  if (ev.key!=='Tab') return;
+  const box = document.querySelector('.modal'); if(!box) return;
+  const items = [...box.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+  if (!items.length){ ev.preventDefault(); return; }
+  const first = items[0], last = items[items.length-1], cur = document.activeElement, inside = box.contains(cur);
+  if (ev.shiftKey && (!inside || cur===first)){ ev.preventDefault(); last.focus(); }
+  else if (!ev.shiftKey && (!inside || cur===last)){ ev.preventDefault(); first.focus(); }
+});
 
 /* ===== Deep links for demos and screenshots: #dashboard, #subscriptions, #add, #add-errors,
    #add-duplicate, #edit, #delete, #empty, #401, #network, #stress, #paused ===== */
 async function applyHash(){
   const h = location.hash.replace('#','');
-  state.modal = null; state.dialog = null; state.banner = null; state.sim = {unauthorized:false,network:false};
+  state.modal = null; state.dialog = null; state.banner = null; state.opener = null; state.sim = {unauthorized:false,network:false};
   state.subs = h==='empty' ? [] : (h==='stress' ? STRESS() : SEED());
   state.view = ['subscriptions','add','add-errors','add-duplicate','edit','delete','stress','paused'].includes(h) ? 'subscriptions' : 'dashboard';
   state.filter = h==='paused' ? 'PAUSED' : 'ALL';

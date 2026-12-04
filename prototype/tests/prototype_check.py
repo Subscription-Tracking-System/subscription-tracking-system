@@ -2,13 +2,16 @@
 every frame (figma/hotspots.json, used by the Figma plugin), asserts no horizontal overflow
 and verifies behaviour (fixture totals, language switch, validation, 409, pause, delete).
 Usage: pip install playwright && playwright install chromium && python prototype/tests/prototype_check.py
-(set CHROME_PATH to use an installed Chrome)."""
+(set CHROME_PATH to use an installed Chrome).
+Set SCREENS_OUT=<dir> to render the frames into another folder and leave screens/ and figma/hotspots.json
+untouched: the committed frames are the approved Sprint 2 baseline that the Figma file was built from."""
 import asyncio, json, os, sys, pathlib
 from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 URL = 'file://' + str(ROOT / 'index.html')
-OUT = ROOT / 'screens'
+OUT = pathlib.Path(os.environ['SCREENS_OUT']) if os.environ.get('SCREENS_OUT') else ROOT / 'screens'
+EXPORT = not os.environ.get('SCREENS_OUT')
 VIEWPORTS = {'desktop': (1366, 768), 'tablet': (768, 1024), 'mobile': (390, 844)}
 STATES = ['dashboard','subscriptions','paused','add','add-errors','add-duplicate','edit','delete','empty','401','network','stress']
 MODAL_STATES = {'add', 'add-errors', 'add-duplicate', 'edit', 'delete'}
@@ -108,8 +111,9 @@ async def main():
                     iw, ih = png_size(OUT / l / v / f'{st}.png')
                     bad = [i for i in items if i['to'] not in frames or i['x'] + i['w'] > iw + 1 or i['y'] + i['h'] > ih + 1]
                     check(f'hotspots valid {l}/{v}/{st} ({len(items)})', items and not bad, str(bad[:2]))
-        (ROOT / 'figma').mkdir(exist_ok=True)
-        (ROOT / 'figma' / 'hotspots.json').write_text(json.dumps(HOTSPOTS, ensure_ascii=False, indent=1, sort_keys=True), encoding='utf-8')
+        if EXPORT:
+          (ROOT / 'figma').mkdir(exist_ok=True)
+          (ROOT / 'figma' / 'hotspots.json').write_text(json.dumps(HOTSPOTS, ensure_ascii=False, indent=1, sort_keys=True), encoding='utf-8')
 
         # ---------- behaviour ----------
         ctx = await b.new_context(viewport={'width': 1366, 'height': 768})
@@ -154,7 +158,51 @@ async def main():
         # edit with nothing changed
         await page.click('[data-testid=sub-SUB-8092] [data-action=edit]'); await page.click('.modal button[type=submit]'); await page.wait_for_timeout(200)
         check('edit nothing changed message', 'at least one field' in (await txt('.modal .err-text')))
-        await ctx.close(); await b.close()
+        await page.keyboard.press('Escape')
+
+        # ---------- Sprint 2 QA findings, steps from issues #53, #54, #55 (390 x 844) ----------
+        m = await b.new_context(viewport={'width': 390, 'height': 844})
+        page = await m.new_page()
+        await page.goto(URL + '?controls=0&lang=en#dashboard'); await page.wait_for_timeout(500)
+        active = lambda: page.evaluate("() => { const a = document.activeElement; return a ? (a.id || a.dataset.action || a.tagName) : null; }")
+        # #53: enter data, switch to TR inside the open form (keyboard), values stay
+        await page.focus('.page-head [data-action=add]'); await page.keyboard.press('Enter'); await page.wait_for_timeout(200)
+        await page.fill('#f-name', 'QA Spotify'); await page.fill('#f-price', '99.99')
+        await page.focus('#m-lang-tr'); await page.keyboard.press('Enter'); await page.wait_for_timeout(200)
+        check('#53 form title switched to TR', (await txt('#mt')) == 'Abonelik ekle', await txt('#mt'))
+        check('#53 name kept after language switch', await page.input_value('#f-name') == 'QA Spotify')
+        check('#53 price kept after language switch', await page.input_value('#f-price') == '99.99')
+        check('#53 focus stays on the language button', await active() == 'm-lang-tr', str(await active()))
+        await page.fill('#f-name', ''); await page.click('.modal button[type=submit]'); await page.wait_for_timeout(200)
+        await page.fill('#f-name', 'QA Spotify')
+        await page.focus('#m-lang-en'); await page.keyboard.press('Enter'); await page.wait_for_timeout(200)
+        check('#53 shown validation message follows the language', 'Enter a service name.' in (await txt('#err-name')), await txt('#err-name'))
+        check('#53 backdrop click keeps a form with input', await page.evaluate("() => { const o = document.querySelector('.overlay'); o.click(); return !!document.querySelector('.modal'); }"))
+        # #54: Tab after Save wraps inside the dialog; background is inert
+        await page.focus('.modal button[type=submit]'); await page.keyboard.press('Tab')
+        check('#54 Tab after Save stays in dialog', await page.evaluate("document.querySelector('.modal').contains(document.activeElement)"), str(await active()))
+        await page.keyboard.press('Shift+Tab')
+        check('#54 Shift+Tab from first control goes to Save', await page.evaluate("document.activeElement.type === 'submit'"), str(await active()))
+        reached = set()
+        for _ in range(25):
+            await page.keyboard.press('Tab')
+            reached.add(await page.evaluate("document.querySelector('.modal').contains(document.activeElement)"))
+        check('#54 25 Tab presses never leave the dialog', reached == {True}, str(reached))
+        check('#54 header and main are inert', await page.evaluate("document.querySelector('header').inert && document.querySelector('main').inert"))
+        # #55: Escape closes and returns focus to the opener
+        await page.keyboard.press('Escape'); await page.wait_for_timeout(200)
+        check('#55 Escape closes the dialog', await page.locator('.modal').count() == 0)
+        check('#55 focus back on Add subscription', await active() == 'add', str(await active()))
+        check('#55 background no longer inert', await page.evaluate("!document.querySelector('header').inert && !document.querySelector('main').inert"))
+        await page.click('button[data-view=subscriptions]')
+        await page.focus('[data-testid=sub-SUB-8092] [data-action=delete]'); await page.keyboard.press('Enter'); await page.wait_for_timeout(200)
+        check('#55 delete dialog starts on Keep', await active() == 'd-keep', str(await active()))
+        await page.keyboard.press('Escape'); await page.wait_for_timeout(200)
+        check('#55 Escape returns focus to the row Delete button', await page.evaluate("document.activeElement.matches('[data-testid=sub-SUB-8092] [data-action=delete]')"), str(await active()))
+        await page.keyboard.press('Enter'); await page.wait_for_timeout(200)
+        await page.click('[data-action=confirm-delete]'); await page.wait_for_timeout(500)
+        check('#55 after delete focus moves to the page heading', await active() == 'page-title', str(await active()))
+        await m.close(); await b.close()
     fails = [r for r in results if not r[1]]
     print(f'\n{len(results)-len(fails)}/{len(results)} checks passed'); sys.exit(1 if fails else 0)
 asyncio.run(main())
