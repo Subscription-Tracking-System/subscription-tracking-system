@@ -6,13 +6,20 @@ import { BudgetDialog } from "./components/BudgetDialog";
 import { CalendarView } from "./components/CalendarView";
 import { Dashboard } from "./components/Dashboard";
 import { DeleteDialog } from "./components/DeleteDialog";
+import { AuthScreen } from "./components/AuthScreen";
 import { Header, type View } from "./components/Header";
+import { NotificationsDialog } from "./components/NotificationsDialog";
 import { SimulatorView } from "./components/SimulatorView";
 import { EmptyState, SubscriptionList } from "./components/SubscriptionList";
 import { SubscriptionForm } from "./components/SubscriptionForm";
 import { FOCUS_FALLBACK_ID } from "./components/useDialog";
 import { toLoadError, useSubscriptionData } from "./hooks";
 import { useI18n, type MessageKey } from "./i18n";
+import { dayLabel } from "./lib/dates";
+import { dueItems, notify } from "./lib/browserNotify";
+import { formatMoney } from "./lib/money";
+import { signOut, useSession, type Session } from "./lib/session";
+import type { NotificationSettings, ReminderDay } from "./api/types";
 
 const BASE_KEY = "sts.base";
 const readBase = (): Currency => {
@@ -20,7 +27,7 @@ const readBase = (): Currency => {
   return "TRY"; // US-06 / FR-09 default
 };
 
-type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | { type: "budget" } | null;
+type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | { type: "budget" } | { type: "notifications" } | null;
 
 const TITLES: Record<View, [MessageKey, MessageKey]> = {
   dashboard: ["dashboard.title", "dashboard.subtitle"],
@@ -29,7 +36,13 @@ const TITLES: Record<View, [MessageKey, MessageKey]> = {
   simulator: ["simulator.title", "simulator.subtitle"],
 };
 
+/** Without a session the sign-in screen; a new session starts a fresh workspace (no data of the previous user). */
 export function App() {
+  const session = useSession();
+  return session ? <Workspace key={session.token} session={session} /> : <AuthScreen />;
+}
+
+function Workspace({ session }: { session: Session }) {
   const { t, locale } = useI18n();
   const [view, setView] = useState<View>("dashboard");
   const [base, setBase] = useState<Currency>(readBase);
@@ -37,6 +50,20 @@ export function App() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const { data, subs, error, setError, refresh } = useSubscriptionData(base);
+  const [reminderDays, setReminderDays] = useState<ReminderDay[] | null>(null);
+
+  // #69: the reminder days chosen in the settings also drive the browser notifications on this device.
+  useEffect(() => {
+    api.getNotificationSettings(locale).then((s) => setReminderDays(s.daysBefore), () => setReminderDays(null));
+    // the days do not depend on the language; load them once
+  }, []);
+  useEffect(() => {
+    if (!data || !reminderDays) return;
+    const items = dueItems(data.forecast, data.subs, reminderDays);
+    notify(items, t("push.title"), (i) => (i.trial
+      ? t("push.trial", { name: i.name, date: dayLabel(i.date, locale) })
+      : t("push.payment", { name: i.name, amount: formatMoney(i.amount, locale, data.forecast.baseCurrency), date: dayLabel(i.date, locale) })));
+  }, [data, reminderDays, t, locale]);
 
   useEffect(() => { document.title = t("app.name"); }, [t]);
   useEffect(() => { if (toast) { const id = setTimeout(() => setToast(null), 2600); return () => clearTimeout(id); } }, [toast]);
@@ -53,6 +80,12 @@ export function App() {
     await refresh();
     setModal(null);
     setToast(t(editing ? "toast.updated" : "toast.created"));
+  };
+
+  const savedNotifications = (s: NotificationSettings) => {
+    setReminderDays(s.daysBefore);
+    setModal(null);
+    setToast(t("toast.notifySaved"));
   };
 
   const saveBudget = async (b: Budget) => {
@@ -119,7 +152,7 @@ export function App() {
 
   return (
     <>
-      <Header view={view} onView={setView} base={base} onBase={chooseBase} />
+      <Header view={view} onView={setView} base={base} onBase={chooseBase} onNotifications={() => setModal({ type: "notifications" })} email={session.email} onSignOut={() => signOut()} />
       <main>
         <div className="wrap">
           {error && (
@@ -160,6 +193,7 @@ export function App() {
       {modal?.type === "budget" && data && (
         <BudgetDialog initial={data.budget} defaultCurrency={base} onCancel={() => setModal(null)} onSubmit={saveBudget} />
       )}
+      {modal?.type === "notifications" && <NotificationsDialog accountEmail={session.email} onClose={() => setModal(null)} onSaved={savedNotifications} />}
       {toast && <div className="toast" role="status">{toast}</div>}
     </>
   );

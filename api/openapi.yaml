@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Subscription Tracking System API
-  version: 0.5.0
+  version: 0.6.1
   description: |
     Sprint 1 contract draft for the subscription-only first release.
     This document describes planned behavior; an API server is not delivered here.
@@ -29,22 +29,139 @@ info:
     v0.5.0 (Sprint 3 scope addition, additive): subscription category and free
     trial end, a monthly budget with a dashboard budget status, the dashboard
     split by category, a 12-month payment forecast (also used for the payment
-    calendar), a what-if simulation and rule-based savings insights. Every new
+    calendar), a what-if simulation, rule-based savings insights and e-mail
+    reminder settings (reminders 1, 3 or 7 days before a payment or the end of a
+    free trial, sent by a server-side job). Every new
     amount uses the same fixed rates and is rounded to two decimals half up
     after exact arithmetic. Fields added to existing requests are optional.
+
+    v0.6.1 (additive): POST /notifications/test documents its 500 response
+    (code INTERNAL_ERROR) for a mail server that refuses the e-mail; the
+    details stay in the server log. Problem.status therefore also allows 500.
+
+    v0.6.0 (additive): local accounts. POST /auth/register and POST /auth/login
+    need no token and return a signed session token (JWT, HS256, 7 days) that
+    is sent as the Bearer token on every other operation; GET /auth/me returns
+    the signed-in user. The Sprint 1 test tokens keep working in development and
+    are switched off on a public deployment (docs/sprint-1/auth-stub.md). No
+    existing operation changes.
 servers:
   - url: http://localhost:8000
     description: Planned local API address; no running service is implied
 tags:
+  - name: Auth
+    description: Local accounts, sign-up and sign-in
   - name: Subscriptions
     description: User-owned subscription lifecycle
   - name: Dashboard
     description: Consolidated monthly equivalents using mock exchange rates
   - name: Budget
     description: The user's monthly spending limit
+  - name: Notifications
+    description: E-mail reminders before payments and free-trial ends
 security:
   - BearerAuth: []
 paths:
+  /auth/register:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Auth]
+      operationId: registerAccount
+      summary: Create an account and sign in
+      description: |
+        The e-mail address is unique regardless of letter case. The password
+        (8 to 128 characters) is stored only as a salted scrypt hash. The new
+        user starts with no subscriptions.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credentials'
+            examples:
+              register:
+                value:
+                  email: furkan@example.com
+                  password: correct horse 1
+      responses:
+        '201':
+          description: Account created; the user is signed in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResult'
+              examples:
+                registered:
+                  $ref: '#/components/examples/SignedIn'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/EmailTaken'
+  /auth/login:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Auth]
+      operationId: login
+      summary: Sign in with e-mail and password
+      description: |
+        A wrong password and an unknown e-mail address get the same 401. After
+        5 failed attempts for an e-mail address within 15 minutes, further
+        attempts get 429 until the 15 minutes are over.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credentials'
+            examples:
+              login:
+                value:
+                  email: furkan@example.com
+                  password: correct horse 1
+      responses:
+        '200':
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResult'
+              examples:
+                signedIn:
+                  $ref: '#/components/examples/SignedIn'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/InvalidCredentials'
+        '429':
+          $ref: '#/components/responses/TooManyAttempts'
+  /auth/me:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    get:
+      tags: [Auth]
+      operationId: getCurrentUser
+      summary: The signed-in user
+      description: email is null for the development test users, which have no account.
+      responses:
+        '200':
+          description: The user of the Bearer token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+              examples:
+                account:
+                  value:
+                    id: usr_3f6c2a10-8b4e-4d9a-9c51-2b7d0e4f1a23
+                    email: furkan@example.com
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /subscriptions:
     parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
@@ -558,6 +675,97 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/BudgetNotFound'
+  /notifications/settings:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    get:
+      tags: [Notifications]
+      operationId: getNotificationSettings
+      summary: Get the user's reminder settings
+      description: Returns the defaults (e-mail off, days 1, 3 and 7) until the user saves settings.
+      responses:
+        '200':
+          description: The settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettings'
+              examples:
+                defaults:
+                  value:
+                    email: null
+                    emailEnabled: false
+                    daysBefore: [1, 3, 7]
+                    locale: en-US
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    put:
+      tags: [Notifications]
+      operationId: updateNotificationSettings
+      summary: Save the reminder settings
+      description: |
+        Replaces the settings. emailEnabled true needs a valid email. The
+        Accept-Language of this request becomes the language of the e-mails.
+        The server sends at most one e-mail per user and run with the reminders
+        due that day; the same reminder is never sent twice.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationSettingsUpdate'
+            examples:
+              enabled:
+                value:
+                  email: furkan@example.com
+                  emailEnabled: true
+                  daysBefore: [1, 3, 7]
+      responses:
+        '200':
+          description: The stored settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettings'
+              examples:
+                enabled:
+                  value:
+                    email: furkan@example.com
+                    emailEnabled: true
+                    daysBefore: [1, 3, 7]
+                    locale: tr-TR
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /notifications/test:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Notifications]
+      operationId: sendTestNotification
+      summary: Send a test e-mail to the saved address
+      description: 400 when no e-mail address is saved. transport log means the server has no SMTP server and wrote the e-mail to its log. 500 when the mail server refuses the e-mail; the reason is written only to the server log.
+      responses:
+        '202':
+          description: The e-mail was handed to the transport
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestNotificationResult'
+              examples:
+                sent:
+                  value:
+                    to: furkan@example.com
+                    transport: smtp
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/MailServerError'
 components:
   securitySchemes:
     BearerAuth:
@@ -565,9 +773,10 @@ components:
       scheme: bearer
       bearerFormat: JWT
       description: |
-        Planned local authentication stub with a verified sub claim. Real
-        identity-provider implementation is deferred. Never accept a user ID
-        from client-supplied resource fields as authentication.
+        Session token from registerAccount or login: a JWT signed with HS256
+        whose sub claim is the user id. In development the Sprint 1 test tokens
+        (docs/sprint-1/auth-stub.md) are accepted as well. Never accept a user
+        ID from client-supplied resource fields as authentication.
   parameters:
     IdPath:
       name: id
@@ -915,6 +1124,109 @@ components:
         sharePercent:
           type: number
           description: HIGH_SHARE only
+    NotificationSettingsUpdate:
+      type: object
+      additionalProperties: false
+      required: [emailEnabled, daysBefore]
+      properties:
+        email:
+          description: Omitted or null = no address
+          oneOf:
+            - type: string
+              format: email
+              maxLength: 254
+            - type: 'null'
+        emailEnabled:
+          type: boolean
+        daysBefore:
+          type: array
+          minItems: 1
+          maxItems: 3
+          uniqueItems: true
+          items:
+            type: integer
+            enum: [1, 3, 7]
+    NotificationSettings:
+      type: object
+      additionalProperties: false
+      required: [email, emailEnabled, daysBefore, locale]
+      properties:
+        email:
+          oneOf:
+            - type: string
+              format: email
+            - type: 'null'
+        emailEnabled:
+          type: boolean
+        daysBefore:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: integer
+            enum: [1, 3, 7]
+        locale:
+          type: string
+          enum: [tr-TR, en-US]
+          description: Language of the reminder e-mails
+    TestNotificationResult:
+      type: object
+      additionalProperties: false
+      required: [to, transport]
+      properties:
+        to:
+          type: string
+          format: email
+        transport:
+          type: string
+          enum: [smtp, log]
+    Credentials:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          writeOnly: true
+    CurrentUser:
+      type: object
+      additionalProperties: false
+      required: [id, email]
+      properties:
+        id:
+          type: string
+          minLength: 1
+        email:
+          type: [string, 'null']
+          format: email
+    AuthResult:
+      type: object
+      additionalProperties: false
+      required: [token, expiresAt, user]
+      properties:
+        token:
+          type: string
+          description: Bearer token for every other operation
+        expiresAt:
+          type: string
+          format: date-time
+        user:
+          type: object
+          additionalProperties: false
+          required: [id, email]
+          properties:
+            id:
+              type: string
+              minLength: 1
+            email:
+              type: string
+              format: email
     Problem:
       type: object
       description: RFC 9457 problem details with a stable application error code
@@ -929,7 +1241,7 @@ components:
           minLength: 1
         status:
           type: integer
-          enum: [400, 401, 404, 409]
+          enum: [400, 401, 404, 409, 429, 500]
         code:
           type: string
           minLength: 1
@@ -940,6 +1252,13 @@ components:
           type: string
           format: uri-reference
   examples:
+    SignedIn:
+      value:
+        token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdWJzY3JpcHRpb24tdHJhY2tpbmctc3lzdGVtIiwic3ViIjoidXNyXzEiLCJpYXQiOjE3OTYwNDAwMDAsImV4cCI6MTc5NjY0NDgwMH0.signature
+        expiresAt: '2026-12-07T12:00:00Z'
+        user:
+          id: usr_3f6c2a10-8b4e-4d9a-9c51-2b7d0e4f1a23
+          email: furkan@example.com
     ActiveSubscription:
       value:
         id: SUB-8091
@@ -1055,6 +1374,74 @@ components:
                 status: 404
                 code: BUDGET_NOT_FOUND
                 detail: No monthly budget has been set.
+    EmailTaken:
+      description: An account with this e-mail address already exists
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            emailTaken:
+              value:
+                type: about:blank
+                title: Conflict
+                status: 409
+                code: EMAIL_TAKEN
+                detail: An account with this e-mail address already exists.
+    MailServerError:
+      description: The mail server refused the test e-mail; details are only in the server log
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            mailServerError:
+              value:
+                type: about:blank
+                title: Internal Server Error
+                status: 500
+                code: INTERNAL_ERROR
+                detail: An unexpected error occurred.
+    InvalidCredentials:
+      description: Wrong e-mail address or password
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            invalidCredentials:
+              value:
+                type: about:blank
+                title: Unauthorized
+                status: 401
+                code: INVALID_CREDENTIALS
+                detail: The e-mail address or password is incorrect.
+    TooManyAttempts:
+      description: Too many failed sign-ins for this e-mail address
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            tooManyAttempts:
+              value:
+                type: about:blank
+                title: Too Many Requests
+                status: 429
+                code: TOO_MANY_ATTEMPTS
+                detail: Too many failed sign-in attempts. Try again in 15 minutes.
   headers:
     ContentLanguage:
       description: Language used for the localized error title and detail

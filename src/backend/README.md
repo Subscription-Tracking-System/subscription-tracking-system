@@ -1,7 +1,8 @@
 # Backend: REST API
 
-Node.js 22 + Express 5 + TypeScript implementation of `api/openapi.yaml` v0.5.0.
-Release 1: in-memory storage, local auth stub, fixed mock exchange rates (`sprint-1-fixed-v2`: TRY 1, USD 50, EUR 56).
+Node.js 22 + Express 5 + TypeScript implementation of `api/openapi.yaml` v0.6.1.
+Release 1: SQLite storage when `DB_PATH` is set (in memory otherwise), local accounts (sign-up / sign-in) plus the Sprint 1 test tokens in development, fixed mock exchange rates
+(`sprint-1-fixed-v2`: TRY 1, USD 50, EUR 56). Needs Node.js 22.13+ (built-in SQLite). Database: `docs/sprint-3/database.md`.
 
 ```sh
 npm ci
@@ -19,7 +20,8 @@ Try it: `curl -H "Authorization: Bearer test-token-user-1" "localhost:8000/dashb
 | Architecture component | File |
 |---|---|
 | Locale Resolver | `src/http/locale.ts` |
-| Auth Filter, Auth Stub | `src/http/auth.ts` |
+| Auth Filter, Auth Stub, TokenAuth (accounts + test tokens) | `src/http/auth.ts` |
+| Auth Controller, Auth Service, Account Repository, passwords, session tokens | `src/http/auth-controller.ts`, `src/services/auth-service.ts`, `src/repository/account-repository.ts`, `src/auth/` |
 | Request Validator | `src/http/validation.ts` |
 | Subscriptions Controller | `src/http/subscriptions-controller.ts` |
 | Dashboard Controller | `src/http/dashboard-controller.ts` |
@@ -30,9 +32,12 @@ Try it: `curl -H "Authorization: Bearer test-token-user-1" "localhost:8000/dashb
 | `Subscription.monthlyPrice()` | `src/domain/subscription.ts` |
 | Exchange Rate Provider, FixedRateProvider | `src/rates/exchange-rate-provider.ts` |
 | Subscription Repository (interface + in-memory) | `src/repository/subscription-repository.ts` |
+| SQLite repositories, schema migrations | `src/db/sqlite-repositories.ts`, `src/db/migrations.ts`, `src/db/database.ts` |
 | Budget Controller, Budget Service, Budget Repository | `src/http/budget-controller.ts`, `src/services/budget-service.ts`, `src/repository/budget-repository.ts` |
 | Insight Service (savings suggestions) | `src/services/insight-service.ts` |
 | Payment schedule, exact money arithmetic | `src/domain/schedule.ts`, `src/domain/money.ts` |
+| Notification Controller, Notification Service, reminder run (#69) | `src/http/notification-controller.ts`, `src/services/notification-service.ts`, `src/repository/notification-repository.ts` |
+| Mailer (SMTP via nodemailer, or log), e-mail texts | `src/mail/mailer.ts`, `src/mail/reminder-email.ts` |
 | Wiring | `src/app.ts` · start-up and shutdown `src/server.ts` · settings `src/config.ts` |
 
 Request order: Locale Resolver (400, English) → Auth Filter (401, localized) → JSON body → controller.
@@ -53,9 +58,17 @@ arithmetic on 3000 random portfolios.
 | `PORT` | `8000` | Port to listen on |
 | `HOST` | `0.0.0.0` | Interface to bind (all interfaces, needed inside a container) |
 | `STATIC_DIR` | unset | Folder with the built UI (`src/frontend/dist`). When set, the API also serves the UI on the same origin |
+| `DB_PATH` | unset | SQLite database file, e.g. `/data/subscriptions.db`. Unset = in-memory storage (data is lost on restart) |
 | `CORS_ORIGINS` | unset | Comma-separated browser origins allowed to call the API when the UI is hosted elsewhere |
+| `SMTP_URL` | unset | Mail server for reminder e-mails, e.g. `smtp://mailpit:1025` or `smtps://user:pass@smtp.example.com:465`. Unset = e-mails are written to the server log |
+| `MAIL_FROM` | `Subscription Tracking System <no-reply@subscription-tracker.local>` | Sender of reminder e-mails |
+| `JWT_SECRET` | random per start | Secret for session tokens, 32+ characters. Set it on a deployment, otherwise sign-ins end on restart |
+| `AUTH_TEST_TOKENS` | `off` if `NODE_ENV=production`, else `on` | Accept the Sprint 1 test tokens. Must be off on a public deployment (NFR-SEC-04) |
+| `REMINDER_INTERVAL_MINUTES` | `60` | How often the reminder run checks for due reminders (0 turns it off, max 1440) |
 
 ## Tests
+
+Every test file runs twice (`vitest.workspace.ts`): with the in-memory repositories and with SQLite.
 
 | File | What it checks |
 |---|---|
@@ -65,4 +78,7 @@ arithmetic on 3000 random portfolios.
 | `tests/dashboard-service.test.ts` | Conversion, yearly / 12, ACTIVE only, half-up rounding, rate provider |
 | `tests/subscription-service.test.ts` | Service rules, repository scoping and the unique-name rule |
 | `tests/ops.test.ts` | Health check, CORS, serving the UI, 500 without internals, configuration |
+| `tests/database.test.ts` | SQLite: same repository contract as in memory, restart keeps data, migrations, constraints, rollback |
 | `tests/features.test.ts` | v0.5.0: categories, trials, payment schedule, forecast, budget, simulation, insights |
+| `tests/auth.test.ts` | Sign-up, sign-in, passwords, session tokens, attempt limit, test tokens on/off, data per account |
+| `tests/reminders.test.ts` | #69: due reminders (1/3/7 days, trial end), e-mail texts TR/EN, settings API, test e-mail, one e-mail per user, no repeats, retry after SMTP failure |

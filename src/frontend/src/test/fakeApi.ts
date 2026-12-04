@@ -10,6 +10,7 @@ export function v05Route(url: string, init: RequestInit = {}, state: FakeState =
   const json = (status: number, body?: unknown) => Promise.resolve(new Response(body === undefined ? null : JSON.stringify(body), { status }));
   if (url.startsWith("/dashboard/forecast")) return json(200, state.forecast ?? emptyForecast);
   if (url.startsWith("/dashboard/insights")) return json(200, state.insights ?? []);
+  if (url === "/notifications/settings" && method === "GET") return json(200, { email: null, emailEnabled: false, daysBefore: [1, 3, 7], locale: "en-US" });
   if (url === "/dashboard/simulation") {
     const b = JSON.parse(init.body as string) as { baseCurrency: string; excludeIds: string[] };
     const totals = { monthly: 100, yearly: 1200, activeSubscriptionsCount: 1 };

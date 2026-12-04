@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Sprint 3 scope addition: features 1-8 in the UI (categories, trials, calendar and reminders,
 // savings assistant, forecast, simulator, budget, popular services).
+import { signIn } from "../lib/session";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
@@ -24,6 +25,7 @@ function fakeFetch(url: string, init: RequestInit = {}) {
   if (url.startsWith("/dashboard/summary")) return json(200, summary);
   if (url.startsWith("/dashboard/forecast")) return json(200, forecast);
   if (url.startsWith("/dashboard/insights")) return json(200, insights);
+  if (url === "/notifications/settings" && method === "GET") return json(200, { email: null, emailEnabled: false, daysBefore: [1, 3, 7], locale: "en-US" });
   if (url === "/dashboard/simulation") {
     const saving = (body.excludeIds as string[]).length * 100;
     return json(200, {
@@ -75,6 +77,7 @@ beforeEach(() => {
   budget = null;
   calls = [];
   localStorage.clear();
+  signIn({ token: "test-token-user-1", email: null });
   vi.stubGlobal("fetch", vi.fn(fakeFetch));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); });
@@ -94,6 +97,8 @@ describe("dashboard (features 1, 3, 4, 5, 7)", () => {
     expect(within(cats).getByText("80%")).not.toBeNull();
     expect(within(cats).getByRole("img", { name: "Monthly spending by category" })).not.toBeNull();
     expect(norm(screen.getByTestId("forecast-total").textContent)).toBe("Next 12 months: TRY 1,140.00");
+    // US-10: the period is named so the total can be checked month by month.
+    expect(norm(screen.getByTestId("forecast-period").textContent)).toBe("Period: November 2026 – January 2027, the current month included.");
     expect(screen.getAllByRole("row").length).toBeGreaterThan(3); // accessible table of the bars
   });
 
