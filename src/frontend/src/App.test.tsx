@@ -1,13 +1,15 @@
 // @vitest-environment jsdom
+import { signIn } from "./lib/session";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { v05Route } from "./test/fakeApi";
 import { App } from "./App";
 import { I18nProvider } from "./i18n";
 import type { DashboardSummary, Subscription } from "./api/types";
 
 const subs: Subscription[] = [
-  { id: "SUB-1", name: "Netflix", price: 15.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", status: "ACTIVE" },
-  { id: "SUB-2", name: "Annual Cloud Plan", price: 1200, currency: "TRY", billingCycle: "YEARLY", renewalDate: "2027-01-15T00:00:00Z", status: "ACTIVE" },
+  { id: "SUB-1", name: "Netflix", price: 15.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", status: "ACTIVE", category: "VIDEO" },
+  { id: "SUB-2", name: "Annual Cloud Plan", price: 1200, currency: "TRY", billingCycle: "YEARLY", renewalDate: "2027-01-15T00:00:00Z", status: "ACTIVE", category: "VIDEO" },
 ];
 const summary: DashboardSummary = { totalMonthlyExpense: 899.5, baseCurrency: "TRY", activeSubscriptionsCount: 2 };
 const norm = (s: string | null) => (s ?? "").replace(/ /g, " ");
@@ -19,6 +21,8 @@ function fakeFetch(url: string, init: RequestInit = {}) {
   const method = init.method ?? "GET";
   calls.push({ url, method, headers: init.headers as Record<string, string>, body: init.body ? JSON.parse(init.body as string) : undefined });
   const json = (status: number, body: unknown) => Promise.resolve(new Response(body === undefined ? null : JSON.stringify(body), { status }));
+  const extra = v05Route(url, init);
+  if (extra) return extra;
   if (url.startsWith("/dashboard/summary")) return json(200, summary);
   if (url === "/subscriptions" && method === "GET") return json(200, subs);
   if (url === "/subscriptions" && method === "POST") return json(postResponse.status, postResponse.body);
@@ -29,6 +33,7 @@ beforeEach(() => {
   calls = [];
   postResponse = { status: 201, body: { ...subs[0], id: "SUB-3" } };
   localStorage.clear();
+  signIn({ token: "test-token-user-1", email: null });
   vi.stubGlobal("fetch", vi.fn(fakeFetch));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
@@ -101,7 +106,7 @@ describe("add subscription form (US-02)", () => {
     fireEvent.click(within(dialog).getByText("Save"));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     const post = calls.find((c) => c.method === "POST")!;
-    expect(post.body).toEqual({ name: "Spotify", price: 9.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-24T00:00:00Z" });
+    expect(post.body).toEqual({ name: "Spotify", price: 9.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-24T00:00:00Z", category: "OTHER" });
     await waitFor(() => expect(calls.slice(before).filter((c) => c.method === "GET").length).toBeGreaterThanOrEqual(2));
   });
 

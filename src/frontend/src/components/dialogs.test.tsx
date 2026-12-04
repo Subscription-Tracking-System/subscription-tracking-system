@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 // Regression tests for the Sprint 2 QA findings on the subscription dialogs:
 // #53 language switch keeps form input, #54 focus stays in the open dialog, #55 Escape returns focus.
+import { signIn } from "../lib/session";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { v05Route } from "../test/fakeApi";
 import { App } from "../App";
 import type { DashboardSummary, Subscription } from "../api/types";
 import { I18nProvider } from "../i18n";
@@ -15,6 +17,8 @@ function fakeFetch(url: string, init: RequestInit = {}) {
   const method = init.method ?? "GET";
   const json = (status: number, body?: unknown) =>
     Promise.resolve(new Response(body === undefined ? null : JSON.stringify(body), { status }));
+  const extra = v05Route(url, init);
+  if (extra) return extra;
   if (url.startsWith("/dashboard/summary")) return json(200, summary);
   if (url === "/subscriptions" && method === "GET") return json(200, subs);
   if (method === "DELETE") {
@@ -27,9 +31,10 @@ function fakeFetch(url: string, init: RequestInit = {}) {
 }
 
 beforeEach(() => {
-  subs = [{ id: "SUB-1", name: "Netflix", price: 15.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", status: "ACTIVE" }];
+  subs = [{ id: "SUB-1", name: "Netflix", price: 15.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", status: "ACTIVE", category: "VIDEO" }];
   deleteStatus = 204;
   localStorage.clear();
+  signIn({ token: "test-token-user-1", email: null });
   vi.stubGlobal("fetch", vi.fn(fakeFetch));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
@@ -192,7 +197,7 @@ describe("keyboard focus after a status change in the list", () => {
     vi.stubGlobal("fetch", vi.fn((url: string, init: RequestInit = {}) => {
       const json = (status: number, body: unknown) => Promise.resolve(new Response(JSON.stringify(body), { status }));
       if (init.method === "PATCH") { subs = subs.map((s) => ({ ...s, status: "PAUSED" as const })); return json(200, subs[0]); }
-      return url.startsWith("/dashboard") ? json(200, summary) : json(200, subs);
+      return v05Route(url, init) ?? (url.startsWith("/dashboard") ? json(200, summary) : json(200, subs));
     }));
     const row = await openList();
     const pause = within(row).getByText("Pause");

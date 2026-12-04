@@ -1,5 +1,5 @@
 import { normalizeName } from "../domain/name-normalizer.js";
-import type { Subscription, SubscriptionStatus } from "../types.js";
+import type { PriceChange, Subscription, SubscriptionStatus } from "../types.js";
 
 /** Thrown by save() when the user already has another subscription with the same normalized name. */
 export class DuplicateNameError extends Error {
@@ -25,13 +25,19 @@ export interface SubscriptionRepository {
    * NFR-REL-03). Throws DuplicateNameError on a clash.
    */
   save(userId: string, sub: Subscription): Subscription;
-  /** True if something was deleted. */
+  /** True if something was deleted. Also forgets the subscription's price change. */
   delete(userId: string, id: string): boolean;
+  /** Keeps the latest price change of a subscription (savings assistant: price increases). */
+  recordPriceChange(userId: string, change: PriceChange): void;
+  /** Forgets the price change of a subscription (e.g. after a currency change). */
+  clearPriceChange(userId: string, subscriptionId: string): void;
+  findPriceChanges(userId: string): PriceChange[];
 }
 
 /** In-memory implementation (release 1, see the known limitations in docs/sprint-3/mvp-integration.md). */
 export class InMemorySubscriptionRepository implements SubscriptionRepository {
   private readonly byUser = new Map<string, Subscription[]>();
+  private readonly priceChanges = new Map<string, Map<string, PriceChange>>();
   private seq = 8090;
 
   private bucket(userId: string) {
@@ -77,6 +83,25 @@ export class InMemorySubscriptionRepository implements SubscriptionRepository {
     const i = b.findIndex((x) => x.id === id);
     if (i < 0) return false;
     b.splice(i, 1);
+    this.clearPriceChange(userId, id);
     return true;
+  }
+
+  private changes(userId: string) {
+    let c = this.priceChanges.get(userId);
+    if (!c) this.priceChanges.set(userId, (c = new Map()));
+    return c;
+  }
+
+  recordPriceChange(userId: string, change: PriceChange) {
+    this.changes(userId).set(change.subscriptionId, { ...change });
+  }
+
+  clearPriceChange(userId: string, subscriptionId: string) {
+    this.changes(userId).delete(subscriptionId);
+  }
+
+  findPriceChanges(userId: string) {
+    return [...this.changes(userId).values()].map((c) => ({ ...c }));
   }
 }

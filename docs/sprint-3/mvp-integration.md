@@ -6,6 +6,10 @@ Contract: `api/openapi.yaml` v0.4.0. Architecture: `docs/architecture/architectu
 This page records what the first working version of the app (MVP) does, how to run it, how it is checked,
 and what the rest of the team needs from it (deployment, tests, review, requirements).
 
+The features added later in Sprint 3 (categories, free trials, payment calendar and reminders, savings assistant,
+12-month forecast, simulator, budget, popular services; contract v0.5.0) are described in `docs/sprint-3/scope-addition.md`.
+The numbers below are those of the MVP in PR #61.
+
 ## 1. What the MVP does
 
 The React UI calls the Express API for every operation. Nothing is simulated in the browser.
@@ -155,10 +159,10 @@ Differences from the class diagram, kept on purpose:
 
 ## 8. Known limitations of the MVP (input for Berrin's SRS section)
 
-- **Storage is in memory.** Data starts empty and is lost on restart or redeploy; several API instances would not share data.
-- **Authentication is the local stub** (`test-token-user-1`, `test-token-user-2`). The UI is built with the user-1 token, so everyone
-  using a public demo URL sees the same data. NFR-SEC-04 asks for real authentication before a public release; this is out of scope for release 1.
-- **Exchange rates are fixed test values** (`sprint-1-fixed-v2`), not market rates.
+- **Storage is in memory** in this MVP. Resolved later in Sprint 3: SQLite storage with `DB_PATH` (#65, `database.md`).
+- **Authentication is the local stub** (`test-token-user-1`, `test-token-user-2`) in this MVP. Resolved later in Sprint 3: local accounts with
+  sign-up and sign-in, and the test tokens off on a public deployment (NFR-SEC-04, `authentication.md`).
+- **Exchange rates are fixed test values** (`sprint-1-fixed-v2`: 1 USD = 50 TRY, 1 EUR = 56 TRY), not market rates. The dashboard says so in plain words.
 - **`Accept-Language` must be exactly `tr-TR` or `en-US`** (contract v0.4.0). The UI always sends one of them; other clients get 400.
 - **No 500 or price limits in the contract yet**; proposed for v0.5.0 in #45. The API already answers unexpected errors with a
   `500 INTERNAL_ERROR` problem without internal details.

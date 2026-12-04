@@ -7,15 +7,16 @@ import { DashboardService, summarize } from "../src/services/dashboard-service.j
 import type { BillingCycle, Currency, Subscription, SubscriptionStatus } from "../src/types.js";
 
 const rates = new FixedRateProvider();
-const subs = fixture.subscriptions as Subscription[];
+// The Sprint 1 fixture predates categories; the API stores OTHER when a client sends none.
+const subs = fixture.subscriptions.map((s) => ({ ...s, category: "OTHER" })) as Subscription[];
 let n = 0;
 const sub = (price: number, currency: Currency = "TRY", billingCycle: BillingCycle = "MONTHLY", status: SubscriptionStatus = "ACTIVE"): Subscription =>
-  ({ id: `S${++n}`, name: `S${n}`, price, currency, billingCycle, renewalDate: "2026-12-01T00:00:00Z", status });
+  ({ id: `S${++n}`, name: `S${n}`, price, currency, billingCycle, renewalDate: "2026-12-01T00:00:00Z", status, category: "OTHER" });
 
 describe("monthly equivalent (fixture sprint-1-fixed-v2)", () => {
   for (const expected of fixture.expectedSummaries) {
     it(`matches the documented ${expected.baseCurrency} summary`, () => {
-      expect(summarize(subs, expected.baseCurrency as Currency, rates)).toEqual(expected);
+      expect(summarize(subs, expected.baseCurrency as Currency, rates)).toMatchObject(expected);
     });
   }
 
@@ -25,13 +26,13 @@ describe("monthly equivalent (fixture sprint-1-fixed-v2)", () => {
   });
 
   it("returns zero total and count when nothing is ACTIVE (PAUSED and CANCELLED never count)", () => {
-    expect(summarize([], "USD", rates)).toEqual({ totalMonthlyExpense: 0, baseCurrency: "USD", activeSubscriptionsCount: 0 });
+    expect(summarize([], "USD", rates)).toEqual({ totalMonthlyExpense: 0, baseCurrency: "USD", activeSubscriptionsCount: 0, totalYearlyExpense: 0, byCategory: [] });
     expect(summarize([sub(10, "EUR", "MONTHLY", "PAUSED"), sub(10, "USD", "YEARLY", "CANCELLED")], "TRY", rates))
-      .toEqual({ totalMonthlyExpense: 0, baseCurrency: "TRY", activeSubscriptionsCount: 0 });
+      .toEqual({ totalMonthlyExpense: 0, baseCurrency: "TRY", activeSubscriptionsCount: 0, totalYearlyExpense: 0, byCategory: [] });
   });
 
   it("counts a free ACTIVE subscription but adds nothing", () => {
-    expect(summarize([sub(0)], "TRY", rates)).toEqual({ totalMonthlyExpense: 0, baseCurrency: "TRY", activeSubscriptionsCount: 1 });
+    expect(summarize([sub(0)], "TRY", rates)).toMatchObject({ totalMonthlyExpense: 0, baseCurrency: "TRY", activeSubscriptionsCount: 1 });
   });
 
   it("divides yearly prices by 12 regardless of renewal month", () => {
@@ -55,6 +56,11 @@ describe("rounding: no intermediate rounding, final total half up to 2 decimals 
     expect(summarize([sub(0.004), sub(0.004)], "TRY", rates).totalMonthlyExpense).toBe(0.01); // 0.008
     expect(summarize([sub(0.28)], "EUR", rates).totalMonthlyExpense).toBe(0.01); // 0.28 / 56 = 0.005
     expect(summarize([sub(0.06, "TRY", "YEARLY")], "TRY", rates).totalMonthlyExpense).toBe(0.01); // 0.06 / 12 = 0.005
+  });
+
+  it("gives the yearly total from the exact monthly total, not from the rounded one", () => {
+    // 100 TRY/year + 0.004 TRY/month: monthly 8.337 -> 8.34, but yearly is 100.048 -> 100.05 (not 8.34 x 12 = 100.08)
+    expect(summarize([sub(100, "TRY", "YEARLY"), sub(0.004)], "TRY", rates)).toMatchObject({ totalMonthlyExpense: 8.34, totalYearlyExpense: 100.05 });
   });
 
   it("does not round each subscription first", () => {
@@ -129,6 +135,6 @@ describe("Dashboard Service", () => {
     const repo = new InMemorySubscriptionRepository();
     repo.save("u1", sub(100));
     repo.save("u2", sub(999));
-    expect(new DashboardService(repo, rates).summary("u1", "TRY")).toEqual({ totalMonthlyExpense: 100, baseCurrency: "TRY", activeSubscriptionsCount: 1 });
+    expect(new DashboardService(repo, rates).summary("u1", "TRY")).toMatchObject({ totalMonthlyExpense: 100, baseCurrency: "TRY", activeSubscriptionsCount: 1 });
   });
 });
