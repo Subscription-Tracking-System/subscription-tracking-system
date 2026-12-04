@@ -59,6 +59,13 @@ class ContractAcceptanceTests(unittest.TestCase):
             with self.subTest(body=body):
                 self.assert_payload("Credentials", body, valid=False)
 
+    def test_test_email_documents_the_mail_server_error(self):
+        op = self.document["paths"]["/notifications/test"]["post"]
+        self.assertEqual(set(op["responses"]), {"202", "400", "401", "500"})
+        self.assertIn(500, self.document["components"]["schemas"]["Problem"]["properties"]["status"]["enum"])
+        problem = {"type": "about:blank", "title": "Internal Server Error", "status": 500, "code": "INTERNAL_ERROR"}
+        self.assert_payload("Problem", problem, valid=True)
+
     def test_reminder_settings_need_days_from_1_3_7(self):
         self.assert_payload("NotificationSettingsUpdate", {"emailEnabled": False, "daysBefore": [1, 3, 7]}, valid=True)
         self.assert_payload("NotificationSettingsUpdate", {"email": "a@example.com", "emailEnabled": True, "daysBefore": [3]}, valid=True)
