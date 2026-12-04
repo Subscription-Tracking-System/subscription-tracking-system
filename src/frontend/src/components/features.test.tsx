@@ -323,6 +323,31 @@ describe("dashboard (features 1, 3, 4, 5, 7)", () => {
     expect((screen.getByLabelText("Limit per month") as HTMLInputElement).value).toBe("400");
   });
 
+  it.each([
+    { spent: 790, percent: 79, status: "OK", message: null, balance: "TRY 210.00 left" },
+    { spent: 800, percent: 80, status: "WARNING", message: "You are close to your budget (80%).", balance: "TRY 200.00 left" },
+    { spent: 1000, percent: 100, status: "WARNING", message: "You are close to your budget (100%).", balance: "TRY 0.00 left" },
+    { spent: 1010, percent: 101, status: "EXCEEDED", message: "Budget exceeded (101%).", balance: "TRY 10.00 over the limit" },
+  ] as const)("FE-BUD-08 (US-11): renders $spent TRY at $percent% as $status", async ({ spent, percent, status, message, balance }) => {
+    budget = { amount: 1000, currency: "TRY" };
+    summary = {
+      ...summary, totalMonthlyExpense: spent,
+      budget: { limit: 1000, spent, remaining: 1000 - spent, usedPercent: percent, status },
+    };
+
+    await renderApp();
+    const card = await screen.findByTestId("budget");
+    const content = within(card);
+    expect([...card.classList]).toEqual(["card", "budget", status]);
+    const formattedSpend = spent.toLocaleString("en-US", { minimumFractionDigits: 2 });
+    expect(norm(card.textContent)).toContain(`TRY ${formattedSpend} of TRY 1,000.00`);
+    expect(norm(card.textContent)).toContain(balance);
+    expect(content.queryAllByRole("alert").map((alert) => alert.textContent)).toEqual(message ? [message] : []);
+    const meter = content.getByRole("meter", { name: "Budget used" });
+    expect(meter.getAttribute("aria-valuetext")).toBe(`${percent}%`);
+    expect(meter.querySelector<HTMLElement>(".meter-fill")?.style.width).toBe(`${Math.min(percent, 100)}%`);
+  });
+
   it("FE-BUD-07 (US-11): updates the dashboard budget after adding, editing and deleting a subscription", async () => {
     // Arrange: the mock API changes the summary only after receiving a subscription write.
     budget = { amount: 100, currency: "TRY" };

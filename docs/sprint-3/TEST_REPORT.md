@@ -37,6 +37,28 @@ Verify the React UI against Sprint 3 acceptance criteria and inherited Sprint 2 
 | Supplemental browser fault injection | **BUG-NOT-01 Fail**. The dialog retained `aria-busy="true"` after presenting the connection error. |
 | GitHub Actions on the final QA changes | **Pending**. The results above are local. Coverage configuration and reporting scope are still being coordinated with Mona. |
 
+### Issue #79 follow-up · FE-BUD-08 (US-11)
+
+This local follow-up uses the PR #96 QA revision `d3c624d` with the added tests. The original results above and the original browser evidence are retained. The follow-up uses the [SRS v0.6 acceptance criteria](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/e0e5cda304dfa292fd0535ad3acc29a4e0204f81/docs/sprint-3/SRS.md#L87) and the [Product Owner's boundary cases](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/79#issuecomment-7417052846).
+
+- **Mock API · Vitest and React Testing Library:** The four parameterized cases of `FE-BUD-08 (US-11): renders $spent TRY at $percent% as $status` passed. They check the status class, displayed amounts and balance, presence or absence of the alert, accessible percentage and fill width. [Test source](../../src/frontend/src/components/features.test.tsx)
+- **Real API · Chrome:** All four cases passed against the production UI and Express API on loopback with a fresh temporary SQLite database. The browser runner creates a synthetic account, sets the 1,000 TRY limit, and updates one monthly TRY subscription through the API. It checks the dashboard response on reload and the resulting card, including the computed CSS fill color. Headless Chrome 158.0.8127.108 and Playwright 1.65.2 ran with locale en-US. [Browser runner](../../src/frontend/e2e/budget_boundaries.py) · [Recorded API and DOM results](evidence/frontend-qa/FE-BUD-08/results.json)
+
+| Monthly spend | Usage | Status class | English alert | Computed fill | Screenshot |
+|---|---:|---|---|---|---|
+| 790 TRY | 79% | `OK` | No alert | Green `rgb(4, 120, 87)` | [79%](evidence/frontend-qa/FE-BUD-08/budget-79.png) |
+| 800 TRY | 80% | `WARNING` | You are close to your budget (80%). | Orange `rgb(217, 119, 6)` | [80%](evidence/frontend-qa/FE-BUD-08/budget-80.png) |
+| 1,000 TRY | 100% | `WARNING` | You are close to your budget (100%). | Orange `rgb(217, 119, 6)` | [100%](evidence/frontend-qa/FE-BUD-08/budget-100.png) |
+| 1,010 TRY | 101% | `EXCEEDED` | Budget exceeded (101%). | Red `rgb(220, 38, 38)` | [101%](evidence/frontend-qa/FE-BUD-08/budget-101.png) |
+
+The application uses the existing horizontal budget meter. The proposed circular indicator is pending. At 101%, the visible fill stops at 100% and the accessible text reports 101%. Chrome also recorded `aria-valuenow="101"` above `aria-valuemax="100"`. That accessibility observation is separate from the four status and color results.
+
+| Follow-up check | Result |
+|---|---|
+| `npm test` | **131 passed, 0 failed** across 10 files |
+| `npm run test:coverage` | **131 passed, 0 failed**. Statements 98.17%, branches 91.34%, functions 94.73%, lines 98.17%. Covered and total counts match the baseline below. |
+| `npm run build` | **Pass**. Type checking and production bundling succeeded. |
+
 ### Local frontend coverage
 
 | Metric | Covered / total | Coverage |
