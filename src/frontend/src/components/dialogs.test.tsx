@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Regression tests for the Sprint 2 QA findings on the subscription dialogs:
 // #53 language switch keeps form input, #54 focus stays in the open dialog, #55 Escape returns focus.
+import { signIn } from "../lib/session";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { v05Route } from "../test/fakeApi";
@@ -33,6 +34,7 @@ beforeEach(() => {
   subs = [{ id: "SUB-1", name: "Netflix", price: 15.99, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", status: "ACTIVE", category: "VIDEO" }];
   deleteStatus = 204;
   localStorage.clear();
+  signIn({ token: "test-token-user-1", email: null });
   vi.stubGlobal("fetch", vi.fn(fakeFetch));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });

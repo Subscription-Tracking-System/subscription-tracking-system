@@ -1,7 +1,8 @@
-import { createApp } from "./app.js";
+import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { openDatabase, type Database } from "./db/database.js";
-import { SqliteBudgetRepository, SqliteSubscriptionRepository } from "./db/sqlite-repositories.js";
+import { SqliteAccountRepository, SqliteBudgetRepository, SqliteNotificationRepository, SqliteSubscriptionRepository } from "./db/sqlite-repositories.js";
+import { LogMailer, SmtpMailer } from "./mail/mailer.js";
 
 const config = loadConfig();
 
@@ -9,12 +10,20 @@ const config = loadConfig();
 let db: Database | undefined;
 if (config.dbPath) db = openDatabase(config.dbPath);
 
-const app = createApp({
+// Reminder e-mails (#69): SMTP when SMTP_URL is set, otherwise written to the log.
+const mailer = config.smtpUrl ? new SmtpMailer(config.smtpUrl, config.mailFrom) : new LogMailer();
+
+const { app, notifications } = buildApp({
   corsOrigins: config.corsOrigins,
   staticDir: config.staticDir,
+  mailer,
+  testTokens: config.testTokens,
+  ...(config.jwtSecret && { tokenSecret: Buffer.from(config.jwtSecret, "utf8") }),
   ...(db && {
+    accounts: new SqliteAccountRepository(db),
     repo: new SqliteSubscriptionRepository(db),
     budgets: new SqliteBudgetRepository(db),
+    notifications: new SqliteNotificationRepository(db),
     healthCheck: () => { db!.prepare("SELECT 1").get(); },
   }),
 });
@@ -22,16 +31,40 @@ const app = createApp({
 const server = app.listen(config.port, config.host, () => {
   console.log(`Subscription Tracking API listening on http://${config.host}:${config.port}`);
   console.log(db ? `Storage: SQLite database ${config.dbPath}` : "Storage: in memory (set DB_PATH to keep data)");
+  console.log(`Reminder e-mails: ${mailer.transport === "smtp" ? "SMTP" : "written to this log (set SMTP_URL to deliver)"}, ${
+    config.reminderIntervalMinutes ? `checked every ${config.reminderIntervalMinutes} min` : "scheduler off"}`);
   if (config.staticDir) console.log(`Serving the web UI from ${config.staticDir}`);
   if (config.corsOrigins.length) console.log(`CORS origins: ${config.corsOrigins.join(", ")}`);
-  console.log("Auth stub tokens: test-token-user-1, test-token-user-2 (development and demo only)");
+  console.log(config.testTokens
+    ? "Sign-in: accounts, plus test tokens test-token-user-1/-2 (development only; set AUTH_TEST_TOKENS=off on a public deployment)"
+    : "Sign-in: accounts only (test tokens are off)");
+  if (!config.jwtSecret) console.warn("JWT_SECRET is not set: sign-ins end when the server restarts. Set it (32+ characters) on a deployment.");
 });
+
+// Reminder scheduler: one run at start-up, then every REMINDER_INTERVAL_MINUTES. A run never overlaps
+// the previous one, and the same reminder is never sent twice.
+let running = false;
+const runReminders = async () => {
+  if (running) return;
+  running = true;
+  try {
+    const r = await notifications.runOnce();
+    if (r.emails || r.failures) console.log(`reminders: ${r.emails} e-mail(s) with ${r.reminders} reminder(s), ${r.failures} failure(s)`);
+  } catch (e) {
+    console.error("reminder run failed:", e instanceof Error ? e.message : e);
+  } finally {
+    running = false;
+  }
+};
+const timer = config.reminderIntervalMinutes ? setInterval(runReminders, config.reminderIntervalMinutes * 60_000) : undefined;
+if (timer) void runReminders();
 
 // Docker and hosting platforms stop containers with SIGTERM: finish open requests, close the
 // database cleanly, then exit.
 for (const signal of ["SIGTERM", "SIGINT"] as const) {
   process.on(signal, () => {
     console.log(`${signal} received, shutting down`);
+    if (timer) clearInterval(timer);
     server.close(() => {
       db?.close();
       process.exit(0);

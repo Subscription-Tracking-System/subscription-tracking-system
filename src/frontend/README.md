@@ -1,7 +1,7 @@
 # Frontend: web UI
 
 React 18 + Vite + TypeScript. TR/EN interface, multi-currency dashboard, subscription management.
-Talks to the API in `src/backend` (contract `api/openapi.yaml` v0.5.0); one function per `operationId` in `src/api/client.ts`.
+Talks to the API in `src/backend` (contract `api/openapi.yaml` v0.6.1); one function per `operationId` in `src/api/client.ts`.
 
 ```sh
 npm ci
@@ -33,7 +33,6 @@ npm run preview   # serve dist/ on http://localhost:4173 with the same proxy
 | Variable | Default | Meaning |
 |---|---|---|
 | `VITE_API_BASE` | empty | Empty = same origin (proxy in dev, or the API serves the UI). Set to the API URL when hosted separately |
-| `VITE_API_TOKEN` | `test-token-user-1` | Local auth stub token (development and demo only) |
 | `VITE_API_URL` | `http://localhost:8000` | Proxy target for `dev` and `preview` |
 
 See `docs/sprint-3/mvp-integration.md` for running UI and API together and the deployment options.

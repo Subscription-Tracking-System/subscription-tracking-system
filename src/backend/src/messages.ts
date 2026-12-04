@@ -8,6 +8,9 @@ export type ErrorCode =
   | "DUPLICATE_SUBSCRIPTION"
   | "NOT_FOUND"
   | "BUDGET_NOT_FOUND"
+  | "EMAIL_TAKEN"
+  | "INVALID_CREDENTIALS"
+  | "TOO_MANY_ATTEMPTS"
   | "INTERNAL_ERROR";
 
 /** Stable codes with localized title/detail. The code never changes with the locale. */
@@ -20,6 +23,9 @@ const titles: Record<Locale, Record<ErrorCode, string>> = {
     DUPLICATE_SUBSCRIPTION: "Conflict",
     NOT_FOUND: "Not Found",
     BUDGET_NOT_FOUND: "Not Found",
+    EMAIL_TAKEN: "Conflict",
+    INVALID_CREDENTIALS: "Unauthorized",
+    TOO_MANY_ATTEMPTS: "Too Many Requests",
     INTERNAL_ERROR: "Internal Server Error",
   },
   "tr-TR": {
@@ -30,6 +36,9 @@ const titles: Record<Locale, Record<ErrorCode, string>> = {
     DUPLICATE_SUBSCRIPTION: "Çakışma",
     NOT_FOUND: "Bulunamadı",
     BUDGET_NOT_FOUND: "Bulunamadı",
+    EMAIL_TAKEN: "Çakışma",
+    INVALID_CREDENTIALS: "Yetkisiz",
+    TOO_MANY_ATTEMPTS: "Çok Fazla İstek",
     INTERNAL_ERROR: "Sunucu Hatası",
   },
 };
@@ -56,7 +65,13 @@ export type DetailKey =
   | "budgetAmount"
   | "budgetNotFound"
   | "months"
-  | "excludeIds";
+  | "excludeIds"
+  | "notificationEmail"
+  | "notificationSettings"
+  | "credentials"
+  | "emailTaken"
+  | "invalidCredentials"
+  | "tooManyAttempts";
 
 const details: Record<Locale, Record<DetailKey, string>> = {
   "en-US": {
@@ -82,6 +97,12 @@ const details: Record<Locale, Record<DetailKey, string>> = {
     budgetNotFound: "No monthly budget has been set.",
     months: "Months must be a whole number from 1 to 24.",
     excludeIds: "excludeIds must be a list of subscription ids.",
+    notificationEmail: "Enter a valid e-mail address for e-mail reminders.",
+    notificationSettings: "Send emailEnabled (true or false), daysBefore (a non-empty list of 1, 3 and 7) and optionally email.",
+    credentials: "Enter a valid e-mail address and a password of 8 to 128 characters.",
+    emailTaken: "An account with this e-mail address already exists.",
+    invalidCredentials: "The e-mail address or password is incorrect.",
+    tooManyAttempts: "Too many failed sign-in attempts. Try again in 15 minutes.",
   },
   "tr-TR": {
     price: "Fiyat sıfır veya pozitif bir sayı olmalıdır.",
@@ -106,6 +127,12 @@ const details: Record<Locale, Record<DetailKey, string>> = {
     budgetNotFound: "Aylık bütçe belirlenmemiş.",
     months: "Ay sayısı 1 ile 24 arasında bir tam sayı olmalıdır.",
     excludeIds: "excludeIds bir abonelik kimliği listesi olmalıdır.",
+    notificationEmail: "E-posta hatırlatmaları için geçerli bir e-posta adresi girin.",
+    notificationSettings: "emailEnabled (true veya false), daysBefore (1, 3 ve 7 değerlerinden oluşan boş olmayan bir liste) ve isteğe bağlı email gönderin.",
+    credentials: "Geçerli bir e-posta adresi ve 8 ile 128 karakter arasında bir şifre girin.",
+    emailTaken: "Bu e-posta adresiyle bir hesap zaten var.",
+    invalidCredentials: "E-posta adresi veya şifre hatalı.",
+    tooManyAttempts: "Çok fazla hatalı giriş denemesi. 15 dakika sonra tekrar deneyin.",
   },
 };
 

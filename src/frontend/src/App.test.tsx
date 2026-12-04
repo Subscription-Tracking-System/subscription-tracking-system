@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { signIn } from "./lib/session";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { v05Route } from "./test/fakeApi";
@@ -32,6 +33,7 @@ beforeEach(() => {
   calls = [];
   postResponse = { status: 201, body: { ...subs[0], id: "SUB-3" } };
   localStorage.clear();
+  signIn({ token: "test-token-user-1", email: null });
   vi.stubGlobal("fetch", vi.fn(fakeFetch));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });

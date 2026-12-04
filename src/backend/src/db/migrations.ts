@@ -52,4 +52,36 @@ export const MIGRATIONS: readonly string[] = [
   );
   INSERT INTO counters (name, value) VALUES ('subscription', 8090);
   `,
+  // v2 (#69): reminder settings and the reminders already sent
+  `
+  CREATE TABLE notification_settings (
+    user_id        TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    email          TEXT,
+    email_enabled  INTEGER NOT NULL DEFAULT 0 CHECK (email_enabled IN (0, 1)),
+    days_before    TEXT NOT NULL DEFAULT '1,3,7',
+    locale         TEXT NOT NULL DEFAULT 'en-US' CHECK (locale IN ('tr-TR', 'en-US')),
+    updated_at     TEXT NOT NULL,
+    CHECK (email_enabled = 0 OR email IS NOT NULL)
+  );
+
+  CREATE TABLE sent_reminders (
+    user_id          TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    subscription_id  TEXT NOT NULL,
+    kind             TEXT NOT NULL CHECK (kind IN ('PAYMENT', 'TRIAL_END')),
+    due_date         TEXT NOT NULL,
+    days_before      INTEGER NOT NULL CHECK (days_before IN (1, 3, 7)),
+    sent_at          TEXT NOT NULL,
+    PRIMARY KEY (user_id, subscription_id, kind, due_date, days_before)
+  );
+  `,
+  // v3: local accounts (sign-up / sign-in). Users from the development test tokens have no account.
+  `
+  CREATE TABLE accounts (
+    user_id        TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    email          TEXT NOT NULL CHECK (length(email) BETWEEN 3 AND 254),
+    email_key      TEXT NOT NULL UNIQUE,
+    password_hash  TEXT NOT NULL,
+    created_at     TEXT NOT NULL
+  );
+  `,
 ];

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // TR/EN must cover the whole app (US-01, NFR-USA-01): after switching to Turkish no English UI text
 // may remain on any screen or dialog, and vice versa.
+import { signIn } from "../lib/session";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { v05Route } from "../test/fakeApi";
@@ -20,6 +21,7 @@ let failList = false;
 beforeEach(() => {
   failList = false;
   localStorage.clear();
+  signIn({ token: "test-token-user-1", email: null });
   vi.stubGlobal("fetch", vi.fn((url: string, init: RequestInit = {}) => {
     const lang = (init.headers as Record<string, string>)["Accept-Language"];
     const json = (status: number, body: unknown) => Promise.resolve(new Response(JSON.stringify(body), { status }));
@@ -81,29 +83,42 @@ async function visitEverything(langButton: "TR" | "EN") {
   fireEvent.click(nav.getAllByRole("button")[3]!); // simulator
   await screen.findByRole("table");
   check();
+
+  fireEvent.click(screen.getByRole("button", { name: langButton === "TR" ? tr["notify.open"] : en["notify.open"] })); // reminders dialog
+  await screen.findByRole("dialog");
+  check();
+  fireEvent.keyDown(document, { key: "Escape" });
+
+  fireEvent.click(screen.getByRole("button", { name: langButton === "TR" ? tr["auth.logout"] : en["auth.logout"] })); // sign-in screen
+  await screen.findByRole("heading", { level: 1 });
+  check();
+  fireEvent.click(screen.getByRole("button", { name: langButton === "TR" ? tr["auth.toRegister"] : en["auth.toRegister"] }));
+  check();
   return seen.flat();
 }
 
 describe("the whole UI follows the selected language", () => {
   it("shows no English text after switching to TR", async () => {
     expect(await visitEverything("TR")).toEqual([]);
-    expect(document.title).toBe(tr["app.name"]);
+    expect(document.title).toBe(`${tr["auth.register"]} · ${tr["app.name"]}`);
   });
 
   it("shows no Turkish text after switching back to EN", async () => {
     localStorage.setItem("sts.lang", "tr-TR");
     expect(await visitEverything("EN")).toEqual([]);
-    expect(document.title).toBe(en["app.name"]);
+    expect(document.title).toBe(`${en["auth.register"]} · ${en["app.name"]}`);
   });
 
-  it("re-translates an error banner that is already shown", async () => {
+  it("an expired session leads to the sign-in screen, which follows the language", async () => {
     failList = true;
     render(<I18nProvider><App /></I18nProvider>);
-    const banner = await screen.findByRole("alert");
-    expect(banner.textContent).toContain(en["banner.unauthorizedTitle"]);
-    expect(banner.textContent).toContain(en["api.UNAUTHORIZED.detail"]);
-    fireEvent.click(within(screen.getByRole("banner")).getByText("TR"));
-    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain(tr["api.UNAUTHORIZED.detail"]));
-    expect(screen.getByRole("alert").textContent).toContain(tr["banner.unauthorizedTitle"]);
+    expect((await screen.findByText(en["auth.expired"])).getAttribute("role")).toBe("status");
+    expect(leftovers(tr, en)).toEqual([]);
+    fireEvent.click(screen.getByText("TR"));
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe(tr["auth.expired"]));
+    expect(leftovers(en, tr)).toEqual([]);
+    fireEvent.click(screen.getByRole("button", { name: tr["auth.toRegister"] }));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(tr["auth.register"]);
+    expect(leftovers(en, tr)).toEqual([]);
   });
 });

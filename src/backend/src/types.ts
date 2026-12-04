@@ -121,3 +121,27 @@ export interface PriceChange {
   currency: Currency;
   changedAt: string;
 }
+
+/** Days before a payment or trial end on which a reminder is sent (#69). */
+export const REMINDER_DAYS = [1, 3, 7] as const;
+export type ReminderDay = (typeof REMINDER_DAYS)[number];
+
+/** Per-user reminder settings (#69). The locale is the language of the e-mails. */
+export interface NotificationSettings {
+  email: string | null;
+  emailEnabled: boolean;
+  daysBefore: ReminderDay[];
+  locale: Locale;
+}
+
+/** One reminder that is due: a payment or the end of a free trial. */
+export interface DueReminder {
+  kind: "PAYMENT" | "TRIAL_END";
+  subscriptionId: string;
+  name: string;
+  /** Day of the payment or trial end, YYYY-MM-DD. */
+  dueDate: string;
+  daysBefore: ReminderDay;
+  price: number;
+  currency: Currency;
+}

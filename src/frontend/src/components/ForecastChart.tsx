@@ -8,10 +8,14 @@ export function ForecastChart({ forecast }: { forecast: Forecast }) {
   const { t, locale } = useI18n();
   const max = Math.max(...forecast.months.map((m) => m.total), 0);
   const money = (n: number) => formatMoney(n, locale, forecast.baseCurrency);
+  // US-10 (SRS v0.6): name the 12 calendar months so the total can be checked against them.
+  const first = forecast.months[0]?.month;
+  const last = forecast.months[forecast.months.length - 1]?.month;
   return (
     <article className="card chart-card" aria-labelledby="fc-title">
       <h2 className="section-title" id="fc-title">{t("forecast.title")}</h2>
       <p className="fc-total" data-testid="forecast-total">{t("forecast.total", { amount: money(forecast.total) })}</p>
+      {first && last && <p className="help" data-testid="forecast-period">{t("forecast.period", { from: monthLabel(first, locale), to: monthLabel(last, locale) })}</p>}
       <div className="bars" aria-hidden="true">
         {forecast.months.map((m) => (
           <div className="bar-col" key={m.month} title={`${monthLabel(m.month, locale)}: ${money(m.total)}`}>
