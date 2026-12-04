@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 ## Subscription Tracking System – Sprint 3 Addendum
 
-**Document Version:** 0.5  
+**Document Version:** 0.6  
 **Status:** Draft – For Team Review  
 **Team:** Team 5 – SENG 321  
 **Project:** Subscription Tracking System  
@@ -126,7 +126,7 @@ As a user, I want to receive rule-based savings suggestions so that I can identi
   - `BUDGET_EXCEEDED`: Monthly spending exceeds the user's budget.
   - `PRICE_INCREASE`: A subscription price has increased.
   - `SAME_CATEGORY`: Two or more subscriptions belong to the same category, excluding `OTHER`.
-  - `HIGH_SHARE`: One subscription accounts for more than 40% of the monthly subscription total.
+  - `HIGH_SHARE`: One subscription accounts for more than 40% of the monthly subscription total, provided that the user has at least two active subscriptions.
 - The assistant provides relevant savings suggestions when these conditions are identified.
 - Suggestions are presented to the user with understandable explanations.
 - Suggestions do not automatically modify, pause, or cancel subscriptions.
@@ -139,15 +139,15 @@ As a user, I want to select a subscription from a predefined list so that I can 
 
 **Acceptance Criteria:**
 - The system provides a predefined list of popular subscription services.
-- Each predefined service contains only its name and display color.
-- Users can select a service from the predefined list.
-- When a service is selected, its name and display color are automatically prefilled in the subscription form.
-- Users must manually enter or confirm all other subscription details, including price, currency, and billing cycle.
-- Users can review and edit the subscription information before saving.
+- Each predefined service includes its name, display color, category, currency, and billing cycle.
+- Users can search for and select a service from the predefined list.
+- When a service is selected, its name, category, currency, and billing cycle are automatically populated in the subscription form.
+- Users must manually enter the subscription price and renewal date.
+- Users can review and edit all populated information before saving.
 - Selecting a predefined service does not automatically save the subscription.
 - Real service logos are not required for this release.
 
-**Scope Clarification:** The predefined subscription list is limited to the service name and display color. No other subscription details are predefined or automatically populated. Users are responsible for entering or confirming all remaining information, such as price, currency, and billing cycle.
+**Scope Clarification:** The predefined subscription catalog contains the service name, display color, category, currency, and billing cycle. These fields are automatically populated when a user selects a service. The user must enter the subscription price and renewal date manually. All fields can be reviewed and edited before saving.
 
 ## 4. Persistent Database Requirements
 
@@ -192,13 +192,15 @@ The system shall support user registration and sign-in.
 - Savings suggestions must not automatically cancel, pause, or change subscriptions.
 - User-specific subscription data must remain isolated between accounts.
 - Reminder schedules must be associated with the correct user's subscriptions.
-- The predefined subscription list contains only the service name and display color.
-- Other subscription details must be entered or confirmed by the user.
+- The predefined subscription catalog contains the service name, display color, category, currency, and billing cycle.
+- The service name, category, currency, and billing cycle are automatically populated when a predefined service is selected.
+- The user must enter the subscription price and renewal date.
+- The user must be able to review and edit the information before saving.
 - Savings suggestions are generated based on available subscription information and defined rules.
 - The `WARNING` budget status is triggered when monthly spending reaches 80% of the budget limit.
 - The `EXCEEDED` budget status is triggered when monthly spending exceeds the budget limit.
 - `SAME_CATEGORY` identifies two or more subscriptions in the same category, excluding `OTHER`.
-- `HIGH_SHARE` identifies a subscription accounting for more than 40% of the monthly subscription total.
+- `HIGH_SHARE` identifies a subscription accounting for more than 40% of the monthly subscription total when the user has at least two active subscriptions.
 
 ## 7. Known Limitations
 
