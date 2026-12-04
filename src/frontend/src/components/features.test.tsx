@@ -97,6 +97,8 @@ describe("dashboard (features 1, 3, 4, 5, 7)", () => {
     expect(within(cats).getByText("80%")).not.toBeNull();
     expect(within(cats).getByRole("img", { name: "Monthly spending by category" })).not.toBeNull();
     expect(norm(screen.getByTestId("forecast-total").textContent)).toBe("Next 12 months: TRY 1,140.00");
+    // US-10: the period is named so the total can be checked month by month.
+    expect(norm(screen.getByTestId("forecast-period").textContent)).toBe("Period: November 2026 – January 2027, the current month included.");
     expect(screen.getAllByRole("row").length).toBeGreaterThan(3); // accessible table of the bars
   });
 
