@@ -1,7 +1,7 @@
 # Frontend: web UI
 
 React 18 + Vite + TypeScript. TR/EN interface, multi-currency dashboard, subscription management.
-Talks to the API in `src/backend` (contract `api/openapi.yaml` v0.6.0); one function per `operationId` in `src/api/client.ts`.
+Talks to the API in `src/backend` (contract `api/openapi.yaml` v0.6.1); one function per `operationId` in `src/api/client.ts`.
 
 ```sh
 npm ci

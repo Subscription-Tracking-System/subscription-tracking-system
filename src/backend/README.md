@@ -1,6 +1,6 @@
 # Backend: REST API
 
-Node.js 22 + Express 5 + TypeScript implementation of `api/openapi.yaml` v0.6.0.
+Node.js 22 + Express 5 + TypeScript implementation of `api/openapi.yaml` v0.6.1.
 Release 1: SQLite storage when `DB_PATH` is set (in memory otherwise), local accounts (sign-up / sign-in) plus the Sprint 1 test tokens in development, fixed mock exchange rates
 (`sprint-1-fixed-v2`: TRY 1, USD 50, EUR 56). Needs Node.js 22.13+ (built-in SQLite). Database: `docs/sprint-3/database.md`.
 

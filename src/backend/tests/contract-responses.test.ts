@@ -136,6 +136,19 @@ describe.skipIf(!specPath)("responses conform to api/openapi.yaml", () => {
     conforms("sendTestNotification", await request(app).post("/notifications/test").set(U1));
     conforms("sendTestNotification", await request(app).post("/notifications/test"));
 
+    // v0.6.1: a mail server that refuses the test e-mail gives the documented 500 problem
+    const failing = createApp({ now: () => new Date("2026-11-30T12:00:00Z"), mailer: { transport: "smtp" as const, send: () => Promise.reject(new Error("SMTP down")) } });
+    await request(failing).put("/notifications/settings").set(U1).send({ email: "a@example.com", emailEnabled: false, daysBefore: [1] });
+    const quiet = console.error;
+    console.error = () => undefined;
+    try {
+      const r = await request(failing).post("/notifications/test").set(U1);
+      expect(r.status).toBe(500);
+      conforms("sendTestNotification", r);
+    } finally {
+      console.error = quiet;
+    }
+
     conforms("deleteBudget", await request(app).delete("/budget").set(U1));
     conforms("deleteBudget", await request(app).delete("/budget").set("Accept-Language", "xx"));
     conforms("deleteBudget", await request(app).delete("/budget"));
