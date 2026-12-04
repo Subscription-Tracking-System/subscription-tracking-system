@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 ## Subscription Tracking System – Sprint 3 Addendum
 
-**Document Version:** 0.4  
+**Document Version:** 0.5  
 **Status:** Draft – For Team Review  
 **Team:** Team 5 – SENG 321  
 **Project:** Subscription Tracking System  
@@ -88,13 +88,14 @@ As a user, I want to see a twelve-month subscription expense forecast so that I 
 
 **User Story:**
 
-As a user, I want to define a monthly subscription budget and receive warnings when spending exceeds it so that I can control my expenses.
+As a user, I want to define a monthly subscription budget and receive warnings when spending approaches or exceeds it so that I can control my expenses.
 
 **Acceptance Criteria:**
 - Users can define a monthly budget limit.
 - The system calculates the relevant monthly subscription spending.
 - The system compares spending with the defined budget.
-- The user is informed when the budget limit is exceeded.
+- The system displays a `WARNING` status when monthly spending reaches 80% of the budget limit.
+- The system displays an `EXCEEDED` status when monthly spending exceeds the budget limit.
 - The displayed budget status is updated when subscription information changes.
 
 ### US-12: Scenario Simulator
@@ -120,14 +121,13 @@ As a user, I want to receive rule-based savings suggestions so that I can identi
 
 **Acceptance Criteria:**
 - The assistant evaluates available subscription information using defined rules.
-- It can identify relevant situations such as:
-  - A free trial approaching its end date.
-  - Monthly spending exceeding the user's budget.
-  - A subscription price increase.
-  - High spending in a particular category.
-  - A yearly subscription plan being cheaper than paying monthly for the same service.
-  - A subscription remaining paused for three months.
-- The assistant provides a relevant savings suggestion when one of these conditions is identified.
+- It supports the following rules:
+  - `TRIAL_ENDING`: A free trial is approaching its end date.
+  - `BUDGET_EXCEEDED`: Monthly spending exceeds the user's budget.
+  - `PRICE_INCREASE`: A subscription price has increased.
+  - `SAME_CATEGORY`: Two or more subscriptions belong to the same category, excluding `OTHER`.
+  - `HIGH_SHARE`: One subscription accounts for more than 40% of the monthly subscription total.
+- The assistant provides relevant savings suggestions when these conditions are identified.
 - Suggestions are presented to the user with understandable explanations.
 - Suggestions do not automatically modify, pause, or cancel subscriptions.
 
@@ -195,8 +195,10 @@ The system shall support user registration and sign-in.
 - The predefined subscription list contains only the service name and display color.
 - Other subscription details must be entered or confirmed by the user.
 - Savings suggestions are generated based on available subscription information and defined rules.
-- A yearly plan comparison must use the available monthly and yearly prices for the same service.
-- A subscription paused for three months may be identified as a potential savings opportunity.
+- The `WARNING` budget status is triggered when monthly spending reaches 80% of the budget limit.
+- The `EXCEEDED` budget status is triggered when monthly spending exceeds the budget limit.
+- `SAME_CATEGORY` identifies two or more subscriptions in the same category, excluding `OTHER`.
+- `HIGH_SHARE` identifies a subscription accounting for more than 40% of the monthly subscription total.
 
 ## 7. Known Limitations
 
