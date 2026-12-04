@@ -199,6 +199,15 @@ ul.plain{list-style:none;margin:0;padding:0}
 .meter-fill{height:100%;background:var(--green-700);border-radius:999px}
 .budget.WARNING .meter-fill{background:#D97706}
 .budget.EXCEEDED .meter-fill{background:var(--red-600)}
+.budget-body{display:flex;align-items:center;gap:14px}
+.budget-body .budget-line,.budget-body .budget-sub{margin:2px 0}
+.budget-ring{flex:none}
+.ring-track{fill:none;stroke:var(--primary-50);stroke-width:8}
+.ring-fill{fill:none;stroke:var(--green-700);stroke-width:8;stroke-linecap:round;transition:stroke-dasharray .3s ease-out}
+.budget.WARNING .ring-fill{stroke:#D97706}
+.budget.EXCEEDED .ring-fill{stroke:var(--red-600)}
+.ring-text{font-size:13px;font-weight:700;fill:var(--ink-900);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.ring-fill{transition:none}}
 .budget-sub{color:var(--ink-600);font-size:13.5px}
 .budget-alert{margin-top:8px;border-radius:var(--radius-md);padding:8px 12px;font-weight:700;font-size:13.5px;background:var(--amber-100);color:var(--amber-800)}
 .budget.EXCEEDED .budget-alert{background:var(--red-100);color:var(--red-700)}
@@ -304,3 +313,6 @@ fieldset.days legend{padding:0;margin-bottom:2px;width:100%}
 .auth-switch{margin:18px 0 0;text-align:center;color:var(--ink-600);font-size:14px}
 .auth-switch .link-btn{display:inline;min-height:0;padding:0}
 .notice{background:var(--primary-50);border:1px solid var(--primary-200);color:var(--primary-700);border-radius:var(--radius-md);padding:10px 12px;font-weight:600;font-size:14px;margin:0 0 14px}
+.sim-trial{color:var(--ink-600);font-weight:500}
+.sim-avoided{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--primary-50);color:var(--ink-900)}
+.sim-avoided li+li{margin-top:4px}
