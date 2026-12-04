@@ -23,6 +23,8 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
   const [error, setError] = useState<Msg | null>(null);
   const [status, setStatus] = useState<Msg | null>(null);
   const [busy, setBusy] = useState(false);
+  // #95: the initial GET has its own flag, so a failed load clears aria-busy instead of leaving it on.
+  const [loading, setLoading] = useState(true);
   const perm = browserPermission();
 
   useEffect(() => {
@@ -30,7 +32,8 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
     api.getNotificationSettings(locale).then((s) => {
       if (!live) return;
       setSaved(s); setEmail(s.email ?? accountEmail ?? ""); setEmailOn(s.emailEnabled); setDays(s.daysBefore);
-    }, () => { if (live) setError({ key: "api.NETWORK.detail" }); });
+      setLoading(false);
+    }, () => { if (live) { setError({ key: "api.NETWORK.detail" }); setLoading(false); } });
     return () => { live = false; };
     // load once when the dialog opens
   }, []);
@@ -74,10 +77,10 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
 
   return (
     <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
-      <form ref={ref} className="modal narrow" role="dialog" aria-modal="true" aria-labelledby="nt" aria-describedby="ni" aria-busy={!saved || busy} onSubmit={submit} noValidate>
+      <form ref={ref} className="modal narrow" role="dialog" aria-modal="true" aria-labelledby="nt" aria-describedby="ni" aria-busy={loading || busy} onSubmit={submit} noValidate>
         <h2 id="nt">{t("notify.title")}</h2>
         <p className="help" id="ni">{t("notify.intro")}</p>
-        {!saved && !error && <p className="help" role="status">{t("notify.loading")}</p>}
+        {loading && <p className="help" role="status">{t("notify.loading")}</p>}
         <div className="form-grid">
           <label className="check full">
             <input type="checkbox" checked={emailOn} onChange={(e) => setEmailOn(e.target.checked)} />
