@@ -214,6 +214,42 @@ describe("scenario simulator (feature 6)", () => {
   });
 });
 
+describe("subscriptions grouped by category (#66, SRS v0.6 US-07)", () => {
+  it("groups the list by category in the fixed order and keeps the status filter", async () => {
+    subs = [
+      ...subs,
+      { id: "SUB-3", name: "Netflix", price: 199.99, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-10T00:00:00Z", status: "PAUSED", category: "VIDEO" },
+      { id: "SUB-4", name: "Notion", price: 10, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-12T00:00:00Z", status: "ACTIVE", category: "SOFTWARE" },
+    ];
+    await renderApp();
+    go("Subscriptions");
+    expect(screen.queryByTestId("grouped-list")).toBeNull(); // the flat list stays the default
+    const toggle = screen.getByRole("button", { name: "Group by category" });
+    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute("aria-pressed")).toBe("true");
+    const grouped = screen.getByTestId("grouped-list");
+    const headings = within(grouped).getAllByRole("heading", { level: 2 }).map((h) => norm(h.textContent));
+    expect(headings).toEqual(["Video & TV (1)", "Music (2)", "Software (1)"]);
+    const music = within(grouped).getByRole("region", { name: "Music (2)" });
+    expect(within(music).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Spotify", "Apple Music"]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Paused" }));
+    expect(within(screen.getByTestId("grouped-list")).getAllByRole("heading", { level: 2 }).map((h) => norm(h.textContent))).toEqual(["Video & TV (1)"]);
+    fireEvent.click(toggle);
+    expect(screen.queryByTestId("grouped-list")).toBeNull();
+    expect(screen.getByTestId("sub-SUB-3")).not.toBeNull();
+  });
+
+  it("is in Turkish when the app is", async () => {
+    localStorage.setItem("sts.lang", "tr-TR");
+    await renderApp();
+    go("Abonelikler");
+    fireEvent.click(screen.getByRole("button", { name: "Kategoriye göre grupla" }));
+    expect(within(screen.getByTestId("grouped-list")).getAllByRole("heading", { level: 2 }).map((h) => norm(h.textContent))).toEqual(["Müzik (2)"]);
+  });
+});
+
 describe("scenario simulator and free trials (#102)", () => {
   it("shows an avoided future charge instead of a saving for a subscription still in its free trial", async () => {
     await renderApp();

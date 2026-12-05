@@ -27,6 +27,8 @@
   "list.title": "Abonelikler",
   "list.subtitle": "Ödediğiniz hizmetleri ekleyin, düzenleyin, duraklatın veya silin.",
   "list.filterLabel": "Duruma göre filtrele",
+  "list.groupByCategory": "Kategoriye göre grupla",
+  "list.groupCount": "({n})",
   "filter.all": "Tümü",
   "list.renews": "Yenileme",
   "list.count": "{n} abonelik gösteriliyor",
