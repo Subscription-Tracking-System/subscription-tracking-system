@@ -1,11 +1,11 @@
 # Sprint 3 Architecture: Subscription Tracking System
 
-Owner: Ece Koçak (Lead Architect). Source of truth for the API: `api/openapi.yaml` (v0.6.0).
+Owner: Ece Koçak (Lead Architect). Source of truth for the API: `api/openapi.yaml` (v0.6.1).
 Items marked **[TBD]** need a team decision. Items marked **[Pending]** wait for the confirmation of Berrin Şule (SRS owner), see Section 9, item 8.
 
 ## What changed since Sprint 2
 
-- Contract v0.4.0 to v0.6.0, additive only: subscription category and free-trial end, monthly budget, dashboard split by category, 12-month forecast (also the payment calendar), what-if simulation, rule-based insights, reminder settings, local accounts (register, login, current user).
+- Contract v0.4.0 to v0.6.1, additive only: subscription category and free-trial end, monthly budget, dashboard split by category, 12-month forecast (also the payment calendar), what-if simulation, rule-based insights, reminder settings, local accounts (register, login, current user).
 - Storage: SQLite (`node:sqlite`) behind the repository interfaces; the in-memory repositories remain for tests and quick local runs.
 - Identity: local accounts (scrypt password hashes, HS256 session tokens) replace the test-token stub for real use; the Sprint 1 test tokens are accepted only while `AUTH_TEST_TOKENS` is on (default: on, except with `NODE_ENV=production`).
 - Reminders: a scheduler in the API process, a Mailer (SMTP or log) and browser notifications in the frontend.
@@ -45,7 +45,7 @@ flowchart TB
     subgraph SYS ["Subscription Tracking System"]
         direction TB
         Web["<b>Web Frontend</b><br/>[Container: React + Vite + TypeScript]<br/>EN/TR UI, sign-in, dashboard, budget,<br/>forecast and calendar, reminder dialog,<br/>browser notifications, one-click add from a<br/>built-in list of popular services (no API),<br/>sends Accept-Language (exactly tr-TR or en-US),<br/>session token in the browser"]
-        Api["<b>REST API</b><br/>[Container: Node.js 22.13+ + Express 5 + TypeScript]<br/>Implements api/openapi.yaml v0.6.0.<br/>Accounts and tokens, validation, business rules,<br/>conversion, forecast, insights, reminder scheduler,<br/>localized errors. Also serves the built UI<br/>and GET /health"]
+        Api["<b>REST API</b><br/>[Container: Node.js 22.13+ + Express 5 + TypeScript]<br/>Implements api/openapi.yaml v0.6.1.<br/>Accounts and tokens, validation, business rules,<br/>conversion, forecast, insights, reminder scheduler,<br/>localized errors. Also serves the built UI<br/>and GET /health"]
         Db[("<b>Data Store</b><br/>[Container: SQLite file via node:sqlite (DB_PATH);<br/>in-memory repositories without DB_PATH]<br/>users, accounts, subscriptions, budgets,<br/>reminder settings and sent reminders")]
     end
 
@@ -843,9 +843,9 @@ Other data rules: every query filters by `user_id`; `sent_reminders.subscription
 | Item | Implementation | Decision |
 |---|---|---|
 | Operational routes | `GET /health` (200 `{"status":"ok"}`, 503 `{"status":"unavailable"}` when the database cannot be reached), static UI, CORS, security headers; they need neither locale nor token | Accepted. Deliberately outside the contract; documented here only. |
-| 500 response | Unexpected errors, and a failing SMTP server on `POST /notifications/test`, return a 500 problem (`INTERNAL_ERROR`) without internals | Accepted. Not listed in the contract (`Problem.status` is 400, 401, 404, 409, 429). Tracked with the contract follow-ups (Section 9, item 7). |
+| 500 response | A failing SMTP server on `POST /notifications/test` returns a 500 problem (`INTERNAL_ERROR`) without internals. Other unexpected errors return the same kind of 500 problem | The test e-mail case is in the contract since v0.6.1 (`MailServerError`, `Problem.status` allows 500). The 500 for the other operations is not listed in the contract: accepted, open follow-up (Section 9, item 7). |
 | Unknown routes | 404 problem with code `NOT_FOUND` | Accepted. Not listed in the contract. |
-| Contract introduction | The first paragraph of `api/openapi.yaml` still uses Sprint 1 wording ("contract draft", "local Bearer-token stub"); the v0.6.0 paragraph describes the accounts | Accepted, wording only. |
+| Contract introduction | The first paragraph of `api/openapi.yaml` still uses Sprint 1 wording ("contract draft", "local Bearer-token stub"); the v0.6.0 and v0.6.1 paragraphs describe the accounts and the 500 of the test e-mail | Accepted, wording only. |
 
 Further deliberate differences between the architecture and the integration are listed in `docs/sprint-3/mvp-integration.md`, section 7.
 
@@ -867,7 +867,7 @@ Further deliberate differences between the architecture and the integration are 
 4. **Known limitation:** the contract accepts only the exact values `tr-TR` and `en-US` (400 otherwise), while browsers send values like `tr-TR,tr;q=0.9`. The frontend sets the header explicitly.
 5. **Decided:** `renewalDate` stays `date-time`; the UI sends `T00:00:00Z` and shows the UTC day.
 6. **Decided:** cross-origin handling. UI and API share one origin in production, so no CORS setup is needed. The API also has an optional CORS setting for a separately hosted frontend.
-7. **[TBD] Contract follow-ups** (the 500 response and the `price` rule were already tracked in a separate issue in Sprint 2): a 500 `INTERNAL_ERROR` response (and its `Problem.status` value), the `NOT_FOUND` code of unknown routes, and a `price` maximum with two decimal places (the contract only has a minimum of 0).
+7. **[TBD] Contract follow-ups** (the 500 response and the `price` rule were already tracked in a separate issue in Sprint 2): the 500 of `POST /notifications/test` is documented since v0.6.1; still open are a generic 500 `INTERNAL_ERROR` response for the other operations, the `NOT_FOUND` code of unknown routes, and a `price` maximum with two decimal places (the contract only has a minimum of 0).
 8. **[Pending]** Two questions from the Sprint 2 consultation notes (`docs/sprint-2/ece-consultation.md`, section F, status of 18 Nov 2026), both owned by Berrin Şule for the SRS. Q4: the name uniqueness rule trims the name and lower-cases it (`trim().toLowerCase()`), so "İstanbul" and "istanbul" do not collide; Berrin has to confirm the rule. Q5: in release 1 any status may change to any other status (Section 6); Berrin has to confirm. For both, a test was added in PR #40. No later decision was found in the Sprint 3 documents checked for this update (SRS addendum v0.3, backend test report, `mvp-integration.md` was not part of that check). If Berrin has decided since, this item is updated.
 9. **[TBD]** Backup and restore: a backup and restore section in `deployment.md` for the Docker volume (Mona, requested on #64). A restore drill inside Docker and with the online `.backup` method is not done yet (Section 8.2).
 10. Backlog mapping: the diagrams of Sprint 2 (C4 levels 1 to 3, class diagram, sequence diagrams 5.1 to 5.3) are delivered under issue #32 "[Arch] Create C4 Models & UML Diagrams". The ERD and the data management model are covered by #64. Mapping of individual sequence diagrams to implementation issues is added when those issues exist.
