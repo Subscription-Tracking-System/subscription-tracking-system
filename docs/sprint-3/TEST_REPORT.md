@@ -151,10 +151,47 @@ The final `npm test` and `npm run test:coverage` runs each passed **141 tests ac
 
 Initial runs exposed QA setup issues. The catalog test targeted the wrong add button name and abbreviated date label, and TypeScript rejected a Playwright-only locator option in the Vitest test. The first forecast browser attempt used an empty account, where the dashboard intentionally has no forecast card. The first mobile and zoom probes evaluated form controls before scrolling them into view. The final probe scrolls to each control and still requires its text to fit, and tests whether Save can be reached. Final Chrome runs passed. No reproducible product defect was observed in the tested scope. The additional viewports in the supplementary US-04 plan and deployed-site validation were outside this run.
 
+## PR #106 frontend acceptance · 2026-12-06
+
+[PR #106](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/106) was open during testing. The isolated worktree combined QA parent `e80a1076ac2dba1e70216b7ae8744d6366d60341` with PR head `b101217f1f0b0308bebb7e010cec59f4ae823859` without creating a merge commit. The [SRS v0.6 draft at `7dbf0b2`](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/7dbf0b2/docs/sprint-3/SRS.md) supplies US-07, US-08, US-11 and US-12. The [PO review for #79](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/79#issuecomment-7417052846) supplies the ring boundaries. Chrome 158.0.8127.108 used a production build on loopback, temporary SQLite and synthetic accounts.
+
+| Issue | Mock API | Chrome and real API |
+|---|---|---|
+| [#102 · Trial cancellation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/102) | **Pass for simulation.** FE-SIM-01 preserves both full-scenario exclusions and checks the paid-only request. FE-SIM-02 verifies EN/TR wording and the trial's original EUR amount. | **Simulator pass. Actual cancellation fail in EN and TR.** The simulator showed the exact wording for an 80 TRY future charge, hid the saving row for trial-only and showed 100 TRY in the paid-only and mixed scenarios. The actual cancellation returned HTTP 200 and persisted CANCELLED, with a generic status toast in each language. The paid cancellation retained its generic status feedback. [Browser JSON and screenshots](evidence/frontend-qa/PR106-trial/) |
+| [#104 · Meter range](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/104) | **Pass.** FE-BUD-09 and the upstream boundary tests cover the numeric range and the displayed value. | **Pass.** At 101%, `aria-valuenow` changed from 101 in the [prior evidence](evidence/frontend-qa/FE-BUD-08/results.json) to 100, matching `aria-valuemax`. `aria-valuetext` stayed `101%` and both localized alerts retained the actual percentage. [Browser JSON and screenshots](evidence/frontend-qa/PR106-budget/) |
+| [#79 · Budget ring](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/79) | **Pass.** Existing horizontal assertions, upstream ring boundary cases and FE-BUD-09 passed. | **8/8 passed.** In each locale the ring and horizontal meter rendered green at 79%, orange at 80% and 100%, and red at 101%. Both fills capped at 100%, with the ring center still showing the actual localized percentage. Warning behavior matched the original bar evidence. [Budget evidence](evidence/frontend-qa/PR106-budget/) |
+| [#66 · Group by category](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/66) | **Pass.** FE-GROUP-01 verifies add/edit/category move/delete and toggling back to flat view. | **Pass.** Flat view remained the default. The EN and TR toggles showed the expected group membership without duplicates or missing rows after create, rename, category reassignment and delete. The empty group disappeared and the flat view was restored. [Browser JSON and screenshots](evidence/frontend-qa/PR106-groups/) |
+
+### FE-SIM-01 expectation
+
+On the fixed test date (30 November 2026), Apple Music's trial ends on 5 December and Spotify has no trial. The mock returns 100 TRY per exclusion, so the paid-only Spotify request returns 100 TRY, while the full request still contains both IDs. The SRS separates an avoided upcoming trial charge from paid savings. The independent real API scenario used one 100 TRY paid subscription and one 80 TRY trial. The full scenario's API difference was 180 TRY, the paid-only API saving was 100 TRY, and the UI showed 100 TRY savings alongside the 80 TRY avoided charge. Both subscriptions remained active. This supports updating FE-SIM-01 from 200 TRY to 100 TRY.
+
+### Reproduction of the remaining #102 failure
+
+1. Create an active subscription with a future trial end and an 80 TRY upcoming payment.
+2. Open **Subscriptions**, then click **Mark as cancelled** for that subscription. Repeat with a separate trial in Turkish.
+3. Observe the HTTP 200 response, **Cancelled** status and generic status toast. The SRS avoided-charge message and amount are missing on this path in both languages. In the simulator, excluding an equivalent trial shows the required message.
+
+[English actual cancellation](evidence/frontend-qa/PR106-trial/actual-cancellation-en.png) · [Turkish actual cancellation](evidence/frontend-qa/PR106-trial/actual-cancellation-tr.png)
+
+The initial browser attempt targeted the hidden switch input and used an HTML-only text method on an SVG. After correcting those harness issues, Chrome still exited 1 due to the two actual cancellation failures. The combined `npm test` and `npm run test:coverage` runs each passed **153 tests across 11 files**. The prior 141 cases were retained, PR #106 added nine, and local QA added three. FE-SIM-01 was updated without removing a case. V8 coverage was **98.25% lines**, **98.25% statements**, **92.14% branches**, and **95.50% functions**, including `src/main.tsx`. `npm run build` passed. [Automated verification JSON](evidence/frontend-qa/PR106-automated.json)
+
+### Verification after merging PR #106 into develop
+
+GitHub merged [PR #106](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/106) as `2a2077c`. The local QA branch was integrated with [develop at `ca5e2cd`](https://github.com/Subscription-Tracking-System/subscription-tracking-system/commit/ca5e2cd3ab8b2b36138de81d142e0146edc0280d), which also contains [PR #96](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/96). The verification used the merged source with the local QA additions.
+
+| Check | Result |
+|---|---|
+| `npm test` | 153 passed, 0 failed across 11 files. The previous 141 cases, nine PR #106 cases and three local additions are present. FE-SIM-01 still expects 100 TRY in the paid-only savings row. |
+| `npm run test:coverage` | 153 passed, 0 failed. V8 coverage including `src/main.tsx`: 98.25% lines and statements, 92.14% branches, 95.50% functions. |
+| `npm run build` | Passed TypeScript checks and the production Vite build. |
+
+The relevant application source is unchanged from the tested candidate. The original 18 Chrome screenshots and JSON evidence retain their original commit references. **#104, #79 and #66 passed. #102 passed in the simulator and failed during actual cancellation in EN and TR.** No new browser run was performed for this integration. The historical PR #96 diff includes the previously published CI workflow correction `f551fe8`. The local follow-up against current develop is limited to frontend tests, documentation and evidence.
+
 ## Limitations and outstanding work
 
 - Mock API tests verify UI behavior, requests and displayed responses. Real financial calculation, persistent data isolation and SMTP delivery require their respective integration environments. The real-API smoke checks cover selected financial scenarios. Browser notifications are mocked in the component tests.
 - SMTP was disabled and the scheduler was off. The smoke test verified that the test-email request was accepted and recorded by the log transport. Actual email delivery was not verified.
 - BUG-NOT-01 remains open on GitHub. The browser regression passed on the local develop build containing PR #98. The original failure remains in the historical browser evidence. Screen-reader behavior has not been checked.
-- The original SRS v0.2 baseline left FR numbering and catalogue prefill pending. The v0.6 draft provides the catalogue acceptance criteria used above. US-07's grouped-list interpretation and final release sign-off remain open.
+- The original SRS v0.2 baseline left FR numbering and catalogue prefill pending. The v0.6 draft provides the catalogue criteria used above. PR #106 implements the US-07 grouped list on the candidate. Final release sign-off remains open.
 - Coordinate the coverage command and denominator with Mona and confirm the QA revision in GitHub Actions once integrated. This local evidence does not constitute deployed MVP validation or Product Owner acceptance.
