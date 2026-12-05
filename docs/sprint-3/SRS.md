@@ -57,6 +57,9 @@ As a user, I want to track free-trial periods so that I can identify trials that
 - The system displays trial status and end-date information.
 - The user can identify trials approaching their end date.
 - Trial information remains associated with the relevant subscription.
+- When a user cancels a free-trial subscription before its first charge, the system displays the message: **“You avoided a future charge of {amount} by canceling your free trial.”**
+- For an uncharged free trial, the system must not describe the upcoming charge amount as money already saved (for example, it must not display “You saved {amount}”).
+- The avoided-charge amount must correspond to the upcoming payment that would have been charged if the trial had not been canceled.
 
 ### US-09: Payment Calendar and Reminders
 
@@ -201,6 +204,8 @@ The system shall support user registration and sign-in.
 - The `EXCEEDED` budget status is triggered when monthly spending exceeds the budget limit.
 - `SAME_CATEGORY` identifies two or more subscriptions in the same category, excluding `OTHER`.
 - `HIGH_SHARE` identifies a subscription accounting for more than 40% of the monthly subscription total when the user has at least two active subscriptions.
+- When a free-trial subscription is canceled before its first charge, the UI must describe the amount as an avoided future charge, not as money already saved.
+- The avoided-charge amount for an uncharged free trial must match the upcoming payment that would otherwise have been charged.
 
 ## 7. Known Limitations
 
