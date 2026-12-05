@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { STATUSES, type Subscription, type SubscriptionStatus } from "../api/types";
+import { CATEGORIES, STATUSES, type Subscription, type SubscriptionStatus } from "../api/types";
 import { useI18n } from "../i18n";
 import { daysBetween, todayKey } from "../lib/dates";
 import { formatDate, formatMoney } from "../lib/money";
@@ -19,6 +19,9 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
   const { t, locale } = useI18n();
   const [filter, setFilter] = useState<"ALL" | SubscriptionStatus>("ALL");
   const shown = subs.filter((s) => filter === "ALL" || s.status === filter);
+  // #66 (SRS v0.6 US-07): optional view of the list grouped by category, in the fixed category order.
+  const [grouped, setGrouped] = useState(false);
+  const groups = CATEGORIES.map((c) => ({ category: c, items: shown.filter((s) => s.category === c) })).filter((g) => g.items.length > 0);
   const today = todayKey();
   /** Feature 2: "Trial: 5 days left" while a free trial runs. */
   const trialText = (s: Subscription) => {
@@ -43,9 +46,30 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
     <button type="button" className="btn ghost small" disabled={busyId === s.id} onClick={() => { lastRow.current = s.id; onStatus(s, status); }}>{label}</button>
   );
 
+  const row = (s: Subscription) => (
+    <article className="sub" key={s.id} data-testid={`sub-${s.id}`} aria-busy={busyId === s.id}>
+      <div>
+        <h3 className="sub-name">{s.name}</h3>
+        <p className="sub-meta">{t(`cycle.${s.billingCycle}`)} · <span className={`cat-text cat-${s.category}`}>{t(`category.${s.category}`)}</span></p>
+        {trialText(s) && <span className="badge TRIAL">{trialText(s)}</span>}
+      </div>
+      <div className="sub-price"><strong>{formatMoney(s.price, locale, s.currency)}</strong><span>{t(s.billingCycle === "YEARLY" ? "cycle.perYear" : "cycle.perMonth")}</span></div>
+      <div className="sub-renew"><span className="lbl">{t("list.renews")}</span>{formatDate(s.renewalDate, locale)}</div>
+      <span className={`badge sub-status ${s.status}`}>{t(`status.${s.status}`)}</span>
+      <div className="sub-actions">
+        <button type="button" className="btn ghost small" onClick={() => onEdit(s)}>{t("action.edit")}</button>
+        {s.status === "ACTIVE" && btn(s, "PAUSED", t("action.pause"))}
+        {s.status !== "ACTIVE" && btn(s, "ACTIVE", t("action.resume"))}
+        {s.status !== "CANCELLED" && btn(s, "CANCELLED", t("action.markCancelled"))}
+        <button type="button" className="btn danger small" disabled={busyId === s.id} onClick={() => onDelete(s)}>{t("action.delete")}</button>
+      </div>
+    </article>
+  );
+
   if (subs.length === 0) return <EmptyState onAdd={onAdd} />;
   return (
     <>
+      <div className="list-toolbar">
       <div className="filters" role="group" aria-label={t("list.filterLabel")}>
         {(["ALL", ...STATUSES] as const).map((f) => (
           <button type="button" key={f} className="chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
@@ -53,27 +77,23 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
           </button>
         ))}
       </div>
-      {shown.length === 0 ? <div className="card empty"><p>{t("empty.filtered")}</p></div> : (
-        <div className="list">
-          {shown.map((s) => (
-            <article className="sub" key={s.id} data-testid={`sub-${s.id}`} aria-busy={busyId === s.id}>
-              <div>
-                <h3 className="sub-name">{s.name}</h3>
-                <p className="sub-meta">{t(`cycle.${s.billingCycle}`)} · <span className={`cat-text cat-${s.category}`}>{t(`category.${s.category}`)}</span></p>
-                {trialText(s) && <span className="badge TRIAL">{trialText(s)}</span>}
-              </div>
-              <div className="sub-price"><strong>{formatMoney(s.price, locale, s.currency)}</strong><span>{t(s.billingCycle === "YEARLY" ? "cycle.perYear" : "cycle.perMonth")}</span></div>
-              <div className="sub-renew"><span className="lbl">{t("list.renews")}</span>{formatDate(s.renewalDate, locale)}</div>
-              <span className={`badge sub-status ${s.status}`}>{t(`status.${s.status}`)}</span>
-              <div className="sub-actions">
-                <button type="button" className="btn ghost small" onClick={() => onEdit(s)}>{t("action.edit")}</button>
-                {s.status === "ACTIVE" && btn(s, "PAUSED", t("action.pause"))}
-                {s.status !== "ACTIVE" && btn(s, "ACTIVE", t("action.resume"))}
-                {s.status !== "CANCELLED" && btn(s, "CANCELLED", t("action.markCancelled"))}
-                <button type="button" className="btn danger small" disabled={busyId === s.id} onClick={() => onDelete(s)}>{t("action.delete")}</button>
-              </div>
-            </article>
+      <button type="button" className="chip" aria-pressed={grouped} onClick={() => setGrouped((g) => !g)}>{t("list.groupByCategory")}</button>
+      </div>
+      {shown.length === 0 ? <div className="card empty"><p>{t("empty.filtered")}</p></div> : grouped ? (
+        <div className="groups" data-testid="grouped-list">
+          {groups.map((g) => (
+            <section key={g.category} className="cat-group" aria-labelledby={`grp-${g.category}`}>
+              <h2 className="cat-group-title" id={`grp-${g.category}`}>
+                <span className={`cat-dot cat-${g.category}`} aria-hidden="true" />
+                {t(`category.${g.category}`)} <span className="cat-group-count">{t("list.groupCount", { n: g.items.length })}</span>
+              </h2>
+              <div className="list">{g.items.map((s) => row(s))}</div>
+            </section>
           ))}
+        </div>
+      ) : (
+        <div className="list">
+          {shown.map((s) => row(s))}
         </div>
       )}
     </>

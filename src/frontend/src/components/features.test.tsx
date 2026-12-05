@@ -161,6 +161,25 @@ describe("dashboard (features 1, 3, 4, 5, 7)", () => {
   });
 });
 
+describe("budget ring and meter (#79, #104, SRS v0.6 US-11)", () => {
+  // Thresholds from SRS v0.6: green below 80%, orange from 80% to 100%, red above 100%.
+  for (const [pct, level, now] of [[79, "OK", "79"], [80, "WARNING", "80"], [100, "WARNING", "100"], [101, "EXCEEDED", "100"]] as const) {
+    it(`shows ${pct}% as ${level} and keeps the meter value within 0..100`, async () => {
+      summary = { ...summary, budget: { limit: 1000, spent: pct * 10, remaining: 1000 - pct * 10, usedPercent: pct, status: level } };
+      budget = { amount: 1000, currency: "TRY" };
+      await renderApp();
+      const card = screen.getByTestId("budget");
+      expect(card.classList.contains(level)).toBe(true);
+      expect(screen.getByTestId("budget-ring").getAttribute("data-level")).toBe(level);
+      expect(screen.getByTestId("budget-ring").getAttribute("aria-hidden")).toBe("true");
+      expect(norm(screen.getByTestId("budget-ring").textContent)).toBe(`${pct}%`);
+      const meter = within(card).getByRole("meter", { name: "Budget used" });
+      expect([meter.getAttribute("aria-valuemin"), meter.getAttribute("aria-valuemax"), meter.getAttribute("aria-valuenow")]).toEqual(["0", "100", now]);
+      expect(meter.getAttribute("aria-valuetext")).toBe(`${pct}%`); // the real value, e.g. 101%
+    });
+  }
+});
+
 describe("payment calendar (feature 3)", () => {
   it("shows the month grid with payments and moves between months", async () => {
     await renderApp();
@@ -192,6 +211,81 @@ describe("scenario simulator (feature 6)", () => {
     fireEvent.click(screen.getByText("Reset"));
     await waitFor(() => expect(norm(screen.getByTestId("sim-month").textContent)).toBe("TRY 0.00"));
     expect(calls.some((c) => c.method === "PATCH" || c.method === "DELETE")).toBe(false); // nothing is stored
+  });
+});
+
+describe("subscriptions grouped by category (#66, SRS v0.6 US-07)", () => {
+  it("groups the list by category in the fixed order and keeps the status filter", async () => {
+    subs = [
+      ...subs,
+      { id: "SUB-3", name: "Netflix", price: 199.99, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-10T00:00:00Z", status: "PAUSED", category: "VIDEO" },
+      { id: "SUB-4", name: "Notion", price: 10, currency: "USD", billingCycle: "MONTHLY", renewalDate: "2026-12-12T00:00:00Z", status: "ACTIVE", category: "SOFTWARE" },
+    ];
+    await renderApp();
+    go("Subscriptions");
+    expect(screen.queryByTestId("grouped-list")).toBeNull(); // the flat list stays the default
+    const toggle = screen.getByRole("button", { name: "Group by category" });
+    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute("aria-pressed")).toBe("true");
+    const grouped = screen.getByTestId("grouped-list");
+    const headings = within(grouped).getAllByRole("heading", { level: 2 }).map((h) => norm(h.textContent));
+    expect(headings).toEqual(["Video & TV (1)", "Music (2)", "Software (1)"]);
+    const music = within(grouped).getByRole("region", { name: "Music (2)" });
+    expect(within(music).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Spotify", "Apple Music"]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Paused" }));
+    expect(within(screen.getByTestId("grouped-list")).getAllByRole("heading", { level: 2 }).map((h) => norm(h.textContent))).toEqual(["Video & TV (1)"]);
+    fireEvent.click(toggle);
+    expect(screen.queryByTestId("grouped-list")).toBeNull();
+    expect(screen.getByTestId("sub-SUB-3")).not.toBeNull();
+  });
+
+  it("is in Turkish when the app is", async () => {
+    localStorage.setItem("sts.lang", "tr-TR");
+    await renderApp();
+    go("Abonelikler");
+    fireEvent.click(screen.getByRole("button", { name: "Kategoriye göre grupla" }));
+    expect(within(screen.getByTestId("grouped-list")).getAllByRole("heading", { level: 2 }).map((h) => norm(h.textContent))).toEqual(["Müzik (2)"]);
+  });
+});
+
+describe("scenario simulator and free trials (#102)", () => {
+  it("shows an avoided future charge instead of a saving for a subscription still in its free trial", async () => {
+    await renderApp();
+    go("Simulator");
+    await waitFor(() => expect(calls.some((c) => c.url === "/dashboard/simulation")).toBe(true));
+    fireEvent.click(screen.getByRole("switch", { name: "Apple Music" }));
+    await waitFor(() => expect(screen.queryByTestId("sim-avoided")).not.toBeNull());
+    expect(norm(screen.getByTestId("sim-avoided").textContent)).toBe("Apple Music: You avoided a future charge of TRY 80.00 by canceling your free trial.");
+    expect(screen.getByText("free trial ·")).not.toBeNull(); // the trial is marked next to the price, not in the switch name
+    expect(screen.queryByTestId("sim-month")).toBeNull(); // no "Saving" row for an uncharged trial
+    expect(screen.getByText("Free trials are not counted as savings because they have not been charged yet.")).not.toBeNull();
+
+    // with a paid subscription switched off too, the saving counts only the paid one
+    fireEvent.click(screen.getByRole("switch", { name: "Spotify" }));
+    await waitFor(() => expect(norm(screen.getByTestId("sim-month").textContent)).toBe("TRY 100.00"));
+    const sims = calls.filter((c) => c.url === "/dashboard/simulation").map((c) => (c.body as { excludeIds: string[] }).excludeIds.join(","));
+    expect(sims.slice(-2)).toEqual(["SUB-1", "SUB-2,SUB-1"]); // saving with the paid one only, then the full scenario last
+    expect(calls.some((c) => c.method === "PATCH" || c.method === "DELETE")).toBe(false);
+  });
+
+  it("treats a trial that has ended as a paid subscription", async () => {
+    subs = subs.map((x) => (x.id === "SUB-2" ? { ...x, trialEndsAt: "2026-11-20T00:00:00Z" } : x));
+    await renderApp();
+    go("Simulator");
+    fireEvent.click(screen.getByRole("switch", { name: "Apple Music" }));
+    await waitFor(() => expect(norm(screen.getByTestId("sim-month").textContent)).toBe("TRY 100.00"));
+    expect(screen.queryByTestId("sim-avoided")).toBeNull();
+  });
+
+  it("is in Turkish when the app is", async () => {
+    localStorage.setItem("sts.lang", "tr-TR");
+    await renderApp();
+    go("Simülatör");
+    fireEvent.click(screen.getByRole("switch", { name: "Apple Music" }));
+    await waitFor(() => expect(screen.queryByTestId("sim-avoided")).not.toBeNull());
+    expect(norm(screen.getByTestId("sim-avoided").textContent)).toBe("Apple Music: Ücretsiz denemenizi iptal ederek ₺80,00 tutarındaki gelecek bir ödemeden kaçındınız.");
   });
 });
 
