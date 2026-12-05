@@ -89,6 +89,29 @@ const renderApp = async () => {
 const go = (label: string) => fireEvent.click(within(screen.getByRole("navigation")).getByText(label));
 
 describe("dashboard (features 1, 3, 4, 5, 7)", () => {
+  it("FE-FOR-03 (US-10): keeps the forecast period and explanation aligned when switching from EN to TR", async () => {
+    forecast.months = Array.from({ length: 12 }, (_, index) => ({
+      month: new Date(Date.UTC(2026, 10 + index, 1)).toISOString().slice(0, 7),
+      total: 0,
+      payments: [],
+    }));
+    await renderApp();
+    expect(screen.getByTestId("forecast-period").textContent).toBe(
+      "Period: November 2026 – October 2027, the current month included.",
+    );
+    expect(screen.getByText(/^Each subscription is counted from its next payment date\./)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "TR" }));
+    await waitFor(() => expect(screen.getByTestId("forecast-period").textContent).toBe(
+      "Dönem: Kasım 2026 – Ekim 2027, içinde bulunulan ay dahil.",
+    ));
+    expect(screen.getByText(/^Her abonelik bir sonraki ödeme tarihinden itibaren sayılır\./)).toBeTruthy();
+    const table = screen.getByRole("table", { name: "12 aylık harcama tahmini" });
+    const months = within(table).getAllByRole("row").slice(1);
+    expect(within(months[0]!).getByText("Kasım 2026")).toBeTruthy();
+    expect(within(months[11]!).getByText("Ekim 2027")).toBeTruthy();
+  });
+
   it("shows the yearly total, the category split and the 12-month forecast", async () => {
     await renderApp();
     expect(norm(screen.getByTestId("yearly").textContent)).toBe("TRY 6,000.00 per year");
@@ -469,6 +492,39 @@ describe("scenario simulator (feature 6)", () => {
 });
 
 describe("form: popular services, category and free trial (features 2 and 8)", () => {
+  it("FE-CATADD-02 (US-14): searches the catalog and waits for manual details and Save before posting", async () => {
+    await renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "+ Add subscription" }));
+    const dialog = within(screen.getByRole("dialog"));
+    const search = dialog.getByRole("searchbox");
+    fireEvent.change(search, { target: { value: "Microsoft" } });
+    expect(dialog.queryByRole("button", { name: "Netflix" })).toBeNull();
+    const service = dialog.getByRole("button", { name: "Microsoft 365" });
+    fireEvent.click(service);
+    expect(service.getAttribute("aria-pressed")).toBe("true");
+
+    const price = dialog.getByLabelText("Price") as HTMLInputElement;
+    const date = dialog.getByLabelText("Next renewal date") as HTMLInputElement;
+    expect(price.value).toBe("");
+    expect(date.value).toBe("");
+    const writes = () => calls.filter(({ method, url }) => method === "POST" && url === "/subscriptions");
+    const save = dialog.getByRole("button", { name: "Save" });
+    expect(writes()).toHaveLength(0);
+    fireEvent.click(save);
+    expect(writes()).toHaveLength(0);
+    fireEvent.change(price, { target: { value: "25.50" } });
+    fireEvent.change(date, { target: { value: "2026-12-14" } });
+    expect(writes()).toHaveLength(0);
+    fireEvent.click(save);
+    await waitFor(() => expect(writes()).toEqual([{
+      method: "POST", url: "/subscriptions", body: {
+        name: "Microsoft 365", category: "SOFTWARE", currency: "TRY", billingCycle: "YEARLY",
+        price: 25.5, renewalDate: "2026-12-14T00:00:00Z",
+      },
+    }]));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
   it("FE-CATADD-01 (US-14): submits user overrides after selecting a catalogue service", async () => {
     // Arrange
     await renderApp();
