@@ -1,0 +1,15 @@
+{
+    "scenario":  "FE-CATADD-02",
+    "mode":  "Vitest and React Testing Library with mocked fetch",
+    "sourceCommit":  "dc9f537a5f6e493528f1d4129d4876a96ae3a853",
+    "workingTreeChanges":  "Two targeted QA cases",
+    "cases":  [
+                  {
+                      "title":  "FE-CATADD-02 (US-14): searches the catalog and waits for manual details and Save before posting",
+                      "status":  "passed",
+                      "failureMessages":  [
+
+                                          ]
+                  }
+              ]
+}

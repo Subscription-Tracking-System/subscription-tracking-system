@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // #69: reminder settings dialog (e-mail) and browser notifications on this device.
 import { signIn } from "../lib/session";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
 import type { Forecast, NotificationSettings, Subscription } from "../api/types";
@@ -81,6 +81,62 @@ const openDialog = async () => {
 };
 
 describe("reminder settings dialog (#69)", () => {
+  it("FE-NOT-02: turns off e-mail and device notifications and retains the saved preferences", async () => {
+    // Arrange
+    settings = { email: "alerts@example.com", emailEnabled: true, daysBefore: [3], locale: "en-US" };
+    FakeNotification.permission = "granted";
+    await setBrowserEnabled(true);
+    await renderApp();
+    const dialog = within(await openDialog());
+    const emailToggle = dialog.getByLabelText<HTMLInputElement>("Remind me by e-mail");
+    const browserToggle = dialog.getByLabelText<HTMLInputElement>("Show browser notifications on this device");
+    expect(emailToggle.checked).toBe(true);
+    expect(browserToggle.checked).toBe(true);
+
+    // Act
+    fireEvent.click(emailToggle);
+    fireEvent.click(browserToggle);
+    fireEvent.click(dialog.getByRole("button", { name: "Save" }));
+    await screen.findByText("Reminder settings saved.");
+
+    // Assert
+    expect(calls.find((call) => call.url === "/notifications/settings" && call.method === "PUT")?.body)
+      .toEqual({ email: "alerts@example.com", emailEnabled: false, daysBefore: [3] });
+    expect(browserEnabled()).toBe(false);
+    const reopened = within(await openDialog());
+    expect(reopened.getByLabelText<HTMLInputElement>("Remind me by e-mail").checked).toBe(false);
+    expect(reopened.getByLabelText<HTMLInputElement>("Show browser notifications on this device").checked).toBe(false);
+    expect(reopened.getByLabelText<HTMLInputElement>("3 days before").checked).toBe(true);
+  });
+
+  it("FE-NOT-03: shows the load error and reloads settings when reopened", async () => {
+    // Arrange
+    settings = { email: "alerts@example.com", emailEnabled: true, daysBefore: [7], locale: "en-US" };
+    await renderApp();
+    const requestsBeforeOpen = calls.filter((call) => call.url === "/notifications/settings").length;
+    expect(requestsBeforeOpen).toBe(1);
+    const request = vi.mocked(fetch).mockImplementationOnce((url) => {
+      expect(url).toBe("/notifications/settings");
+      return Promise.reject(new TypeError("offline"));
+    });
+
+    // Act and assert: opening the dialog fails to load the settings.
+    fireEvent.click(screen.getByRole("button", { name: "Notifications" }));
+    const failed = within(await screen.findByRole("dialog", { name: "Reminders" }));
+    expect((await failed.findByRole("alert")).textContent).toBe("Could not reach the server. Check your connection and try again.");
+    expect(failed.getByRole<HTMLButtonElement>("button", { name: "Save" }).disabled).toBe(true);
+
+    // Act: close and reopen the dialog.
+    fireEvent.click(failed.getByRole("button", { name: "Cancel" }));
+    const recovered = within(await openDialog());
+
+    // Assert
+    expect(request.mock.calls.filter(([url]) => url === "/notifications/settings")).toHaveLength(3);
+    expect(recovered.queryByRole("alert")).toBeNull();
+    expect(recovered.getByLabelText<HTMLInputElement>("E-mail address").value).toBe("alerts@example.com");
+    expect(recovered.getByRole<HTMLButtonElement>("button", { name: "Save" }).disabled).toBe(false);
+  });
+
   it("saves e-mail reminders with the chosen days", async () => {
     await renderApp();
     await openDialog();
@@ -158,6 +214,35 @@ describe("reminder settings dialog (#69)", () => {
 });
 
 describe("browser notifications (#69)", () => {
+  it("FE-NOT-01 (US-09): shows a payment three days away and skips unselected reminder days", async () => {
+    // Arrange
+    settings = { ...settings, daysBefore: [3] };
+    FakeNotification.permission = "granted";
+    await setBrowserEnabled(true);
+    const hosting: Subscription = { ...subs[2]!, name: "QA Hosting", status: "ACTIVE", trialEndsAt: undefined };
+    const december = forecast.months[1]!;
+    const updatedForecast = {
+      ...forecast, total: 205, months: [forecast.months[0]!, {
+        ...december, total: 205, payments: [...december.payments, {
+          subscriptionId: hosting.id, name: hosting.name, category: hosting.category, date: "2026-12-03",
+          price: hosting.price, currency: hosting.currency, amount: hosting.price,
+        }],
+      }],
+    };
+    vi.stubGlobal("fetch", vi.fn((url: string, init?: RequestInit) => {
+      if (url === "/subscriptions") return Promise.resolve(Response.json([subs[0], subs[1], hosting]));
+      if (url.startsWith("/dashboard/forecast")) return Promise.resolve(Response.json(updatedForecast));
+      return fakeFetch(url, init);
+    }));
+
+    // Act
+    await renderApp();
+
+    // Assert: the one-day payment and seven-day trial are both omitted.
+    await waitFor(() => expect(shown.map((notification) => norm(notification.body)))
+      .toEqual(["QA Hosting: TRY 10.00 on Dec 3, 2026"]));
+  });
+
   it("asks for permission when switched on and then notifies once a day per item", async () => {
     await renderApp();
     await openDialog();

@@ -1,0 +1,160 @@
+# Sprint 3 Frontend Test Report
+
+**Owner** · Pelin Yüksel (`pelinyuksel2016-gif`)
+
+**Work items** · [#84 Frontend automated tests and coverage](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/84) · [#58 Shared unit test, coverage and regression task](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/58) · [#103 Duplicate registration](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/103) · [#95 Reminders dialog](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/95)
+
+**Implementation commit** · `653a5cdfbd26045b11bec85e45a85551fc4c6dd5`
+
+**Test revision** · Local `feature/sprint-3-frontend-qa` working tree on that commit, including the uncommitted frontend QA tests and coverage configuration
+
+**Requirements baseline** · [Sprint 3 SRS v0.2 draft at `a10dbf6`](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/a10dbf6/docs/sprint-3/SRS.md)
+
+## Scope and objectives
+
+Verify the React UI against Sprint 3 acceptance criteria and inherited Sprint 2 behaviors. The work covers forms and validation, dashboard refresh and financial presentation, budget controls, trial tracking, reminders, catalog overrides, simulation, localization, authentication, and keyboard regressions #53–#55. This report records Pelin's frontend portion of #58 and #84. Backend test ownership and results remain with Baran. See the [requirements traceability matrix](FRONTEND_RTM.md) for individual assertions, evidence, and gaps.
+
+## Environment and test methods
+
+| Method | Environment and scope |
+|---|---|
+| Local frontend automation | Windows 11, Node.js 22.23.5, Vitest 2.1.9, React Testing Library 16.3.3, jsdom 25.0.1 and the V8 coverage provider 2.1.9. Uses mocked fetch responses, callbacks, and browser notification objects as applicable. |
+| Production build | `npm run build` in `src/frontend` runs TypeScript 5.9.3 type checking and Vite 5.4.21 production bundling. |
+| Real browser and real API | Installed Google Chrome **158.0.8127.37** in headless mode, Playwright **1.65.2**, Python **3.12.10**, fresh browser context, en-US browser locale. Express served the production frontend on loopback with a temporary isolated SQLite database. Main viewport 1366 × 768, mobile smoke viewport 390 × 844. |
+| Real browser with request interception | Chrome and Playwright as above. Only the notification settings GET was aborted for BUG-NOT-01. The dialog was subsequently reopened with interception removed. |
+
+[Environment record](evidence/frontend-qa/environment.json) · [Existing browser smoke script](../../src/frontend/e2e/smoke_test.py)
+
+## Results
+
+| Check | Result |
+|---|---|
+| `npm test` | **127 passed, 0 failed** across 10 files. 92 existing team cases + 35 new QA cases. |
+| `npm run test:coverage` | **127 passed, 0 failed**. No React `act` warnings were observed in the final run. |
+| `npm run build` | **Pass**. Type checking and production bundling succeeded. |
+| Existing browser smoke script with real API | **57 passed, 0 failed**. |
+| Supplemental browser regression with real API | **REG-53 Pass, REG-54 Pass, REG-55 Pass**. |
+| Supplemental browser fault injection | **BUG-NOT-01 Fail**. The dialog retained `aria-busy="true"` after presenting the connection error. |
+| GitHub Actions on the final QA changes | **Pending**. The results above are local. Coverage configuration and reporting scope are still being coordinated with Mona. |
+
+### Issue #79 follow-up · FE-BUD-08 (US-11)
+
+This local follow-up uses the PR #96 QA revision `d3c624d` with the added tests. The original results above and the original browser evidence are retained. The follow-up uses the [SRS v0.6 acceptance criteria](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/e0e5cda304dfa292fd0535ad3acc29a4e0204f81/docs/sprint-3/SRS.md#L87) and the [Product Owner's boundary cases](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/79#issuecomment-7417052846).
+
+- **Mock API · Vitest and React Testing Library:** The four parameterized cases of `FE-BUD-08 (US-11): renders $spent TRY at $percent% as $status` passed. They check the status class, displayed amounts and balance, presence or absence of the alert, accessible percentage and fill width. [Test source](../../src/frontend/src/components/features.test.tsx)
+- **Real API · Chrome:** All four cases passed against the production UI and Express API on loopback with a fresh temporary SQLite database. The browser runner creates a synthetic account, sets the 1,000 TRY limit, and updates one monthly TRY subscription through the API. It checks the dashboard response on reload and the resulting card, including the computed CSS fill color. Headless Chrome 158.0.8127.108 and Playwright 1.65.2 ran with locale en-US. [Browser runner](../../src/frontend/e2e/budget_boundaries.py) · [Recorded API and DOM results](evidence/frontend-qa/FE-BUD-08/results.json)
+
+| Monthly spend | Usage | Status class | English alert | Computed fill | Screenshot |
+|---|---:|---|---|---|---|
+| 790 TRY | 79% | `OK` | No alert | Green `rgb(4, 120, 87)` | [79%](evidence/frontend-qa/FE-BUD-08/budget-79.png) |
+| 800 TRY | 80% | `WARNING` | You are close to your budget (80%). | Orange `rgb(217, 119, 6)` | [80%](evidence/frontend-qa/FE-BUD-08/budget-80.png) |
+| 1,000 TRY | 100% | `WARNING` | You are close to your budget (100%). | Orange `rgb(217, 119, 6)` | [100%](evidence/frontend-qa/FE-BUD-08/budget-100.png) |
+| 1,010 TRY | 101% | `EXCEEDED` | Budget exceeded (101%). | Red `rgb(220, 38, 38)` | [101%](evidence/frontend-qa/FE-BUD-08/budget-101.png) |
+
+The application uses the existing horizontal budget meter. The proposed circular indicator is pending. At 101%, the visible fill stops at 100% and the accessible text reports 101%. Chrome also recorded `aria-valuenow="101"` above `aria-valuemax="100"`. That accessibility observation is separate from the four status and color results.
+
+| Follow-up check | Result |
+|---|---|
+| `npm test` | **131 passed, 0 failed** across 10 files |
+| `npm run test:coverage` | **131 passed, 0 failed**. Statements 98.17%, branches 91.34%, functions 94.73%, lines 98.17%. Covered and total counts match the baseline below. |
+| `npm run build` | **Pass**. Type checking and production bundling succeeded. |
+
+### Targeted follow-up for #103 and #95 · 2026-12-05
+
+The mock API cases ran on the QA branch at PR #96 head `257f18db380eb375098a43e410aac41ea9f19af0` with the uncommitted FE-AUTH-03 test. The branch retains the original 39 QA cases and adds two language cases. The real API checks ran on an isolated production build of `develop` at `1b2e02a8896a7abf6e238cc3b40e5966297c0a09`, which contains [PR #98](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/98). Chrome 158.0.8127.108 and Playwright 1.65.2 used the loopback Express API, a fresh temporary SQLite database and synthetic accounts. SMTP and the reminder scheduler were disabled.
+
+| Check | Method | Result and evidence |
+|---|---|---|
+| #103 · FE-AUTH-03 | Vitest + React Testing Library, mocked fetch | **2/2 passed.** Register sent `POST /auth/register`. A simulated `409 EMAIL_TAKEN` displayed the expected message in EN and TR, kept the registration screen open and left session storage empty. [Mock JSON](evidence/frontend-qa/FE-AUTH-03/mock-results.json) |
+| #103 · FE-AUTH-03 | Chrome + real API | **Pass.** First registration returned 201. After sign-out, the exact, case-variant and space-padded addresses were rejected with `409 EMAIL_TAKEN`. The UI showed the localized error and stayed signed out. The browser trimmed the surrounding spaces, so a separate local API request also checked literal whitespace and mixed case. The original password still returned 200 and the account ID, e-mail and synthetic subscription were preserved. [Browser JSON](evidence/frontend-qa/FE-AUTH-03/browser-results.json) · [EN error](evidence/frontend-qa/FE-AUTH-03/duplicate-exact.png) · [Case variant](evidence/frontend-qa/FE-AUTH-03/duplicate-case.png) · [TR error](evidence/frontend-qa/FE-AUTH-03/duplicate-leading-and-trailing-space.png) · [Restored account](evidence/frontend-qa/FE-AUTH-03/original-account-restored.png) |
+| #95 · BUG-NOT-01 post-fix | Chrome + real API with one aborted GET | **Pass.** After aborting `GET /notifications/settings`, the error was visible, `aria-busy="false"` and Save disabled. After removing the interception, closing and reopening the dialog loaded settings with HTTP 200, cleared the error and enabled Save. [Browser JSON](evidence/frontend-qa/BUG-NOT-01-post-fix/browser-results.json) · [Error state](evidence/frontend-qa/BUG-NOT-01-post-fix/settings-load-error.png) · [Recovered state](evidence/frontend-qa/BUG-NOT-01-post-fix/settings-recovered.png) |
+| QA branch suite and coverage | `npm run test:coverage` | **133 passed, 0 failed** across 10 files. Statements 98.17%, branches 91.34%, functions 94.73%, lines 98.17%. |
+| Production build | `npm run build` | **Pass.** QA branch frontend and the isolated develop frontend and backend all built successfully. |
+
+The initial #103 browser run stopped before duplicate validation because the Playwright request context lacked a base URL. The runner was corrected and both cases were rerun with fresh temporary SQLite. The [initial failure JSON](evidence/frontend-qa/FE-AUTH-03/initial-runner-failure.json) and [screenshot](evidence/frontend-qa/FE-AUTH-03/initial-runner-failure.png) are retained. The initial Vite commands also hit a Windows sandbox access error before tests could start. The permitted reruns passed. Deployment validation and screen-reader announcements were outside this run.
+
+### Local frontend coverage
+
+| Metric | Covered / total | Coverage |
+|---|---:|---:|
+| Statements | 1,348 / 1,373 | **98.17%** |
+| Branches | 686 / 751 | **91.34%** |
+| Functions | 162 / 171 | **94.73%** |
+| Lines | 1,348 / 1,373 | **98.17%** |
+
+The local V8 report includes production TypeScript and TSX under `src`, including unexecuted files and `src/main.tsx`. Test files, test helpers under `src/test`, and declaration files are excluded. The local results exceed the task's 50% target. The proposed workflow in [Mona's CI PR #94](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/94) excludes `src/main.tsx`, so the figures may use different denominators. [Coverage HTML screenshot](evidence/frontend-qa/coverage-html.png) · [Machine-readable summary](evidence/frontend-qa/coverage-summary.json)
+
+## Contribution and case accounting
+
+| New cases | Scenario IDs | Count |
+|---|---|---:|
+| Monthly budget | FE-BUD-01–07 | 10 |
+| Dashboard, category chart and forecast | FE-DASH-01–02, FE-CAT-01, FE-FOR-01–02 | 6 |
+| CRUD and form validation | FE-CRUD-01–02, FE-VAL-01–02 | 5 |
+| Session race and notifications | FE-AUTH-02, FE-NOT-01–03 | 5 |
+| Trial, savings, localization, simulator and catalogue | FE-TRIAL-01, FE-SAV-01 (empty response), FE-LANG-01, FE-SIM-01, FE-CATADD-01 | 9 |
+| **Total** | Parameterized inputs count as individual Vitest cases. | **35** |
+
+Two existing team cases were extended within the original 92: **FE-AUTH-01** adds a positive assertion for the new user's subscription after switching accounts, and **FE-SAV-01** adds assertions that displaying suggestions only reads data. **FE-CUR-01** extends the previously added FE-DASH-01 EUR case with both locales and verifies that language and base currency remain independent. It is already counted in the 35.
+
+Pelin's deliverables cover the local V8 configuration and reports, frontend QA cases, the traceability matrix, Chrome regression evidence, and the notification accessibility issue draft. #58 also includes backend and CI acceptance criteria outside this frontend handoff.
+
+## Browser evidence
+
+| Scenario | Expected | Actual | Result | Evidence |
+|---|---|---|---|---|
+| REG-53 · real API | Language changes while entered data survives. | Turkish title appeared. Name, price, currency and date were preserved. The existing smoke run also checked translation of the duplicate-name error. | **Pass** | [Form](evidence/frontend-qa/REG-53-form-tr.png) |
+| REG-54 · real API | Tab and Shift+Tab wrap within the dialog. | Both boundary transitions wrapped. All 20 Tab and 20 Shift+Tab observations stayed inside. | **Pass** | [Tab](evidence/frontend-qa/REG-54-tab.png) · [Shift+Tab](evidence/frontend-qa/REG-54-shift-tab.png) |
+| REG-55 · real API | Escape closes the dialog and restores its trigger focus. | No dialog remained. Focus returned to the Add subscription trigger. | **Pass** | [Restored focus](evidence/frontend-qa/REG-55-focus-restored.png) |
+| BUG-NOT-01 · intercepted GET | Show the error and clear the busy state while Save stays unavailable. | Connection error visible, Save disabled, `aria-busy="true"`. Reopening after unblocking the GET loaded settings and cleared the flag. | **Fail** | [Error](evidence/frontend-qa/BUG-NOT-01-load-error.png) · [Recovery](evidence/frontend-qa/BUG-NOT-01-reopened.png) · [Issue draft](BUG-NOT-01.md) |
+
+[Smoke log](evidence/frontend-qa/smoke.log) · [Regression DOM observations](evidence/frontend-qa/regression-results.json) · [Smoke screenshots](evidence/frontend-qa/smoke/)
+
+The 19 original browser screenshots were visually reviewed. The retained evidence shows synthetic test data and `example.com` addresses. The selected log and JSON files contain no password, session token or private account data. The exported environment record omits local machine paths. Temporary database files and raw backend logs are outside the repository.
+
+## Dependency audit
+
+The frontend `npm audit --json` query reported **10 affected package entries: 3 critical, 1 high and 6 moderate**. The command returned exit code 1. Direct findings are development dependencies. Package counts include findings inherited through dependency chains and are not a count of distinct advisories.
+
+| Severity | Package entries | Audit remediation reported |
+|---|---|---|
+| Critical | `vitest` (direct), `@vitest/coverage-v8` (direct), `tinypool` (transitive) | Major upgrade to Vitest and its V8 provider, reported target 5.1.2. |
+| High | `vite` (direct) | Major Vite upgrade, reported target 8.4.0. |
+| Moderate | `@vitest/mocker`, `esbuild`, `glob`, `minimatch`, `test-exclude`, `vite-node` (transitive) | Audit associates these fixes with the direct dependency upgrades above. |
+
+These results describe the dependency tree, with production bundle impact unassessed. Review the major upgrades together with CI and rerun the targeted tests, full suite, coverage and build on the proposed versions. Dependencies and the lockfile were preserved during this audit. [Raw audit findings and advisory links](evidence/frontend-qa/npm-audit.json)
+
+## Integrated frontend verification on develop
+
+The test worktree merged develop `1b2e02a8896a7abf6e238cc3b40e5966297c0a09` into QA head `ee6ae26909d814ad341008340a7278d3370df8ce`. The tested merge commit was `cadc89d3def383577357e240f346db78c03b64b7`. The previous 133 cases, including 41 QA additions, were preserved. Develop added five catalog cases and one #95 notification case, bringing the total to 139. The merge also retained the forecast period assertion in the existing dashboard test. The prior reports and browser artifacts retain their original implementation revisions.
+
+| Check | Integrated result |
+|---|---|
+| Dependency installation | `npm ci` passed using the local npm cache in offline mode. |
+| `npm test` | 139 passed, 0 failed across 11 files. |
+| `npm run test:coverage` | 139 passed, 0 failed. Lines and statements 98.19% (1,363/1,388), branches 91.44% (695/760), functions 94.82% (165/174). |
+| `npm run build` | Passed TypeScript checks and production Vite bundling. |
+
+The local V8 run includes `src/main.tsx`. The existing App CI frontend job explicitly excludes that entry point and enforces a 50% minimum on lines, statements, branches and functions. All four local measurements passed the same threshold with the entry point included. The merge retains the existing workflow and coverage configuration. These results are from a local worktree. GitHub Actions and the earlier browser scenarios were outside this verification run.
+
+## Targeted UI acceptance for #4, #80 and #75
+
+Chrome 158.0.8127.108 and Playwright 1.65.2 exercised the production build of develop `1b2e02a8896a7abf6e238cc3b40e5966297c0a09` over loopback Express with temporary SQLite and synthetic accounts. The two new Vitest cases ran on QA head `dc9f537a5f6e493528f1d4129d4876a96ae3a853` with the working-tree test additions. The catalog and forecast checks use [Sprint 3 SRS v0.6 draft at `7dbf0b2`](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/7dbf0b2/docs/sprint-3/SRS.md) and the clarification implemented in [PR #100](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/100).
+
+| Issue | Mock API | Chrome and real API |
+|---|---|---|
+| [#4 · US-04 TR/EN layout](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/4) | Geometry was exercised in Chrome. | **14/14 passed** for the base plan UI-01–UI-10. At 390 × 844, 768 × 1024 and 1366 × 768, the long EN/TR card, button and form-label stress cases stayed within their containers with no unintended horizontal scrolling, clipping or overlapping of inspected controls. Turkish CSS uppercase and the ten-repeat unbroken string passed at all three sizes. True desktop browser zoom reduced the CSS viewport from 782 × 904 at 100% to 391 × 452 at 200% in EN and TR. Labels and Save remained reachable through the modal's vertical scroll. Long button and label samples and the uppercase transform were applied only to the page DOM for testing. [JSON and screenshots](evidence/frontend-qa/US-04-layout/) |
+| [#80 · US-14 One-click add](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/80) | **FE-CATADD-02 passed.** Search filtered results. Selection, incomplete Save, and entering details alone issued zero POSTs. Explicit Save issued one POST with the expected values. [Mock JSON](evidence/frontend-qa/FE-CATADD-02/mock-results.json) | **Pass.** Search returned the matching service and no results for an unmatched query. Computed badge contrast was 4.794:1 for Netflix and 4.620:1 for Microsoft 365. Microsoft 365 prefilled name, Software, TRY and Yearly. Price and date started blank. Explicit Save returned HTTP 201 and the subscription appeared in the list. [JSON and screenshots](evidence/frontend-qa/FE-CATADD-02/) |
+| [#75 · US-10 Forecast period](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/75) | **FE-FOR-03 passed.** The period and its explanation localized together, and the first and last table months matched the displayed bounds after switching to TR. [Mock JSON](evidence/frontend-qa/FE-FOR-03/mock-results.json) | **Pass.** EN and TR displayed December 2026 through November 2027, including the current month. All 12 chart tooltip months and accessible table months matched the ordered API months in both languages. The next-payment explanation was visible in both languages. [JSON and screenshots](evidence/frontend-qa/FE-FOR-03/) |
+
+The final `npm test` and `npm run test:coverage` runs each passed **141 tests across 11 files**, including **43 QA additions** in total. V8 reported 98.19% lines, 98.19% statements, 91.44% branches and 94.82% functions, with `src/main.tsx` included. `npm run build` passed. The integrated 139-test baseline and earlier reports and evidence remain in place.
+
+Initial runs exposed QA setup issues. The catalog test targeted the wrong add button name and abbreviated date label, and TypeScript rejected a Playwright-only locator option in the Vitest test. The first forecast browser attempt used an empty account, where the dashboard intentionally has no forecast card. The first mobile and zoom probes evaluated form controls before scrolling them into view. The final probe scrolls to each control and still requires its text to fit, and tests whether Save can be reached. Final Chrome runs passed. No reproducible product defect was observed in the tested scope. The additional viewports in the supplementary US-04 plan and deployed-site validation were outside this run.
+
+## Limitations and outstanding work
+
+- Mock API tests verify UI behavior, requests and displayed responses. Real financial calculation, persistent data isolation and SMTP delivery require their respective integration environments. The real-API smoke checks cover selected financial scenarios. Browser notifications are mocked in the component tests.
+- SMTP was disabled and the scheduler was off. The smoke test verified that the test-email request was accepted and recorded by the log transport. Actual email delivery was not verified.
+- BUG-NOT-01 remains open on GitHub. The browser regression passed on the local develop build containing PR #98. The original failure remains in the historical browser evidence. Screen-reader behavior has not been checked.
+- The original SRS v0.2 baseline left FR numbering and catalogue prefill pending. The v0.6 draft provides the catalogue acceptance criteria used above. US-07's grouped-list interpretation and final release sign-off remain open.
+- Coordinate the coverage command and denominator with Mona and confirm the QA revision in GitHub Actions once integrated. This local evidence does not constitute deployed MVP validation or Product Owner acceptance.
