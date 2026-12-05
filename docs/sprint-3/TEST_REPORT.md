@@ -2,7 +2,7 @@
 
 **Owner** · Pelin Yüksel (`pelinyuksel2016-gif`)
 
-**Work items** · [#84 Frontend automated tests and coverage](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/84) · [#58 Shared unit test, coverage and regression task](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/58)
+**Work items** · [#84 Frontend automated tests and coverage](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/84) · [#58 Shared unit test, coverage and regression task](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/58) · [#103 Duplicate registration](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/103) · [#95 Reminders dialog](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/95)
 
 **Implementation commit** · `653a5cdfbd26045b11bec85e45a85551fc4c6dd5`
 
@@ -59,6 +59,20 @@ The application uses the existing horizontal budget meter. The proposed circular
 | `npm run test:coverage` | **131 passed, 0 failed**. Statements 98.17%, branches 91.34%, functions 94.73%, lines 98.17%. Covered and total counts match the baseline below. |
 | `npm run build` | **Pass**. Type checking and production bundling succeeded. |
 
+### Targeted follow-up for #103 and #95 · 2026-12-05
+
+The mock API cases ran on the QA branch at PR #96 head `257f18db380eb375098a43e410aac41ea9f19af0` with the uncommitted FE-AUTH-03 test. The branch retains the original 39 QA cases and adds two language cases. The real API checks ran on an isolated production build of `develop` at `1b2e02a8896a7abf6e238cc3b40e5966297c0a09`, which contains [PR #98](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/98). Chrome 158.0.8127.108 and Playwright 1.65.2 used the loopback Express API, a fresh temporary SQLite database and synthetic accounts. SMTP and the reminder scheduler were disabled.
+
+| Check | Method | Result and evidence |
+|---|---|---|
+| #103 · FE-AUTH-03 | Vitest + React Testing Library, mocked fetch | **2/2 passed.** Register sent `POST /auth/register`. A simulated `409 EMAIL_TAKEN` displayed the expected message in EN and TR, kept the registration screen open and left session storage empty. [Mock JSON](evidence/frontend-qa/FE-AUTH-03/mock-results.json) |
+| #103 · FE-AUTH-03 | Chrome + real API | **Pass.** First registration returned 201. After sign-out, the exact, case-variant and space-padded addresses were rejected with `409 EMAIL_TAKEN`. The UI showed the localized error and stayed signed out. The browser trimmed the surrounding spaces, so a separate local API request also checked literal whitespace and mixed case. The original password still returned 200 and the account ID, e-mail and synthetic subscription were preserved. [Browser JSON](evidence/frontend-qa/FE-AUTH-03/browser-results.json) · [EN error](evidence/frontend-qa/FE-AUTH-03/duplicate-exact.png) · [Case variant](evidence/frontend-qa/FE-AUTH-03/duplicate-case.png) · [TR error](evidence/frontend-qa/FE-AUTH-03/duplicate-leading-and-trailing-space.png) · [Restored account](evidence/frontend-qa/FE-AUTH-03/original-account-restored.png) |
+| #95 · BUG-NOT-01 post-fix | Chrome + real API with one aborted GET | **Pass.** After aborting `GET /notifications/settings`, the error was visible, `aria-busy="false"` and Save disabled. After removing the interception, closing and reopening the dialog loaded settings with HTTP 200, cleared the error and enabled Save. [Browser JSON](evidence/frontend-qa/BUG-NOT-01-post-fix/browser-results.json) · [Error state](evidence/frontend-qa/BUG-NOT-01-post-fix/settings-load-error.png) · [Recovered state](evidence/frontend-qa/BUG-NOT-01-post-fix/settings-recovered.png) |
+| QA branch suite and coverage | `npm run test:coverage` | **133 passed, 0 failed** across 10 files. Statements 98.17%, branches 91.34%, functions 94.73%, lines 98.17%. |
+| Production build | `npm run build` | **Pass.** QA branch frontend and the isolated develop frontend and backend all built successfully. |
+
+The initial #103 browser run stopped before duplicate validation because the Playwright request context lacked a base URL. The runner was corrected and both cases were rerun with fresh temporary SQLite. The [initial failure JSON](evidence/frontend-qa/FE-AUTH-03/initial-runner-failure.json) and [screenshot](evidence/frontend-qa/FE-AUTH-03/initial-runner-failure.png) are retained. The initial Vite commands also hit a Windows sandbox access error before tests could start. The permitted reruns passed. Deployment validation and screen-reader announcements were outside this run.
+
 ### Local frontend coverage
 
 | Metric | Covered / total | Coverage |
@@ -114,6 +128,6 @@ These results describe the dependency tree, with production bundle impact unasse
 
 - Mock API tests verify UI behavior, requests and displayed responses. Real financial calculation, persistent data isolation and SMTP delivery require their respective integration environments. The real-API smoke checks cover selected financial scenarios. Browser notifications are mocked in the component tests.
 - SMTP was disabled and the scheduler was off. The smoke test verified that the test-email request was accepted and recorded by the log transport. Actual email delivery was not verified.
-- BUG-NOT-01 remains open as a QA finding. The issue draft and reproduction evidence are ready for submission. Screen-reader behavior has not been checked.
+- BUG-NOT-01 remains open on GitHub. The browser regression passed on the local develop build containing PR #98. The original failure remains in the historical browser evidence. Screen-reader behavior has not been checked.
 - The SRS v0.2 draft leaves final FR numbering and catalogue prefill fields pending confirmation. Clarify US-07's grouped-list interpretation and align the draft with the approved API and deployed MVP before final sign-off.
 - Coordinate the coverage command and denominator with Mona and confirm the QA revision in GitHub Actions once integrated. This local evidence does not constitute deployed MVP validation or Product Owner acceptance.

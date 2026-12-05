@@ -77,6 +77,40 @@ describe("sign-in screen", () => {
     expect(getSession()?.email).toBe("new@example.com");
   });
 
+  it.each([
+    {
+      locale: "en-US", open: "Create one", title: "Create account",
+      emailLabel: "E-mail address", passwordLabel: "Password",
+      message: "An account with this e-mail address already exists. Sign in instead.",
+    },
+    {
+      locale: "tr-TR", open: "Hesap oluşturun", title: "Hesap oluştur",
+      emailLabel: "E-posta adresi", passwordLabel: "Şifre",
+      message: "Bu e-posta adresiyle bir hesap zaten var. Giriş yapmayı deneyin.",
+    },
+  ])("FE-AUTH-03: rejects duplicate registration without a session ($locale)", async ({
+    locale, open, title, emailLabel, passwordLabel, message,
+  }) => {
+    localStorage.setItem("sts.lang", locale);
+    authReply = problem(409, "EMAIL_TAKEN");
+    renderApp();
+    fireEvent.click(screen.getByRole("button", { name: open }));
+    const email = "qa-duplicate@example.com";
+    const password = "QA fixture password";
+    fireEvent.change(screen.getByLabelText(emailLabel), { target: { value: email } });
+    fireEvent.change(screen.getByLabelText(passwordLabel), { target: { value: password } });
+    fireEvent.click(screen.getByRole("button", { name: title }));
+
+    expect((await screen.findByRole("alert")).textContent).toBe(message);
+    expect(calls).toEqual([
+      { url: "/auth/register", method: "POST", auth: undefined, body: { email, password } },
+    ]);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(title);
+    expect((screen.getByRole("button", { name: title }) as HTMLButtonElement).disabled).toBe(false);
+    expect(getSession()).toBeNull();
+    expect(localStorage.getItem("sts.session")).toBeNull();
+  });
+
   it("checks the input before calling the server", async () => {
     renderApp();
     fill("not-an-email", "12345678");
