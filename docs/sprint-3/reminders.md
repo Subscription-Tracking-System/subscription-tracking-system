@@ -21,7 +21,7 @@ Contract: `api/openapi.yaml` v0.5.0, tag **Notifications** (additive; no existin
 |---|---|---|
 | `getNotificationSettings` | `GET /notifications/settings` | 200 settings (defaults until saved: e-mail off, days 1/3/7) |
 | `updateNotificationSettings` | `PUT /notifications/settings` | 200 saved settings; 400 when `emailEnabled` is true without a valid address or the days are not a non-empty subset of 1, 3, 7 |
-| `sendTestNotification` | `POST /notifications/test` | 202 `{to, transport}`; 400 without a saved address; 500 when the mail server refuses (details only in the server log) |
+| `sendTestNotification` | `POST /notifications/test` | 202 `{to, transport}`; 400 without a saved address; 500 `INTERNAL_ERROR` when the mail server refuses (details only in the server log; documented in the contract since v0.6.1) |
 
 All three need the Bearer token (401 otherwise) and honour `Accept-Language` like every other endpoint.
 

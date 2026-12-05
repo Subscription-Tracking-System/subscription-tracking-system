@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Subscription Tracking System API
-  version: 0.6.0
+  version: 0.6.1
   description: |
     Sprint 1 contract draft for the subscription-only first release.
     This document describes planned behavior; an API server is not delivered here.
@@ -34,6 +34,10 @@ info:
     free trial, sent by a server-side job). Every new
     amount uses the same fixed rates and is rounded to two decimals half up
     after exact arithmetic. Fields added to existing requests are optional.
+
+    v0.6.1 (additive): POST /notifications/test documents its 500 response
+    (code INTERNAL_ERROR) for a mail server that refuses the e-mail; the
+    details stay in the server log. Problem.status therefore also allows 500.
 
     v0.6.0 (additive): local accounts. POST /auth/register and POST /auth/login
     need no token and return a signed session token (JWT, HS256, 7 days) that
@@ -743,7 +747,7 @@ paths:
       tags: [Notifications]
       operationId: sendTestNotification
       summary: Send a test e-mail to the saved address
-      description: 400 when no e-mail address is saved. transport log means the server has no SMTP server and wrote the e-mail to its log.
+      description: 400 when no e-mail address is saved. transport log means the server has no SMTP server and wrote the e-mail to its log. 500 when the mail server refuses the e-mail; the reason is written only to the server log.
       responses:
         '202':
           description: The e-mail was handed to the transport
@@ -760,6 +764,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/MailServerError'
 components:
   securitySchemes:
     BearerAuth:
@@ -1235,7 +1241,7 @@ components:
           minLength: 1
         status:
           type: integer
-          enum: [400, 401, 404, 409, 429]
+          enum: [400, 401, 404, 409, 429, 500]
         code:
           type: string
           minLength: 1
@@ -1385,6 +1391,23 @@ components:
                 status: 409
                 code: EMAIL_TAKEN
                 detail: An account with this e-mail address already exists.
+    MailServerError:
+      description: The mail server refused the test e-mail; details are only in the server log
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            mailServerError:
+              value:
+                type: about:blank
+                title: Internal Server Error
+                status: 500
+                code: INTERNAL_ERROR
+                detail: An unexpected error occurred.
     InvalidCredentials:
       description: Wrong e-mail address or password
       headers:

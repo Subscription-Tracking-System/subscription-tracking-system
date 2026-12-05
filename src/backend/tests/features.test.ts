@@ -126,6 +126,37 @@ describe("12-month forecast and calendar (features 3 + 5)", () => {
   });
 });
 
+// US-10 (SRS v0.6), Product Owner question of 4 Dec 2026: why Netflix 199.99/month showed 2,199.89 and
+// Spotify 149.99/month 1,799.88 for "the next 12 months". The window is the 12 calendar months starting
+// with the current one, and each subscription is counted from its next payment date (renewalDate).
+describe("12-month forecast window (US-10)", () => {
+  it("counts a monthly plan 12 times when its next payment is this month and 11 times when it is next month", async () => {
+    const dec = new Date("2026-12-04T12:00:00Z");
+    const own = createApp({ now: () => dec });
+    const post = (body: Record<string, unknown>) => request(own).post("/subscriptions").set(U1).send({ ...base, ...body });
+    await post({ name: "Spotify", price: 149.99, renewalDate: "2026-12-20T00:00:00Z" });
+    await post({ name: "Netflix", price: 199.99, renewalDate: "2027-01-10T00:00:00Z" });
+    const f = (await request(own).get("/dashboard/forecast").set(U1)).body;
+    expect(f.months.map((m: { month: string }) => m.month)).toEqual([
+      "2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05",
+      "2027-06", "2027-07", "2027-08", "2027-09", "2027-10", "2027-11",
+    ]);
+    const count = (name: string) => f.months.flatMap((m: { payments: { name: string }[] }) => m.payments).filter((p: { name: string }) => p.name === name).length;
+    expect([count("Spotify"), count("Netflix")]).toEqual([12, 11]);
+    expect(f.months[0].payments.map((p: { name: string }) => p.name)).toEqual(["Spotify"]);
+    expect(f.total).toBe(1799.88 + 2199.89);
+  });
+
+  it("follows a changed renewal date (changes are reflected in the forecast)", async () => {
+    const dec = new Date("2026-12-04T12:00:00Z");
+    const own = createApp({ now: () => dec });
+    const r = await request(own).post("/subscriptions").set(U1).send({ ...base, name: "Netflix", price: 199.99, renewalDate: "2027-01-10T00:00:00Z" });
+    expect((await request(own).get("/dashboard/forecast").set(U1)).body.total).toBe(2199.89);
+    await request(own).patch(`/subscriptions/${r.body.id}`).set(U1).send({ renewalDate: "2026-12-10T00:00:00Z" });
+    expect((await request(own).get("/dashboard/forecast").set(U1)).body.total).toBe(2399.88);
+  });
+});
+
 describe("budget limit and alarm (feature 7)", () => {
   it("is 404 until set, then can be read, replaced and removed", async () => {
     const none = await request(app).get("/budget").set(TR);

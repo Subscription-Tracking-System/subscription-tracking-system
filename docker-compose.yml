@@ -1,0 +1,40 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 8000
+      STATIC_DIR: frontend/dist
+      DB_PATH: /data/subscriptions.db
+      SMTP_URL: ${SMTP_URL:-smtp://mailpit:1025}
+      MAIL_FROM: ${MAIL_FROM:-Team 5 <no-reply@example.com>}
+      REMINDER_INTERVAL_MINUTES: ${REMINDER_INTERVAL_MINUTES:-60}
+      JWT_SECRET: ${JWT_SECRET:-}
+      AUTH_TEST_TOKENS: ${AUTH_TEST_TOKENS:-}
+    volumes:
+      - sts-data:/data
+    depends_on:
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: [ "CMD", "node", "-e", "fetch('http://127.0.0.1:8000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "8025:8025" # Web UI: http://localhost:8025
+      - "1025:1025" # SMTP server
+    restart: unless-stopped
+
+volumes:
+  sts-data:
+
