@@ -124,6 +124,19 @@ The frontend `npm audit --json` query reported **10 affected package entries: 3 
 
 These results describe the dependency tree, with production bundle impact unassessed. Review the major upgrades together with CI and rerun the targeted tests, full suite, coverage and build on the proposed versions. Dependencies and the lockfile were preserved during this audit. [Raw audit findings and advisory links](evidence/frontend-qa/npm-audit.json)
 
+## Integrated frontend verification on develop
+
+The test worktree merged develop `1b2e02a8896a7abf6e238cc3b40e5966297c0a09` into QA head `ee6ae26909d814ad341008340a7278d3370df8ce`. The tested merge commit was `cadc89d3def383577357e240f346db78c03b64b7`. The previous 133 cases, including 41 QA additions, were preserved. Develop added five catalog cases and one #95 notification case, bringing the total to 139. The merge also retained the forecast period assertion in the existing dashboard test. The prior reports and browser artifacts retain their original implementation revisions.
+
+| Check | Integrated result |
+|---|---|
+| Dependency installation | `npm ci` passed using the local npm cache in offline mode. |
+| `npm test` | 139 passed, 0 failed across 11 files. |
+| `npm run test:coverage` | 139 passed, 0 failed. Lines and statements 98.19% (1,363/1,388), branches 91.44% (695/760), functions 94.82% (165/174). |
+| `npm run build` | Passed TypeScript checks and production Vite bundling. |
+
+The local V8 run includes `src/main.tsx`. The existing App CI frontend job explicitly excludes that entry point and enforces a 50% minimum on lines, statements, branches and functions. All four local measurements passed the same threshold with the entry point included. The merge retains the existing workflow and coverage configuration. These results are from a local worktree. GitHub Actions and the earlier browser scenarios were outside this verification run.
+
 ## Limitations and outstanding work
 
 - Mock API tests verify UI behavior, requests and displayed responses. Real financial calculation, persistent data isolation and SMTP delivery require their respective integration environments. The real-API smoke checks cover selected financial scenarios. Browser notifications are mocked in the component tests.
