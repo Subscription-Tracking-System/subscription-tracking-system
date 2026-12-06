@@ -727,3 +727,31 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .tour-offer h2{font-size:16px;margin:0}
 .tour-offer p{margin:2px 0 0;color:var(--ink-600)}
 .tour-offer-ico{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;color:#fff;background:linear-gradient(140deg,var(--primary-500),var(--primary-700))}
+
+/* ===== Glass, closer to the reference: a blurred "room with windows" drawn in CSS (no image file),
+   neutral see-through cards. Same tokens; purple stays the accent. ===== */
+:root{
+  --room-wall:#E9E3DA; --room-floor:#D8CDBF; --room-glass:#F7F4EE; --room-frame:#BDB2A3; --room-warm:rgba(255,190,120,.55); --room-plant:rgba(110,150,100,.45); --room-violet:rgba(109,85,242,.28);
+  --glass:rgba(255,255,255,.60); --glass-strong:rgba(255,255,255,.76); --glass-border:rgba(255,255,255,.70);
+  --blur:saturate(160%) blur(26px);
+}
+:root[data-theme="dark"]{
+  --room-wall:#241D19; --room-floor:#15110F; --room-glass:#5E584F; --room-frame:#120E0C; --room-warm:rgba(255,160,80,.40); --room-plant:rgba(70,110,70,.45); --room-violet:rgba(109,85,242,.40);
+  --glass:rgba(22,19,22,.58); --glass-strong:rgba(22,19,22,.72); --glass-border:rgba(255,255,255,.14);
+  --bg:#17120F;
+}
+body::before{inset:-40px;filter:blur(18px);
+  background:
+    radial-gradient(30% 40% at 8% 88%,var(--room-warm),transparent 70%),
+    radial-gradient(22% 34% at 94% 70%,var(--room-plant),transparent 70%),
+    radial-gradient(36% 30% at 60% 6%,var(--room-violet),transparent 70%),
+    linear-gradient(90deg,transparent 0 15.5%,var(--room-frame) 15.5% 16.5%,transparent 16.5% 38.5%,var(--room-frame) 38.5% 39.5%,transparent 39.5% 61.5%,var(--room-frame) 61.5% 62.5%,transparent 62.5% 84.5%,var(--room-frame) 84.5% 85.5%,transparent 85.5%) 0 0/100% 64% no-repeat,
+    linear-gradient(180deg,transparent 0 21%,var(--room-frame) 21% 22.4%,transparent 22.4%) 0 0/100% 64% no-repeat,
+    linear-gradient(180deg,var(--room-glass),color-mix(in srgb,var(--room-glass) 70%,var(--room-wall))) 6% 0/88% 64% no-repeat,
+    linear-gradient(180deg,var(--room-wall) 0 64%,var(--room-floor) 64% 100%)}
+.stat{position:relative}
+.stat-ico{position:absolute;top:16px;right:16px;width:32px;height:32px;padding:7px;border-radius:10px;background:var(--glass-strong);border:1px solid var(--glass-border);color:var(--ink-700)}
+.stat.green .stat-ico{color:var(--green-700)} .stat.amber .stat-ico{color:var(--amber-800,var(--warn))}
+/* contrast on the see-through surfaces (measured on rendered pixels) */
+:root[data-theme="dark"] .page-head p,:root[data-theme="dark"] .sub-renew .lbl{color:var(--ink-700)}
+.cal-cell.past{color:var(--ink-600)}

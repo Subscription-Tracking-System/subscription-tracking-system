@@ -90,9 +90,9 @@ export function Dashboard({ data, onBudget, onRemoveBudget, email, onSimulate, o
         <BudgetCard status={summary.budget} currency={summary.baseCurrency} onSet={onBudget} onRemove={onRemoveBudget} />
       </section>
       <div className="stats">
-        <article className="card stat green"><div className="label">{t("dashboard.activeCount")}</div><div className="value" data-testid="active-count">{summary.activeSubscriptionsCount}</div></article>
-        <article className="card stat amber"><div className="label">{t("dashboard.pausedCount")}</div><div className="value">{count("PAUSED")}</div></article>
-        <article className="card stat slate"><div className="label">{t("dashboard.cancelledCount")}</div><div className="value">{count("CANCELLED")}</div></article>
+        <article className="card stat green"><svg className="stat-ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg><div className="label">{t("dashboard.activeCount")}</div><div className="value" data-testid="active-count">{summary.activeSubscriptionsCount}</div></article>
+        <article className="card stat amber"><svg className="stat-ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 4H6v16h4zM18 4h-4v16h4z" /></svg><div className="label">{t("dashboard.pausedCount")}</div><div className="value">{count("PAUSED")}</div></article>
+        <article className="card stat slate"><svg className="stat-ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg><div className="label">{t("dashboard.cancelledCount")}</div><div className="value">{count("CANCELLED")}</div></article>
       </div>
       <RenewalStrip forecast={forecast} subs={subs} />
       <section className="grid two">
