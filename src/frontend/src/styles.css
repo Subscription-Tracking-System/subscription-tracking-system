@@ -759,3 +759,9 @@ body::before{inset:-40px;filter:blur(18px);
 
 .glass-btn[aria-pressed="false"]{color:var(--ink-600)}
 @media (max-width:620px){ .glass-btn{display:none} }
+
+/* Select arrow: ".select.input" form fields lost the arrow (light) or tiled it (dark) because .input
+   resets the background shorthand. One arrow, right-aligned, never repeated. */
+.select{background-repeat:no-repeat;background-position:right 12px center}
+.select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2351506E' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");padding-right:34px}
+:root[data-theme="dark"] .select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B4B2D6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}

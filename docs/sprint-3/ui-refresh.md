@@ -43,7 +43,7 @@ This document lists what the refresh adds, where every value comes from, how the
 | – | Thin line of the 12 forecast month totals in the hero card (drawn only, no computed figure) | `GET /dashboard/forecast` |
 | – | Dashboard details inspired by modern dashboards: greeting with the first name, current month and peak month highlighted in the forecast with a value label, hover lift on cards, entrance motion for dialogs and the side panel | Local |
 
-Also fixed while measuring contrast: category names in the list used the chart colours as text, which are below 4.5:1 on white for Music, Cloud & storage, News and Fitness. Text now uses darker tones of the same colours (`--cat-text-*`); charts keep the original colours.
+Also fixed: drop-down fields in the forms (`select.input`) tiled their arrow over the whole field in the dark theme and showed no arrow in the light theme; they now show one arrow on the right. Also fixed while measuring contrast: category names in the list used the chart colours as text, which are below 4.5:1 on white for Music, Cloud & storage, News and Fitness. Text now uses darker tones of the same colours (`--cat-text-*`); charts keep the original colours.
 
 ## 3. Layout differences from the Sprint 2 Figma prototype
 
@@ -73,7 +73,7 @@ The Figma file and `prototype/screens` stay the Sprint 2 baseline. The pages, th
 | End-to-end on the production build (real API, SQLite, test tokens off), `e2e/smoke_test.py` | 57/57 |
 | QA browser scripts `e2e/budget_boundaries.py` and `e2e/targeted_regressions.py` | 4/4 boundaries; #103 and #95 pass |
 | axe-core 4 (WCAG 2.0/2.1/2.2 A and AA rules) on dashboard (TR and EN), list, detail panel, palette and yearly card, light and dark | 0 violations in 14 audits (the 12 above plus the welcome tour, light and dark) |
-| Text contrast of the theme tokens (WCAG formula), light and dark | All pairs ≥ 4.5:1 (lowest: category text on the page background, 4.5). Text on glass measured on rendered pixels: every visible text run on the four pages, light and dark, 1366 px and 390 px, three scroll positions, against the worst pixel behind it with glass on and off (4,312 runs, lowest 4.51:1) |
+| Text contrast of the theme tokens (WCAG formula), light and dark | All pairs ≥ 4.5:1 (lowest: category text on the page background, 4.5). Text on glass measured on rendered pixels: every visible text run on the four pages, light and dark, 1366 px and 390 px, three scroll positions, against the worst pixel behind it with glass on and off (4,312 runs, lowest 4.51:1); dialogs (add/edit form, budget, notifications, palette, yearly card, detail panel) in TR and EN, both themes, glass on and off (1,104 runs, lowest 4.68:1) |
 | Top bar height at 1024, 1280, 1366 and 1536 px | One row (67 px) |
 
 Lighthouse was not run in this environment; the QA baseline (#84) can audit the same pages with its fixed Chrome version.
