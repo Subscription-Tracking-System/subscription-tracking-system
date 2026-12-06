@@ -30,7 +30,7 @@ export function Header({ view, onView, base, onBase, onNotifications, email, onS
         <div className="brand"><span className="logo" aria-hidden="true"><Logo /></span><span className="brand-name">{t("app.name")}</span></div>
         <nav className="nav" aria-label={t("nav.label")}>
           {VIEWS.map((v) => (
-            <button type="button" key={v} aria-current={view === v ? "page" : undefined} onClick={() => onView(v)}>
+            <button type="button" key={v} aria-current={view === v ? "page" : undefined} onClick={() => onView(v)} data-label={t(`nav.${v}`)}>
               <svg className="nav-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{NAV_ICON[v]}</svg>
               <span className="nav-txt">{t(`nav.${v}`)}</span>
             </button>
@@ -63,6 +63,7 @@ export function Header({ view, onView, base, onBase, onNotifications, email, onS
               {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </label>
+          <span className="me" aria-hidden="true" title={email ?? t("auth.testUser")}>{(email ?? "U").slice(0, 1).toLocaleUpperCase()}</span>
           <button type="button" className="icon-btn" onClick={onSignOut} aria-label={t("auth.logout")}
             title={`${t("auth.signedInAs", { email: email ?? t("auth.testUser") })} · ${t("auth.logout")}`}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">

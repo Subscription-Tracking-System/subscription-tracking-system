@@ -21,6 +21,21 @@ interface Props {
   onSummary?: () => void;
 }
 
+/** Small line of the 12 forecast month totals (API values), drawn only. */
+export function Sparkline({ values, className = "spark" }: { values: number[]; className?: string }) {
+  if (values.length < 2) return null;
+  const max = Math.max(...values), min = Math.min(...values);
+  const W = 120, H = 36, pad = 3;
+  const pts = values.map((v, i) => [pad + (i * (W - 2 * pad)) / (values.length - 1), H - pad - (max === min ? (H - 2 * pad) / 2 : ((v - min) / (max - min)) * (H - 2 * pad))]);
+  const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${x!.toFixed(1)} ${y!.toFixed(1)}`).join(" ");
+  return (
+    <svg className={className} viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true" focusable="false">
+      <path d={`${d} L${W - pad} ${H} L${pad} ${H} Z`} className="spark-fill" />
+      <path d={d} className="spark-line" />
+    </svg>
+  );
+}
+
 /** "furkan.ugurlu@…" -> "Furkan" (the part before the first dot, underscore or digit). */
 export function firstName(email: string | null | undefined): string | null {
   const local = email?.split("@")[0]?.split(/[._\-+0-9]/)[0];
@@ -68,6 +83,7 @@ export function Dashboard({ data, onBudget, onRemoveBudget, email, onSimulate, o
               <p className="hint" data-testid="daily">{t("dashboard.daily", { amount: money(Math.round((summary.totalYearlyExpense / 365) * 100) / 100) })}</p>
             </div>
           )}
+          <Sparkline values={forecast.months.map((m) => m.total)} className="spark hero-spark" />
           <p className="rates">{t("dashboard.rates")}</p>
         </article>
         <MonthCard forecast={forecast} />

@@ -571,3 +571,109 @@ h1,h2,.section-title{text-wrap:balance}
 .wr-rows dt{font-size:12.5px;font-weight:600;opacity:.85}
 .wr-rows dd{margin:2px 0 0;font-size:18px;font-weight:800;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .wr-foot{font-size:12px;opacity:.8;position:relative}
+
+/* ===== V57 glass look (UI refresh, chosen style). Same tokens; glass surfaces over a soft colour field. ===== */
+:root{
+  --glass:rgba(255,255,255,.62); --glass-strong:rgba(255,255,255,.80); --glass-border:rgba(255,255,255,.75); --glass-edge:rgba(27,26,59,.08);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.9); --blur:saturate(170%) blur(22px);
+  --field-1:rgba(109,85,242,.30); --field-2:rgba(14,165,233,.22); --field-3:rgba(244,114,182,.20); --field-4:rgba(251,146,60,.16);
+  --radius-xl:22px; --rail-w:68px;
+}
+:root[data-theme="dark"]{
+  --glass:rgba(24,22,46,.58); --glass-strong:rgba(24,22,46,.78); --glass-border:rgba(255,255,255,.10); --glass-edge:rgba(0,0,0,.35);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.08);
+  --field-1:rgba(109,85,242,.45); --field-2:rgba(14,165,233,.28); --field-3:rgba(236,72,153,.22); --field-4:rgba(251,146,60,.18);
+  --bg:#0A0918;
+}
+/* colour field behind everything (replaces a photo; no image request) */
+body,:root[data-theme="dark"] body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 42% at 12% 8%,var(--field-1),transparent 70%),
+    radial-gradient(34% 38% at 88% 12%,var(--field-2),transparent 70%),
+    radial-gradient(40% 40% at 78% 88%,var(--field-3),transparent 70%),
+    radial-gradient(30% 34% at 18% 92%,var(--field-4),transparent 70%);
+  filter:blur(8px)}
+
+/* glass surfaces */
+.card,.sub,.cal-head,.cal-grid-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);box-shadow:var(--glass-hi),0 1px 2px var(--glass-edge),0 18px 40px -18px var(--glass-edge)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.sub,.cal-head,.cal-grid-card,.sheet,.palette,.modal,.nav,.topbar::before,.toast{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.sub,.cal-head,.cal-grid-card{background:var(--surface)}
+}
+.modal,.sheet,.palette{background:var(--glass-strong);border:1px solid var(--glass-border)}
+.hero{border:1px solid rgba(255,255,255,.18);background:
+  radial-gradient(120% 90% at 100% 0%,rgba(14,165,233,.45),transparent 55%),
+  linear-gradient(140deg,var(--primary-500) 0%,var(--primary-700) 70%,#2B1D7A 100%);
+  box-shadow:0 20px 50px -20px rgba(91,63,224,.65),inset 0 1px 0 rgba(255,255,255,.25)}
+.hero::after{background:rgba(255,255,255,.08)}
+.hero-spark{position:absolute;right:18px;bottom:62px;width:140px;height:44px;opacity:.95}
+.spark-line{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spark-fill{fill:rgba(255,255,255,.14)}
+
+/* top bar: glass on a pseudo-element, so fixed children (rail, tab bar) stay fixed to the viewport */
+.topbar{background:transparent;border-bottom:1px solid var(--glass-border);-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate}
+.topbar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--glass)}
+.palette-btn,.icon-btn,.seg,.select,.chip,.btn.ghost{background-color:var(--glass);border-color:var(--glass-border)}
+.icon-btn{border-radius:50%}
+.me{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;flex:none;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,#FB923C,#F43F5E);box-shadow:0 0 0 2px var(--glass-border)}
+
+/* left icon rail on desktop (same nav element, same buttons and names) */
+@media (min-width:1021px){
+  main{padding-left:calc(var(--rail-w) + 28px)}
+  .topbar .wrap{padding-left:calc(var(--rail-w) + 48px)}
+  .nav{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:8px;margin:0;padding:10px;
+       width:var(--rail-w);border-radius:34px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--glass-hi),0 20px 50px -20px var(--glass-edge)}
+  .nav button{width:48px;height:48px;min-height:48px;padding:0;justify-content:center;border-radius:50%;position:relative}
+  .nav-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .nav-ico{width:22px;height:22px;opacity:.8}
+  .nav button[aria-current="page"]{background:var(--ink-900);color:var(--surface)}
+  :root[data-theme="dark"] .nav button[aria-current="page"]{background:#F1F0FF;color:#17162B}
+  .nav button::after{content:attr(data-label);position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-4px,-50%);opacity:0;pointer-events:none;
+       white-space:nowrap;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--toast-bg);color:var(--toast-text);transition:opacity .15s ease-out,transform .15s ease-out}
+  .nav button:hover::after,.nav button:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+  .brand-name{display:inline}
+}
+@media (min-width:1021px) and (max-width:1180px){ .brand-name{display:none} }
+
+/* phones: the bottom tab bar is glass too; the top bar no longer needs to be solid */
+@media (max-width:620px){
+  .topbar{position:sticky;background:transparent}
+  .nav{background:var(--glass)}
+}
+
+/* greeting as the page's big line */
+.greet{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;color:var(--ink-900)}
+
+/* KPI cards: icon chip + big number */
+.stats .card{padding:18px 18px 16px;position:relative;overflow:hidden}
+.stat .value{font-size:34px}
+
+/* forecast as tall pills with one glowing bar (V57 "Productivity") */
+.bars{height:200px;gap:10px}
+.bar-track{background:transparent;border-radius:999px}
+.bar{border-radius:999px;opacity:1;background:linear-gradient(180deg,var(--primary-100),color-mix(in srgb,var(--primary-100) 40%,transparent));box-shadow:inset 0 0 0 1px var(--glass-border)}
+:root[data-theme="dark"] .bar{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08))}
+.bar-col.now .bar,.bar-col:hover .bar{background:linear-gradient(180deg,#38BDF8,var(--primary-600));box-shadow:0 0 22px rgba(56,189,248,.55)}
+.bar-col.peak:not(.now) .bar{background:linear-gradient(180deg,var(--primary-500),var(--primary-700));box-shadow:0 0 18px rgba(109,85,242,.45)}
+.bar-tip{background:var(--glass-strong);border-color:var(--glass-border)}
+
+/* donut on glass */
+.donut-track{stroke:var(--glass-border)}
+
+/* upcoming payments as a timeline with coloured bars (V57 "Today") */
+.up-row{position:relative;border-top:0;margin-top:8px;padding:10px 12px 10px 16px;border-radius:14px;background:var(--glass-strong);border:1px solid var(--glass-border)}
+.up-row::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--primary-500)}
+.up-row.trial::before{background:var(--warn)}
+
+/* renewal strip and insights on glass */
+.strip-day{background:var(--glass-strong);border-color:var(--glass-border)}
+.insight{background:var(--glass-strong);border-radius:14px;border-left-width:4px}
+.facts>div{background:var(--glass)}
+.month-track{stroke:var(--glass-border)}
+.budget-ring .ring-track{stroke:var(--glass-border)}
+.toast{background:var(--toast-bg)}
+@media (max-width:620px){ .me{display:none} }

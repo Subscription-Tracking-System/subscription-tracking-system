@@ -31,9 +31,10 @@ This document lists what the refresh adds, where every value comes from, how the
 | 7 | Savings assistant cards with an icon per rule and "Try in simulator" | `GET /dashboard/insights` (US-13 rules, unchanged); the simulator computes the saving |
 | 8 | Initials badges: catalog display colour (US-14), otherwise the category colour; text colour chosen for AA contrast | Catalog and category |
 | 9 | Dark theme: follows the system setting, manual switch in the top bar and the palette, saved as `sts.theme` | Local |
-| 10 | Translucent top bar and, on phones, a floating bottom tab bar | Local |
+| 10 | Glass look: a soft colour field behind the page (CSS gradients, no image), frosted cards, a left icon rail on desktop and, on phones, a floating bottom tab bar | Local |
 | 11 | Quick start for an empty account: pick several popular services, enter price and date, save | Catalog + `POST /subscriptions` |
 | 12 | Yearly card ("your year in subscriptions") with PNG download made in the browser; no data leaves the device | Summary totals, category totals, forecast payments (largest picked, items counted) |
+| – | Thin line of the 12 forecast month totals in the hero card (drawn only, no computed figure) | `GET /dashboard/forecast` |
 | – | Dashboard details inspired by modern dashboards: greeting with the first name, current month and peak month highlighted in the forecast with a value label, hover lift on cards, entrance motion for dialogs and the side panel | Local |
 
 Also fixed while measuring contrast: category names in the list used the chart colours as text, which are below 4.5:1 on white for Music, Cloud & storage, News and Fitness. Text now uses darker tones of the same colours (`--cat-text-*`); charts keep the original colours.
@@ -44,14 +45,16 @@ The Figma file and `prototype/screens` stay the Sprint 2 baseline. The pages, th
 
 | Area | Figma | Now | Reason |
 |---|---|---|---|
+| Navigation (desktop) | Text buttons in the header | Left vertical icon rail from 1021 px; the label stays in the button for screen readers and shows as a tooltip on hover and focus | Same `nav` element, same buttons, names and order, so tests and the i18n coverage check are unchanged; frees the top bar |
+| Surfaces | White cards on a light grey page | Frosted glass cards over a soft purple, blue and pink colour field; the purple primary, Inter, radii and spacing tokens are unchanged | Visual refresh chosen by the team; contrast measured on the worst-case glass colour (below) |
 | Top bar | Two rows on narrower desktops | One row from 621 px; the app name is hidden below 1300 px, the base-currency label is visually hidden (still the accessible name) | More room for content; the controls keep their accessible names |
-| Mobile navigation | Buttons in the header | Floating tab bar at the bottom | Thumb reach on phones; the same `nav` element, so names and order are unchanged |
+| Mobile navigation | Buttons in the header | Floating glass tab bar at the bottom | Thumb reach on phones; the same `nav` element, so names and order are unchanged |
 | Dashboard | Hero + side column | Hero, "this month" and budget in one row, then the status counts, the 30-day strip, charts and lists | Most important figures first |
 | Theme | Light only | Light and dark | User preference and system setting |
 
 ## 4. Compatibility notes
 
-- `color-mix()` (heat colours, dark category chips) needs Chrome 111, Edge 111 or Firefox 113 or newer; `backdrop-filter` falls back to a solid top bar where it is missing (`@supports`). On phones the top bar is always solid, because a blurred ancestor would capture the fixed tab bar.
+- `color-mix()` (heat colours, dark category chips) needs Chrome 111, Edge 111 or Firefox 113 or newer; `backdrop-filter` falls back to solid cards and a solid top bar where it is missing (`@supports`). The top bar draws its glass on a pseudo-element, because a blurred ancestor would capture the fixed rail and tab bar.
 - Motion respects `prefers-reduced-motion`; transitions name their properties (no `transition: all`).
 - The PNG uses the system font if Inter is not loaded; without canvas support the download button does nothing and the card stays on screen.
 
@@ -64,7 +67,7 @@ The Figma file and `prototype/screens` stay the Sprint 2 baseline. The pages, th
 | End-to-end on the production build (real API, SQLite, test tokens off), `e2e/smoke_test.py` | 57/57 |
 | QA browser scripts `e2e/budget_boundaries.py` and `e2e/targeted_regressions.py` | 4/4 boundaries; #103 and #95 pass |
 | axe-core 4 (WCAG 2.0/2.1/2.2 A and AA rules) on dashboard (TR and EN), list, detail panel, palette and yearly card, light and dark | 0 violations in 12 audits |
-| Text contrast of the theme tokens (WCAG formula), light and dark | All pairs ≥ 4.5:1 (lowest: category text on the page background, 4.5) |
+| Text contrast of the theme tokens (WCAG formula), light and dark | All pairs ≥ 4.5:1 (lowest: category text on the page background, 4.5). Text on glass, worst case (glass over the strongest colour of the field): secondary text 6.5:1 light, 7.4:1 dark |
 | Top bar height at 1024, 1280, 1366 and 1536 px | One row (67 px) |
 
 Lighthouse was not run in this environment; the QA baseline (#84) can audit the same pages with its fixed Chrome version.
