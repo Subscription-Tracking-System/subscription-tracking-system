@@ -42,6 +42,12 @@ export function SubscriptionDetail({ sub, forecast, base, reminderDays, busy, on
   const next = forecast.months.flatMap((m) => m.payments).filter((p) => p.subscriptionId === sub.id && p.date.slice(0, 10) >= today).slice(0, 4);
   const trialLeft = sub.trialEndsAt ? daysBetween(today, sub.trialEndsAt.slice(0, 10)) : -1;
   const money = (n: number, c: Currency = forecast.baseCurrency) => formatMoney(n, locale, c);
+  // Item 25: days to the next planned payment (forecast), as a ring that fills up over the billing period.
+  const nextDate = next[0]?.date.slice(0, 10);
+  const daysLeft = nextDate ? daysBetween(today, nextDate) : null;
+  const period = sub.billingCycle === "YEARLY" ? 365 : 30;
+  const fill = daysLeft === null ? 0 : Math.max(0, Math.min(1, 1 - daysLeft / period));
+  const RING = 2 * Math.PI * 26;
 
   return (
     <div className="overlay sheet-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
@@ -56,6 +62,23 @@ export function SubscriptionDetail({ sub, forecast, base, reminderDays, busy, on
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12" /></svg>
           </button>
         </div>
+
+        {daysLeft !== null && (
+          <div className="countdown" data-testid="detail-countdown">
+            <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <circle cx="32" cy="32" r="26" className="cd-track" />
+              <circle cx="32" cy="32" r="26" className="cd-fill" strokeDasharray={`${fill * RING} ${RING}`} transform="rotate(-90 32 32)" />
+              <text x="32" y="37" textAnchor="middle" className="cd-num">{daysLeft}</text>
+            </svg>
+            <div>
+              <p className="cd-label">{t("detail.countdownLabel")}</p>
+              <p className="cd-when">
+                {daysLeft === 0 ? t("detail.countdownToday") : daysLeft === 1 ? t("detail.countdownTomorrow") : t("detail.countdownDays", { n: daysLeft })}
+                {" · "}{money(next[0]!.amount)}
+              </p>
+            </div>
+          </div>
+        )}
 
         <dl className="facts">
           <div><dt>{t("detail.price")}</dt><dd className="num">{money(sub.price, sub.currency)} <small>{t(sub.billingCycle === "YEARLY" ? "cycle.perYear" : "cycle.perMonth")}</small></dd></div>

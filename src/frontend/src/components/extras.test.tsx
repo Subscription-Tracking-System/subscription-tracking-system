@@ -182,3 +182,37 @@ describe("glass effect setting (item 18)", () => {
     expect(document.documentElement.dataset.glass).toBe("solid");
   });
 });
+
+describe("count-up (item 20)", () => {
+  it("animates on mount and on a trigger change, not on a data change, and ends on the real value", async () => {
+    const { useCountUp } = await import("../lib/motion");
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: false, media: q, addEventListener: noop, removeEventListener: noop }));
+    let now = 0; const frames: FrameRequestCallback[] = [];
+    vi.spyOn(performance, "now").mockImplementation(() => now);
+    vi.stubGlobal("requestAnimationFrame", (f: FrameRequestCallback) => { frames.push(f); return frames.length; });
+    vi.stubGlobal("cancelAnimationFrame", noop);
+    const seen: (number | null)[] = [];
+    function Probe({ v, k }: { v: number; k: string }) { const c = useCountUp(v, k, 100); seen.push(c); return <span data-testid="p">{c ?? v}</span>; }
+    const { rerender } = render(<Probe v={200} k="a" />);
+    const flush = (t: number) => { now = t; const f = frames.splice(0); f.forEach((cb) => act(() => cb(t))); };
+    const { act } = await import("@testing-library/react");
+    flush(50);
+    const mid = Number(screen.getByTestId("p").textContent);
+    expect(mid).toBeGreaterThan(0); expect(mid).toBeLessThan(200);
+    flush(200);
+    expect(screen.getByTestId("p").textContent).toBe("200");
+    rerender(<Probe v={300} k="a" />); // data change: no animation
+    expect(frames).toHaveLength(0);
+    expect(screen.getByTestId("p").textContent).toBe("300");
+    rerender(<Probe v={3600} k="b" />); // trigger change: animates from 300
+    expect(frames.length).toBeGreaterThan(0);
+    flush(1000); flush(1100);
+    expect(screen.getByTestId("p").textContent).toBe("3600");
+  });
+
+  it("is off when the user asks for less motion", async () => {
+    const { canAnimate } = await import("../lib/motion");
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("reduced-motion"), media: q, addEventListener: noop, removeEventListener: noop }));
+    expect(canAnimate()).toBe(false);
+  });
+});

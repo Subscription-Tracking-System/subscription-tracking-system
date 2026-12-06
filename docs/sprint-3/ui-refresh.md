@@ -40,6 +40,13 @@ This document lists what the refresh adds, where every value comes from, how the
 | 16 | CSV download of the rows on screen: columns and decimals follow the language (TR `;` and `,`, EN `,` and `.`), UTF-8 with BOM for Excel, prices as the API gave them, cells starting with `= + - @` are neutralised (CSV injection) | `GET /subscriptions` |
 | 17 | Welcome tour: after a new account is registered on this device, a card offers a four-step tour (pages, adding, Ctrl+K, budget and reminders). It never opens by itself, so the first screen and scripted browser checks are not blocked; it can be replayed from the command palette | Local (`sts.tour`) |
 | 18 | Glass effect setting: a toggle in the top bar (desktop and tablet) and in the command palette (all sizes) turns the glass on or off; the choice is kept (`sts.glass`). Default "auto" follows the system setting of item 13 | Local |
+| 19 | Monthly / yearly switch on the total card (pill buttons, `aria-pressed`); the monthly view stays the default, as in Sprint 1–2 | `GET /dashboard/summary` (`totalMonthlyExpense`, `totalYearlyExpense`) |
+| 20 | Count-up of the big figure on first view and on the switch. The API value is in the DOM the whole time; the in-between frames are drawn in an `aria-hidden` layer over it, run only when motion is allowed, and never on a data change (so an edited total appears at once) | Same figures |
+| 21 | A soft light on the glass card edge follows the mouse (fine pointers only; edge only, so text contrast is unchanged; off with solid surfaces) | Local |
+| 22 | Category donut: hovering a segment or a legend row enlarges the segment, dims the others and names the category with its amount and share in the centre (the legend still lists every value, so nothing depends on hovering) | `byCategory` |
+| 23 | Page change cross-fades with the browser's View Transitions API (no library); skipped when unsupported or when less motion is asked for; the transition layer lets clicks through | Local |
+| 24 | The 7-second undo window is shown as a shrinking line in the toast (decorative; the timer is unchanged) | Local |
+| 25 | Detail panel: days to the next planned payment as a ring that fills over the billing period, with that payment's amount | Forecast payments |
 | – | Thin line of the 12 forecast month totals in the hero card (drawn only, no computed figure) | `GET /dashboard/forecast` |
 | – | Dashboard details inspired by modern dashboards: greeting with the first name, current month and peak month highlighted in the forecast with a value label, hover lift on cards, entrance motion for dialogs and the side panel | Local |
 
@@ -68,12 +75,12 @@ The Figma file and `prototype/screens` stay the Sprint 2 baseline. The pages, th
 
 | Check | Result |
 |---|---|
-| Frontend unit and integration tests (`npm test`) | 181 passed (150 before + 17 in `refresh.test.tsx` + 14 in `extras.test.tsx`; the sign-up test also checks the tour card) |
+| Frontend unit and integration tests (`npm test`) | 188 passed (150 before + 22 in `refresh.test.tsx` + 16 in `extras.test.tsx`; the sign-up test also checks the tour card) |
 | Type check and production build | Clean |
 | End-to-end on the production build (real API, SQLite, test tokens off), `e2e/smoke_test.py` | 57/57 |
 | QA browser scripts `e2e/budget_boundaries.py` and `e2e/targeted_regressions.py` | 4/4 boundaries; #103 and #95 pass |
 | axe-core 4 (WCAG 2.0/2.1/2.2 A and AA rules) on dashboard (TR and EN), list, detail panel, palette and yearly card, light and dark | 0 violations in 14 audits (the 12 above plus the welcome tour, light and dark) |
-| Text contrast of the theme tokens (WCAG formula), light and dark | All pairs ≥ 4.5:1 (lowest: category text on the page background, 4.5). Text on glass measured on rendered pixels: every visible text run on the four pages, light and dark, 1366 px and 390 px, three scroll positions, against the worst pixel behind it with glass on and off (4,312 runs, lowest 4.51:1); dialogs (add/edit form, budget, notifications, palette, yearly card, detail panel) in TR and EN, both themes, glass on and off (1,104 runs, lowest 4.68:1) |
+| Text contrast of the theme tokens (WCAG formula), light and dark | All pairs ≥ 4.5:1 (lowest: category text on the page background, 4.5). Text on glass measured on rendered pixels: every visible text run on the four pages, light and dark, 1366 px and 390 px, three scroll positions, against the worst pixel behind it with glass on and off (4,088 runs, lowest 4.51:1); dialogs (add/edit form, budget, notifications, palette, yearly card, detail panel) in TR and EN, both themes, glass on and off (1,040 runs, lowest 4.68:1) |
 | Top bar height at 1024, 1280, 1366 and 1536 px | One row (67 px) |
 
 Lighthouse was not run in this environment; the QA baseline (#84) can audit the same pages with its fixed Chrome version.

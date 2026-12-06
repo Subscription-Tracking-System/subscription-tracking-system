@@ -765,3 +765,64 @@ body::before{inset:-40px;filter:blur(18px);
 .select{background-repeat:no-repeat;background-position:right 12px center}
 .select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2351506E' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");padding-right:34px}
 :root[data-theme="dark"] .select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B4B2D6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* ===== Items 19–25: month/year switch, count-up, card light, donut, page transitions, undo timer, countdown ===== */
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.period-switch{display:inline-flex;padding:3px;border-radius:999px;background:rgba(20,12,60,.34);border:1px solid rgba(255,255,255,.28)}
+.period-switch button{border:0;background:transparent;color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:5px 12px;min-height:30px;border-radius:999px;cursor:pointer;transition:background-color .2s ease-out,color .2s ease-out}
+.period-switch button[aria-pressed="true"]{background:#fff;color:var(--primary-700)}
+.period-switch button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.amount-wrap{position:relative}
+.amount{font-variant-numeric:tabular-nums}
+.amount.counting{color:transparent}
+.amount-anim{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none}
+
+/* light on the glass edge that follows the pointer; border only, so text contrast is unchanged */
+.card:not(.hero){position:relative}
+.card:not(.hero)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .25s ease-out;
+  background:radial-gradient(220px circle at var(--mx,-300px) var(--my,-300px),rgba(255,255,255,.75),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+:root:not([data-theme="dark"]) .card:not(.hero)::after{background:radial-gradient(220px circle at var(--mx,-300px) var(--my,-300px),rgba(109,85,242,.55),transparent 70%)}
+@media (hover:hover) and (pointer:fine){ .card:not(.hero):hover::after{opacity:1} }
+:root[data-glass="solid"] .card:not(.hero)::after{display:none}
+
+/* interactive donut */
+.donut-box{position:relative;flex:none}
+.donut-seg{transition:stroke-width .2s ease-out,opacity .2s ease-out;cursor:default}
+.donut-seg.on{stroke-width:24}
+.donut-seg.dim{opacity:.35}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 22%}
+.dc-name{font-size:11.5px;font-weight:700;color:var(--ink-700);line-height:1.2}
+.dc-val{font-size:14px;font-weight:800;color:var(--ink-900);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dc-pct{font-size:10.5px;color:var(--ink-700);line-height:1.2}
+.legend li{border-radius:10px;transition:background-color .15s ease-out}
+.legend li.on{background:var(--glass-strong)}
+
+/* page transitions (View Transitions API); the top bar and rail stay put */
+main{view-transition-name:page}
+/* the transition layer must not swallow clicks made while it runs */
+::view-transition{pointer-events:none}
+::view-transition-old(page){animation:vt-out .16s ease-in both}
+::view-transition-new(page){animation:vt-in .22s ease-out both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
+
+/* undo timer */
+.toast{position:fixed;overflow:hidden}
+.toast-time{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--primary-500);transform-origin:left;animation:toast-time 7s linear forwards}
+@keyframes toast-time{to{transform:scaleX(0)}}
+
+/* countdown ring in the detail panel */
+.countdown{display:flex;align-items:center;gap:14px;margin:4px 0 14px;padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-border)}
+.cd-track{fill:none;stroke:var(--line);stroke-width:6}
+.cd-fill{fill:none;stroke:var(--primary-500);stroke-width:6;stroke-linecap:round;transition:stroke-dasharray .6s ease-out}
+.cd-num{font-size:18px;font-weight:800;fill:var(--ink-900);font-family:var(--font)}
+.cd-label{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-text)}
+.cd-when{margin:2px 0 0;font-weight:700;color:var(--ink-900)}
+:root[data-glass="solid"] .countdown{background:var(--surface);border-color:var(--line)}
+
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-old(page),::view-transition-new(page){animation:none}
+  .toast-time{animation:none;display:none}
+  .donut-seg,.cd-fill,.period-switch button{transition:none}
+}

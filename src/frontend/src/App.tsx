@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api } from "./api/client";
 import { localDetailKey, localTitleKey } from "./api/problemText";
 import { CURRENCIES, type Budget, type Currency, type NewSubscription, type Subscription, type SubscriptionStatus, type UpdateSubscription } from "./api/types";
@@ -11,6 +11,8 @@ import { SummaryCard } from "./components/SummaryCard";
 import { Avatar } from "./components/Avatar";
 import { Dashboard } from "./components/Dashboard";
 import { DeleteDialog } from "./components/DeleteDialog";
+import { flushSync } from "react-dom";
+import { canAnimate } from "./lib/motion";
 import { AuthScreen } from "./components/AuthScreen";
 import { Skeleton } from "./components/Skeleton";
 import { Tour, takeTourPending } from "./components/Tour";
@@ -58,7 +60,13 @@ function Root() {
 
 function Workspace({ session }: { session: Session }) {
   const { t, locale, setLocale } = useI18n();
-  const [view, setView] = useState<View>("dashboard");
+  const [view, setViewState] = useState<View>("dashboard");
+  // Item 23: pages cross-fade with the browser's View Transitions API where it exists and motion is allowed.
+  const setView = useCallback((v: View) => {
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (v === view || !doc.startViewTransition || !canAnimate()) { setViewState(v); return; }
+    doc.startViewTransition(() => flushSync(() => setViewState(v)));
+  }, [view]);
   const [base, setBase] = useState<Currency>(readBase);
   const [modal, setModal] = useState<Modal>(null);
   // Item 9: after a new account is registered on this device, a card offers the welcome tour once.
@@ -72,6 +80,20 @@ function Workspace({ session }: { session: Session }) {
   // Savings assistant → simulator with these subscriptions switched off (a new key restarts the view).
   const [simOff, setSimOff] = useState<{ ids: string[]; n: number }>({ ids: [], n: 0 });
   const simulate = (ids: string[]) => { setSimOff((p) => ({ ids, n: p.n + 1 })); setView("simulator"); };
+
+  // Item 21: a soft light on the glass card border follows the pointer (fine pointers only).
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const move = (e: PointerEvent) => {
+      const card = (e.target as Element | null)?.closest?.(".card:not(.hero)") as HTMLElement | null;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("pointermove", move, { passive: true });
+    return () => document.removeEventListener("pointermove", move);
+  }, []);
 
   // #69: the reminder days chosen in the settings also drive the browser notifications on this device.
   useEffect(() => {
@@ -283,6 +305,8 @@ function Workspace({ session }: { session: Session }) {
         <div className="toast" role="status">
           <span>{toast.text}</span>
           {toast.undo && <button type="button" className="toast-undo" onClick={toast.undo}>{t("toast.undo")}</button>}
+          {/* Item 24: the 7 s undo window as a shrinking line (decorative; the timer itself is unchanged). */}
+          {toast.undo && <span className="toast-time" aria-hidden="true" key={toast.text} />}
         </div>
       )}
     </>

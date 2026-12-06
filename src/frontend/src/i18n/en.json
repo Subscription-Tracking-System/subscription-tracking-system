@@ -338,5 +338,16 @@
   "tour.offer.later": "Not now",
   "glass.label": "Glass effect",
   "glass.toSolid": "Turn off the glass effect (solid surfaces)",
-  "glass.toGlass": "Turn on the glass effect"
+  "glass.toGlass": "Turn on the glass effect",
+  "dashboard.totalYear": "Total yearly expense",
+  "dashboard.totalYearHint": "Your active subscriptions for a full year: the monthly equivalent × 12.",
+  "dashboard.monthly": "{amount} per month",
+  "period.label": "Show the total",
+  "period.month": "Monthly",
+  "period.year": "Yearly",
+  "categories.share": "{pct} of the monthly total",
+  "detail.countdownLabel": "Next payment",
+  "detail.countdownDays": "in {n} days",
+  "detail.countdownTomorrow": "tomorrow",
+  "detail.countdownToday": "today"
 }

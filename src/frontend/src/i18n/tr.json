@@ -338,5 +338,16 @@
   "tour.offer.later": "Şimdi değil",
   "glass.label": "Cam efekti",
   "glass.toSolid": "Cam efektini kapat (düz yüzeyler)",
-  "glass.toGlass": "Cam efektini aç"
+  "glass.toGlass": "Cam efektini aç",
+  "dashboard.totalYear": "Toplam yıllık gider",
+  "dashboard.totalYearHint": "Aktif aboneliklerinizin bir yıllık toplamı: aylık karşılığın 12 katı.",
+  "dashboard.monthly": "Aylık {amount}",
+  "period.label": "Toplamı göster",
+  "period.month": "Aylık",
+  "period.year": "Yıllık",
+  "categories.share": "Aylık toplamın {pct}'i",
+  "detail.countdownLabel": "Sonraki ödeme",
+  "detail.countdownDays": "{n} gün sonra",
+  "detail.countdownTomorrow": "yarın",
+  "detail.countdownToday": "bugün"
 }

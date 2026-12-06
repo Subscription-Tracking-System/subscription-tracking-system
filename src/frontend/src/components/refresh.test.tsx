@@ -304,3 +304,59 @@ describe("yearly summary card (item 12)", () => {
     expect(within(screen.getByTestId("wrapped")).getByText("Müzik · %80")).toBeTruthy();
   });
 });
+
+describe("motion and detail extras (items 19–25)", () => {
+  it("switches the hero between the monthly and the yearly total, both from the API", async () => {
+    await renderApp();
+    const group = screen.getByRole("group", { name: "Show the total" });
+    const month = within(group).getByRole("button", { name: "Monthly" });
+    const year = within(group).getByRole("button", { name: "Yearly" });
+    expect(month.getAttribute("aria-pressed")).toBe("true");
+    expect(norm(screen.getByTestId("total").textContent)).toBe("TRY 500.00");
+    fireEvent.click(year);
+    expect(year.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.queryByTestId("total")).toBeNull();
+    expect(norm(screen.getByTestId("total-yearly").textContent)).toBe("TRY 6,000.00");
+    expect(screen.getByText("Total yearly expense")).toBeTruthy();
+    expect(norm(screen.getByTestId("monthly").textContent)).toBe("TRY 500.00 per month");
+    fireEvent.click(month);
+    expect(norm(screen.getByTestId("total").textContent)).toBe("TRY 500.00");
+  });
+
+  it("does not count up without animation support (the real figure is shown at once)", async () => {
+    await renderApp();
+    expect(document.querySelector(".amount-anim")).toBeNull();
+    expect(document.querySelector(".amount.counting")).toBeNull();
+  });
+
+  it("names a donut category in the centre on hover, with its API amount", async () => {
+    await renderApp();
+    const row = screen.getByText("Video & TV").closest("li")!;
+    fireEvent.mouseEnter(row);
+    expect(row.className).toContain("on");
+    const centre = document.querySelector(".donut-center")!;
+    expect(centre.getAttribute("aria-hidden")).toBe("true");
+    expect(norm(centre.textContent)).toContain("TRY 100.00");
+    expect(norm(centre.textContent)).toContain("20% of the monthly total");
+    fireEvent.mouseLeave(row.parentElement!);
+    expect(document.querySelector(".donut-center")).toBeNull();
+  });
+
+  it("shows the days to the next planned payment as a ring in the detail panel", async () => {
+    await renderApp();
+    go("Subscriptions");
+    fireEvent.click(screen.getByRole("link", { name: "Spotify" }));
+    const cd = await screen.findByTestId("detail-countdown");
+    expect(norm(cd.textContent)).toContain("Next payment");
+    expect(norm(cd.textContent)).toContain("tomorrow · TRY 60.00");
+  });
+
+  it("draws the undo window as a line in the toast", async () => {
+    await renderApp();
+    go("Subscriptions");
+    fireEvent.click(screen.getAllByRole("button", { name: "Pause" })[0]!);
+    const toast = await screen.findByRole("status");
+    await within(toast).findByRole("button", { name: "Undo" });
+    expect(toast.querySelector(".toast-time")?.getAttribute("aria-hidden")).toBe("true");
+  });
+});

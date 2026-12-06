@@ -1,5 +1,7 @@
+import { useState } from "react";
 import type { AppData } from "../hooks";
 import { useI18n } from "../i18n";
+import { useCountUp } from "../lib/motion";
 import { formatMoney } from "../lib/money";
 import { BudgetCard } from "./BudgetCard";
 import { CategoryChart } from "./CategoryChart";
@@ -61,6 +63,12 @@ export function Dashboard({ data, onBudget, onRemoveBudget, email, onSimulate, o
   const money = (n: number) => formatMoney(n, locale, summary.baseCurrency);
   const name = firstName(email);
   const hello = t(greetingKey(new Date().getHours()));
+  // Items 19–20: monthly / yearly switch on the hero; both figures come from GET /dashboard/summary.
+  const hasYearly = summary.totalYearlyExpense !== undefined;
+  const [period, setPeriod] = useState<"month" | "year">("month");
+  const yearMode = period === "year" && hasYearly;
+  const heroValue = yearMode ? summary.totalYearlyExpense! : summary.totalMonthlyExpense;
+  const counting = useCountUp(heroValue, period);
   return (
     <div className="dash-stack">
       <div className="greet-row">
@@ -74,13 +82,27 @@ export function Dashboard({ data, onBudget, onRemoveBudget, email, onSimulate, o
       </div>
       <section className="grid dash3" aria-label={t("dashboard.title")}>
         <article className="card hero">
-          <div className="label">{t("dashboard.total")}</div>
-          <div className="amount" data-testid="total">{money(summary.totalMonthlyExpense)}</div>
-          <p className="hint">{t("dashboard.totalHint")}</p>
-          {summary.totalYearlyExpense !== undefined && (
+          <div className="hero-top">
+            <div className="label">{t(yearMode ? "dashboard.totalYear" : "dashboard.total")}</div>
+            {hasYearly && (
+              <div className="period-switch" role="group" aria-label={t("period.label")}>
+                <button type="button" aria-pressed={period === "month"} onClick={() => setPeriod("month")}>{t("period.month")}</button>
+                <button type="button" aria-pressed={period === "year"} onClick={() => setPeriod("year")}>{t("period.year")}</button>
+              </div>
+            )}
+          </div>
+          <div className="amount-wrap">
+            {/* The API value is always in the DOM; the count-up is drawn over it and hidden from assistive tech. */}
+            <div className={`amount${counting !== null ? " counting" : ""}`} data-testid={yearMode ? "total-yearly" : "total"}>{money(heroValue)}</div>
+            {counting !== null && <div className="amount amount-anim" aria-hidden="true">{money(counting)}</div>}
+          </div>
+          <p className="hint">{t(yearMode ? "dashboard.totalYearHint" : "dashboard.totalHint")}</p>
+          {hasYearly && (
             <div className="reality">
-              <p className="hint strong" data-testid="yearly">{t("dashboard.yearly", { amount: money(summary.totalYearlyExpense) })}</p>
-              <p className="hint" data-testid="daily">{t("dashboard.daily", { amount: money(Math.round((summary.totalYearlyExpense / 365) * 100) / 100) })}</p>
+              {yearMode
+                ? <p className="hint strong" data-testid="monthly">{t("dashboard.monthly", { amount: money(summary.totalMonthlyExpense) })}</p>
+                : <p className="hint strong" data-testid="yearly">{t("dashboard.yearly", { amount: money(summary.totalYearlyExpense!) })}</p>}
+              <p className="hint" data-testid="daily">{t("dashboard.daily", { amount: money(Math.round((summary.totalYearlyExpense! / 365) * 100) / 100) })}</p>
             </div>
           )}
           <Sparkline values={forecast.months.map((m) => m.total)} className="spark hero-spark" />
