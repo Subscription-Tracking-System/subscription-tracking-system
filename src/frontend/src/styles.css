@@ -677,3 +677,53 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .budget-ring .ring-track{stroke:var(--glass-border)}
 .toast{background:var(--toast-bg)}
 @media (max-width:620px){ .me{display:none} }
+
+/* ===== Item 5: Reduce transparency / more contrast (system settings) — glass becomes solid ===== */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more){
+  body::before{display:none}
+  .card,.sub,.cal-head,.cal-grid-card,.nav,.palette-btn,.icon-btn,.seg,.select,.chip,.btn.ghost,.up-row,.strip-day,.insight,.facts>div,.bar-tip{background-color:var(--surface)}
+  .modal,.sheet,.palette,.topbar::before{background:var(--surface)}
+  .card,.sub,.cal-head,.cal-grid-card,.sheet,.palette,.modal,.nav,.topbar::before,.toast{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .card,.sub,.nav,.modal,.sheet,.palette,.palette-btn,.icon-btn,.seg,.select,.chip,.btn.ghost,.up-row,.strip-day,.search-field .input{border-color:var(--line)}
+  .search-field .input{background-color:var(--control)}
+  .month-track,.budget-ring .ring-track,.donut-track{stroke:var(--line)}
+  .bar{box-shadow:inset 0 0 0 1px var(--line)}
+}
+
+/* ===== Item 6: loading skeleton ===== */
+.skeleton{display:grid;gap:16px;margin-top:8px}
+.sk-row{display:grid;gap:16px}
+.sk-3{grid-template-columns:1.2fr 1fr 1fr} .sk-2{grid-template-columns:1fr 1fr}
+.sk{border-radius:var(--radius-xl);background:var(--glass);border:1px solid var(--glass-border);position:relative;overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sk-shine 1.4s ease-in-out infinite}
+:root[data-theme="dark"] .sk::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent)}
+.sk-hero,.sk-card{height:220px} .sk-hero{background:color-mix(in srgb,var(--primary-500) 35%,var(--glass))}
+.sk-stat{height:96px} .sk-strip{height:130px} .sk-chart{height:300px}
+@keyframes sk-shine{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion: reduce){ .sk::after{animation:none;display:none} }
+@media (max-width:760px){ .sk-3,.sk-2{grid-template-columns:1fr} .sk-hero,.sk-card{height:160px} .sk-chart{height:200px} }
+
+/* ===== Items 7–8: search, sort, CSV ===== */
+.list-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.search-field{position:relative;flex:1 1 260px;min-width:0}
+.search-field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-600);pointer-events:none}
+.search-field .input{width:100%;padding-left:40px;border-radius:999px;background-color:var(--glass);border-color:var(--glass-border);min-height:42px}
+.list-tools .select{border-radius:999px;min-height:42px}
+.list-tools .btn{border-radius:999px;min-height:42px}
+@media (max-width:620px){ .list-tools .select,.list-tools .btn{flex:1 1 auto} }
+
+/* ===== Item 9: welcome tour ===== */
+.tour{max-width:440px;text-align:center}
+.tour-art{width:68px;height:68px;margin:4px auto 10px;display:grid;place-items:center;border-radius:22px;color:#fff;
+  background:linear-gradient(140deg,var(--primary-500),var(--primary-700));box-shadow:0 14px 30px -12px rgba(91,63,224,.7)}
+.tour-count{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);margin:0}
+.tour h2{font-size:22px;letter-spacing:-.01em;margin:6px 0 8px;text-wrap:balance}
+.tour #tour-body{color:var(--ink-700);text-wrap:pretty;margin:0 auto;max-width:36ch}
+.tour-dots{display:flex;gap:6px;justify-content:center;margin:16px 0 4px}
+.tour-dots span{width:7px;height:7px;border-radius:99px;background:color-mix(in srgb,var(--ink-600) 35%,transparent);transition:width .2s ease-out,background-color .2s ease-out}
+.tour-dots span.on{width:22px;background:var(--primary-500)}
+.tour .modal-actions{justify-content:center}
+.tour-offer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:16px 18px}
+.tour-offer h2{font-size:16px;margin:0}
+.tour-offer p{margin:2px 0 0;color:var(--ink-600)}
+.tour-offer-ico{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;color:#fff;background:linear-gradient(140deg,var(--primary-500),var(--primary-700))}

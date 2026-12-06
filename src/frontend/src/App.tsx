@@ -12,6 +12,8 @@ import { Avatar } from "./components/Avatar";
 import { Dashboard } from "./components/Dashboard";
 import { DeleteDialog } from "./components/DeleteDialog";
 import { AuthScreen } from "./components/AuthScreen";
+import { Skeleton } from "./components/Skeleton";
+import { Tour, takeTourPending } from "./components/Tour";
 import { Header, type View } from "./components/Header";
 import type { Locale } from "./api/types";
 import { NotificationsDialog } from "./components/NotificationsDialog";
@@ -35,7 +37,7 @@ const readBase = (): Currency => {
   return "TRY"; // US-06 / FR-09 default
 };
 
-type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | { type: "budget" } | { type: "notifications" } | { type: "summary" } | { type: "detail"; id: string } | { type: "palette" } | { type: "quick" } | null;
+type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | { type: "budget" } | { type: "notifications" } | { type: "summary" } | { type: "detail"; id: string } | { type: "palette" } | { type: "quick" } | { type: "tour" } | null;
 
 const TITLES: Record<View, [MessageKey, MessageKey]> = {
   dashboard: ["dashboard.title", "dashboard.subtitle"],
@@ -59,6 +61,9 @@ function Workspace({ session }: { session: Session }) {
   const [view, setView] = useState<View>("dashboard");
   const [base, setBase] = useState<Currency>(readBase);
   const [modal, setModal] = useState<Modal>(null);
+  // Item 9: after a new account is registered on this device, a card offers the welcome tour once.
+  // It does not open by itself, so nothing blocks the first screen (or scripted browser checks).
+  const [tourOffer, setTourOffer] = useState(takeTourPending);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [toast, setToastState] = useState<{ text: string; undo?: () => void } | null>(null);
   const setToast = (text: string | null, undo?: () => void) => setToastState(text === null ? null : { text, undo });
@@ -195,6 +200,7 @@ function Workspace({ session }: { session: Session }) {
     { id: "lang", group: t("palette.groupPrefs"), label: t("palette.language", { lang: otherLocale === "tr-TR" ? "Türkçe" : "English" }), keywords: "language dil türkçe english", icon: ico("M3 5h12M9 3v2m1.05 9.5A18 18 0 0 1 6.4 9M12.5 18h7M14 21l5-10 5 10"), run: () => setLocale(otherLocale) },
     ...CURRENCIES.filter((c) => c !== base).map((c) => ({ id: `cur-${c}`, group: t("palette.groupPrefs"), label: t("palette.currency", { currency: c }), keywords: "currency para birimi", icon: ico("M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"), run: () => chooseBase(c) })),
     ...(data?.subs ?? []).map((sub) => ({ id: `sub-${sub.id}`, group: t("palette.groupSubs"), label: sub.name, hint: formatMoney(sub.price, locale, sub.currency), keywords: t(`category.${sub.category}`), icon: <Avatar name={sub.name} category={sub.category} size={22} />, run: () => setModal({ type: "detail", id: sub.id }) })),
+    { id: "tour", group: t("palette.groupPrefs"), label: t("palette.tour"), keywords: "help yardım tour tur", icon: ico("M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"), run: () => setModal({ type: "tour" }) },
     { id: "logout", group: t("palette.groupPrefs"), label: t("auth.logout"), icon: ico("M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"), run: () => signOut() },
   ];
   const detailSub = modal?.type === "detail" ? data?.subs.find((x) => x.id === modal.id) : undefined;
@@ -222,14 +228,28 @@ function Workspace({ session }: { session: Session }) {
             </div>
             <button type="button" className="btn primary" onClick={add}>+ {t("action.add")}</button>
           </div>
-          {!loaded && !error && <p className="help" role="status" aria-busy="true">{t("loading.text")}</p>}
+          {tourOffer && (
+            <section className="card tour-offer" aria-labelledby="tour-offer-title">
+              <div className="tour-offer-ico" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1z" /></svg>
+              </div>
+              <div className="grow">
+                <h2 id="tour-offer-title">{t("tour.offer.title")}</h2>
+                <p>{t("tour.offer.body")}</p>
+              </div>
+              <button type="button" className="btn primary" onClick={() => { setTourOffer(false); setModal({ type: "tour" }); }}>{t("tour.offer.start")}</button>
+              <button type="button" className="btn ghost" onClick={() => setTourOffer(false)}>{t("tour.offer.later")}</button>
+            </section>
+          )}
+          {!loaded && !error && <><p className="help" role="status" aria-busy="true">{t("loading.text")}</p><Skeleton /></>}
           {loaded && empty && <EmptyState onAdd={add} onQuick={() => setModal({ type: "quick" })} />}
           {loaded && !empty && view === "dashboard" && (
             <Dashboard data={data} email={session.email} onBudget={() => setModal({ type: "budget" })} onRemoveBudget={() => void removeBudget()}
               onSimulate={simulate} onSummary={() => setModal({ type: "summary" })} />
           )}
           {loaded && !empty && view === "subscriptions" && (
-            <SubscriptionList subs={data.subs} busyId={busyId} onAdd={add} onOpen={(sub) => setModal({ type: "detail", id: sub.id })} onEdit={(sub) => setModal({ type: "edit", sub })} onStatus={(sub, st) => void changeStatus(sub, st)} onDelete={(sub) => setModal({ type: "delete", sub })} />
+            <SubscriptionList subs={data.subs} busyId={busyId} onAdd={add} onOpen={(sub) => setModal({ type: "detail", id: sub.id })} onEdit={(sub) => setModal({ type: "edit", sub })} onStatus={(sub, st) => void changeStatus(sub, st)} onDelete={(sub) => setModal({ type: "delete", sub })}
+              onExported={(n) => setToast(t("list.exported", { n }))} />
           )}
           {loaded && !empty && view === "calendar" && <CalendarView forecast={data.forecast} />}
           {loaded && !empty && view === "simulator" && <SimulatorView key={simOff.n} initialOff={simOff.ids} subs={data.subs} base={base} onError={setError} />}
@@ -250,6 +270,7 @@ function Workspace({ session }: { session: Session }) {
           onDone={(n) => { void refresh().then(() => { setModal(null); setToast(t("quick.done", { n })); }); }} />
       )}
       {modal?.type === "summary" && data && <SummaryCard data={data} onClose={() => setModal(null)} />}
+      {modal?.type === "tour" && <Tour onClose={() => setModal(null)} />}
       {modal?.type === "palette" && <CommandPalette commands={commands} onClose={() => setModal(null)} />}
       {detailSub && data && (
         <SubscriptionDetail sub={detailSub} forecast={data.forecast} base={base} reminderDays={reminderDays} busy={busyId === detailSub.id}
