@@ -3,6 +3,7 @@ import { CATEGORIES, STATUSES, type Subscription, type SubscriptionStatus } from
 import { useI18n } from "../i18n";
 import { daysBetween, todayKey } from "../lib/dates";
 import { formatDate, formatMoney } from "../lib/money";
+import { Avatar } from "./Avatar";
 import { FOCUS_FALLBACK_ID } from "./useDialog";
 
 interface Props {
@@ -13,9 +14,11 @@ interface Props {
   onEdit: (s: Subscription) => void;
   onStatus: (s: Subscription, status: SubscriptionStatus) => void;
   onDelete: (s: Subscription) => void;
+  /** Opens the detail panel (item 6). */
+  onOpen?: (s: Subscription) => void;
 }
 
-export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus, onDelete }: Props) {
+export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus, onDelete, onOpen }: Props) {
   const { t, locale } = useI18n();
   const [filter, setFilter] = useState<"ALL" | SubscriptionStatus>("ALL");
   const shown = subs.filter((s) => filter === "ALL" || s.status === filter);
@@ -48,10 +51,16 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
 
   const row = (s: Subscription) => (
     <article className="sub" key={s.id} data-testid={`sub-${s.id}`} aria-busy={busyId === s.id}>
-      <div>
-        <h3 className="sub-name">{s.name}</h3>
-        <p className="sub-meta">{t(`cycle.${s.billingCycle}`)} · <span className={`cat-text cat-${s.category}`}>{t(`category.${s.category}`)}</span></p>
-        {trialText(s) && <span className="badge TRIAL">{trialText(s)}</span>}
+      <div className="sub-main">
+        <Avatar name={s.name} category={s.category} />
+        <div className="sub-id">
+          <h3 className="sub-name">
+            {/* A link, not a button: the row keeps its button order (Edit first … Delete last). */}
+            {onOpen ? <a className="sub-open" href={`#subscription-${s.id}`} onClick={(e) => { e.preventDefault(); onOpen(s); }}>{s.name}</a> : s.name}
+          </h3>
+          <p className="sub-meta">{t(`cycle.${s.billingCycle}`)} · <span className={`cat-text cat-${s.category}`}>{t(`category.${s.category}`)}</span></p>
+          {trialText(s) && <span className="badge TRIAL">{trialText(s)}</span>}
+        </div>
       </div>
       <div className="sub-price"><strong>{formatMoney(s.price, locale, s.currency)}</strong><span>{t(s.billingCycle === "YEARLY" ? "cycle.perYear" : "cycle.perMonth")}</span></div>
       <div className="sub-renew"><span className="lbl">{t("list.renews")}</span>{formatDate(s.renewalDate, locale)}</div>
@@ -100,13 +109,20 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
   );
 }
 
-export function EmptyState({ onAdd }: { onAdd: () => void }) {
+/** No subscriptions yet. UI refresh, item 11: besides the normal form, a quick start with popular services. */
+export function EmptyState({ onAdd, onQuick }: { onAdd: () => void; onQuick?: () => void }) {
   const { t } = useI18n();
   return (
     <div className="card empty">
+      <div className="art" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3 10h18M7 15h4" /></svg>
+      </div>
       <h2>{t("empty.title")}</h2>
       <p>{t("empty.body")}</p>
-      <button type="button" className="btn primary" onClick={onAdd}>{t("action.add")}</button>
+      <div className="empty-actions">
+        {onQuick && <button type="button" className="btn primary" onClick={onQuick}>{t("quick.open")}</button>}
+        <button type="button" className={`btn ${onQuick ? "ghost" : "primary"}`} onClick={onAdd}>{t("action.add")}</button>
+      </div>
     </div>
   );
 }

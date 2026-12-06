@@ -11,15 +11,21 @@ export function ForecastChart({ forecast }: { forecast: Forecast }) {
   // US-10 (SRS v0.6): name the 12 calendar months so the total can be checked against them.
   const first = forecast.months[0]?.month;
   const last = forecast.months[forecast.months.length - 1]?.month;
+  // UI refresh: the current month and the most expensive month are highlighted, the peak is labelled.
+  const peak = max > 0 ? forecast.months.findIndex((m) => m.total === max) : -1;
   return (
     <article className="card chart-card" aria-labelledby="fc-title">
       <h2 className="section-title" id="fc-title">{t("forecast.title")}</h2>
       <p className="fc-total" data-testid="forecast-total">{t("forecast.total", { amount: money(forecast.total) })}</p>
       {first && last && <p className="help" data-testid="forecast-period">{t("forecast.period", { from: monthLabel(first, locale), to: monthLabel(last, locale) })}</p>}
       <div className="bars" aria-hidden="true">
-        {forecast.months.map((m) => (
-          <div className="bar-col" key={m.month} title={`${monthLabel(m.month, locale)}: ${money(m.total)}`}>
-            <div className="bar-track"><div className="bar" style={{ height: `${max > 0 ? Math.max((m.total / max) * 100, m.total > 0 ? 3 : 0) : 0}%` }} /></div>
+        {forecast.months.map((m, i) => (
+          <div className={`bar-col${i === 0 ? " now" : ""}${i === peak ? " peak" : ""}`} key={m.month} title={`${monthLabel(m.month, locale)}: ${money(m.total)}`}>
+            <div className="bar-track">
+              <div className="bar" style={{ height: `${max > 0 ? Math.max((m.total / max) * 100, m.total > 0 ? 3 : 0) : 0}%` }}>
+                <span className="bar-tip">{money(m.total)}</span>
+              </div>
+            </div>
             <span className="bar-label">{monthLabel(m.month, locale, "short")}</span>
           </div>
         ))}

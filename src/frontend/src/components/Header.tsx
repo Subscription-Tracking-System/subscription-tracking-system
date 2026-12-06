@@ -1,25 +1,56 @@
 import { CURRENCIES, type Currency } from "../api/types";
 import { useI18n } from "../i18n";
+import { useTheme } from "../lib/theme";
 import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
 
 export type View = "dashboard" | "subscriptions" | "calendar" | "simulator";
 export const VIEWS: readonly View[] = ["dashboard", "subscriptions", "calendar", "simulator"];
 
-interface Props { view: View; onView: (v: View) => void; base: Currency; onBase: (c: Currency) => void; onNotifications: () => void; email: string | null; onSignOut: () => void }
+interface Props {
+  view: View; onView: (v: View) => void; base: Currency; onBase: (c: Currency) => void; onNotifications: () => void;
+  email: string | null; onSignOut: () => void; onPalette?: () => void;
+}
 
-export function Header({ view, onView, base, onBase, onNotifications, email, onSignOut }: Props) {
+/** Line icons for the navigation (shown above the label in the mobile tab bar). */
+const NAV_ICON: Record<View, JSX.Element> = {
+  dashboard: <><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /></>,
+  subscriptions: <><path d="M8 6h13" /><path d="M8 12h13" /><path d="M8 18h13" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" /></>,
+  calendar: <><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></>,
+  simulator: <><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" /></>,
+};
+
+export function Header({ view, onView, base, onBase, onNotifications, email, onSignOut, onPalette }: Props) {
   const { t } = useI18n();
+  const { theme, toggle } = useTheme();
+  const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform ?? "");
   return (
     <header className="topbar">
       <div className="wrap">
         <div className="brand"><span className="logo" aria-hidden="true"><Logo /></span><span className="brand-name">{t("app.name")}</span></div>
         <nav className="nav" aria-label={t("nav.label")}>
           {VIEWS.map((v) => (
-            <button type="button" key={v} aria-current={view === v ? "page" : undefined} onClick={() => onView(v)}>{t(`nav.${v}`)}</button>
+            <button type="button" key={v} aria-current={view === v ? "page" : undefined} onClick={() => onView(v)}>
+              <svg className="nav-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{NAV_ICON[v]}</svg>
+              <span className="nav-txt">{t(`nav.${v}`)}</span>
+            </button>
           ))}
         </nav>
         <div className="controls">
+          {onPalette && (
+            <button type="button" className="palette-btn" onClick={onPalette} aria-label={t("palette.open")} aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <span className="palette-hint" aria-hidden="true">{t("palette.hint")}</span>
+              <kbd aria-hidden="true">{isMac ? "⌘K" : "Ctrl K"}</kbd>
+            </button>
+          )}
+          <button type="button" className="icon-btn" onClick={toggle} aria-label={t(theme === "dark" ? "theme.toLight" : "theme.toDark")} title={t(theme === "dark" ? "theme.toLight" : "theme.toDark")}>
+            {theme === "dark" ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+            )}
+          </button>
           <button type="button" className="icon-btn" onClick={onNotifications} aria-label={t("notify.open")} title={t("notify.open")}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
               <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
@@ -28,7 +59,7 @@ export function Header({ view, onView, base, onBase, onNotifications, email, onS
           <LangSwitch />
           <label className="field-inline">
             <span>{t("currency.base")}</span>
-            <select className="select" value={base} onChange={(e) => onBase(e.target.value as Currency)}>
+            <select className="select" value={base} title={t("currency.base")} onChange={(e) => onBase(e.target.value as Currency)}>
               {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </label>

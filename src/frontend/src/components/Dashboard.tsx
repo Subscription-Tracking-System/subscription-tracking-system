@@ -5,48 +5,87 @@ import { BudgetCard } from "./BudgetCard";
 import { CategoryChart } from "./CategoryChart";
 import { ForecastChart } from "./ForecastChart";
 import { Insights } from "./Insights";
+import { MonthCard } from "./MonthCard";
 import { Reminders } from "./Reminders";
+import { RenewalStrip } from "./RenewalStrip";
 
-interface Props { data: AppData; onBudget: () => void; onRemoveBudget: () => void }
+interface Props {
+  data: AppData;
+  onBudget: () => void;
+  onRemoveBudget: () => void;
+  /** Account e-mail for the greeting (null for the Sprint 1 test tokens). */
+  email?: string | null;
+  /** Open the simulator with these subscriptions switched off (savings assistant actions). */
+  onSimulate?: (ids: string[]) => void;
+  /** Open the yearly summary card (item 12). */
+  onSummary?: () => void;
+}
+
+/** "furkan.ugurlu@…" -> "Furkan" (the part before the first dot, underscore or digit). */
+export function firstName(email: string | null | undefined): string | null {
+  const local = email?.split("@")[0]?.split(/[._\-+0-9]/)[0];
+  if (!local) return null;
+  return local.charAt(0).toLocaleUpperCase() + local.slice(1);
+}
+
+/** Morning 05–12, afternoon 12–18, evening otherwise (local time of the browser). */
+export const greetingKey = (hour: number): "greet.morning" | "greet.afternoon" | "greet.evening" =>
+  hour >= 5 && hour < 12 ? "greet.morning" : hour >= 12 && hour < 18 ? "greet.afternoon" : "greet.evening";
 
 /**
  * US-03 / feature 1: dashboard. Total monthly expense of ACTIVE subscriptions in the chosen base
  * currency (from the API), budget (feature 7), split by category (1), 12-month forecast (5),
  * upcoming payments and trials (3) and the savings assistant (4).
+ * UI refresh: greeting, "this month" ring (item 1), yearly and daily view of the total (item 2) and the
+ * 30-day renewal strip (item 4). Every amount shown comes from the API.
  */
-export function Dashboard({ data, onBudget, onRemoveBudget }: Props) {
+export function Dashboard({ data, onBudget, onRemoveBudget, email, onSimulate, onSummary }: Props) {
   const { t, locale } = useI18n();
   const { summary, subs, forecast, insights } = data;
   const count = (s: "PAUSED" | "CANCELLED") => subs.filter((x) => x.status === s).length;
   const money = (n: number) => formatMoney(n, locale, summary.baseCurrency);
+  const name = firstName(email);
+  const hello = t(greetingKey(new Date().getHours()));
   return (
     <div className="dash-stack">
-      <section className="grid dash" aria-label={t("dashboard.title")}>
+      <div className="greet-row">
+        <p className="greet" data-testid="greeting">{name ? t("greet.withName", { hello, name }) : hello}</p>
+        {onSummary && (
+          <button type="button" className="btn ghost small summary-btn" onClick={onSummary}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z" /></svg>
+            {t("wrapped.open", { year: new Date().getFullYear() })}
+          </button>
+        )}
+      </div>
+      <section className="grid dash3" aria-label={t("dashboard.title")}>
         <article className="card hero">
           <div className="label">{t("dashboard.total")}</div>
           <div className="amount" data-testid="total">{money(summary.totalMonthlyExpense)}</div>
           <p className="hint">{t("dashboard.totalHint")}</p>
           {summary.totalYearlyExpense !== undefined && (
-            <p className="hint strong" data-testid="yearly">{t("dashboard.yearly", { amount: money(summary.totalYearlyExpense) })}</p>
+            <div className="reality">
+              <p className="hint strong" data-testid="yearly">{t("dashboard.yearly", { amount: money(summary.totalYearlyExpense) })}</p>
+              <p className="hint" data-testid="daily">{t("dashboard.daily", { amount: money(Math.round((summary.totalYearlyExpense / 365) * 100) / 100) })}</p>
+            </div>
           )}
           <p className="rates">{t("dashboard.rates")}</p>
         </article>
-        <div className="side">
-          <div className="stats">
-            <article className="card stat green"><div className="label">{t("dashboard.activeCount")}</div><div className="value" data-testid="active-count">{summary.activeSubscriptionsCount}</div></article>
-            <article className="card stat amber"><div className="label">{t("dashboard.pausedCount")}</div><div className="value">{count("PAUSED")}</div></article>
-            <article className="card stat slate"><div className="label">{t("dashboard.cancelledCount")}</div><div className="value">{count("CANCELLED")}</div></article>
-          </div>
-          <BudgetCard status={summary.budget} currency={summary.baseCurrency} onSet={onBudget} onRemove={onRemoveBudget} />
-        </div>
+        <MonthCard forecast={forecast} />
+        <BudgetCard status={summary.budget} currency={summary.baseCurrency} onSet={onBudget} onRemove={onRemoveBudget} />
       </section>
+      <div className="stats">
+        <article className="card stat green"><div className="label">{t("dashboard.activeCount")}</div><div className="value" data-testid="active-count">{summary.activeSubscriptionsCount}</div></article>
+        <article className="card stat amber"><div className="label">{t("dashboard.pausedCount")}</div><div className="value">{count("PAUSED")}</div></article>
+        <article className="card stat slate"><div className="label">{t("dashboard.cancelledCount")}</div><div className="value">{count("CANCELLED")}</div></article>
+      </div>
+      <RenewalStrip forecast={forecast} subs={subs} />
       <section className="grid two">
         <CategoryChart data={summary.byCategory ?? []} currency={summary.baseCurrency} />
         <ForecastChart forecast={forecast} />
       </section>
       <section className="grid two">
         <Reminders forecast={forecast} subs={subs} />
-        <Insights items={insights} subs={subs} />
+        <Insights items={insights} subs={subs} onSimulate={onSimulate} />
       </section>
     </div>
   );

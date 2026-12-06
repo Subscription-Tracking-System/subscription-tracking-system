@@ -1,0 +1,306 @@
+// @vitest-environment jsdom
+// UI refresh (Sprint 3): theme, greeting, "this month" ring, yearly/daily view, renewal strip,
+// forecast highlight, savings actions, command palette, detail panel, undo, badges, quick start and
+// the yearly summary card. Same fake API as features.test.tsx; every amount shown comes from it.
+import { signIn } from "../lib/session";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { App } from "../App";
+import type { Budget, DashboardSummary, Forecast, Insight, Subscription } from "../api/types";
+import { I18nProvider } from "../i18n";
+
+const norm = (s: string | null | undefined) => (s ?? "").replace(/[  ]/g, " ");
+
+let subs: Subscription[];
+let summary: DashboardSummary;
+let forecast: Forecast;
+let insights: Insight[];
+let budget: Budget | null;
+let calls: { url: string; method: string; body?: unknown }[];
+
+function fakeFetch(url: string, init: RequestInit = {}) {
+  const method = init.method ?? "GET";
+  const body = init.body ? JSON.parse(init.body as string) : undefined;
+  calls.push({ url, method, body });
+  const json = (status: number, b?: unknown) => Promise.resolve(new Response(b === undefined ? null : JSON.stringify(b), { status }));
+  if (url.startsWith("/dashboard/summary")) return json(200, summary);
+  if (url.startsWith("/dashboard/forecast")) return json(200, forecast);
+  if (url.startsWith("/dashboard/insights")) return json(200, insights);
+  if (url === "/notifications/settings" && method === "GET") return json(200, { email: null, emailEnabled: false, daysBefore: [1, 3, 7], locale: "en-US" });
+  if (url === "/dashboard/simulation") {
+    const saving = (body.excludeIds as string[]).length * 100;
+    return json(200, {
+      baseCurrency: body.baseCurrency, current: { monthly: 500, yearly: 6000, activeSubscriptionsCount: 2 },
+      simulated: { monthly: 500 - saving, yearly: (500 - saving) * 12, activeSubscriptionsCount: 2 - body.excludeIds.length },
+      monthlySaving: saving, yearlySaving: saving * 12,
+    });
+  }
+  if (url === "/budget") {
+    if (method === "PUT") { budget = body; return json(200, body); }
+    if (method === "DELETE") { budget = null; return json(204); }
+    return budget ? json(200, budget) : json(404, { type: "about:blank", title: "Not Found", status: 404, code: "BUDGET_NOT_FOUND" });
+  }
+  if (url === "/subscriptions" && method === "GET") return json(200, subs);
+  if (url === "/subscriptions" && method === "POST") return json(201, { ...body, id: "SUB-9", status: "ACTIVE" });
+  if (url.startsWith("/subscriptions/") && method === "PATCH") return json(200, { ...subs[0], ...body });
+  return json(404, { type: "about:blank", title: "Not Found", status: 404, code: "SUBSCRIPTION_NOT_FOUND" });
+}
+
+beforeEach(() => {
+  vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["Date"] });
+  vi.setSystemTime(new Date(2026, 10, 30, 12, 0, 0)); // 30 Nov 2026, local time
+  subs = [
+    { id: "SUB-1", name: "Spotify", price: 60, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-01T00:00:00Z", status: "ACTIVE", category: "MUSIC" },
+    { id: "SUB-2", name: "Apple Music", price: 80, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-03T00:00:00Z", status: "ACTIVE", category: "MUSIC", trialEndsAt: "2026-12-05T00:00:00Z" },
+  ];
+  summary = {
+    totalMonthlyExpense: 500, baseCurrency: "TRY", activeSubscriptionsCount: 2, totalYearlyExpense: 6000,
+    byCategory: [{ category: "MUSIC", monthlyTotal: 400, count: 2 }, { category: "VIDEO", monthlyTotal: 100, count: 1 }],
+  };
+  forecast = {
+    baseCurrency: "TRY", total: 1140,
+    months: [
+      { month: "2026-11", total: 0, payments: [] },
+      { month: "2026-12", total: 140, payments: [
+        { subscriptionId: "SUB-1", name: "Spotify", category: "MUSIC", date: "2026-12-01", price: 60, currency: "TRY", amount: 60 },
+        { subscriptionId: "SUB-2", name: "Apple Music", category: "MUSIC", date: "2026-12-03", price: 80, currency: "TRY", amount: 80 },
+      ] },
+      { month: "2027-01", total: 1000, payments: [{ subscriptionId: "SUB-1", name: "Spotify", category: "MUSIC", date: "2027-01-01", price: 1000, currency: "TRY", amount: 1000 }] },
+    ],
+  };
+  insights = [
+    { type: "SAME_CATEGORY", subscriptionIds: ["SUB-1", "SUB-2"], amount: 960, baseCurrency: "TRY", category: "MUSIC" },
+    { type: "PRICE_INCREASE", subscriptionIds: ["SUB-1"], amount: 120, baseCurrency: "TRY", oldPrice: 50, newPrice: 60, currency: "TRY" },
+    { type: "TRIAL_ENDING", subscriptionIds: ["SUB-2"], amount: 960, baseCurrency: "TRY", date: "2026-12-05" },
+    { type: "HIGH_SHARE", subscriptionIds: ["SUB-2"], amount: 960, baseCurrency: "TRY", sharePercent: 57.1 },
+    { type: "BUDGET_EXCEEDED", subscriptionIds: [], amount: 1200, baseCurrency: "TRY" },
+  ];
+  budget = null;
+  calls = [];
+  localStorage.clear();
+  signIn({ token: "test-token-user-1", email: null });
+  vi.stubGlobal("fetch", vi.fn(fakeFetch));
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); });
+
+const renderApp = async () => {
+  render(<I18nProvider><App /></I18nProvider>);
+  await screen.findByTestId("total");
+};
+const go = (label: string) => fireEvent.click(within(screen.getByRole("navigation")).getByText(label));
+
+
+const dlg = () => screen.getByRole("dialog");
+
+describe("theme (item 9)", () => {
+  it("toggles light and dark, remembers the choice and follows the system setting by default", async () => {
+    const listeners: (() => void)[] = [];
+    let dark = true;
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("dark") && dark, media: q, addEventListener: (_: string, f: () => void) => listeners.push(f), removeEventListener: () => undefined }));
+    await renderApp();
+    expect(document.documentElement.dataset.theme).toBe("dark"); // system = dark
+    dark = false; listeners.forEach((f) => f());
+    await waitFor(() => expect(document.documentElement.dataset.theme).toBe("light"));
+    fireEvent.click(screen.getByRole("button", { name: "Switch to dark theme" }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(localStorage.getItem("sts.theme")).toBe("dark");
+    fireEvent.click(screen.getByRole("button", { name: "Switch to light theme" }));
+    expect(localStorage.getItem("sts.theme")).toBe("light");
+  });
+});
+
+describe("dashboard refresh (items 1, 2, 4, 7)", () => {
+  it("greets by first name and shows the yearly and daily view of the API total", async () => {
+    signIn({ token: "t", email: "furkan.ugurlu@example.com" });
+    await renderApp();
+    expect(screen.getByTestId("greeting").textContent).toBe("Good afternoon, Furkan");
+    expect(norm(screen.getByTestId("yearly").textContent)).toBe("TRY 6,000.00 per year");
+    expect(norm(screen.getByTestId("daily").textContent)).toBe("≈ TRY 16.44 per day");
+  });
+
+  it("greets without a name for the test tokens", async () => {
+    vi.setSystemTime(new Date(2026, 10, 30, 21, 0, 0));
+    await renderApp();
+    expect(screen.getByTestId("greeting").textContent).toBe("Good evening");
+  });
+
+  it("counts this month's payments behind us, shows the API month total and the next payment", async () => {
+    forecast.months[0] = { month: "2026-11", total: 175, payments: [
+      { subscriptionId: "SUB-1", name: "Spotify", category: "MUSIC", date: "2026-11-10", price: 60, currency: "TRY", amount: 60 },
+      { subscriptionId: "SUB-2", name: "Apple Music", category: "MUSIC", date: "2026-11-30", price: 80, currency: "TRY", amount: 80 },
+    ] };
+    await renderApp();
+    const card = within(screen.getByTestId("month-card"));
+    expect(card.getByRole("img", { name: "1 of 2 payments this month are behind you" })).toBeTruthy();
+    expect(norm(screen.getByTestId("month-total").textContent)).toBe("TRY 175.00"); // from the API, not added up
+    expect(norm(screen.getByTestId("month-next").textContent)).toBe("Next:Apple Music · TRY 80.00 · Today");
+  });
+
+  it("shows 30 days with heat and calls out a yearly renewal", async () => {
+    subs[1] = { ...subs[1]!, billingCycle: "YEARLY" };
+    await renderApp();
+    const strip = screen.getByTestId("renewal-strip");
+    const days = within(strip).getAllByRole("listitem");
+    expect(days).toHaveLength(30);
+    expect(days[0]!.className).toContain("today");
+    const dec1 = days.find((d) => d.dataset.day === "2026-12-01")!;
+    expect(dec1.className).toContain("heat-1");
+    expect(norm(within(dec1).getByText(/Dec 1, 2026/).textContent)).toBe("Dec 1, 2026: Spotify TRY 60.00");
+    const dec3 = days.find((d) => d.dataset.day === "2026-12-03")!;
+    expect(dec3.className).toContain("yearly");
+    expect(norm(screen.getByTestId("yearly-callout").textContent)).toBe("Yearly renewal: Apple Music renews in 3 days for TRY 80.00.");
+  });
+
+  it("highlights the current month and labels the most expensive one", async () => {
+    await renderApp();
+    const cols = document.querySelectorAll(".bar-col");
+    expect(cols[0]!.className).toContain("now");
+    expect(cols[2]!.className).toContain("peak");
+    expect(norm(cols[2]!.querySelector(".bar-tip")!.textContent)).toBe("TRY 1,000.00");
+  });
+
+  it("opens the simulator from a savings suggestion with that subscription switched off", async () => {
+    await renderApp();
+    // the budget alert has no simulator action
+    expect(within(screen.getByTestId("insight-BUDGET_EXCEEDED").closest("li")!).queryByRole("button")).toBeNull();
+    const item = screen.getByTestId("insight-HIGH_SHARE").closest("li")!;
+    fireEvent.click(within(item).getByRole("button", { name: "Try in simulator" }));
+    await waitFor(() => expect((screen.getByRole("switch", { name: "Apple Music" }) as HTMLInputElement).checked).toBe(true));
+    expect((screen.getByRole("switch", { name: "Spotify" }) as HTMLInputElement).checked).toBe(false);
+    await waitFor(() => expect(calls.some((c) => c.url === "/dashboard/simulation" && (c.body as { excludeIds: string[] }).excludeIds.join() === "SUB-2")).toBe(true));
+  });
+});
+
+describe("command palette (item 3)", () => {
+  it("opens with Ctrl+K, filters, moves with the arrows and runs with Enter", async () => {
+    await renderApp();
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
+    const box = screen.getByRole("combobox", { name: "Command palette" });
+    fireEvent.change(box, { target: { value: "calen" } });
+    const options = screen.getAllByRole("option");
+    expect(options.map((o) => o.textContent)).toEqual(["Calendar"]);
+    expect(options[0]!.getAttribute("aria-selected")).toBe("true");
+    fireEvent.keyDown(box, { key: "Enter" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(within(screen.getByRole("navigation")).getByRole("button", { name: "Calendar" }).getAttribute("aria-current")).toBe("page");
+  });
+
+  it("finds a subscription and opens its details; Escape closes", async () => {
+    await renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "Open command palette" }));
+    const box = screen.getByRole("combobox");
+    fireEvent.change(box, { target: { value: "spot" } });
+    fireEvent.keyDown(box, { key: "ArrowDown" });
+    fireEvent.keyDown(box, { key: "ArrowUp" });
+    fireEvent.keyDown(box, { key: "Enter" });
+    expect(within(dlg()).getByRole("heading", { name: "Spotify" })).toBeTruthy();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("switches the language and the currency", async () => {
+    await renderApp();
+    fireEvent.keyDown(document, { key: "k", metaKey: true });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "USD" } });
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+    await waitFor(() => expect(calls.some((c) => c.url.includes("baseCurrency=USD"))).toBe(true));
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "türkçe" } });
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+    await waitFor(() => expect(within(screen.getByRole("navigation")).getByRole("button", { name: "Panel" })).toBeTruthy());
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
+    expect(screen.getByRole("combobox", { name: "Komut paleti" })).toBeTruthy();
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "zzz" } });
+    expect(screen.getByText("Eşleşme yok.")).toBeTruthy();
+  });
+});
+
+describe("detail panel, undo and badges (items 5, 6, 8)", () => {
+  it("shows the API yearly cost, the next payments and the reminder days", async () => {
+    await renderApp();
+    go("Subscriptions");
+    fireEvent.click(within(screen.getByTestId("sub-SUB-1")).getByRole("link", { name: "Spotify" }));
+    const panel = within(dlg());
+    await waitFor(() => expect(norm(panel.getByTestId("detail-yearly").textContent)).toBe("TRY 1,200.00"));
+    expect(calls.some((c) => c.url === "/dashboard/simulation" && (c.body as { excludeIds: string[] }).excludeIds.join() === "SUB-1")).toBe(true);
+    expect(panel.getAllByRole("listitem").map((li) => norm(li.textContent))).toEqual(["Dec 1, 2026TRY 60.00", "Jan 1, 2027TRY 1,000.00"]);
+    expect(panel.getByText("1, 3, 7 days before each payment (change in Notifications).")).toBeTruthy();
+    fireEvent.click(panel.getByRole("button", { name: "Pause" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "PATCH" && (c.body as { status: string }).status === "PAUSED")).toBe(true));
+  });
+
+  it("offers Undo after a status change and patches the previous status back", async () => {
+    await renderApp();
+    go("Subscriptions");
+    fireEvent.click(within(screen.getByTestId("sub-SUB-1")).getByRole("button", { name: "Pause" }));
+    const toast = (await screen.findByText("Status changed to Paused.")).closest<HTMLElement>(".toast")!;
+    fireEvent.click(within(toast).getByRole("button", { name: "Undo" }));
+    await waitFor(() => expect(calls.filter((c) => c.method === "PATCH").map((c) => (c.body as { status: string }).status)).toEqual(["PAUSED", "ACTIVE"]));
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Undo" })).toBeNull()); // the undo itself cannot be undone again
+  });
+
+  it("gives catalog services their display colour and others their category colour", async () => {
+    subs.push({ id: "SUB-3", name: "Local Gym", price: 500, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-09T00:00:00Z", status: "ACTIVE", category: "FITNESS" });
+    await renderApp();
+    go("Subscriptions");
+    const badge = (id: string) => screen.getByTestId(id).querySelector<HTMLElement>(".avatar")!;
+    expect(badge("sub-SUB-1").style.background).toBe("rgb(29, 185, 84)"); // Spotify #1DB954
+    expect(badge("sub-SUB-1").textContent).toBe("S");
+    expect(badge("sub-SUB-3").style.background).toBe("rgb(194, 65, 12)"); // FITNESS
+    expect(badge("sub-SUB-3").getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
+describe("quick start (item 11)", () => {
+  it("adds several popular services with the price and date the user enters (US-14)", async () => {
+    subs = [];
+    render(<I18nProvider><App /></I18nProvider>);
+    fireEvent.click(await screen.findByRole("button", { name: "Quick start with popular services" }));
+    fireEvent.click(within(dlg()).getByRole("button", { name: "Netflix" }));
+    fireEvent.click(within(dlg()).getByRole("button", { name: "Spotify" }));
+    fireEvent.click(within(dlg()).getByRole("button", { name: "Continue (2 selected)" }));
+    fireEvent.click(within(dlg()).getByRole("button", { name: "Save 2 subscriptions" }));
+    expect(within(dlg()).getByText("Enter a valid price and a renewal date for every service.")).toBeTruthy();
+    expect(calls.some((c) => c.method === "POST")).toBe(false); // nothing is saved without price and date
+    const prices = within(dlg()).getAllByLabelText("Price");
+    const dates = within(dlg()).getAllByLabelText("Next renewal date");
+    fireEvent.change(prices[0]!, { target: { value: "229,99" } }); fireEvent.change(dates[0]!, { target: { value: "2026-12-10" } });
+    fireEvent.change(prices[1]!, { target: { value: "59.99" } }); fireEvent.change(dates[1]!, { target: { value: "2026-12-15" } });
+    fireEvent.click(within(dlg()).getByRole("button", { name: "Save 2 subscriptions" }));
+    await waitFor(() => expect(screen.getByText("2 subscriptions added.")).toBeTruthy());
+    expect(calls.filter((c) => c.method === "POST").map((c) => c.body)).toEqual([
+      { name: "Netflix", price: 229.99, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-10T00:00:00Z", category: "VIDEO" },
+      { name: "Spotify", price: 59.99, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-15T00:00:00Z", category: "MUSIC" },
+    ]);
+  });
+
+  it("is in Turkish when the app is", async () => {
+    subs = [];
+    localStorage.setItem("sts.lang", "tr-TR");
+    render(<I18nProvider><App /></I18nProvider>);
+    fireEvent.click(await screen.findByRole("button", { name: "Popüler servislerle hızlı başla" }));
+    expect(within(dlg()).getByRole("heading", { name: "Hangi servislere ödeme yapıyorsun?" })).toBeTruthy();
+  });
+});
+
+describe("yearly summary card (item 12)", () => {
+  it("shows API values, picks the biggest category and payment, and survives a browser without canvas", async () => {
+    await renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "Your 2026 summary" }));
+    const card = within(screen.getByTestId("wrapped"));
+    expect(norm(card.getByRole("heading").textContent)).toBe("TRY 6,000.00");
+    const rows = card.getAllByRole("definition").map((d) => norm(d.textContent));
+    expect(rows).toEqual(["TRY 500.00", "2", "Music · 80%", "Spotify · TRY 1,000.00", "3"]);
+    fireEvent.click(within(dlg()).getByRole("button", { name: "Download as PNG" })); // jsdom has no canvas: no crash
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByTestId("wrapped")).toBeNull();
+  });
+
+  it("is in Turkish when the app is", async () => {
+    localStorage.setItem("sts.lang", "tr-TR");
+    await renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "2026 özetin" }));
+    expect(within(screen.getByTestId("wrapped")).getByText("2026 yılında aboneliklerin")).toBeTruthy();
+    expect(within(screen.getByTestId("wrapped")).getByText("Müzik · %80")).toBeTruthy();
+  });
+});

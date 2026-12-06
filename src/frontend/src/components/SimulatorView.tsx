@@ -17,10 +17,10 @@ const inTrial = (s: Subscription, today: string) => !!s.trialEndsAt && s.trialEn
  * money saved. Its next charge is shown as an avoided future charge, and the saving row only counts
  * subscriptions that are already charged. The totals still come from the API (no client-side maths).
  */
-export function SimulatorView({ subs, base, onError }: { subs: Subscription[]; base: Currency; onError: (e: LoadError) => void }) {
+export function SimulatorView({ subs, base, onError, initialOff = [] }: { subs: Subscription[]; base: Currency; onError: (e: LoadError) => void; initialOff?: string[] }) {
   const { t, locale } = useI18n();
   const active = subs.filter((s) => s.status === "ACTIVE");
-  const [off, setOff] = useState<string[]>([]);
+  const [off, setOff] = useState<string[]>(initialOff);
   const [result, setResult] = useState<Simulation | null>(null);
   const [saving, setSaving] = useState<Simulation | null>(null);
   const today = todayKey();
