@@ -164,8 +164,8 @@ label.f{display:block;font-weight:700;font-size:13.5px;color:var(--ink-700);marg
 :root{
   --cat-VIDEO:#E11D48; --cat-MUSIC:#059669; --cat-GAMING:#7C3AED; --cat-SOFTWARE:#2563EB; --cat-CLOUD:#0891B2;
   --cat-NEWS:#CA8A04; --cat-EDUCATION:#C026D3; --cat-FITNESS:#EA580C; --cat-OTHER:#64748B;
-  --cat-text-VIDEO:#BE123C; --cat-text-MUSIC:#047857; --cat-text-GAMING:#6D28D9; --cat-text-SOFTWARE:#1D4ED8; --cat-text-CLOUD:#0E7490;
-  --cat-text-NEWS:#A16207; --cat-text-EDUCATION:#A21CAF; --cat-text-FITNESS:#C2410C; --cat-text-OTHER:#475569;
+  --cat-text-VIDEO:#9F1239; --cat-text-MUSIC:#065F46; --cat-text-GAMING:#5B21B6; --cat-text-SOFTWARE:#1E40AF; --cat-text-CLOUD:#155E75;
+  --cat-text-NEWS:#854D0E; --cat-text-EDUCATION:#86198F; --cat-text-FITNESS:#9A3412; --cat-text-OTHER:#334155;
   --heat2-text:#1B1A3B;
 }
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -628,13 +628,15 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   .nav{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:8px;margin:0;padding:10px;
        width:var(--rail-w);border-radius:34px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--glass-hi),0 20px 50px -20px var(--glass-edge)}
   .nav button{width:48px;height:48px;min-height:48px;padding:0;justify-content:center;border-radius:50%;position:relative}
-  .nav-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .nav-ico{width:22px;height:22px;opacity:.8}
   .nav button[aria-current="page"]{background:var(--ink-900);color:var(--surface)}
   :root[data-theme="dark"] .nav button[aria-current="page"]{background:#F1F0FF;color:#17162B}
-  .nav button::after{content:attr(data-label);position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-4px,-50%);opacity:0;pointer-events:none;
-       white-space:nowrap;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--toast-bg);color:var(--toast-text);transition:opacity .15s ease-out,transform .15s ease-out}
-  .nav button:hover::after,.nav button:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+  /* The button's own label is the rail tooltip: one text, one accessible name (QA on PR #109). */
+  /* Hidden, the label sits inside its button (so a click on the text is a click on the button);
+     on hover or keyboard focus it moves out beside the rail as a tooltip. */
+  .nav-txt{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;opacity:0;pointer-events:none;
+       white-space:nowrap;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--toast-bg);color:var(--toast-text);transition:opacity .15s ease-out}
+  .nav button:hover .nav-txt,.nav button:focus-visible .nav-txt{left:calc(100% + 12px);top:50%;width:auto;height:auto;overflow:visible;opacity:1;transform:translateY(-50%)}
   .brand-name{display:inline}
 }
 @media (min-width:1021px) and (max-width:1180px){ .brand-name{display:none} }
@@ -826,3 +828,8 @@ main{view-transition-name:page}
   .toast-time{animation:none;display:none}
   .donut-seg,.cd-fill,.period-switch button{transition:none}
 }
+
+.sub-avoided{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--green-700);text-wrap:pretty}
+:root[data-theme="dark"] .sub-avoided{color:#6EE7B7}
+.sim-price{color:var(--ink-700)}
+.toast-undo{white-space:nowrap;flex:none}

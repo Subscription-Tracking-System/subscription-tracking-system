@@ -13,6 +13,7 @@ import { Dashboard } from "./components/Dashboard";
 import { DeleteDialog } from "./components/DeleteDialog";
 import { flushSync } from "react-dom";
 import { canAnimate } from "./lib/motion";
+import { inTrial } from "./lib/trial";
 import { AuthScreen } from "./components/AuthScreen";
 import { Skeleton } from "./components/Skeleton";
 import { Tour, takeTourPending } from "./components/Tour";
@@ -172,7 +173,12 @@ function Workspace({ session }: { session: Session }) {
       // Item 5: a status change can be undone from the toast (PATCH back to the previous status).
       // Deleting keeps its confirmation dialog (US-05), because a delete cannot be undone.
       const before = s.status;
-      setToast(t("toast.statusChanged", { status: t(`status.${status}`) }),
+      // #102: cancelling a subscription that is still in its free trial avoids its first charge
+      // (the stored price, in its own currency; the same wording as the simulator).
+      const avoided = status === "CANCELLED" && before !== "CANCELLED" && inTrial(s);
+      setToast(avoided
+        ? `${t("toast.statusChanged", { status: t(`status.${status}`) })} ${t("simulator.trialAvoided", { name: s.name, amount: formatMoney(s.price, locale, s.currency) })}`
+        : t("toast.statusChanged", { status: t(`status.${status}`) }),
         undoable && before !== status ? () => { setToastState(null); void changeStatus({ ...s, status }, before, false); } : undefined);
     } catch (e) {
       await refresh();

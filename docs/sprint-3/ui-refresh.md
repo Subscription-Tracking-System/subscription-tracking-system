@@ -75,7 +75,7 @@ The Figma file and `prototype/screens` stay the Sprint 2 baseline. The pages, th
 
 | Check | Result |
 |---|---|
-| Frontend unit and integration tests (`npm test`) | 188 passed (150 before + 22 in `refresh.test.tsx` + 16 in `extras.test.tsx`; the sign-up test also checks the tour card) |
+| Frontend unit and integration tests (`npm test`) | 192 passed (150 before + 26 in `refresh.test.tsx` + 16 in `extras.test.tsx`; the sign-up test also checks the tour card) |
 | Type check and production build | Clean |
 | End-to-end on the production build (real API, SQLite, test tokens off), `e2e/smoke_test.py` | 57/57 |
 | QA browser scripts `e2e/budget_boundaries.py` and `e2e/targeted_regressions.py` | 4/4 boundaries; #103 and #95 pass |
@@ -86,3 +86,12 @@ The Figma file and `prototype/screens` stay the Sprint 2 baseline. The pages, th
 Lighthouse was not run in this environment; the QA baseline (#84) can audit the same pages with its fixed Chrome version.
 
 Also in this change: `FE-SIM-01` (#96) now expects the saving of TRY 100.00, because #96 was merged after the free-trial rule of #102; the request and subscription checks are unchanged.
+
+## QA fixes after the independent frontend QA (PR #109, merged with develop and #107)
+
+| Finding | Fix | Check |
+|---|---|---|
+| Rail buttons had a doubled accessible name at 1366 px ("Subscriptions Subscriptions"): the tooltip came from CSS `content: attr(data-label)`, which is part of the name | The button's own label is the tooltip; hidden, it sits inside the button (a click on the text is a click on the button), on hover or focus it moves out beside the rail | Unit test reads each nav button name; browser check clicks by text and by role |
+| Light theme with glass: "Cloud & storage" 4.49:1 and "News & reading" 4.13:1 | Category text tones in the light theme moved one step darker (all nine, about 7:1 on white) | Rendered-pixel check with a News and a Cloud subscription: lowest 4.51:1 on the pages |
+| #102: a real cancellation of a subscription still in its free trial showed no avoided charge | The status toast adds "{name}: You avoided a future charge of {amount} by canceling your free trial." (TR/EN, the simulator's wording, stored price in its own currency); the cancelled row keeps that line and no longer shows the trial countdown badge | Unit tests for a trial and a paid subscription; TR screenshot |
+| Found while re-checking: simulator prices on phones 4.38:1 in the light glass theme; the toast's "Undo" wrapped on long messages | Darker price ink; "Undo" stays on one line | Rendered-pixel check; screenshot |

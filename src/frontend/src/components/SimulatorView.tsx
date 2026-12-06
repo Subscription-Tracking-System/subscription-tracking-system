@@ -5,9 +5,8 @@ import { toLoadError, type LoadError } from "../hooks";
 import { useI18n } from "../i18n";
 import { todayKey } from "../lib/dates";
 import { formatMoney } from "../lib/money";
+import { inTrial } from "../lib/trial";
 
-/** #102: a subscription still in its free trial has not been charged yet. */
-const inTrial = (s: Subscription, today: string) => !!s.trialEndsAt && s.trialEndsAt.slice(0, 10) >= today;
 
 /**
  * Feature 6: scenario simulator. The user switches off subscriptions and sees the new monthly and

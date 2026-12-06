@@ -42,7 +42,11 @@ function fakeFetch(url: string, init: RequestInit = {}) {
   }
   if (url === "/subscriptions" && method === "GET") return json(200, subs);
   if (url === "/subscriptions" && method === "POST") return json(201, { ...body, id: "SUB-9", status: "ACTIVE" });
-  if (url.startsWith("/subscriptions/") && method === "PATCH") return json(200, { ...subs[0], ...body });
+  if (url.startsWith("/subscriptions/") && method === "PATCH") {
+    const i = subs.findIndex((x) => url.startsWith(`/subscriptions/${x.id}`));
+    if (i >= 0) { subs[i] = { ...subs[i]!, ...(body as object) }; return json(200, subs[i]); }
+    return json(200, { ...subs[0], ...body });
+  }
   return json(404, { type: "about:blank", title: "Not Found", status: 404, code: "SUBSCRIPTION_NOT_FOUND" });
 }
 
@@ -358,5 +362,48 @@ describe("motion and detail extras (items 19–25)", () => {
     const toast = await screen.findByRole("status");
     await within(toast).findByRole("button", { name: "Undo" });
     expect(toast.querySelector(".toast-time")?.getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
+describe("QA fixes on PR #109", () => {
+  it("gives each page button one accessible name (the rail tooltip is the button's own label)", async () => {
+    await renderApp();
+    const nav = screen.getByRole("navigation");
+    const names = within(nav).getAllByRole("button").map((b) => norm(b.textContent));
+    expect(names).toEqual(["Dashboard", "Subscriptions", "Calendar", "Simulator"]);
+    expect(within(nav).getByRole("button", { name: "Subscriptions" })).toBeTruthy();
+    expect(nav.querySelector("[data-label]")).toBeNull();
+  });
+
+  it("#102: cancelling a subscription still in its free trial tells the avoided charge, in the toast and on the row", async () => {
+    await renderApp();
+    go("Subscriptions");
+    const row = screen.getByRole("link", { name: "Apple Music" }).closest("article")!;
+    fireEvent.click(within(row).getByRole("button", { name: "Mark as cancelled" }));
+    const toast = await screen.findByRole("status");
+    await waitFor(() => expect(norm(toast.textContent)).toContain("Apple Music: You avoided a future charge of TRY 80.00 by canceling your free trial."));
+    expect(norm((await screen.findByTestId("avoided-SUB-2")).textContent)).toBe("Apple Music: You avoided a future charge of TRY 80.00 by canceling your free trial.");
+  });
+
+  it("#102: a paid subscription that is cancelled gets no avoided-charge text", async () => {
+    await renderApp();
+    go("Subscriptions");
+    const row = screen.getByRole("link", { name: "Spotify" }).closest("article")!;
+    fireEvent.click(within(row).getByRole("button", { name: "Mark as cancelled" }));
+    const toast = await screen.findByRole("status");
+    await waitFor(() => expect(norm(toast.textContent)).toContain("Status changed to Cancelled."));
+    expect(norm(toast.textContent)).not.toContain("avoided");
+    expect(screen.queryByTestId("avoided-SUB-1")).toBeNull();
+  });
+});
+
+describe("QA fixes on PR #109 (2)", () => {
+  it("#102: a cancelled trial no longer shows the trial countdown badge", async () => {
+    subs[1] = { ...subs[1]!, status: "CANCELLED" };
+    await renderApp();
+    go("Subscriptions");
+    const row = screen.getByRole("link", { name: "Apple Music" }).closest("article")!;
+    expect(within(row).queryByText(/Trial:/)).toBeNull();
+    expect(within(row).getByTestId("avoided-SUB-2")).toBeTruthy();
   });
 });
