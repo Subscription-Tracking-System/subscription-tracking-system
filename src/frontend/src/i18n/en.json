@@ -335,5 +335,8 @@
   "tour.offer.title": "New here?",
   "tour.offer.body": "Take a one-minute tour of the pages and shortcuts.",
   "tour.offer.start": "Start the tour",
-  "tour.offer.later": "Not now"
+  "tour.offer.later": "Not now",
+  "glass.label": "Glass effect",
+  "glass.toSolid": "Turn off the glass effect (solid surfaces)",
+  "glass.toGlass": "Turn on the glass effect"
 }

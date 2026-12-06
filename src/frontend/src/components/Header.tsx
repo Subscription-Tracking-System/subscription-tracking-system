@@ -22,7 +22,7 @@ const NAV_ICON: Record<View, JSX.Element> = {
 
 export function Header({ view, onView, base, onBase, onNotifications, email, onSignOut, onPalette }: Props) {
   const { t } = useI18n();
-  const { theme, toggle } = useTheme();
+  const { theme, toggle, glass, toggleGlass } = useTheme();
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform ?? "");
   return (
     <header className="topbar">
@@ -50,6 +50,12 @@ export function Header({ view, onView, base, onBase, onNotifications, email, onS
             ) : (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
             )}
+          </button>
+          {/* Item 18: glass on/off; on phones the same switch is in the command palette. */}
+          <button type="button" className="icon-btn glass-btn" onClick={toggleGlass} aria-pressed={glass === "glass"} aria-label={t("glass.label")} title={t(glass === "glass" ? "glass.toSolid" : "glass.toGlass")}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="18" height="18" rx="5" />{glass === "glass" ? <path d="M7 15 15 7M11 17l6-6" /> : <path d="M3 12h18" />}
+            </svg>
           </button>
           <button type="button" className="icon-btn" onClick={onNotifications} aria-label={t("notify.open")} title={t("notify.open")}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">

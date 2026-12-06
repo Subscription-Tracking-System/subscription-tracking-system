@@ -679,16 +679,17 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 @media (max-width:620px){ .me{display:none} }
 
 /* ===== Item 5: Reduce transparency / more contrast (system settings) — glass becomes solid ===== */
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more){
-  body::before{display:none}
-  .card,.sub,.cal-head,.cal-grid-card,.nav,.palette-btn,.icon-btn,.seg,.select,.chip,.btn.ghost,.up-row,.strip-day,.insight,.facts>div,.bar-tip{background-color:var(--surface)}
-  .modal,.sheet,.palette,.topbar::before{background:var(--surface)}
-  .card,.sub,.cal-head,.cal-grid-card,.sheet,.palette,.modal,.nav,.topbar::before,.toast{-webkit-backdrop-filter:none;backdrop-filter:none}
-  .card,.sub,.nav,.modal,.sheet,.palette,.palette-btn,.icon-btn,.seg,.select,.chip,.btn.ghost,.up-row,.strip-day,.search-field .input{border-color:var(--line)}
-  .search-field .input{background-color:var(--control)}
-  .month-track,.budget-ring .ring-track,.donut-track{stroke:var(--line)}
-  .bar{box-shadow:inset 0 0 0 1px var(--line)}
-}
+/* Solid surfaces: chosen in the app (sts.glass) or, by default, the system reduce-transparency / more-contrast setting */
+:root[data-glass="solid"] body::before{display:none}
+:root[data-glass="solid"] .card,:root[data-glass="solid"] .sub,:root[data-glass="solid"] .cal-head,:root[data-glass="solid"] .cal-grid-card,:root[data-glass="solid"] .nav,:root[data-glass="solid"] .palette-btn,:root[data-glass="solid"] .icon-btn,:root[data-glass="solid"] .seg,:root[data-glass="solid"] .select,:root[data-glass="solid"] .chip:not([aria-pressed="true"]),:root[data-glass="solid"] .btn.ghost,:root[data-glass="solid"] .up-row,:root[data-glass="solid"] .strip-day.heat-0,:root[data-glass="solid"] .facts>div,:root[data-glass="solid"] .bar-tip{background-color:var(--surface)}
+:root[data-glass="solid"] .modal,:root[data-glass="solid"] .sheet,:root[data-glass="solid"] .palette,:root[data-glass="solid"] .topbar::before{background:var(--surface)}
+:root[data-glass="solid"] .card,:root[data-glass="solid"] .sub,:root[data-glass="solid"] .cal-head,:root[data-glass="solid"] .cal-grid-card,:root[data-glass="solid"] .sheet,:root[data-glass="solid"] .palette,:root[data-glass="solid"] .modal,:root[data-glass="solid"] .nav,:root[data-glass="solid"] .topbar::before,:root[data-glass="solid"] .toast{-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-glass="solid"] .card,:root[data-glass="solid"] .sub,:root[data-glass="solid"] .nav,:root[data-glass="solid"] .modal,:root[data-glass="solid"] .sheet,:root[data-glass="solid"] .palette,:root[data-glass="solid"] .palette-btn,:root[data-glass="solid"] .icon-btn,:root[data-glass="solid"] .seg,:root[data-glass="solid"] .select,:root[data-glass="solid"] .chip:not([aria-pressed="true"]),:root[data-glass="solid"] .btn.ghost,:root[data-glass="solid"] .up-row,:root[data-glass="solid"] .strip-day,:root[data-glass="solid"] .search-field .input{border-color:var(--line)}
+:root[data-glass="solid"] .search-field .input{background-color:var(--control)}
+:root[data-glass="solid"] .month-track,:root[data-glass="solid"] .budget-ring .ring-track,:root[data-glass="solid"] .donut-track{stroke:var(--line)}
+:root[data-glass="solid"] .bar{box-shadow:inset 0 0 0 1px var(--line)}
+:root[data-glass="solid"] .stat-ico{background:var(--surface);border-color:var(--line)}
+:root[data-glass="solid"] .sk{background:var(--muted-cell,var(--surface));border-color:var(--line)}
 
 /* ===== Item 6: loading skeleton ===== */
 .skeleton{display:grid;gap:16px;margin-top:8px}
@@ -755,3 +756,6 @@ body::before{inset:-40px;filter:blur(18px);
 /* contrast on the see-through surfaces (measured on rendered pixels) */
 :root[data-theme="dark"] .page-head p,:root[data-theme="dark"] .sub-renew .lbl{color:var(--ink-700)}
 .cal-cell.past{color:var(--ink-600)}
+
+.glass-btn[aria-pressed="false"]{color:var(--ink-600)}
+@media (max-width:620px){ .glass-btn{display:none} }

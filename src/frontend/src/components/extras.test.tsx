@@ -10,6 +10,7 @@ import { cell, separatorFor, subscriptionsCsv } from "../lib/csv";
 import { signIn } from "../lib/session";
 import { SubscriptionList } from "./SubscriptionList";
 import { Tour, markTourPending, takeTourPending } from "./Tour";
+import { readGlassChoice, resolveGlass } from "../lib/theme";
 
 const SUBS: Subscription[] = [
   { id: "1", name: "Spotify", price: 59.99, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-08T00:00:00Z", status: "ACTIVE", category: "MUSIC" },
@@ -139,5 +140,45 @@ describe("welcome tour (item 9)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Skip" }));
     fireEvent.keyDown(document, { key: "Escape" });
     expect(onClose).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("glass effect setting (item 18)", () => {
+  function renderWorkspace() {
+    vi.stubGlobal("fetch", () => new Promise(() => {}));
+    signIn({ token: "t", email: "a@example.com" });
+    render(<I18nProvider><App /></I18nProvider>);
+  }
+
+  it("follows the system by default and can be switched off and on; the choice is kept", () => {
+    renderWorkspace();
+    expect(readGlassChoice()).toBe("auto");
+    expect(document.documentElement.dataset.glass).toBe("glass");
+    const btn = screen.getByRole("button", { name: "Glass effect" });
+    expect(btn.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(btn);
+    expect(document.documentElement.dataset.glass).toBe("solid");
+    expect(btn.getAttribute("aria-pressed")).toBe("false");
+    expect(localStorage.getItem("sts.glass")).toBe("solid");
+    cleanup();
+    renderWorkspace();
+    expect(document.documentElement.dataset.glass).toBe("solid");
+    fireEvent.click(screen.getByRole("button", { name: "Glass effect" }));
+    expect(localStorage.getItem("sts.glass")).toBe("glass");
+  });
+
+  it("auto becomes solid when the system asks for less transparency or more contrast", () => {
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("reduced-transparency"), media: q, addEventListener: () => {}, removeEventListener: () => {} }));
+    expect(resolveGlass("auto")).toBe("solid");
+    expect(resolveGlass("glass")).toBe("glass");
+    expect(resolveGlass("solid")).toBe("solid");
+  });
+
+  it("is also in the command palette", () => {
+    renderWorkspace();
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
+    const opt = screen.getByRole("option", { name: /Turn off the glass effect/ });
+    fireEvent.click(opt);
+    expect(document.documentElement.dataset.glass).toBe("solid");
   });
 });

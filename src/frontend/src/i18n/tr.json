@@ -335,5 +335,8 @@
   "tour.offer.title": "Yeni misin?",
   "tour.offer.body": "Sayfaları ve kısayolları bir dakikada tanı.",
   "tour.offer.start": "Turu başlat",
-  "tour.offer.later": "Şimdi değil"
+  "tour.offer.later": "Şimdi değil",
+  "glass.label": "Cam efekti",
+  "glass.toSolid": "Cam efektini kapat (düz yüzeyler)",
+  "glass.toGlass": "Cam efektini aç"
 }

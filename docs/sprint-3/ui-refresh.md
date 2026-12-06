@@ -34,11 +34,12 @@ This document lists what the refresh adds, where every value comes from, how the
 | 10 | Glass look: a blurred "room with windows" behind the page, drawn with CSS gradients (no image file, no extra request), frosted cards, a left icon rail on desktop and, on phones, a floating bottom tab bar | Local |
 | 11 | Quick start for an empty account: pick several popular services, enter price and date, save | Catalog + `POST /subscriptions` |
 | 12 | Yearly card ("your year in subscriptions") with PNG download made in the browser; no data leaves the device | Summary totals, category totals, forecast payments (largest picked, items counted) |
-| 13 | Reduce transparency: when the system asks for less transparency or more contrast (`prefers-reduced-transparency`, `prefers-contrast: more`), the glass and the colour field become solid surfaces with visible borders | Local (CSS) |
+| 13 | Reduce transparency: when the system asks for less transparency or more contrast (`prefers-reduced-transparency`, `prefers-contrast: more`), the glass and the backdrop become solid surfaces with visible borders | Local |
 | 14 | Loading skeleton: a grey outline of the dashboard while the first data loads (for example while the free server wakes up); decorative, the "Loading…" status stays the accessible message | Local |
 | 15 | List search (name or category, case and accent insensitive) and sort (order added, name A–Z, next renewal). No price sort: prices in different currencies would have to be converted in the UI | `GET /subscriptions` |
 | 16 | CSV download of the rows on screen: columns and decimals follow the language (TR `;` and `,`, EN `,` and `.`), UTF-8 with BOM for Excel, prices as the API gave them, cells starting with `= + - @` are neutralised (CSV injection) | `GET /subscriptions` |
 | 17 | Welcome tour: after a new account is registered on this device, a card offers a four-step tour (pages, adding, Ctrl+K, budget and reminders). It never opens by itself, so the first screen and scripted browser checks are not blocked; it can be replayed from the command palette | Local (`sts.tour`) |
+| 18 | Glass effect setting: a toggle in the top bar (desktop and tablet) and in the command palette (all sizes) turns the glass on or off; the choice is kept (`sts.glass`). Default "auto" follows the system setting of item 13 | Local |
 | – | Thin line of the 12 forecast month totals in the hero card (drawn only, no computed figure) | `GET /dashboard/forecast` |
 | – | Dashboard details inspired by modern dashboards: greeting with the first name, current month and peak month highlighted in the forecast with a value label, hover lift on cards, entrance motion for dialogs and the side panel | Local |
 
@@ -52,7 +53,7 @@ The Figma file and `prototype/screens` stay the Sprint 2 baseline. The pages, th
 |---|---|---|---|
 | Navigation (desktop) | Text buttons in the header | Left vertical icon rail from 1021 px; the label stays in the button for screen readers and shows as a tooltip on hover and focus | Same `nav` element, same buttons, names and order, so tests and the i18n coverage check are unchanged; frees the top bar |
 | Surfaces | White cards on a light grey page | See-through frosted cards over a blurred warm room-and-window backdrop (CSS only); status cards show a small icon; the purple primary, Inter, radii and spacing tokens are unchanged | Visual refresh chosen by the team; contrast measured on the worst-case glass colour (below) |
-| Top bar | Two rows on narrower desktops | One row from 621 px; the app name is hidden below 1300 px, the base-currency label is visually hidden (still the accessible name) | More room for content; the controls keep their accessible names |
+| Top bar | Two rows on narrower desktops | One row from 1021 px (desktop, with the left rail); on tablets (621–1020 px) the page links are in the first row and the controls in the second, as before; the app name is hidden below 1300 px, the base-currency label is visually hidden (still the accessible name) | More room for content; the controls keep their accessible names |
 | Mobile navigation | Buttons in the header | Floating glass tab bar at the bottom | Thumb reach on phones; the same `nav` element, so names and order are unchanged |
 | Dashboard | Hero + side column | Hero, "this month" and budget in one row, then the status counts, the 30-day strip, charts and lists | Most important figures first |
 | Theme | Light only | Light and dark | User preference and system setting |
@@ -67,12 +68,12 @@ The Figma file and `prototype/screens` stay the Sprint 2 baseline. The pages, th
 
 | Check | Result |
 |---|---|
-| Frontend unit and integration tests (`npm test`) | 178 passed (150 before + 17 in `refresh.test.tsx` + 11 in `extras.test.tsx`; the sign-up test also checks the tour card) |
+| Frontend unit and integration tests (`npm test`) | 181 passed (150 before + 17 in `refresh.test.tsx` + 14 in `extras.test.tsx`; the sign-up test also checks the tour card) |
 | Type check and production build | Clean |
 | End-to-end on the production build (real API, SQLite, test tokens off), `e2e/smoke_test.py` | 57/57 |
 | QA browser scripts `e2e/budget_boundaries.py` and `e2e/targeted_regressions.py` | 4/4 boundaries; #103 and #95 pass |
 | axe-core 4 (WCAG 2.0/2.1/2.2 A and AA rules) on dashboard (TR and EN), list, detail panel, palette and yearly card, light and dark | 0 violations in 14 audits (the 12 above plus the welcome tour, light and dark) |
-| Text contrast of the theme tokens (WCAG formula), light and dark | All pairs ≥ 4.5:1 (lowest: category text on the page background, 4.5). Text on glass measured on rendered pixels: every visible text run on the four pages, light and dark, 1366 px and 390 px, three scroll positions, against the worst pixel behind it (2,156 runs, lowest 4.51:1) |
+| Text contrast of the theme tokens (WCAG formula), light and dark | All pairs ≥ 4.5:1 (lowest: category text on the page background, 4.5). Text on glass measured on rendered pixels: every visible text run on the four pages, light and dark, 1366 px and 390 px, three scroll positions, against the worst pixel behind it with glass on and off (4,312 runs, lowest 4.51:1) |
 | Top bar height at 1024, 1280, 1366 and 1536 px | One row (67 px) |
 
 Lighthouse was not run in this environment; the QA baseline (#84) can audit the same pages with its fixed Chrome version.

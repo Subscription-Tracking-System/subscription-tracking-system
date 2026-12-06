@@ -89,7 +89,7 @@ function Workspace({ session }: { session: Session }) {
   useEffect(() => { document.title = t("app.name"); }, [t]);
   // A toast with "Undo" stays longer (item 5), so there is time to reach the button.
   useEffect(() => { if (toast) { const id = setTimeout(() => setToastState(null), toast.undo ? 7000 : 2600); return () => clearTimeout(id); } }, [toast]);
-  const { toggle: toggleTheme, theme } = useTheme();
+  const { toggle: toggleTheme, theme, glass, toggleGlass } = useTheme();
   // Ctrl+K / ⌘K opens the command palette from anywhere in the workspace (item 3).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -197,6 +197,7 @@ function Workspace({ session }: { session: Session }) {
     { id: "budget", group: t("palette.groupActions"), label: t("palette.budget"), icon: ico("M3 12h18M12 3v18"), run: () => setModal({ type: "budget" }) },
     { id: "summary", group: t("palette.groupActions"), label: t("wrapped.open", { year: new Date().getFullYear() }), icon: ico("M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z"), run: () => setModal({ type: "summary" }) },
     { id: "theme", group: t("palette.groupPrefs"), label: t(theme === "dark" ? "theme.toLight" : "theme.toDark"), icon: ico("M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"), run: toggleTheme },
+    { id: "glass", group: t("palette.groupPrefs"), label: t(glass === "glass" ? "glass.toSolid" : "glass.toGlass"), keywords: "glass cam transparency şeffaflık blur düz solid", icon: ico("M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM7 15l8-8"), run: toggleGlass },
     { id: "lang", group: t("palette.groupPrefs"), label: t("palette.language", { lang: otherLocale === "tr-TR" ? "Türkçe" : "English" }), keywords: "language dil türkçe english", icon: ico("M3 5h12M9 3v2m1.05 9.5A18 18 0 0 1 6.4 9M12.5 18h7M14 21l5-10 5 10"), run: () => setLocale(otherLocale) },
     ...CURRENCIES.filter((c) => c !== base).map((c) => ({ id: `cur-${c}`, group: t("palette.groupPrefs"), label: t("palette.currency", { currency: c }), keywords: "currency para birimi", icon: ico("M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"), run: () => chooseBase(c) })),
     ...(data?.subs ?? []).map((sub) => ({ id: `sub-${sub.id}`, group: t("palette.groupSubs"), label: sub.name, hint: formatMoney(sub.price, locale, sub.currency), keywords: t(`category.${sub.category}`), icon: <Avatar name={sub.name} category={sub.category} size={22} />, run: () => setModal({ type: "detail", id: sub.id }) })),
