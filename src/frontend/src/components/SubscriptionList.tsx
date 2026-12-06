@@ -5,7 +5,6 @@ import { daysBetween, todayKey } from "../lib/dates";
 import { formatDate, formatMoney } from "../lib/money";
 import { Avatar } from "./Avatar";
 import { downloadText, subscriptionsCsv } from "../lib/csv";
-import { inTrial } from "../lib/trial";
 import { FOCUS_FALLBACK_ID } from "./useDialog";
 
 interface Props {
@@ -52,7 +51,7 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
   const today = todayKey();
   /** Feature 2: "Trial: 5 days left" while a free trial runs. */
   const trialText = (s: Subscription) => {
-    if (!s.trialEndsAt || s.status === "CANCELLED") return null; // a cancelled trial shows the avoided charge instead (#102)
+    if (!s.trialEndsAt || s.status === "CANCELLED") return null; // a cancelled trial has no countdown
     const left = daysBetween(today, s.trialEndsAt.slice(0, 10));
     if (left < 0) return null;
     return left === 0 ? t("list.trialToday") : left === 1 ? t("list.trialTomorrow") : t("list.trialDays", { n: left });
@@ -84,10 +83,6 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
           </h3>
           <p className="sub-meta">{t(`cycle.${s.billingCycle}`)} · <span className={`cat-text cat-${s.category}`}>{t(`category.${s.category}`)}</span></p>
           {trialText(s) && <span className="badge TRIAL">{trialText(s)}</span>}
-          {/* #102: a trial cancelled before it ended avoided its first charge (stored price, own currency). */}
-          {s.status === "CANCELLED" && inTrial(s, today) && (
-            <p className="sub-avoided" data-testid={`avoided-${s.id}`}>{t("simulator.trialAvoided", { name: s.name, amount: formatMoney(s.price, locale, s.currency) })}</p>
-          )}
         </div>
       </div>
       <div className="sub-price"><strong>{formatMoney(s.price, locale, s.currency)}</strong><span>{t(s.billingCycle === "YEARLY" ? "cycle.perYear" : "cycle.perMonth")}</span></div>

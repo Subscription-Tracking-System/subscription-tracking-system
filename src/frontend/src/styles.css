@@ -114,7 +114,7 @@ main{padding:28px 0 96px}
 .banner.err{background:var(--red-100);border-color:var(--banner-border);color:var(--banner-text)}
 .banner strong{display:block}
 .banner .grow{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-text);padding:12px 18px;border-radius:var(--radius-md);box-shadow:var(--shadow-modal);z-index:60;max-width:calc(100vw - 32px);overflow-wrap:anywhere}
+.toast-box{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-text);padding:12px 18px;border-radius:var(--radius-md);box-shadow:var(--shadow-modal);z-index:60;max-width:calc(100vw - 32px);overflow-wrap:anywhere}
 
 /* ===== Modal ===== */
 .overlay{position:fixed;inset:0;background:rgba(27,26,59,.5);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
@@ -403,7 +403,7 @@ h1,h2,.section-title{text-wrap:balance}
   @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .nav{background:var(--topbar-bg);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)} }
   .nav button{flex-direction:column;gap:2px;padding:6px 2px;min-height:52px;border-radius:16px;font-size:11.5px}
   .nav-txt{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .toast{bottom:96px}
+  .toast-box{bottom:96px}
   .controls{gap:8px}
   .palette-btn{padding:0 10px}
   .palette-btn kbd{display:none}
@@ -538,7 +538,7 @@ h1,h2,.section-title{text-wrap:balance}
 .palette-foot{display:flex;gap:16px;padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-600)}
 
 /* toast with undo */
-.toast{display:flex;align-items:center;gap:14px}
+.toast-box{display:flex;align-items:center;gap:14px}
 .toast-undo{border:0;background:transparent;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px;padding:0 4px}
 :root[data-theme="dark"] .toast-undo{color:var(--primary-700)}
 @media (max-width:620px){ .sheet{width:100%} .palette-overlay{padding-top:8vh} .facts{grid-template-columns:minmax(0,1fr)} }
@@ -598,7 +598,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 /* glass surfaces */
 .card,.sub,.cal-head,.cal-grid-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);box-shadow:var(--glass-hi),0 1px 2px var(--glass-edge),0 18px 40px -18px var(--glass-edge)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .card,.sub,.cal-head,.cal-grid-card,.sheet,.palette,.modal,.nav,.topbar::before,.toast{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+  .card,.sub,.cal-head,.cal-grid-card,.sheet,.palette,.modal,.nav,.topbar::before,.toast-box{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .card,.sub,.cal-head,.cal-grid-card{background:var(--surface)}
@@ -677,7 +677,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .facts>div{background:var(--glass)}
 .month-track{stroke:var(--glass-border)}
 .budget-ring .ring-track{stroke:var(--glass-border)}
-.toast{background:var(--toast-bg)}
+.toast-box{background:var(--toast-bg)}
 @media (max-width:620px){ .me{display:none} }
 
 /* ===== Item 5: Reduce transparency / more contrast (system settings) — glass becomes solid ===== */
@@ -685,7 +685,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 :root[data-glass="solid"] body::before{display:none}
 :root[data-glass="solid"] .card,:root[data-glass="solid"] .sub,:root[data-glass="solid"] .cal-head,:root[data-glass="solid"] .cal-grid-card,:root[data-glass="solid"] .nav,:root[data-glass="solid"] .palette-btn,:root[data-glass="solid"] .icon-btn,:root[data-glass="solid"] .seg,:root[data-glass="solid"] .select,:root[data-glass="solid"] .chip:not([aria-pressed="true"]),:root[data-glass="solid"] .btn.ghost,:root[data-glass="solid"] .up-row,:root[data-glass="solid"] .strip-day.heat-0,:root[data-glass="solid"] .facts>div,:root[data-glass="solid"] .bar-tip{background-color:var(--surface)}
 :root[data-glass="solid"] .modal,:root[data-glass="solid"] .sheet,:root[data-glass="solid"] .palette,:root[data-glass="solid"] .topbar::before{background:var(--surface)}
-:root[data-glass="solid"] .card,:root[data-glass="solid"] .sub,:root[data-glass="solid"] .cal-head,:root[data-glass="solid"] .cal-grid-card,:root[data-glass="solid"] .sheet,:root[data-glass="solid"] .palette,:root[data-glass="solid"] .modal,:root[data-glass="solid"] .nav,:root[data-glass="solid"] .topbar::before,:root[data-glass="solid"] .toast{-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-glass="solid"] .card,:root[data-glass="solid"] .sub,:root[data-glass="solid"] .cal-head,:root[data-glass="solid"] .cal-grid-card,:root[data-glass="solid"] .sheet,:root[data-glass="solid"] .palette,:root[data-glass="solid"] .modal,:root[data-glass="solid"] .nav,:root[data-glass="solid"] .topbar::before,:root[data-glass="solid"] .toast-box{-webkit-backdrop-filter:none;backdrop-filter:none}
 :root[data-glass="solid"] .card,:root[data-glass="solid"] .sub,:root[data-glass="solid"] .nav,:root[data-glass="solid"] .modal,:root[data-glass="solid"] .sheet,:root[data-glass="solid"] .palette,:root[data-glass="solid"] .palette-btn,:root[data-glass="solid"] .icon-btn,:root[data-glass="solid"] .seg,:root[data-glass="solid"] .select,:root[data-glass="solid"] .chip:not([aria-pressed="true"]),:root[data-glass="solid"] .btn.ghost,:root[data-glass="solid"] .up-row,:root[data-glass="solid"] .strip-day,:root[data-glass="solid"] .search-field .input{border-color:var(--line)}
 :root[data-glass="solid"] .search-field .input{background-color:var(--control)}
 :root[data-glass="solid"] .month-track,:root[data-glass="solid"] .budget-ring .ring-track,:root[data-glass="solid"] .donut-track{stroke:var(--line)}
@@ -810,7 +810,7 @@ main{view-transition-name:page}
 @keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
 
 /* undo timer */
-.toast{position:fixed;overflow:hidden}
+.toast-box{position:fixed;overflow:hidden}
 .toast-time{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--primary-500);transform-origin:left;animation:toast-time 7s linear forwards}
 @keyframes toast-time{to{transform:scaleX(0)}}
 
@@ -829,7 +829,8 @@ main{view-transition-name:page}
   .donut-seg,.cd-fill,.period-switch button{transition:none}
 }
 
-.sub-avoided{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--green-700);text-wrap:pretty}
-:root[data-theme="dark"] .sub-avoided{color:#6EE7B7}
 .sim-price{color:var(--ink-700)}
 .toast-undo{white-space:nowrap;flex:none}
+
+/* The status region holds the message only; Undo and the timer line sit beside it (QA on PR #109). */
+.toast-box > .toast{flex:1 1 auto;min-width:0}

@@ -238,7 +238,9 @@ describe("detail panel, undo and badges (items 5, 6, 8)", () => {
     go("Subscriptions");
     fireEvent.click(within(screen.getByTestId("sub-SUB-1")).getByRole("button", { name: "Pause" }));
     const toast = (await screen.findByText("Status changed to Paused.")).closest<HTMLElement>(".toast")!;
-    fireEvent.click(within(toast).getByRole("button", { name: "Undo" }));
+    // The status region holds the message only; Undo sits beside it in the same toast.
+    expect(within(toast).queryByRole("button")).toBeNull();
+    fireEvent.click(within(toast.parentElement!).getByRole("button", { name: "Undo" }));
     await waitFor(() => expect(calls.filter((c) => c.method === "PATCH").map((c) => (c.body as { status: string }).status)).toEqual(["PAUSED", "ACTIVE"]));
     await waitFor(() => expect(screen.queryByRole("button", { name: "Undo" })).toBeNull()); // the undo itself cannot be undone again
   });
@@ -360,8 +362,8 @@ describe("motion and detail extras (items 19–25)", () => {
     go("Subscriptions");
     fireEvent.click(screen.getAllByRole("button", { name: "Pause" })[0]!);
     const toast = await screen.findByRole("status");
-    await within(toast).findByRole("button", { name: "Undo" });
-    expect(toast.querySelector(".toast-time")?.getAttribute("aria-hidden")).toBe("true");
+    await within(toast.parentElement!).findByRole("button", { name: "Undo" });
+    expect(toast.parentElement!.querySelector(".toast-time")?.getAttribute("aria-hidden")).toBe("true");
   });
 });
 
@@ -375,14 +377,15 @@ describe("QA fixes on PR #109", () => {
     expect(nav.querySelector("[data-label]")).toBeNull();
   });
 
-  it("#102: cancelling a subscription still in its free trial tells the avoided charge, in the toast and on the row", async () => {
+  it("#102: cancelling a subscription still in its free trial tells the avoided charge in the status message", async () => {
     await renderApp();
     go("Subscriptions");
     const row = screen.getByRole("link", { name: "Apple Music" }).closest("article")!;
     fireEvent.click(within(row).getByRole("button", { name: "Mark as cancelled" }));
     const toast = await screen.findByRole("status");
     await waitFor(() => expect(norm(toast.textContent)).toContain("Apple Music: You avoided a future charge of TRY 80.00 by canceling your free trial."));
-    expect(norm((await screen.findByTestId("avoided-SUB-2")).textContent)).toBe("Apple Music: You avoided a future charge of TRY 80.00 by canceling your free trial.");
+    // Shown with the change only, not kept on the page (QA acceptance for #102).
+    expect(within(row).queryByText(/avoided a future charge/)).toBeNull();
   });
 
   it("#102: a paid subscription that is cancelled gets no avoided-charge text", async () => {
@@ -393,7 +396,7 @@ describe("QA fixes on PR #109", () => {
     const toast = await screen.findByRole("status");
     await waitFor(() => expect(norm(toast.textContent)).toContain("Status changed to Cancelled."));
     expect(norm(toast.textContent)).not.toContain("avoided");
-    expect(screen.queryByTestId("avoided-SUB-1")).toBeNull();
+    expect(screen.queryByText(/avoided a future charge/)).toBeNull();
   });
 });
 
@@ -404,6 +407,6 @@ describe("QA fixes on PR #109 (2)", () => {
     go("Subscriptions");
     const row = screen.getByRole("link", { name: "Apple Music" }).closest("article")!;
     expect(within(row).queryByText(/Trial:/)).toBeNull();
-    expect(within(row).getByTestId("avoided-SUB-2")).toBeTruthy();
+    expect(within(row).queryByText(/avoided a future charge/)).toBeNull();
   });
 });

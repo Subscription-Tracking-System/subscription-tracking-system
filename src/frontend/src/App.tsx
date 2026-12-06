@@ -308,8 +308,8 @@ function Workspace({ session }: { session: Session }) {
           onDelete={() => setModal({ type: "delete", sub: detailSub })} />
       )}
       {toast && (
-        <div className="toast" role="status">
-          <span>{toast.text}</span>
+        <div className="toast-box">
+          <span className="toast" role="status">{toast.text}</span>
           {toast.undo && <button type="button" className="toast-undo" onClick={toast.undo}>{t("toast.undo")}</button>}
           {/* Item 24: the 7 s undo window as a shrinking line (decorative; the timer itself is unchanged). */}
           {toast.undo && <span className="toast-time" aria-hidden="true" key={toast.text} />}
