@@ -484,7 +484,12 @@ describe("scenario simulator (feature 6)", () => {
     fireEvent.click(screen.getByRole("switch", { name: "Apple Music" }));
 
     // Assert
-    await waitFor(() => expect(norm(screen.getByTestId("sim-month").textContent)).toBe("TRY 200.00"));
+    // Apple Music is still in its free trial on the fixture date. The full
+    // scenario excludes both records, but only Spotify contributes to savings.
+    await waitFor(() => expect(norm(screen.getByTestId("sim-month").textContent)).toBe("TRY 100.00"));
+    const simulations = calls.filter((call) => call.url === "/dashboard/simulation");
+    expect(simulations.at(-2)?.body).toEqual({ baseCurrency: "TRY", excludeIds: ["SUB-1"] });
+    expect(norm(screen.getByTestId("sim-avoided").textContent)).toContain("TRY 80.00");
     expect(calls.filter((call) => call.url === "/dashboard/simulation").at(-1))
       .toEqual({ url: "/dashboard/simulation", method: "POST", body: { baseCurrency: "TRY", excludeIds: ["SUB-1", "SUB-2"] } });
     go("Subscriptions");
@@ -494,6 +499,22 @@ describe("scenario simulator (feature 6)", () => {
       expect(row.getByText("Active")).toBeTruthy();
     }
     expect(calls.filter((call) => call.url.startsWith("/subscriptions") && call.method !== "GET")).toEqual([]);
+  });
+
+  it("FE-SIM-02 (#102): localizes the avoided charge in the trial currency", async () => {
+    subs = subs.map((sub) => sub.id === "SUB-2" ? { ...sub, currency: "EUR", price: 12.5 } : sub);
+    await renderApp();
+    go("Simulator");
+    fireEvent.click(screen.getByRole("switch", { name: "Apple Music" }));
+    expect(norm((await screen.findByTestId("sim-avoided")).textContent)).toBe(
+      "Apple Music: You avoided a future charge of €12.50 by canceling your free trial.",
+    );
+    expect(screen.queryByTestId("sim-month")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "TR" }));
+    await waitFor(() => expect(norm(screen.getByTestId("sim-avoided").textContent)).toBe(
+      "Apple Music: Ücretsiz denemenizi iptal ederek €12,50 tutarındaki gelecek bir ödemeden kaçındınız.",
+    ));
+    expect(screen.queryByTestId("sim-month")).toBeNull();
   });
 
   it("asks the API with the switched-off subscriptions and shows the saving", async () => {
@@ -583,6 +604,72 @@ describe("scenario simulator and free trials (#102)", () => {
     await waitFor(() => expect(screen.queryByTestId("sim-avoided")).not.toBeNull());
     expect(norm(screen.getByTestId("sim-avoided").textContent)).toBe("Apple Music: Ücretsiz denemenizi iptal ederek ₺80,00 tutarındaki gelecek bir ödemeden kaçındınız.");
   });
+});
+
+it("FE-BUD-09 (#79, #104): keeps the actual 101% visible in TR while capping accessible and visual fill", async () => {
+  summary.budget = { limit: 1000, spent: 1010, remaining: -10, usedPercent: 101, status: "EXCEEDED" };
+  await renderApp();
+  fireEvent.click(screen.getByRole("button", { name: "TR" }));
+  const card = within(await screen.findByTestId("budget"));
+  const ring = card.getByTestId("budget-ring");
+  expect(ring.textContent).toBe("%101");
+  expect(ring.getAttribute("data-level")).toBe("EXCEEDED");
+  const meter = card.getByRole("meter", { name: "Kullanılan bütçe" });
+  expect(meter.getAttribute("aria-valuenow")).toBe("100");
+  expect(meter.getAttribute("aria-valuetext")).toBe("101%");
+  expect((meter.querySelector(".meter-fill") as HTMLElement).style.width).toBe("100%");
+  expect(card.getByRole("alert").textContent).toBe("Bütçe aşıldı (%101).");
+});
+
+it("FE-GROUP-01 (#66): refreshes grouped membership after create, edit, move and delete", async () => {
+  vi.mocked(fetch).mockImplementation((input, init) => {
+    const url = String(input);
+    const method = init?.method;
+    if ((method === "POST" && url === "/subscriptions") ||
+        (method === "PATCH" && url === "/subscriptions/SUB-9")) {
+      return fakeFetch(url, init).then(async (response) => {
+        const payload = JSON.parse(String(init?.body)) as Partial<Subscription>;
+        const item = { ...subs[0]!, ...payload, id: "SUB-9", trialEndsAt: undefined };
+        subs = [...subs.filter((sub) => sub.id !== item.id), item];
+        return response;
+      });
+    }
+    if (method === "DELETE" && url === "/subscriptions/SUB-9") {
+      calls.push({ url, method });
+      subs = subs.filter(({ id }) => id !== "SUB-9");
+      return Promise.resolve(new Response(null, { status: 204 }));
+    }
+    return fakeFetch(url, init);
+  });
+  await renderApp();
+  go("Subscriptions");
+  const toggle = screen.getByRole("button", { name: "Group by category" });
+  expect(toggle.getAttribute("aria-pressed")).toBe("false");
+  fireEvent.click(toggle);
+  const grouped = () => screen.getByTestId("grouped-list");
+  const group = (name: string) => within(grouped()).getByRole("region", { name });
+  expect(within(group("Music (2)")).getAllByRole("article")).toHaveLength(2);
+  fireEvent.click(screen.getByRole("button", { name: "+ Add subscription" }));
+  let dialog = within(screen.getByRole("dialog"));
+  fireEvent.change(dialog.getByLabelText("Service name"), { target: { value: "QA new" } });
+  fireEvent.change(dialog.getByLabelText("Price"), { target: { value: "20" } });
+  fireEvent.change(dialog.getByLabelText("Next renewal date"), { target: { value: "2026-12-14" } });
+  fireEvent.click(dialog.getByRole("button", { name: "Save" }));
+  const other = await within(grouped()).findByRole("region", { name: "Other (1)" });
+  fireEvent.click(within(other).getByRole("button", { name: "Edit" }));
+  dialog = within(screen.getByRole("dialog"));
+  fireEvent.change(dialog.getByLabelText("Service name"), { target: { value: "QA moved" } });
+  fireEvent.change(dialog.getByLabelText("Category"), { target: { value: "MUSIC" } });
+  fireEvent.click(dialog.getByRole("button", { name: "Save" }));
+  const music = await within(grouped()).findByRole("region", { name: "Music (3)" });
+  expect(within(grouped()).queryByRole("region", { name: "Other (1)" })).toBeNull();
+  expect(within(music).getAllByRole("heading", { name: "QA moved" })).toHaveLength(1);
+  fireEvent.click(within(screen.getByTestId("sub-SUB-9")).getByRole("button", { name: "Delete" }));
+  fireEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Delete permanently" }));
+  await waitFor(() => expect(within(group("Music (2)")).getAllByRole("article")).toHaveLength(2));
+  expect(screen.queryByTestId("sub-SUB-9")).toBeNull();
+  fireEvent.click(toggle);
+  expect(screen.queryByTestId("grouped-list")).toBeNull();
 });
 
 describe("form: popular services, category and free trial (features 2 and 8)", () => {
