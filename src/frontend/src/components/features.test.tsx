@@ -484,7 +484,10 @@ describe("scenario simulator (feature 6)", () => {
     fireEvent.click(screen.getByRole("switch", { name: "Apple Music" }));
 
     // Assert
-    await waitFor(() => expect(norm(screen.getByTestId("sim-month").textContent)).toBe("TRY 200.00"));
+    // #102: Apple Music is still in its free trial in the test data, so the saving counts only Spotify;
+    // the trial is shown as an avoided future charge, and the last request carries both exclusions.
+    await waitFor(() => expect(norm(screen.getByTestId("sim-month").textContent)).toBe("TRY 100.00"));
+    expect(norm(screen.getByTestId("sim-avoided").textContent)).toContain("Apple Music: You avoided a future charge of");
     expect(calls.filter((call) => call.url === "/dashboard/simulation").at(-1))
       .toEqual({ url: "/dashboard/simulation", method: "POST", body: { baseCurrency: "TRY", excludeIds: ["SUB-1", "SUB-2"] } });
     go("Subscriptions");
