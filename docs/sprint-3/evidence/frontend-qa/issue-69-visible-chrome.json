@@ -1,0 +1,59 @@
+{
+  "errors": [],
+  "chrome": "Chrome/158.0.8127.108",
+  "initialPermission": "default",
+  "grantedPermission": "granted",
+  "direct": [
+    {
+      "kind": "direct",
+      "event": "constructed",
+      "tag": "qa69-direct"
+    },
+    {
+      "kind": "direct",
+      "event": "show",
+      "tag": "qa69-direct"
+    }
+  ],
+  "subscription": "SUB-8094",
+  "before": {
+    "preference": null,
+    "shown": null,
+    "permission": "granted",
+    "visibility": "visible"
+  },
+  "trace": [
+    {
+      "kind": "direct",
+      "event": "constructed",
+      "tag": "qa69-direct"
+    },
+    {
+      "kind": "direct",
+      "event": "show",
+      "tag": "qa69-direct"
+    },
+    {
+      "kind": "app",
+      "event": "constructed",
+      "tag": "P|SUB-8094|2026-12-08|2026-12-07"
+    },
+    {
+      "kind": "app",
+      "event": "show",
+      "tag": "P|SUB-8094|2026-12-08|2026-12-07"
+    }
+  ],
+  "after": {
+    "preference": "1",
+    "shown": "{\"P|SUB-8094|2026-12-08|2026-12-07\":\"2026-12-07\"}",
+    "permission": "granted",
+    "visibility": "visible"
+  },
+  "denied": {
+    "permission": "denied",
+    "checked": false,
+    "disabled": true,
+    "hint": "Notifications are blocked in this browser. Allow them in the site settings."
+  }
+}

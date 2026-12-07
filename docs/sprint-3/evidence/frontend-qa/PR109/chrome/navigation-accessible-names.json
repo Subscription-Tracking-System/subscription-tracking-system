@@ -1,0 +1,5 @@
+{
+  "1366": "- navigation \"Main\":\n  - button \"Dashboard Dashboard\"\n  - button \"Subscriptions Subscriptions\"\n  - button \"Calendar Calendar\"\n  - button \"Simulator Simulator\"",
+  "768": "- navigation \"Main\":\n  - button \"Dashboard\"\n  - button \"Subscriptions\"\n  - button \"Calendar\"\n  - button \"Simulator\"",
+  "390": "- navigation \"Main\":\n  - button \"Dashboard\"\n  - button \"Subscriptions\"\n  - button \"Calendar\"\n  - button \"Simulator\""
+}
