@@ -941,3 +941,61 @@ main{view-transition-name:page}
 .sub.menu-open{outline:2px solid color-mix(in srgb,var(--primary-500) 55%,transparent);outline-offset:-1px}
 @media (hover:none){ .sub{-webkit-touch-callout:none} }
 :root[data-glass="solid"] .row-menu{background:var(--surface);border-color:var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ===== PR C: settings panel, keyboard shortcuts, year at a glance ===== */
+@media (max-width:620px){
+  .topbar .wrap{position:relative}
+  .settings-btn{position:absolute;top:12px;right:14px}
+}
+.modal.settings{width:min(520px,100%)}
+.set-sub{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-600);margin:18px 0 8px}
+.modal.settings section:first-of-type .set-sub{margin-top:0}
+.set-group{border:0;margin:0 0 12px;padding:0;min-width:0}
+.set-group legend{font-size:14px;font-weight:700;color:var(--ink-900);margin-bottom:6px;padding:0}
+.set-group .help{margin-top:6px}
+.set-seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-border);width:fit-content;max-width:100%}
+.set-opt{position:relative;display:block}
+.set-opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.set-opt span{display:block;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink-700);min-height:36px;line-height:20px;transition:background-color .2s,color .2s,box-shadow .2s}
+.set-opt input:checked + span{background:var(--primary-600);color:#fff;box-shadow:0 4px 12px -4px rgba(91,63,224,.6)}
+.set-opt input:focus-visible + span{outline:2px solid var(--primary-500);outline-offset:2px}
+.set-opt input:not(:checked):hover + span{background:var(--primary-100);color:var(--accent-text)}
+.set-links{display:flex;flex-wrap:wrap;gap:8px}
+:root[data-glass="solid"] .set-seg{background:var(--control);border-color:var(--line)}
+@media (prefers-reduced-motion: reduce){ .set-opt span{transition:none} }
+
+.sc-list{display:grid;gap:2px;margin:8px 0 0}
+.sc-row{display:grid;grid-template-columns:minmax(120px,auto) 1fr;align-items:center;gap:14px;padding:8px 10px;border-radius:12px}
+.sc-row:nth-child(odd){background:color-mix(in srgb,var(--primary-500) 6%,transparent)}
+.sc-row dt{display:flex;flex-wrap:wrap;gap:4px}
+.sc-row dd{margin:0;font-size:14px;color:var(--ink-900)}
+.sc-row kbd,.set-links kbd{font:inherit;font-size:12.5px;font-weight:700;min-width:26px;text-align:center;padding:3px 7px;border-radius:7px;color:var(--ink-900);
+  background:var(--control);border:1px solid var(--line);box-shadow:inset 0 -2px 0 var(--line)}
+.sub:has(.sub-open:focus-visible){outline:2px solid color-mix(in srgb,var(--primary-500) 55%,transparent);outline-offset:-1px}
+
+.year-map .ym-title{font-size:17px;margin-bottom:4px}
+.ym-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ym-month{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border-radius:16px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-900);
+  background:var(--glass-strong);border:1px solid var(--glass-border);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s}
+.ym-month:hover{box-shadow:0 10px 24px -14px rgba(27,26,59,.45);transform:translateY(-1px)}
+.ym-month:active{transform:scale(.97)}
+.ym-month[aria-current="true"]{border-color:var(--primary-500);box-shadow:0 0 0 1px var(--primary-500) inset}
+.ym-name{font-size:14px;font-weight:800}
+.ym-dots{display:grid;grid-template-columns:repeat(7,8px);gap:4px}
+.ym-dot{display:block;width:8px;height:8px;border-radius:3px;background:color-mix(in srgb,var(--ink-600) 16%,transparent)}
+.ym-dot.blank{background:transparent}
+.ym-dot.lv1{background:color-mix(in srgb,var(--primary-500) 60%,transparent)}
+.ym-dot.lv2{background:var(--primary-600)}
+.ym-count{font-size:13px;font-weight:700;color:var(--ink-700)}
+:root[data-glass="solid"] .ym-month{background:var(--surface);border-color:var(--line)}
+:root[data-glass="solid"] .ym-month[aria-current="true"]{border-color:var(--primary-500)}
+@media (prefers-reduced-motion: reduce){ .ym-month{transition:none} .ym-month:hover,.ym-month:active{transform:none} }
+/* Found while checking PR C (pre-existing since the calendar was added): past payments were dimmed
+   with opacity .6, which put their text under 4.5:1 on solid surfaces (axe-core, light 3.16:1).
+   They are now marked with a muted text colour that keeps 4.5:1 and the existing "· Past" label. */
+.up-row.past{opacity:1}
+.up-row.past .when,.up-row.past .up-name,.up-row.past .up-meta{color:var(--ink-600)}
+.up-row.past::before{opacity:.45}
+.ym-grid li{display:flex}
+.ym-month{height:100%}
+.ym-count{margin-top:auto}

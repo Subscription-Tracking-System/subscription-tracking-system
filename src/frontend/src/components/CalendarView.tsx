@@ -4,6 +4,8 @@ import type { Forecast } from "../api/types";
 import { useI18n } from "../i18n";
 import { dayLabel, monthLabel, todayKey, weekdayNames } from "../lib/dates";
 import { formatMoney } from "../lib/money";
+import { YearMap } from "./YearMap";
+import { canAnimate } from "../lib/motion";
 
 /**
  * Feature 3: payment calendar. A month grid (Monday first) with the planned payments of each day, from
@@ -79,6 +81,9 @@ export function CalendarView({ forecast, today = todayKey() }: { forecast: Forec
           </ul>
         )}
       </div>
+      {/* Year at a glance: picks a month for the grid above; the month title there is a live region. */}
+      <YearMap forecast={forecast} selected={Math.min(index, forecast.months.length - 1)}
+        onPick={(i) => { setIndex(i); setPeek(null); document.querySelector(".cal-head")?.scrollIntoView?.({ block: "start", behavior: canAnimate() ? "smooth" : "auto" }); }} />
     </section>
   );
 }

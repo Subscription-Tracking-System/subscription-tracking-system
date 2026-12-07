@@ -653,3 +653,79 @@ describe("PR B: bottom sheet drag and row context menu (extra ways in; buttons, 
     expect(document.activeElement).toBe(screen.getByRole("link", { name: "Spotify" }));
   });
 });
+
+describe("PR C: settings panel, keyboard shortcuts, year at a glance", () => {
+  it("'?' opens the shortcuts window; single keys are ignored while typing or with a window open", async () => {
+    await renderApp();
+    go("Subscriptions");
+    const search = screen.getByRole("searchbox");
+    search.focus();
+    fireEvent.keyDown(search, { key: "?" });
+    fireEvent.keyDown(search, { key: "n" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.keyDown(document.body, { key: "?", shiftKey: true });
+    const sc = screen.getByRole("dialog", { name: "Keyboard shortcuts" });
+    expect(norm(sc.textContent)).toContain("Add a subscription");
+    expect([...sc.querySelectorAll("dt")].map((d) => d.textContent)).toEqual(["CtrlK", "?", "N", "1234", "/", "J", "K", "Enter", "ShiftF10", "Esc"]);
+    fireEvent.keyDown(document.body, { key: "n" }); // a window is open: no Add form
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("N opens the Add form, 1–4 switch pages, J/K move through the rows, '/' focuses the search", async () => {
+    await renderApp();
+    fireEvent.keyDown(document.body, { key: "3" });
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Payment calendar"));
+    fireEvent.keyDown(document.body, { key: "2" });
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Subscriptions"));
+    fireEvent.keyDown(document.body, { key: "j" });
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Spotify" }));
+    fireEvent.keyDown(document.activeElement!, { key: "j" });
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Apple Music" }));
+    fireEvent.keyDown(document.activeElement!, { key: "k" });
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Spotify" }));
+    fireEvent.keyDown(document.activeElement!, { key: "/", shiftKey: true }); // Turkish Q layout
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("searchbox")));
+    (document.activeElement as HTMLElement).blur();
+    fireEvent.keyDown(document.body, { key: "n" });
+    expect(await screen.findByRole("dialog", { name: "Add subscription" })).toBeTruthy();
+  });
+
+  it("settings panel: theme, surfaces, language and currency apply at once and the top-bar controls stay", async () => {
+    await renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    const set = screen.getByRole("dialog", { name: "Settings" });
+    fireEvent.click(within(set).getByRole("radio", { name: "Dark" }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(localStorage.getItem("sts.theme")).toBe("dark");
+    fireEvent.click(within(set).getByRole("radio", { name: "Solid" }));
+    expect(document.documentElement.dataset.glass).toBe("solid");
+    fireEvent.click(within(set).getByRole("radio", { name: "USD" }));
+    expect(localStorage.getItem("sts.base")).toBe("USD");
+    await waitFor(() => expect(calls.some((c) => c.url.includes("baseCurrency=USD"))).toBe(true));
+    fireEvent.click(within(set).getByRole("radio", { name: "Türkçe" }));
+    expect(await screen.findByRole("dialog", { name: "Ayarlar" })).toBeTruthy();
+    expect(within(screen.getByRole("dialog")).getByRole("radio", { name: "Türkçe" })).toHaveProperty("checked", true);
+    fireEvent.click(screen.getByRole("button", { name: "Tamam" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    // Existing controls are still there.
+    expect(screen.getByRole("button", { name: "TR" })).toBeTruthy();
+    expect((screen.getByRole("combobox", { name: /para birimi/i }) as HTMLSelectElement).value).toBe("USD");
+  });
+
+  it("year at a glance: one button per forecast month with the payment count only; choosing one opens it above", async () => {
+    await renderApp();
+    go("Calendar");
+    const map = screen.getByRole("region", { name: "Year at a glance" });
+    const months = within(map).getAllByRole("button");
+    expect(months).toHaveLength(3);
+    expect(months.map((b) => norm(b.textContent))).toEqual(["November 2026No payments", "December 20262 payments", "January 20271 payment"]);
+    expect(norm(map.textContent)).not.toMatch(/TRY|₺/);
+    expect(months[0]!.getAttribute("aria-current")).toBe("true");
+    fireEvent.click(months[2]!);
+    expect(screen.getByRole("heading", { level: 2, name: "January 2027" })).toBeTruthy();
+    expect(months[2]!.getAttribute("aria-current")).toBe("true");
+    expect(map.querySelector(".ym-dots")!.getAttribute("aria-hidden")).toBe("true");
+  });
+});

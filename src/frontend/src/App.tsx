@@ -17,6 +17,8 @@ import { inTrial } from "./lib/trial";
 import { AuthScreen } from "./components/AuthScreen";
 import { Skeleton } from "./components/Skeleton";
 import { Tour, takeTourPending } from "./components/Tour";
+import { SettingsDialog } from "./components/SettingsDialog";
+import { ShortcutsDialog } from "./components/ShortcutsDialog";
 import { Header, type View } from "./components/Header";
 import type { Locale } from "./api/types";
 import { NotificationsDialog } from "./components/NotificationsDialog";
@@ -40,7 +42,7 @@ const readBase = (): Currency => {
   return "TRY"; // US-06 / FR-09 default
 };
 
-type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | { type: "budget" } | { type: "notifications" } | { type: "summary" } | { type: "detail"; id: string } | { type: "palette" } | { type: "quick" } | { type: "tour" } | null;
+type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | { type: "budget" } | { type: "notifications" } | { type: "summary" } | { type: "detail"; id: string } | { type: "palette" } | { type: "quick" } | { type: "tour" } | { type: "settings" } | { type: "shortcuts" } | null;
 
 const TITLES: Record<View, [MessageKey, MessageKey]> = {
   dashboard: ["dashboard.title", "dashboard.subtitle"],
@@ -132,6 +134,48 @@ function Workspace({ session }: { session: Session }) {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setModal((m) => (m === null ? { type: "palette" } : m));
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+  // Single-key shortcuts (listed in the "?" window). Never while typing, with a modifier, or while a
+  // window or menu is open, so they cannot interfere with forms, dialogs or screen-reader keys.
+  const keys = useRef({ modal, view, add: () => {}, setView: (_: View) => {} });
+  useEffect(() => {
+    const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    const focusSoon = (find: () => HTMLElement | null, tries = 20) => {
+      const el = find();
+      if (el) { el.focus(); return; }
+      if (tries > 0) window.setTimeout(() => focusSoon(find, tries - 1), 50);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
+      if (keys.current.modal !== null || document.querySelector("[role=menu]")) return;
+      const k = keys.current;
+      const search = () => document.querySelector<HTMLInputElement>(".list-tools input[type=search]");
+      if (e.key === "?") { e.preventDefault(); setModal({ type: "shortcuts" }); return; }
+      // "/" needs Shift on some layouts (Turkish Q: Shift+7), so it is checked before the Shift rule.
+      if (e.key === "/") {
+        e.preventDefault();
+        if (k.view !== "subscriptions") k.setView("subscriptions");
+        focusSoon(search);
+        return;
+      }
+      if (e.shiftKey) return;
+      if (e.key === "n" || e.key === "N") { e.preventDefault(); k.add(); return; }
+      const page = ["1", "2", "3", "4"].indexOf(e.key);
+      if (page >= 0) { e.preventDefault(); k.setView(VIEWS[page]!); return; }
+      if ((e.key === "j" || e.key === "k" || e.key === "J" || e.key === "K") && k.view === "subscriptions") {
+        const links = Array.from(document.querySelectorAll<HTMLElement>("article.sub .sub-open"));
+        if (links.length === 0) return;
+        e.preventDefault();
+        const row = (document.activeElement as HTMLElement | null)?.closest("article.sub");
+        const at = row ? links.findIndex((l) => row.contains(l)) : -1;
+        const down = e.key.toLowerCase() === "j";
+        const next = at < 0 ? (down ? 0 : links.length - 1) : Math.max(0, Math.min(links.length - 1, at + (down ? 1 : -1)));
+        links[next]!.focus();
+        links[next]!.closest("article")?.scrollIntoView?.({ block: "nearest" });
       }
     };
     document.addEventListener("keydown", onKey);
@@ -235,6 +279,7 @@ function Workspace({ session }: { session: Session }) {
   };
 
   const add = () => setModal({ type: "add" });
+  keys.current = { modal, view, add, setView };
   const loaded = data !== null;
   const empty = loaded && data.subs.length === 0;
   // Texts the UI knows are rendered from the code, so the banner follows a language switch.
@@ -257,6 +302,8 @@ function Workspace({ session }: { session: Session }) {
     { id: "lang", group: t("palette.groupPrefs"), label: t("palette.language", { lang: otherLocale === "tr-TR" ? "Türkçe" : "English" }), keywords: "language dil türkçe english", icon: ico("M3 5h12M9 3v2m1.05 9.5A18 18 0 0 1 6.4 9M12.5 18h7M14 21l5-10 5 10"), run: () => setLocale(otherLocale) },
     ...CURRENCIES.filter((c) => c !== base).map((c) => ({ id: `cur-${c}`, group: t("palette.groupPrefs"), label: t("palette.currency", { currency: c }), keywords: "currency para birimi", icon: ico("M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"), run: () => chooseBase(c) })),
     ...(data?.subs ?? []).map((sub) => ({ id: `sub-${sub.id}`, group: t("palette.groupSubs"), label: sub.name, hint: formatMoney(sub.price, locale, sub.currency), keywords: t(`category.${sub.category}`), icon: <Avatar name={sub.name} category={sub.category} size={22} />, run: () => setModal({ type: "detail", id: sub.id }) })),
+    { id: "settings", group: t("palette.groupPrefs"), label: t("settings.open"), keywords: "settings ayarlar theme tema dil language currency para", icon: ico("M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.7H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10.3 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"), run: () => setModal({ type: "settings" }) },
+    { id: "shortcuts", group: t("palette.groupPrefs"), label: t("shortcuts.open"), hint: "?", keywords: "keyboard klavye kısayol shortcuts", icon: ico("M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10"), run: () => setModal({ type: "shortcuts" }) },
     { id: "tour", group: t("palette.groupPrefs"), label: t("palette.tour"), keywords: "help yardım tour tur", icon: ico("M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"), run: () => setModal({ type: "tour" }) },
     { id: "logout", group: t("palette.groupPrefs"), label: t("auth.logout"), icon: ico("M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"), run: () => signOut() },
   ];
@@ -265,7 +312,7 @@ function Workspace({ session }: { session: Session }) {
   return (
     <>
       <Header view={view} onView={setView} base={base} onBase={chooseBase} onNotifications={() => setModal({ type: "notifications" })} email={session.email} onSignOut={() => signOut()}
-        onPalette={() => setModal({ type: "palette" })} />
+        onPalette={() => setModal({ type: "palette" })} onSettings={() => setModal({ type: "settings" })} />
       <main>
         <div className="wrap">
           {error && (
@@ -328,6 +375,11 @@ function Workspace({ session }: { session: Session }) {
       )}
       {modal?.type === "summary" && data && <SummaryCard data={data} onClose={() => setModal(null)} />}
       {modal?.type === "tour" && <Tour onClose={() => setModal(null)} />}
+      {modal?.type === "settings" && (
+        <SettingsDialog base={base} onBase={chooseBase} onClose={() => setModal(null)}
+          onShortcuts={() => setModal({ type: "shortcuts" })} onTour={() => setModal({ type: "tour" })} />
+      )}
+      {modal?.type === "shortcuts" && <ShortcutsDialog onClose={() => setModal(null)} />}
       {modal?.type === "palette" && <CommandPalette commands={commands} onClose={() => setModal(null)} />}
       {detailSub && data && (
         <SubscriptionDetail sub={detailSub} forecast={data.forecast} base={base} reminderDays={reminderDays} busy={busyId === detailSub.id}

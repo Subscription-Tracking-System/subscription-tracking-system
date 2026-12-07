@@ -10,7 +10,7 @@ export const VIEWS: readonly View[] = ["dashboard", "subscriptions", "calendar",
 
 interface Props {
   view: View; onView: (v: View) => void; base: Currency; onBase: (c: Currency) => void; onNotifications: () => void;
-  email: string | null; onSignOut: () => void; onPalette?: () => void;
+  email: string | null; onSignOut: () => void; onPalette?: () => void; onSettings?: () => void;
 }
 
 /** Line icons for the navigation (shown above the label in the mobile tab bar). */
@@ -21,7 +21,7 @@ const NAV_ICON: Record<View, JSX.Element> = {
   simulator: <><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" /></>,
 };
 
-export function Header({ view, onView, base, onBase, onNotifications, email, onSignOut, onPalette }: Props) {
+export function Header({ view, onView, base, onBase, onNotifications, email, onSignOut, onPalette, onSettings }: Props) {
   // iOS-style large title: once the page has scrolled past its heading, the page name appears small in
   // the top bar. Decorative (aria-hidden); the page's own h1 stays where it is.
   const [scrolled, setScrolled] = useState(false);
@@ -74,6 +74,15 @@ export function Header({ view, onView, base, onBase, onNotifications, email, onS
               <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
             </svg>
           </button>
+          {/* Settings panel; the controls around it stay and show the same state. On phones it sits at the
+              right of the logo row. */}
+          {onSettings && (
+            <button type="button" className="icon-btn settings-btn" onClick={onSettings} aria-label={t("settings.open")} title={t("settings.open")}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.6a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.6a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          )}
           <LangSwitch />
           <label className="field-inline">
             <span>{t("currency.base")}</span>
