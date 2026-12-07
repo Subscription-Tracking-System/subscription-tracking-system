@@ -33,3 +33,16 @@ describe("service catalog (US-14)", () => {
     expect(searchCatalog("İCLOUD", "tr-TR").map((s) => s.name)).toEqual(["iCloud+"]);
   });
 });
+
+describe("initials and base name (PR D: names with a note in brackets)", () => {
+  it("ignores a trailing note and non-letters", async () => {
+    const { initials, baseName } = await import("./catalog");
+    expect(initials("YouTube Premium")).toBe("YP");
+    expect(initials("Netflix (sample)")).toBe("N");
+    expect(initials("iCloud+ (örnek)")).toBe("I");
+    expect(initials("(sample)")).toBe("S");
+    expect(initials("  ")).toBe("?");
+    expect(baseName("Netflix (family plan)")).toBe("Netflix");
+    expect(baseName("(only)")).toBe("(only)");
+  });
+});

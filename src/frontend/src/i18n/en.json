@@ -393,5 +393,12 @@
   "yearmap.hint": "Planned payments per month for the next 12 months. Choose a month to open it above.",
   "yearmap.none": "No payments",
   "yearmap.one": "1 payment",
-  "yearmap.many": "{n} payments"
+  "yearmap.many": "{n} payments",
+  "sample.try": "Try with sample data",
+  "sample.busy": "Adding sample data…",
+  "sample.suffix": "sample",
+  "sample.hint": "Adds 6 example subscriptions (names end in “(sample)”, prices are examples). You can edit or delete them any time.",
+  "sample.done": "Added {n} sample subscriptions. Edit or delete them any time.",
+  "print.open": "Print or save as PDF",
+  "print.meta": "Printed on {date}. Amounts in {currency}."
 }

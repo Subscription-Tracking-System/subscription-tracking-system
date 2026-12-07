@@ -171,3 +171,23 @@ No API, backend, database or total change. Existing controls, labels, roles, tes
 Found and fixed while checking this PR: past payments in the calendar list were dimmed with `opacity: .6`, so on solid surfaces their text fell under 4.5:1 (axe-core: 3.16:1 in light, 3.93:1 in dark). This was the case since the calendar was added; the default glass mode hid it from the automatic checks because axe cannot measure text on blurred backgrounds. They now use the muted text colour and keep the "· Past" label. axe-core then reported 0 violations on all four pages and the yearly summary, in light/dark, glass/solid, desktop and phone.
 
 Checks: frontend 217 tests (4 new). Settings and shortcuts windows and the year map were checked in Chromium (desktop and 390 px, light/dark, glass/solid, EN/TR): axe-core 0 violations, lowest text contrast 4.84:1, and the keys worked in a real browser. The QA scripts gave the same results as for PR A and PR B.
+
+## Installable app, print / PDF and sample data (PR D)
+
+No API, backend, database or total change. Sample data goes through the existing `POST /subscriptions`.
+
+| # | What | Compatibility |
+|---|---|---|
+| 12 | **Installable web app:** `manifest.webmanifest` (standalone, theme colour, start URL `/`) and our own icons generated from the existing logo (SVG, 192 and 512 px PNG, a 512 px maskable icon, the Apple touch icon). Chrome reports no installability or manifest errors. | **No service worker**, on purpose: the app always shows fresh data from the API and nothing is cached offline. The files are served by the existing static server (`application/manifest+json`). |
+| 13 | **Print / save as PDF** (Ctrl+P, ⌘P or the command palette): a print style sheet hides the bar, buttons and menus, prints cards on white without blur and keeps cards whole on a page. A line under the page title says the print date and the currency. Printing always uses the light, solid look; the screen settings come back afterwards. | CSS `@media print` plus `beforeprint`/`afterprint`; nothing changes on screen. The date line is a CSS attribute (`data-print`), not text on screen. |
+| 14 | **"Try with sample data"** on an empty account: 6 example subscriptions covering both currencies, a yearly plan, a free trial and several categories, spread over the next weeks. | Each is one normal `POST /subscriptions`; a `409` (name already there) is skipped, and any other error shows the usual banner. Names end in "(sample)" / "(örnek)" and the prices are round example figures, not current prices (the catalog keeps no prices for that reason). They are ordinary subscriptions that can be edited or deleted. |
+
+Also: badge initials ignore a note in brackets ("Netflix (sample)" → "N", before: "N(") and keep the service's colour.
+
+Checks: frontend 221 tests (4 new). In Chromium:
+- The manifest and icons return 200 with the right types, and installability and manifest errors are empty.
+- Sample data was added on new TR and EN accounts: 6 subscriptions, toast, totals from the API.
+- PDFs of Dashboard, Subscriptions and Calendar were printed from light and dark screens, and the look was restored afterwards.
+- axe-core reports 0 violations on the empty state, and its lowest contrast is 6.5:1.
+
+The QA scripts gave the same results as for PR A–C.

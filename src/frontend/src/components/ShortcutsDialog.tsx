@@ -15,6 +15,7 @@ export function ShortcutsDialog({ onClose }: { onClose: () => void }) {
   useDialog(ref, onClose);
   const rows: [string[], MessageKey][] = [
     [isMac() ? ["⌘", "K"] : ["Ctrl", "K"], "shortcuts.palette"],
+    [isMac() ? ["⌘", "P"] : ["Ctrl", "P"], "print.open"],
     [["?"], "shortcuts.help"],
     [["N"], "shortcuts.add"],
     [["1", "2", "3", "4"], "shortcuts.pages"],

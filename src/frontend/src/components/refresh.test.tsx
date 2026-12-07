@@ -666,7 +666,7 @@ describe("PR C: settings panel, keyboard shortcuts, year at a glance", () => {
     fireEvent.keyDown(document.body, { key: "?", shiftKey: true });
     const sc = screen.getByRole("dialog", { name: "Keyboard shortcuts" });
     expect(norm(sc.textContent)).toContain("Add a subscription");
-    expect([...sc.querySelectorAll("dt")].map((d) => d.textContent)).toEqual(["CtrlK", "?", "N", "1234", "/", "J", "K", "Enter", "ShiftF10", "Esc"]);
+    expect([...sc.querySelectorAll("dt")].map((d) => d.textContent)).toEqual(["CtrlK", "CtrlP", "?", "N", "1234", "/", "J", "K", "Enter", "ShiftF10", "Esc"]);
     fireEvent.keyDown(document.body, { key: "n" }); // a window is open: no Add form
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
     fireEvent.keyDown(document, { key: "Escape" });
@@ -727,5 +727,63 @@ describe("PR C: settings panel, keyboard shortcuts, year at a glance", () => {
     expect(screen.getByRole("heading", { level: 2, name: "January 2027" })).toBeTruthy();
     expect(months[2]!.getAttribute("aria-current")).toBe("true");
     expect(map.querySelector(".ym-dots")!.getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
+describe("PR D: sample data, print, installable app", () => {
+  it("'Try with sample data' adds 6 clearly named examples through the normal POST; a 409 is skipped", async () => {
+    subs = [];
+    let n = 0;
+    vi.stubGlobal("fetch", vi.fn((url: string, init: RequestInit = {}) => {
+      if (url === "/subscriptions" && init.method === "POST") {
+        const body = JSON.parse(init.body as string);
+        calls.push({ url, method: "POST", body });
+        if (body.name.startsWith("Spotify")) return Promise.resolve(new Response(JSON.stringify({ type: "about:blank", title: "Conflict", status: 409, code: "DUPLICATE_SUBSCRIPTION" }), { status: 409 }));
+        const created = { ...body, id: `SUB-S${++n}`, status: "ACTIVE" };
+        subs.push(created);
+        return Promise.resolve(new Response(JSON.stringify(created), { status: 201 }));
+      }
+      return fakeFetch(url, init);
+    }));
+    render(<I18nProvider><App /></I18nProvider>);
+    const btn = await screen.findByRole("button", { name: "Try with sample data" });
+    expect(btn.getAttribute("aria-describedby")).toBe("sample-hint");
+    fireEvent.click(btn);
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Added 5 sample subscriptions. Edit or delete them any time."));
+    const posts = calls.filter((c) => c.method === "POST").map((c) => c.body as { name: string; price: number; currency: string; trialEndsAt?: string });
+    expect(posts).toHaveLength(6);
+    expect(posts.every((p) => p.name.endsWith(" (sample)"))).toBe(true);
+    expect(posts.some((p) => p.currency === "USD")).toBe(true);
+    expect(posts.filter((p) => p.trialEndsAt)).toHaveLength(1);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("printing switches to the light, solid look and puts the screen settings back afterwards", async () => {
+    localStorage.setItem("sts.theme", "dark"); localStorage.setItem("sts.glass", "glass");
+    await renderApp();
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    window.dispatchEvent(new Event("beforeprint"));
+    window.dispatchEvent(new Event("beforeprint")); // a second one must not overwrite the saved look
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(document.documentElement.dataset.glass).toBe("solid");
+    window.dispatchEvent(new Event("afterprint"));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(document.documentElement.dataset.glass).toBe("glass");
+    expect(document.querySelector(".page-head")!.getAttribute("data-print")).toMatch(/^Printed on .+\. Amounts in TRY\.$/);
+  });
+
+  it("web app manifest: own icons, standalone, no service worker", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const root = path.resolve(__dirname, "../..");
+    const m = JSON.parse(fs.readFileSync(path.join(root, "public/manifest.webmanifest"), "utf8"));
+    expect(m.display).toBe("standalone");
+    expect(m.start_url).toBe("/");
+    for (const icon of m.icons) expect(fs.existsSync(path.join(root, "public", icon.src))).toBe(true);
+    expect(m.icons.some((i: { purpose: string; sizes: string }) => i.purpose === "maskable" && i.sizes === "512x512")).toBe(true);
+    const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+    expect(html).toContain('rel="manifest" href="/manifest.webmanifest"');
+    expect(html).not.toMatch(/serviceWorker/);
+    expect(fs.readdirSync(path.join(root, "src"), { recursive: true }).some((f) => /sw\.|service-?worker/i.test(String(f)))).toBe(false);
   });
 });

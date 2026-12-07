@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api } from "./api/client";
+import { api, ApiProblem } from "./api/client";
 import { localDetailKey, localTitleKey } from "./api/problemText";
 import { CURRENCIES, type Budget, type Currency, type NewSubscription, type Subscription, type SubscriptionStatus, type UpdateSubscription } from "./api/types";
 import { BudgetDialog } from "./components/BudgetDialog";
@@ -18,7 +18,8 @@ import { AuthScreen } from "./components/AuthScreen";
 import { Skeleton } from "./components/Skeleton";
 import { Tour, takeTourPending } from "./components/Tour";
 import { SettingsDialog } from "./components/SettingsDialog";
-import { ShortcutsDialog } from "./components/ShortcutsDialog";
+import { ShortcutsDialog, isMac } from "./components/ShortcutsDialog";
+import { sampleSubscriptions } from "./lib/samples";
 import { Header, type View } from "./components/Header";
 import type { Locale } from "./api/types";
 import { NotificationsDialog } from "./components/NotificationsDialog";
@@ -28,7 +29,7 @@ import { SubscriptionForm } from "./components/SubscriptionForm";
 import { FOCUS_FALLBACK_ID } from "./components/useDialog";
 import { toLoadError, useSubscriptionData } from "./hooks";
 import { useI18n, type MessageKey } from "./i18n";
-import { dayLabel } from "./lib/dates";
+import { dayLabel, todayKey } from "./lib/dates";
 import { dueItems, notify } from "./lib/browserNotify";
 import { formatMoney } from "./lib/money";
 import { signOut, useSession, type Session } from "./lib/session";
@@ -182,6 +183,23 @@ function Workspace({ session }: { session: Session }) {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
+  // PR D: printing (Ctrl+P or the palette) always uses the light, solid look, whatever is on screen;
+  // the screen settings come back right after.
+  useEffect(() => {
+    const root = document.documentElement;
+    let saved: { theme?: string; glass?: string } | null = null;
+    const before = () => { if (!saved) saved = { theme: root.dataset.theme, glass: root.dataset.glass }; root.dataset.theme = "light"; root.dataset.glass = "solid"; };
+    const after = () => {
+      if (!saved) return;
+      if (saved.theme) root.dataset.theme = saved.theme; else delete root.dataset.theme;
+      if (saved.glass) root.dataset.glass = saved.glass; else delete root.dataset.glass;
+      saved = null;
+    };
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => { window.removeEventListener("beforeprint", before); window.removeEventListener("afterprint", after); };
+  }, []);
+
   const chooseBase = (c: Currency) => { setBase(c); try { localStorage.setItem(BASE_KEY, c); } catch { /* ignore */ } };
 
   // After a write the data is refreshed BEFORE the dialog closes, so focus can return to a control
@@ -261,6 +279,28 @@ function Workspace({ session }: { session: Session }) {
     }
   };
 
+  // PR D: "Try with sample data" on an empty account. Normal POSTs; a 409 (same name already there)
+  // is skipped, any other error stops and shows the usual banner.
+  const [sampleBusy, setSampleBusy] = useState(false);
+  const trySample = async () => {
+    if (sampleBusy) return;
+    setSampleBusy(true);
+    let added = 0;
+    try {
+      for (const body of sampleSubscriptions(todayKey(), t("sample.suffix"))) {
+        try { await api.createSubscription(locale, body); added++; }
+        catch (e) { if (!(e instanceof ApiProblem && e.problem.status === 409)) throw e; }
+      }
+      await refresh();
+      setToast(t("sample.done", { n: added }));
+    } catch (e) {
+      await refresh();
+      setError(toLoadError(e));
+    } finally {
+      setSampleBusy(false);
+    }
+  };
+
   const remove = async (s: Subscription) => {
     if (busyId) return;
     setBusyId(s.id);
@@ -302,6 +342,7 @@ function Workspace({ session }: { session: Session }) {
     { id: "lang", group: t("palette.groupPrefs"), label: t("palette.language", { lang: otherLocale === "tr-TR" ? "Türkçe" : "English" }), keywords: "language dil türkçe english", icon: ico("M3 5h12M9 3v2m1.05 9.5A18 18 0 0 1 6.4 9M12.5 18h7M14 21l5-10 5 10"), run: () => setLocale(otherLocale) },
     ...CURRENCIES.filter((c) => c !== base).map((c) => ({ id: `cur-${c}`, group: t("palette.groupPrefs"), label: t("palette.currency", { currency: c }), keywords: "currency para birimi", icon: ico("M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"), run: () => chooseBase(c) })),
     ...(data?.subs ?? []).map((sub) => ({ id: `sub-${sub.id}`, group: t("palette.groupSubs"), label: sub.name, hint: formatMoney(sub.price, locale, sub.currency), keywords: t(`category.${sub.category}`), icon: <Avatar name={sub.name} category={sub.category} size={22} />, run: () => setModal({ type: "detail", id: sub.id }) })),
+    { id: "print", group: t("palette.groupActions"), label: t("print.open"), hint: isMac() ? "⌘P" : "Ctrl P", keywords: "print yazdır pdf", icon: ico("M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"), run: () => window.setTimeout(() => window.print(), 50) },
     { id: "settings", group: t("palette.groupPrefs"), label: t("settings.open"), keywords: "settings ayarlar theme tema dil language currency para", icon: ico("M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.7H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10.3 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"), run: () => setModal({ type: "settings" }) },
     { id: "shortcuts", group: t("palette.groupPrefs"), label: t("shortcuts.open"), hint: "?", keywords: "keyboard klavye kısayol shortcuts", icon: ico("M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10"), run: () => setModal({ type: "shortcuts" }) },
     { id: "tour", group: t("palette.groupPrefs"), label: t("palette.tour"), keywords: "help yardım tour tur", icon: ico("M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"), run: () => setModal({ type: "tour" }) },
@@ -325,7 +366,7 @@ function Workspace({ session }: { session: Session }) {
               <button type="button" className="btn ghost small" onClick={() => setError(null)}>{t("action.dismiss")}</button>
             </div>
           )}
-          <div className="page-head">
+          <div className="page-head" data-print={t("print.meta", { date: dayLabel(todayKey(), locale), currency: base })}>
             <div>
               <h1 id={FOCUS_FALLBACK_ID} tabIndex={-1}>{t(title)}</h1>
               <p>{t(subtitle)}</p>
@@ -346,7 +387,7 @@ function Workspace({ session }: { session: Session }) {
             </section>
           )}
           {!loaded && !error && <><p className="help" role="status" aria-busy="true">{t("loading.text")}</p><Skeleton /></>}
-          {loaded && empty && <EmptyState onAdd={add} onQuick={() => setModal({ type: "quick" })} />}
+          {loaded && empty && <EmptyState onAdd={add} onQuick={() => setModal({ type: "quick" })} onSample={() => void trySample()} sampleBusy={sampleBusy} />}
           {loaded && !empty && view === "dashboard" && (
             <Dashboard data={data} email={session.email} onBudget={() => setModal({ type: "budget" })} onRemoveBudget={() => void removeBudget()}
               onSimulate={simulate} onSummary={() => setModal({ type: "summary" })} />

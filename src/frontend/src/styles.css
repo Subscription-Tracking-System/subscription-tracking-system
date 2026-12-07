@@ -999,3 +999,28 @@ main{view-transition-name:page}
 .ym-grid li{display:flex}
 .ym-month{height:100%}
 .ym-count{margin-top:auto}
+
+/* ===== PR D: sample data hint and print / save as PDF ===== */
+.sample-hint{margin-top:10px;max-width:52ch;margin-left:auto;margin-right:auto}
+.page-head::after{content:none}
+@media print{
+  @page{margin:14mm}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html,body{background:#fff!important}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body::before{display:none!important}
+  .topbar{position:static!important;background:none!important;border-bottom:1px solid #999}
+  .topbar::before{display:none}
+  .controls,.nav,.page-head .btn,.toast-box,.tour-offer,.list-tools,.list-toolbar,.sub-actions,.cal-head .btn,
+  .row-menu,.overlay,.banner .btn,.settings-btn,.hero-top .period-switch,.budget .btn,.insight .btn,.empty-actions,.sample-hint,.topbar-title{display:none!important}
+  main button:not(.ym-month){display:none!important}
+  .brand-name{display:inline!important}
+  main{padding:0!important}
+  .wrap{max-width:none!important;padding:0!important}
+  .card,.sub,.hero,.stat,.cal-grid-card,.cal-head,.year-map,.ym-month,.modal,.sheet{box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .card,.sub,.cal-grid-card,.cal-head,.ym-month{border:1px solid #bbb!important;break-inside:avoid}
+  .page-head::after{content:attr(data-print);display:block;margin-top:6px;font-size:12px;color:#444}
+  .page-head{margin-bottom:12px}
+  a.sub-open{text-decoration:none;color:inherit}
+  .sub.menu-open{outline:none}
+}

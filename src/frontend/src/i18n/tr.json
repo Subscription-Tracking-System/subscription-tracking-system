@@ -393,5 +393,12 @@
   "yearmap.hint": "Önümüzdeki 12 ayda her aydaki planlı ödeme sayısı. Bir ayı seçerek yukarıda açın.",
   "yearmap.none": "Ödeme yok",
   "yearmap.one": "1 ödeme",
-  "yearmap.many": "{n} ödeme"
+  "yearmap.many": "{n} ödeme",
+  "sample.try": "Örnek verilerle dene",
+  "sample.busy": "Örnek veriler ekleniyor…",
+  "sample.suffix": "örnek",
+  "sample.hint": "6 örnek abonelik ekler (adları “(örnek)” ile biter, fiyatlar örnektir). İstediğiniz zaman düzenleyip silebilirsiniz.",
+  "sample.done": "{n} örnek abonelik eklendi. İstediğiniz zaman düzenleyip silebilirsiniz.",
+  "print.open": "Yazdır veya PDF olarak kaydet",
+  "print.meta": "{date} tarihinde yazdırıldı. Tutarlar {currency} cinsinden."
 }

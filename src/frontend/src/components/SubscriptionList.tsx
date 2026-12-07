@@ -225,7 +225,7 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
 }
 
 /** No subscriptions yet. UI refresh, item 11: besides the normal form, a quick start with popular services. */
-export function EmptyState({ onAdd, onQuick }: { onAdd: () => void; onQuick?: () => void }) {
+export function EmptyState({ onAdd, onQuick, onSample, sampleBusy = false }: { onAdd: () => void; onQuick?: () => void; onSample?: () => void; sampleBusy?: boolean }) {
   const { t } = useI18n();
   return (
     <div className="card empty">
@@ -235,7 +235,10 @@ export function EmptyState({ onAdd, onQuick }: { onAdd: () => void; onQuick?: ()
       <div className="empty-actions">
         {onQuick && <button type="button" className="btn primary" onClick={onQuick}>{t("quick.open")}</button>}
         <button type="button" className={`btn ${onQuick ? "ghost" : "primary"}`} onClick={onAdd}>{t("action.add")}</button>
+        {/* PR D: example subscriptions through the normal POST, clearly named "(sample)". */}
+        {onSample && <button type="button" className="btn ghost" onClick={onSample} disabled={sampleBusy} aria-describedby="sample-hint">{t(sampleBusy ? "sample.busy" : "sample.try")}</button>}
       </div>
+      {onSample && <p className="help sample-hint" id="sample-hint">{t("sample.hint")}</p>}
     </div>
   );
 }
