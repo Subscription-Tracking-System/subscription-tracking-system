@@ -99,3 +99,16 @@ The branch now contains develop with #107 (merge commit); the acceptance script 
 | #102: a real cancellation of a subscription still in its free trial showed no avoided charge | The status message adds "{name}: You avoided a future charge of {amount} by canceling your free trial." (TR/EN, the simulator's wording, stored price in its own currency); shown with the change, not kept on the page; a paid subscription gets no such text; a cancelled trial no longer shows the trial countdown badge | Unit tests for a trial and a paid subscription; `e2e/pr106_acceptance.py` (#102, #79/#104, #66) passes |
 | The toast's status region also contained the Undo button, so it was read as part of the message ("Status changed to Cancelled.Undo") | The status region holds the message only; Undo and the timer line sit beside it in the same toast, same look | Unit test; acceptance script reads the exact message |
 | Found while re-checking: simulator prices on phones 4.38:1 in the light glass theme; the toast's "Undo" wrapped on long messages | Darker price ink; "Undo" stays on one line | Rendered-pixel check; screenshot |
+
+## Final payment of a cancelled subscription
+
+Common in subscription trackers: once a subscription is marked as cancelled, the app says that no more payments follow and when access ends. Here it uses only data that is already stored, so the API contract (v0.6.1), the backend, the database and every total stay as they are; cancelled subscriptions were already left out of the totals and the forecast (Sprint 1–2 rules).
+
+| Where | Shown for a cancelled subscription |
+|---|---|
+| List row | The date label reads "Access ends" (or "Ended" once past) instead of "Renews"; the date is the stored renewal date |
+| Detail panel | "No more payments" with "Access ends on {date} ({n} days left)", "… tomorrow", "… today" or "Access ended on {date}"; for a cancelled free trial "The free trial ends on {date}; no charge will be made"; plus "Cancelled subscriptions are not counted in the totals or the forecast". The facts tile shows the same date as "Access ends" |
+
+No amount is computed: only the stored renewal date or trial end and the number of days from today (`src/lib/finalPayment.ts`). Active and paused subscriptions are unchanged. The #102 wording ("You avoided a future charge …") stays in the cancellation message only.
+
+Checks: 200 frontend tests (5 new in `final-payment.test.tsx`), smoke 57/57, `pr106_acceptance.py`, budget and targeted regressions pass; rendered-pixel contrast lowest 4.51:1 (pages) and 4.68:1 (dialogs); axe 0 violations.
