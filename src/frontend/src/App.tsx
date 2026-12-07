@@ -1,13 +1,24 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api } from "./api/client";
 import { localDetailKey, localTitleKey } from "./api/problemText";
 import { CURRENCIES, type Budget, type Currency, type NewSubscription, type Subscription, type SubscriptionStatus, type UpdateSubscription } from "./api/types";
 import { BudgetDialog } from "./components/BudgetDialog";
 import { CalendarView } from "./components/CalendarView";
+import { CommandPalette, type Command } from "./components/CommandPalette";
+import { SubscriptionDetail } from "./components/SubscriptionDetail";
+import { QuickStart } from "./components/QuickStart";
+import { SummaryCard } from "./components/SummaryCard";
+import { Avatar } from "./components/Avatar";
 import { Dashboard } from "./components/Dashboard";
 import { DeleteDialog } from "./components/DeleteDialog";
+import { flushSync } from "react-dom";
+import { canAnimate } from "./lib/motion";
+import { inTrial } from "./lib/trial";
 import { AuthScreen } from "./components/AuthScreen";
+import { Skeleton } from "./components/Skeleton";
+import { Tour, takeTourPending } from "./components/Tour";
 import { Header, type View } from "./components/Header";
+import type { Locale } from "./api/types";
 import { NotificationsDialog } from "./components/NotificationsDialog";
 import { SimulatorView } from "./components/SimulatorView";
 import { EmptyState, SubscriptionList } from "./components/SubscriptionList";
@@ -19,6 +30,8 @@ import { dayLabel } from "./lib/dates";
 import { dueItems, notify } from "./lib/browserNotify";
 import { formatMoney } from "./lib/money";
 import { signOut, useSession, type Session } from "./lib/session";
+import { ThemeProvider, useTheme } from "./lib/theme";
+import { VIEWS } from "./components/Header";
 import type { NotificationSettings, ReminderDay } from "./api/types";
 
 const BASE_KEY = "sts.base";
@@ -27,7 +40,7 @@ const readBase = (): Currency => {
   return "TRY"; // US-06 / FR-09 default
 };
 
-type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | { type: "budget" } | { type: "notifications" } | null;
+type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | { type: "budget" } | { type: "notifications" } | { type: "summary" } | { type: "detail"; id: string } | { type: "palette" } | { type: "quick" } | { type: "tour" } | null;
 
 const TITLES: Record<View, [MessageKey, MessageKey]> = {
   dashboard: ["dashboard.title", "dashboard.subtitle"],
@@ -38,19 +51,50 @@ const TITLES: Record<View, [MessageKey, MessageKey]> = {
 
 /** Without a session the sign-in screen; a new session starts a fresh workspace (no data of the previous user). */
 export function App() {
+  return <ThemeProvider><Root /></ThemeProvider>;
+}
+
+function Root() {
   const session = useSession();
   return session ? <Workspace key={session.token} session={session} /> : <AuthScreen />;
 }
 
 function Workspace({ session }: { session: Session }) {
-  const { t, locale } = useI18n();
-  const [view, setView] = useState<View>("dashboard");
+  const { t, locale, setLocale } = useI18n();
+  const [view, setViewState] = useState<View>("dashboard");
+  // Item 23: pages cross-fade with the browser's View Transitions API where it exists and motion is allowed.
+  const setView = useCallback((v: View) => {
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (v === view || !doc.startViewTransition || !canAnimate()) { setViewState(v); return; }
+    doc.startViewTransition(() => flushSync(() => setViewState(v)));
+  }, [view]);
   const [base, setBase] = useState<Currency>(readBase);
   const [modal, setModal] = useState<Modal>(null);
+  // Item 9: after a new account is registered on this device, a card offers the welcome tour once.
+  // It does not open by itself, so nothing blocks the first screen (or scripted browser checks).
+  const [tourOffer, setTourOffer] = useState(takeTourPending);
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToastState] = useState<{ text: string; undo?: () => void } | null>(null);
+  const setToast = (text: string | null, undo?: () => void) => setToastState(text === null ? null : { text, undo });
   const { data, subs, error, setError, refresh } = useSubscriptionData(base);
   const [reminderDays, setReminderDays] = useState<ReminderDay[] | null>(null);
+  // Savings assistant → simulator with these subscriptions switched off (a new key restarts the view).
+  const [simOff, setSimOff] = useState<{ ids: string[]; n: number }>({ ids: [], n: 0 });
+  const simulate = (ids: string[]) => { setSimOff((p) => ({ ids, n: p.n + 1 })); setView("simulator"); };
+
+  // Item 21: a soft light on the glass card border follows the pointer (fine pointers only).
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const move = (e: PointerEvent) => {
+      const card = (e.target as Element | null)?.closest?.(".card:not(.hero)") as HTMLElement | null;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("pointermove", move, { passive: true });
+    return () => document.removeEventListener("pointermove", move);
+  }, []);
 
   // #69: the reminder days chosen in the settings also drive the browser notifications on this device.
   useEffect(() => {
@@ -66,7 +110,20 @@ function Workspace({ session }: { session: Session }) {
   }, [data, reminderDays, t, locale]);
 
   useEffect(() => { document.title = t("app.name"); }, [t]);
-  useEffect(() => { if (toast) { const id = setTimeout(() => setToast(null), 2600); return () => clearTimeout(id); } }, [toast]);
+  // A toast with "Undo" stays longer (item 5), so there is time to reach the button.
+  useEffect(() => { if (toast) { const id = setTimeout(() => setToastState(null), toast.undo ? 7000 : 2600); return () => clearTimeout(id); } }, [toast]);
+  const { toggle: toggleTheme, theme, glass, toggleGlass } = useTheme();
+  // Ctrl+K / ⌘K opens the command palette from anywhere in the workspace (item 3).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setModal((m) => (m === null ? { type: "palette" } : m));
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
 
   const chooseBase = (c: Currency) => { setBase(c); try { localStorage.setItem(BASE_KEY, c); } catch { /* ignore */ } };
 
@@ -106,14 +163,23 @@ function Workspace({ session }: { session: Session }) {
     }
   };
 
-  const changeStatus = async (s: Subscription, status: SubscriptionStatus) => {
+  const changeStatus = async (s: Subscription, status: SubscriptionStatus, undoable = true) => {
     if (busyId) return;
     setBusyId(s.id);
     try {
       await api.updateSubscription(locale, s.id, { status });
       await refresh();
       setModal(null);
-      setToast(t("toast.statusChanged", { status: t(`status.${status}`) }));
+      // Item 5: a status change can be undone from the toast (PATCH back to the previous status).
+      // Deleting keeps its confirmation dialog (US-05), because a delete cannot be undone.
+      const before = s.status;
+      // #102: cancelling a subscription that is still in its free trial avoids its first charge
+      // (the stored price, in its own currency; the same wording as the simulator).
+      const avoided = status === "CANCELLED" && before !== "CANCELLED" && inTrial(s);
+      setToast(avoided
+        ? `${t("toast.statusChanged", { status: t(`status.${status}`) })} ${t("simulator.trialAvoided", { name: s.name, amount: formatMoney(s.price, locale, s.currency) })}`
+        : t("toast.statusChanged", { status: t(`status.${status}`) }),
+        undoable && before !== status ? () => { setToastState(null); void changeStatus({ ...s, status }, before, false); } : undefined);
     } catch (e) {
       await refresh();
       setModal(null);
@@ -150,9 +216,28 @@ function Workspace({ session }: { session: Session }) {
   const bannerDetail = !error ? "" : error.kind === "network" ? t("api.NETWORK.detail") : detailKey ? t(detailKey) : error.detail;
   const [title, subtitle] = TITLES[view];
 
+  const ico = (d: string) => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={d} /></svg>;
+  const otherLocale: Locale = locale === "tr-TR" ? "en-US" : "tr-TR";
+  const commands: Command[] = [
+    ...VIEWS.map((v) => ({ id: `go-${v}`, group: t("palette.groupGo"), label: t(`nav.${v}`), keywords: `${t("palette.goTo")} ${v}`, icon: ico("M5 12h14M13 6l6 6-6 6"), run: () => setView(v) })),
+    { id: "add", group: t("palette.groupActions"), label: t("action.add"), icon: ico("M12 5v14M5 12h14"), hint: "N", run: add },
+    { id: "notify", group: t("palette.groupActions"), label: t("notify.open"), icon: ico("M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"), run: () => setModal({ type: "notifications" }) },
+    { id: "budget", group: t("palette.groupActions"), label: t("palette.budget"), icon: ico("M3 12h18M12 3v18"), run: () => setModal({ type: "budget" }) },
+    { id: "summary", group: t("palette.groupActions"), label: t("wrapped.open", { year: new Date().getFullYear() }), icon: ico("M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z"), run: () => setModal({ type: "summary" }) },
+    { id: "theme", group: t("palette.groupPrefs"), label: t(theme === "dark" ? "theme.toLight" : "theme.toDark"), icon: ico("M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"), run: toggleTheme },
+    { id: "glass", group: t("palette.groupPrefs"), label: t(glass === "glass" ? "glass.toSolid" : "glass.toGlass"), keywords: "glass cam transparency şeffaflık blur düz solid", icon: ico("M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM7 15l8-8"), run: toggleGlass },
+    { id: "lang", group: t("palette.groupPrefs"), label: t("palette.language", { lang: otherLocale === "tr-TR" ? "Türkçe" : "English" }), keywords: "language dil türkçe english", icon: ico("M3 5h12M9 3v2m1.05 9.5A18 18 0 0 1 6.4 9M12.5 18h7M14 21l5-10 5 10"), run: () => setLocale(otherLocale) },
+    ...CURRENCIES.filter((c) => c !== base).map((c) => ({ id: `cur-${c}`, group: t("palette.groupPrefs"), label: t("palette.currency", { currency: c }), keywords: "currency para birimi", icon: ico("M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"), run: () => chooseBase(c) })),
+    ...(data?.subs ?? []).map((sub) => ({ id: `sub-${sub.id}`, group: t("palette.groupSubs"), label: sub.name, hint: formatMoney(sub.price, locale, sub.currency), keywords: t(`category.${sub.category}`), icon: <Avatar name={sub.name} category={sub.category} size={22} />, run: () => setModal({ type: "detail", id: sub.id }) })),
+    { id: "tour", group: t("palette.groupPrefs"), label: t("palette.tour"), keywords: "help yardım tour tur", icon: ico("M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"), run: () => setModal({ type: "tour" }) },
+    { id: "logout", group: t("palette.groupPrefs"), label: t("auth.logout"), icon: ico("M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"), run: () => signOut() },
+  ];
+  const detailSub = modal?.type === "detail" ? data?.subs.find((x) => x.id === modal.id) : undefined;
+
   return (
     <>
-      <Header view={view} onView={setView} base={base} onBase={chooseBase} onNotifications={() => setModal({ type: "notifications" })} email={session.email} onSignOut={() => signOut()} />
+      <Header view={view} onView={setView} base={base} onBase={chooseBase} onNotifications={() => setModal({ type: "notifications" })} email={session.email} onSignOut={() => signOut()}
+        onPalette={() => setModal({ type: "palette" })} />
       <main>
         <div className="wrap">
           {error && (
@@ -172,16 +257,31 @@ function Workspace({ session }: { session: Session }) {
             </div>
             <button type="button" className="btn primary" onClick={add}>+ {t("action.add")}</button>
           </div>
-          {!loaded && !error && <p className="help" role="status" aria-busy="true">{t("loading.text")}</p>}
-          {loaded && empty && <EmptyState onAdd={add} />}
+          {tourOffer && (
+            <section className="card tour-offer" aria-labelledby="tour-offer-title">
+              <div className="tour-offer-ico" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1z" /></svg>
+              </div>
+              <div className="grow">
+                <h2 id="tour-offer-title">{t("tour.offer.title")}</h2>
+                <p>{t("tour.offer.body")}</p>
+              </div>
+              <button type="button" className="btn primary" onClick={() => { setTourOffer(false); setModal({ type: "tour" }); }}>{t("tour.offer.start")}</button>
+              <button type="button" className="btn ghost" onClick={() => setTourOffer(false)}>{t("tour.offer.later")}</button>
+            </section>
+          )}
+          {!loaded && !error && <><p className="help" role="status" aria-busy="true">{t("loading.text")}</p><Skeleton /></>}
+          {loaded && empty && <EmptyState onAdd={add} onQuick={() => setModal({ type: "quick" })} />}
           {loaded && !empty && view === "dashboard" && (
-            <Dashboard data={data} onBudget={() => setModal({ type: "budget" })} onRemoveBudget={() => void removeBudget()} />
+            <Dashboard data={data} email={session.email} onBudget={() => setModal({ type: "budget" })} onRemoveBudget={() => void removeBudget()}
+              onSimulate={simulate} onSummary={() => setModal({ type: "summary" })} />
           )}
           {loaded && !empty && view === "subscriptions" && (
-            <SubscriptionList subs={data.subs} busyId={busyId} onAdd={add} onEdit={(sub) => setModal({ type: "edit", sub })} onStatus={(sub, st) => void changeStatus(sub, st)} onDelete={(sub) => setModal({ type: "delete", sub })} />
+            <SubscriptionList subs={data.subs} busyId={busyId} onAdd={add} onOpen={(sub) => setModal({ type: "detail", id: sub.id })} onEdit={(sub) => setModal({ type: "edit", sub })} onStatus={(sub, st) => void changeStatus(sub, st)} onDelete={(sub) => setModal({ type: "delete", sub })}
+              onExported={(n) => setToast(t("list.exported", { n }))} />
           )}
           {loaded && !empty && view === "calendar" && <CalendarView forecast={data.forecast} />}
-          {loaded && !empty && view === "simulator" && <SimulatorView subs={data.subs} base={base} onError={setError} />}
+          {loaded && !empty && view === "simulator" && <SimulatorView key={simOff.n} initialOff={simOff.ids} subs={data.subs} base={base} onError={setError} />}
         </div>
       </main>
       {(modal?.type === "add" || modal?.type === "edit") && (
@@ -194,7 +294,27 @@ function Workspace({ session }: { session: Session }) {
         <BudgetDialog initial={data.budget} defaultCurrency={base} onCancel={() => setModal(null)} onSubmit={saveBudget} />
       )}
       {modal?.type === "notifications" && <NotificationsDialog accountEmail={session.email} onClose={() => setModal(null)} onSaved={savedNotifications} />}
-      {toast && <div className="toast" role="status">{toast}</div>}
+      {modal?.type === "quick" && (
+        <QuickStart onClose={() => { setModal(null); void refresh(); }} onCreate={(body) => api.createSubscription(locale, body).then(() => undefined)}
+          onDone={(n) => { void refresh().then(() => { setModal(null); setToast(t("quick.done", { n })); }); }} />
+      )}
+      {modal?.type === "summary" && data && <SummaryCard data={data} onClose={() => setModal(null)} />}
+      {modal?.type === "tour" && <Tour onClose={() => setModal(null)} />}
+      {modal?.type === "palette" && <CommandPalette commands={commands} onClose={() => setModal(null)} />}
+      {detailSub && data && (
+        <SubscriptionDetail sub={detailSub} forecast={data.forecast} base={base} reminderDays={reminderDays} busy={busyId === detailSub.id}
+          onClose={() => setModal(null)} onEdit={() => setModal({ type: "edit", sub: detailSub })}
+          onStatus={(st) => void changeStatus(detailSub, st)} onSimulate={() => { setModal(null); simulate([detailSub.id]); }}
+          onDelete={() => setModal({ type: "delete", sub: detailSub })} />
+      )}
+      {toast && (
+        <div className="toast-box">
+          <span className="toast" role="status">{toast.text}</span>
+          {toast.undo && <button type="button" className="toast-undo" onClick={toast.undo}>{t("toast.undo")}</button>}
+          {/* Item 24: the 7 s undo window as a shrinking line (decorative; the timer itself is unchanged). */}
+          {toast.undo && <span className="toast-time" aria-hidden="true" key={toast.text} />}
+        </div>
+      )}
     </>
   );
 }

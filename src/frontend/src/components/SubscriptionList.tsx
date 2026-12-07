@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CATEGORIES, STATUSES, type Subscription, type SubscriptionStatus } from "../api/types";
 import { useI18n } from "../i18n";
 import { daysBetween, todayKey } from "../lib/dates";
 import { formatDate, formatMoney } from "../lib/money";
+import { Avatar } from "./Avatar";
+import { downloadText, subscriptionsCsv } from "../lib/csv";
 import { FOCUS_FALLBACK_ID } from "./useDialog";
 
 interface Props {
@@ -13,19 +15,43 @@ interface Props {
   onEdit: (s: Subscription) => void;
   onStatus: (s: Subscription, status: SubscriptionStatus) => void;
   onDelete: (s: Subscription) => void;
+  /** Opens the detail panel (item 6). */
+  onOpen?: (s: Subscription) => void;
+  /** Called after the CSV download with the number of rows (item 8). */
+  onExported?: (n: number) => void;
 }
 
-export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus, onDelete }: Props) {
+type SortKey = "added" | "name" | "renewal";
+/** Case and accent insensitive, so "spo" finds "Spotify" and "muzik" finds "Müzik". */
+const fold = (s: string, locale: string) => s.toLocaleLowerCase(locale).normalize("NFD").replace(/\p{Diacritic}/gu, "");
+
+export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus, onDelete, onOpen, onExported }: Props) {
   const { t, locale } = useI18n();
   const [filter, setFilter] = useState<"ALL" | SubscriptionStatus>("ALL");
-  const shown = subs.filter((s) => filter === "ALL" || s.status === filter);
+  // Items 7 and 8: search by name or category, sort by name or renewal date. Sorting by price is left
+  // out on purpose: comparing prices in different currencies would mean converting them in the UI.
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<SortKey>("added");
+  const searchId = useId(), sortId = useId();
+  const needle = fold(query.trim(), locale);
+  const matched = subs.filter((s) => (filter === "ALL" || s.status === filter) && (!needle || fold(`${s.name} ${t(`category.${s.category}`)}`, locale).includes(needle)));
+  const shown = sort === "added" ? matched : [...matched].sort((a, b) =>
+    sort === "name" ? a.name.localeCompare(b.name, locale, { sensitivity: "base" }) : a.renewalDate.localeCompare(b.renewalDate) || a.name.localeCompare(b.name, locale));
+  const exportCsv = () => {
+    const csv = subscriptionsCsv(shown, locale, {
+      header: (["name", "category", "price", "currency", "cycle", "renewal", "status", "trialEnds"] as const).map((k) => t(`csv.${k}`)),
+      category: (s) => t(`category.${s.category}`), cycle: (s) => t(`cycle.${s.billingCycle}`), status: (s) => t(`status.${s.status}`),
+    });
+    downloadText(csv, `subscriptions-${todayKey()}.csv`);
+    onExported?.(shown.length);
+  };
   // #66 (SRS v0.6 US-07): optional view of the list grouped by category, in the fixed category order.
   const [grouped, setGrouped] = useState(false);
   const groups = CATEGORIES.map((c) => ({ category: c, items: shown.filter((s) => s.category === c) })).filter((g) => g.items.length > 0);
   const today = todayKey();
   /** Feature 2: "Trial: 5 days left" while a free trial runs. */
   const trialText = (s: Subscription) => {
-    if (!s.trialEndsAt) return null;
+    if (!s.trialEndsAt || s.status === "CANCELLED") return null; // a cancelled trial has no countdown
     const left = daysBetween(today, s.trialEndsAt.slice(0, 10));
     if (left < 0) return null;
     return left === 0 ? t("list.trialToday") : left === 1 ? t("list.trialTomorrow") : t("list.trialDays", { n: left });
@@ -48,10 +74,16 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
 
   const row = (s: Subscription) => (
     <article className="sub" key={s.id} data-testid={`sub-${s.id}`} aria-busy={busyId === s.id}>
-      <div>
-        <h3 className="sub-name">{s.name}</h3>
-        <p className="sub-meta">{t(`cycle.${s.billingCycle}`)} · <span className={`cat-text cat-${s.category}`}>{t(`category.${s.category}`)}</span></p>
-        {trialText(s) && <span className="badge TRIAL">{trialText(s)}</span>}
+      <div className="sub-main">
+        <Avatar name={s.name} category={s.category} />
+        <div className="sub-id">
+          <h3 className="sub-name">
+            {/* A link, not a button: the row keeps its button order (Edit first … Delete last). */}
+            {onOpen ? <a className="sub-open" href={`#subscription-${s.id}`} onClick={(e) => { e.preventDefault(); onOpen(s); }}>{s.name}</a> : s.name}
+          </h3>
+          <p className="sub-meta">{t(`cycle.${s.billingCycle}`)} · <span className={`cat-text cat-${s.category}`}>{t(`category.${s.category}`)}</span></p>
+          {trialText(s) && <span className="badge TRIAL">{trialText(s)}</span>}
+        </div>
       </div>
       <div className="sub-price"><strong>{formatMoney(s.price, locale, s.currency)}</strong><span>{t(s.billingCycle === "YEARLY" ? "cycle.perYear" : "cycle.perMonth")}</span></div>
       <div className="sub-renew"><span className="lbl">{t("list.renews")}</span>{formatDate(s.renewalDate, locale)}</div>
@@ -79,7 +111,21 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
       </div>
       <button type="button" className="chip" aria-pressed={grouped} onClick={() => setGrouped((g) => !g)}>{t("list.groupByCategory")}</button>
       </div>
-      {shown.length === 0 ? <div className="card empty"><p>{t("empty.filtered")}</p></div> : grouped ? (
+      <div className="list-tools">
+        <div className="search-field">
+          <label htmlFor={searchId} className="sr-only">{t("list.search")}</label>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+          <input id={searchId} type="search" className="input" value={query} placeholder={t("list.searchPlaceholder")} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
+        </div>
+        <label htmlFor={sortId} className="sr-only">{t("list.sort")}</label>
+        <select id={sortId} className="select" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+          <option value="added">{t("list.sortAdded")}</option>
+          <option value="name">{t("list.sortName")}</option>
+          <option value="renewal">{t("list.sortRenewal")}</option>
+        </select>
+        <button type="button" className="btn ghost" onClick={exportCsv} disabled={shown.length === 0}>{t("list.exportCsv")}</button>
+      </div>
+      {shown.length === 0 ? <div className="card empty"><p>{needle ? t("list.noMatch", { q: query.trim() }) : t("empty.filtered")}</p></div> : grouped ? (
         <div className="groups" data-testid="grouped-list">
           {groups.map((g) => (
             <section key={g.category} className="cat-group" aria-labelledby={`grp-${g.category}`}>
@@ -100,13 +146,20 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
   );
 }
 
-export function EmptyState({ onAdd }: { onAdd: () => void }) {
+/** No subscriptions yet. UI refresh, item 11: besides the normal form, a quick start with popular services. */
+export function EmptyState({ onAdd, onQuick }: { onAdd: () => void; onQuick?: () => void }) {
   const { t } = useI18n();
   return (
     <div className="card empty">
+      <div className="art" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3 10h18M7 15h4" /></svg>
+      </div>
       <h2>{t("empty.title")}</h2>
       <p>{t("empty.body")}</p>
-      <button type="button" className="btn primary" onClick={onAdd}>{t("action.add")}</button>
+      <div className="empty-actions">
+        {onQuick && <button type="button" className="btn primary" onClick={onQuick}>{t("quick.open")}</button>}
+        <button type="button" className={`btn ${onQuick ? "ghost" : "primary"}`} onClick={onAdd}>{t("action.add")}</button>
+      </div>
     </div>
   );
 }

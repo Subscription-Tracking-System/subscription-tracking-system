@@ -1,3 +1,4 @@
+import { markTourPending } from "./Tour";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiProblem, NetworkError, api } from "../api/client";
 import { useI18n, type MessageKey } from "../i18n";
@@ -42,6 +43,7 @@ export function AuthScreen() {
     setError(null);
     try {
       const r = await (mode === "login" ? api.login : api.register)(locale, { email: addr, password });
+      if (mode === "register") markTourPending();
       signIn({ token: r.token, email: r.user.email });
     } catch (e) {
       setBusy(false);

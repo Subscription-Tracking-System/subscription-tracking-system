@@ -23,7 +23,8 @@ export function BudgetCard({ status, currency, onSet, onRemove }: Props) {
   const pct = Math.min(status.usedPercent, 100);
   // #104: aria-valuenow stays within 0..100; aria-valuetext and the alert still give the real value (e.g. 101%).
   const now = Math.min(Math.round(status.usedPercent), 100);
-  const percentText = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(status.usedPercent / 100);
+  // Whole percent inside the small ring so it always fits (the bar's aria-valuetext keeps the decimals).
+  const percentText = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(status.usedPercent / 100);
   const R = 26;
   const C = 2 * Math.PI * R;
   return (

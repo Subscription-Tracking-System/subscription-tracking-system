@@ -1,0 +1,101 @@
+# Sprint 3 UI refresh
+
+Owner: Furkan Uğurlu (Implementation & Integration). Frontend only: no change to `api/openapi.yaml` (v0.6.1), the backend or the database.
+
+This document lists what the refresh adds, where every value comes from, how the earlier rules are kept, and where the layout deliberately differs from the Sprint 2 Figma prototype.
+
+## 1. Rules kept from Sprint 1 and Sprint 2
+
+| Rule | Source | How the refresh keeps it |
+|---|---|---|
+| The total is never computed in the UI | `docs/sprint-2/ui-api-integration-map.md`, principle 1 | Every amount comes from the API: summary totals, forecast month totals and payments, simulation savings. The UI only counts items, compares values to pick the largest, or formats them. The one derived figure is the "≈ per day" line (API yearly total ÷ 365, rounded for display, marked ≈). |
+| Design tokens | `prototype/design-tokens.json` | Same primary colours, Inter, radii and shadows. The dark theme reuses the primary family and keeps the brand gradient; its neutrals are derived from the ink and surface tokens. |
+| TR/EN for every text (NFR-USA-01) | `docs/sprint-2/quality-measures.md` | All new texts exist in `en.json` and `tr.json`. The language coverage test passes; new dialogs have their own Turkish checks in `refresh.test.tsx`. |
+| Five required fields, one submission (NFR-USA-05) | quality measures | The normal form is unchanged. Quick start uses the same five fields per row and one `POST /subscriptions` per subscription. |
+| One-click add (US-14, SRS v0.6) | SRS addendum v0.6 (PR #93) | Quick start pre-fills name, category, currency and billing cycle from the catalog; the user enters price and renewal date and reviews every row before saving. Nothing is saved on selection. |
+| Delete needs confirmation (US-05) | Sprint 1 | Deleting keeps its dialog. Undo is offered only for status changes (pause, resume, mark as cancelled), which are reversible PATCH requests. |
+| Out of scope | Sprint 1 scope | No bank connection, no automatic cancellation, no live exchange rates, no logos. |
+| WCAG 2.2 AA, Lighthouse ≥ 95 (proposed) | quality measures | See section 5. |
+| Existing selectors | QA tests (#84, #96) | Labels, roles and `data-testid` values used by the tests are unchanged; the subscription name opens the detail panel through a link, so the row keeps its button order (Edit first, Delete last). |
+
+## 2. What is new
+
+| # | Feature | Data source |
+|---|---|---|
+| 1 | "This month" ring: payments of the current month behind us (count), the month's planned amount, the next payment | `GET /dashboard/forecast` (month total and payments) |
+| 2 | Yearly and daily view next to the monthly total | `GET /dashboard/summary` (`totalYearlyExpense`) |
+| 3 | Command palette (Ctrl+K / ⌘K): pages, add, notifications, budget, yearly card, theme, language, base currency, sign out, search by subscription name | Local; the subscription list from `GET /subscriptions` |
+| 4 | 30-day renewal strip with heat per day; yearly renewals ringed and called out | Forecast payments |
+| 5 | Undo for status changes (toast, 7 s) | `PATCH /subscriptions/{id}` back to the previous status |
+| 6 | Detail panel: price, status, renewal, trial, yearly cost in the base currency, next payments, reminder days, actions | Yearly cost: `POST /dashboard/simulation` with this subscription switched off (`yearlySaving`); payments: forecast; days: `GET /notifications/settings` |
+| 7 | Savings assistant cards with an icon per rule and "Try in simulator" | `GET /dashboard/insights` (US-13 rules, unchanged); the simulator computes the saving |
+| 8 | Initials badges: catalog display colour (US-14), otherwise the category colour; text colour chosen for AA contrast | Catalog and category |
+| 9 | Dark theme: follows the system setting, manual switch in the top bar and the palette, saved as `sts.theme` | Local |
+| 10 | Glass look: a blurred "room with windows" behind the page, drawn with CSS gradients (no image file, no extra request), frosted cards, a left icon rail on desktop and, on phones, a floating bottom tab bar | Local |
+| 11 | Quick start for an empty account: pick several popular services, enter price and date, save | Catalog + `POST /subscriptions` |
+| 12 | Yearly card ("your year in subscriptions") with PNG download made in the browser; no data leaves the device | Summary totals, category totals, forecast payments (largest picked, items counted) |
+| 13 | Reduce transparency: when the system asks for less transparency or more contrast (`prefers-reduced-transparency`, `prefers-contrast: more`), the glass and the backdrop become solid surfaces with visible borders | Local |
+| 14 | Loading skeleton: a grey outline of the dashboard while the first data loads (for example while the free server wakes up); decorative, the "Loading…" status stays the accessible message | Local |
+| 15 | List search (name or category, case and accent insensitive) and sort (order added, name A–Z, next renewal). No price sort: prices in different currencies would have to be converted in the UI | `GET /subscriptions` |
+| 16 | CSV download of the rows on screen: columns and decimals follow the language (TR `;` and `,`, EN `,` and `.`), UTF-8 with BOM for Excel, prices as the API gave them, cells starting with `= + - @` are neutralised (CSV injection) | `GET /subscriptions` |
+| 17 | Welcome tour: after a new account is registered on this device, a card offers a four-step tour (pages, adding, Ctrl+K, budget and reminders). It never opens by itself, so the first screen and scripted browser checks are not blocked; it can be replayed from the command palette | Local (`sts.tour`) |
+| 18 | Glass effect setting: a toggle in the top bar (desktop and tablet) and in the command palette (all sizes) turns the glass on or off; the choice is kept (`sts.glass`). Default "auto" follows the system setting of item 13 | Local |
+| 19 | Monthly / yearly switch on the total card (pill buttons, `aria-pressed`); the monthly view stays the default, as in Sprint 1–2 | `GET /dashboard/summary` (`totalMonthlyExpense`, `totalYearlyExpense`) |
+| 20 | Count-up of the big figure on first view and on the switch. The API value is in the DOM the whole time; the in-between frames are drawn in an `aria-hidden` layer over it, run only when motion is allowed, and never on a data change (so an edited total appears at once) | Same figures |
+| 21 | A soft light on the glass card edge follows the mouse (fine pointers only; edge only, so text contrast is unchanged; off with solid surfaces) | Local |
+| 22 | Category donut: hovering a segment or a legend row enlarges the segment, dims the others and names the category with its amount and share in the centre (the legend still lists every value, so nothing depends on hovering) | `byCategory` |
+| 23 | Page change cross-fades with the browser's View Transitions API (no library); skipped when unsupported or when less motion is asked for; the transition layer lets clicks through | Local |
+| 24 | The 7-second undo window is shown as a shrinking line in the toast (decorative; the timer is unchanged) | Local |
+| 25 | Detail panel: days to the next planned payment as a ring that fills over the billing period, with that payment's amount | Forecast payments |
+| – | Thin line of the 12 forecast month totals in the hero card (drawn only, no computed figure) | `GET /dashboard/forecast` |
+| – | Dashboard details inspired by modern dashboards: greeting with the first name, current month and peak month highlighted in the forecast with a value label, hover lift on cards, entrance motion for dialogs and the side panel | Local |
+
+Also fixed: drop-down fields in the forms (`select.input`) tiled their arrow over the whole field in the dark theme and showed no arrow in the light theme; they now show one arrow on the right. Also fixed while measuring contrast: category names in the list used the chart colours as text, which are below 4.5:1 on white for Music, Cloud & storage, News and Fitness. Text now uses darker tones of the same colours (`--cat-text-*`); charts keep the original colours.
+
+## 3. Layout differences from the Sprint 2 Figma prototype
+
+The Figma file and `prototype/screens` stay the Sprint 2 baseline. The pages, their order and their content are the same; these differences are deliberate:
+
+| Area | Figma | Now | Reason |
+|---|---|---|---|
+| Navigation (desktop) | Text buttons in the header | Left vertical icon rail from 1021 px; the label stays in the button for screen readers and shows as a tooltip on hover and focus | Same `nav` element, same buttons, names and order, so tests and the i18n coverage check are unchanged; frees the top bar |
+| Surfaces | White cards on a light grey page | See-through frosted cards over a blurred warm room-and-window backdrop (CSS only); status cards show a small icon; the purple primary, Inter, radii and spacing tokens are unchanged | Visual refresh chosen by the team; contrast measured on the worst-case glass colour (below) |
+| Top bar | Two rows on narrower desktops | One row from 1021 px (desktop, with the left rail); on tablets (621–1020 px) the page links are in the first row and the controls in the second, as before; the app name is hidden below 1300 px, the base-currency label is visually hidden (still the accessible name) | More room for content; the controls keep their accessible names |
+| Mobile navigation | Buttons in the header | Floating glass tab bar at the bottom | Thumb reach on phones; the same `nav` element, so names and order are unchanged |
+| Dashboard | Hero + side column | Hero, "this month" and budget in one row, then the status counts, the 30-day strip, charts and lists | Most important figures first |
+| Theme | Light only | Light and dark | User preference and system setting |
+
+## 4. Compatibility notes
+
+- `color-mix()` (heat colours, dark category chips) needs Chrome 111, Edge 111 or Firefox 113 or newer; `backdrop-filter` falls back to solid cards and a solid top bar where it is missing (`@supports`). The top bar draws its glass on a pseudo-element, because a blurred ancestor would capture the fixed rail and tab bar.
+- Motion respects `prefers-reduced-motion`; transitions name their properties (no `transition: all`).
+- The PNG uses the system font if Inter is not loaded; without canvas support the download button does nothing and the card stays on screen.
+
+## 5. Verification
+
+| Check | Result |
+|---|---|
+| Frontend unit and integration tests (`npm test`) | 195 passed (153 from develop incl. #107 + 26 in `refresh.test.tsx` + 16 in `extras.test.tsx`; the sign-up test also checks the tour card) |
+| Type check and production build | Clean |
+| End-to-end on the production build (real API, SQLite, test tokens off), `e2e/smoke_test.py` | 57/57 |
+| QA browser scripts `e2e/budget_boundaries.py` and `e2e/targeted_regressions.py` | 4/4 boundaries; #103 and #95 pass |
+| axe-core 4 (WCAG 2.0/2.1/2.2 A and AA rules) on dashboard (TR and EN), list, detail panel, palette and yearly card, light and dark | 0 violations in 14 audits (the 12 above plus the welcome tour, light and dark) |
+| Text contrast of the theme tokens (WCAG formula), light and dark | All pairs ≥ 4.5:1 (lowest: category text on the page background, 4.5). Text on glass measured on rendered pixels: every visible text run on the four pages, light and dark, 1366 px and 390 px, three scroll positions, against the worst pixel behind it with glass on and off (4,088 runs, lowest 4.51:1); dialogs (add/edit form, budget, notifications, palette, yearly card, detail panel) in TR and EN, both themes, glass on and off (1,040 runs, lowest 4.68:1) |
+| Top bar height at 1024, 1280, 1366 and 1536 px | One row (67 px) |
+
+Lighthouse was not run in this environment; the QA baseline (#84) can audit the same pages with its fixed Chrome version.
+
+Also in this change: `FE-SIM-01` (#96) now expects the saving of TRY 100.00, because #96 was merged after the free-trial rule of #102; the request and subscription checks are unchanged.
+
+## QA fixes after the independent frontend QA (PR #109, merged with develop and #107)
+
+The branch now contains develop with #107 (merge commit); the acceptance script added there passes.
+
+
+| Finding | Fix | Check |
+|---|---|---|
+| Rail buttons had a doubled accessible name at 1366 px ("Subscriptions Subscriptions"): the tooltip came from CSS `content: attr(data-label)`, which is part of the name | The button's own label is the tooltip; hidden, it sits inside the button (a click on the text is a click on the button), on hover or focus it moves out beside the rail | Unit test reads each nav button name; browser check clicks by text and by role |
+| Light theme with glass: "Cloud & storage" 4.49:1 and "News & reading" 4.13:1 | Category text tones in the light theme moved one step darker (all nine, about 7:1 on white) | Rendered-pixel check with a News and a Cloud subscription: lowest 4.51:1 on the pages |
+| #102: a real cancellation of a subscription still in its free trial showed no avoided charge | The status message adds "{name}: You avoided a future charge of {amount} by canceling your free trial." (TR/EN, the simulator's wording, stored price in its own currency); shown with the change, not kept on the page; a paid subscription gets no such text; a cancelled trial no longer shows the trial countdown badge | Unit tests for a trial and a paid subscription; `e2e/pr106_acceptance.py` (#102, #79/#104, #66) passes |
+| The toast's status region also contained the Undo button, so it was read as part of the message ("Status changed to Cancelled.Undo") | The status region holds the message only; Undo and the timer line sit beside it in the same toast, same look | Unit test; acceptance script reads the exact message |
+| Found while re-checking: simulator prices on phones 4.38:1 in the light glass theme; the toast's "Undo" wrapped on long messages | Darker price ink; "Undo" stays on one line | Rendered-pixel check; screenshot |

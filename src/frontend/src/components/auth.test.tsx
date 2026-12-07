@@ -73,6 +73,12 @@ describe("sign-in screen", () => {
     fill("new@example.com", "12345678");
     fireEvent.click(screen.getByRole("button", { name: "Create account" }));
     await screen.findByRole("button", { name: "Sign out" });
+    // UI refresh item 9: a new account gets a card that offers the welcome tour; nothing opens by itself.
+    const offer = screen.getByRole("region", { name: "New here?" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(within(offer).getByRole("button", { name: "Start the tour" }));
+    expect(screen.getByRole("dialog", { name: "Welcome! Four pages, one place" })).toBeTruthy();
+    expect(localStorage.getItem("sts.tour")).toBe("done");
     expect(calls[0]!.url).toBe("/auth/register");
     expect(getSession()?.email).toBe("new@example.com");
   });

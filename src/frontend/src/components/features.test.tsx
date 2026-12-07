@@ -490,6 +490,7 @@ describe("scenario simulator (feature 6)", () => {
     const simulations = calls.filter((call) => call.url === "/dashboard/simulation");
     expect(simulations.at(-2)?.body).toEqual({ baseCurrency: "TRY", excludeIds: ["SUB-1"] });
     expect(norm(screen.getByTestId("sim-avoided").textContent)).toContain("TRY 80.00");
+    expect(norm(screen.getByTestId("sim-avoided").textContent)).toContain("Apple Music: You avoided a future charge of");
     expect(calls.filter((call) => call.url === "/dashboard/simulation").at(-1))
       .toEqual({ url: "/dashboard/simulation", method: "POST", body: { baseCurrency: "TRY", excludeIds: ["SUB-1", "SUB-2"] } });
     go("Subscriptions");
