@@ -218,6 +218,7 @@ The following limitations are documented for the current release:
 5. Forecasts and scenario simulations are estimates and do not execute real financial transactions.
 6. The predefined subscription list does not require real service logos.
 7. The system does not automatically cancel subscriptions on behalf of users.
+8. Browser push notifications may not appear on some Windows configurations due to OS-level permission or Focus Assist settings; email reminders remain the primary notification channel.
 
 **Database Note:** Subscription data is stored persistently and should remain available when the application restarts.
 
