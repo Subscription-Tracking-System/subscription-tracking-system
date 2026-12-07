@@ -75,7 +75,7 @@ The Figma file and `prototype/screens` stay the Sprint 2 baseline. The pages, th
 
 | Check | Result |
 |---|---|
-| Frontend unit and integration tests (`npm test`) | 195 passed (153 from develop incl. #107 + 26 in `refresh.test.tsx` + 16 in `extras.test.tsx`; the sign-up test also checks the tour card) |
+| Frontend unit and integration tests (`npm test`) | 197 passed (153 from develop incl. #107 + 28 in `refresh.test.tsx` + 16 in `extras.test.tsx`; the sign-up test also checks the tour card) |
 | Type check and production build | Clean |
 | End-to-end on the production build (real API, SQLite, test tokens off), `e2e/smoke_test.py` | 57/57 |
 | QA browser scripts `e2e/budget_boundaries.py` and `e2e/targeted_regressions.py` | 4/4 boundaries; #103 and #95 pass |
@@ -98,4 +98,5 @@ The branch now contains develop with #107 (merge commit); the acceptance script 
 | Light theme with glass: "Cloud & storage" 4.49:1 and "News & reading" 4.13:1 | Category text tones in the light theme moved one step darker (all nine, about 7:1 on white) | Rendered-pixel check with a News and a Cloud subscription: lowest 4.51:1 on the pages |
 | #102: a real cancellation of a subscription still in its free trial showed no avoided charge | The status message adds "{name}: You avoided a future charge of {amount} by canceling your free trial." (TR/EN, the simulator's wording, stored price in its own currency); shown with the change, not kept on the page; a paid subscription gets no such text; a cancelled trial no longer shows the trial countdown badge | Unit tests for a trial and a paid subscription; `e2e/pr106_acceptance.py` (#102, #79/#104, #66) passes |
 | The toast's status region also contained the Undo button, so it was read as part of the message ("Status changed to Cancelled.Undo") | The status region holds the message only; Undo and the timer line sit beside it in the same toast, same look | Unit test; acceptance script reads the exact message |
+| #102, second QA pass on develop: cancelling from the detail panel through Edit → Status: Cancelled showed neither the avoided charge nor Undo | Status changes saved from the edit form get the same message as the row buttons ("Subscription updated. Status changed to Cancelled. {name}: You avoided a future charge of {amount} …" for a trial) and Undo, which puts back the previous status only | Unit tests for a trial and a paid subscription from the detail panel; browser check EN/TR incl. Undo |
 | Found while re-checking: simulator prices on phones 4.38:1 in the light glass theme; the toast's "Undo" wrapped on long messages | Darker price ink; "Undo" stays on one line | Rendered-pixel check; screenshot |

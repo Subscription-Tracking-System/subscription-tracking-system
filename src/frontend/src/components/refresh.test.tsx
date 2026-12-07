@@ -410,3 +410,34 @@ describe("QA fixes on PR #109 (2)", () => {
     expect(within(row).queryByText(/avoided a future charge/)).toBeNull();
   });
 });
+
+describe("#102 from the edit form (QA on develop)", () => {
+  async function cancelFromDetailEdit(name: string) {
+    await renderApp();
+    go("Subscriptions");
+    fireEvent.click(screen.getByRole("link", { name }));
+    const sheet = await screen.findByRole("dialog", { name });
+    fireEvent.click(within(sheet).getByRole("button", { name: "Edit" }));
+    const form = await screen.findByRole("dialog", { name: /Edit/ });
+    fireEvent.change(within(form).getByLabelText("Status"), { target: { value: "CANCELLED" } });
+    fireEvent.click(within(form).getByRole("button", { name: "Save" }));
+    const toast = await screen.findByRole("status");
+    return toast;
+  }
+
+  it("detail panel → Edit → Cancelled on a free trial shows the avoided charge and Undo", async () => {
+    const toast = await cancelFromDetailEdit("Apple Music");
+    await waitFor(() => expect(norm(toast.textContent)).toContain("Apple Music: You avoided a future charge of TRY 80.00 by canceling your free trial."));
+    expect(norm(toast.textContent)).toContain("Status changed to Cancelled.");
+    const undo = within(toast.parentElement!).getByRole("button", { name: "Undo" });
+    fireEvent.click(undo);
+    await waitFor(() => expect(calls.filter((c) => c.method === "PATCH").map((c) => (c.body as { status?: string }).status)).toEqual(["CANCELLED", "ACTIVE"]));
+  });
+
+  it("a paid subscription cancelled from the edit form gets the status message and Undo, no avoided charge", async () => {
+    const toast = await cancelFromDetailEdit("Spotify");
+    await waitFor(() => expect(norm(toast.textContent)).toContain("Status changed to Cancelled."));
+    expect(norm(toast.textContent)).not.toContain("avoided");
+    expect(within(toast.parentElement!).getByRole("button", { name: "Undo" })).toBeTruthy();
+  });
+});
