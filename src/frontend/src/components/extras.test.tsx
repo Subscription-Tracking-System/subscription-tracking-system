@@ -86,16 +86,27 @@ describe("CSV export (item 8)", () => {
   });
 
   it("downloads the rows on screen and reports how many", () => {
-    const created: Blob[] = [];
-    vi.stubGlobal("URL", Object.assign(Object.create(URL), { createObjectURL: (b: Blob) => { created.push(b); return "blob:x"; }, revokeObjectURL: noop }));
-    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(noop);
-    const onExported = vi.fn();
-    renderList(onExported);
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "o" } });
-    fireEvent.click(screen.getByRole("button", { name: "Download CSV" }));
-    expect(click).toHaveBeenCalledOnce();
-    expect(created).toHaveLength(1);
-    expect(onExported).toHaveBeenCalledWith(3);
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
+    try {
+      const created: Blob[] = [];
+      const revokeObjectURL = vi.fn();
+      vi.stubGlobal("URL", Object.assign(Object.create(URL), {
+        createObjectURL: (blob: Blob) => { created.push(blob); return "blob:x"; },
+        revokeObjectURL,
+      }));
+      const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(noop);
+      const onExported = vi.fn();
+      renderList(onExported);
+      fireEvent.change(screen.getByRole("searchbox", { name: "Search subscriptions" }), { target: { value: "o" } });
+      fireEvent.click(screen.getByRole("button", { name: "Download CSV" }));
+      expect(click).toHaveBeenCalledOnce();
+      expect(created).toHaveLength(1);
+      expect(onExported).toHaveBeenCalledWith(3);
+      vi.runOnlyPendingTimers();
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:x");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

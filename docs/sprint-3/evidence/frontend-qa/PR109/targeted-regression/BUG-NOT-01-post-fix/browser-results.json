@@ -1,0 +1,34 @@
+{
+  "issue": 95,
+  "implementationCommit": "9fb208f866fab868ce892f09aa7473a9c2e7e9e6",
+  "chrome": "158.0.8127.108",
+  "playwright": "1.65.2",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "environment": "Loopback Express API and temporary SQLite; SMTP and scheduler off",
+  "failedLoad": {
+    "abortedMethods": [
+      "GET"
+    ],
+    "visibleError": "Could not reach the server. Check your connection and try again.",
+    "ariaBusy": "false",
+    "saveDisabled": true,
+    "screenshot": "settings-load-error.png"
+  },
+  "reopened": {
+    "httpStatus": 200,
+    "ariaBusy": "false",
+    "daysBefore": [
+      1,
+      3,
+      7
+    ],
+    "saveEnabled": true,
+    "errorAbsent": true,
+    "accountEmailPrefilled": true,
+    "screenshot": "settings-recovered.png"
+  },
+  "result": "pass"
+}

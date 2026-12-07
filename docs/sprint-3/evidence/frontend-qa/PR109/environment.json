@@ -1,0 +1,10 @@
+{
+    "playwright":  "1.65.2",
+    "regenerated":  "2026-12-07",
+    "node":  "22.23.5",
+    "pr107":  "08549c2986fa76e0d9aad930904153d4368a82d9",
+    "candidate":  "9fb208f866fab868ce892f09aa7473a9c2e7e9e6",
+    "develop":  "aba7a66000afddf457ff434585dcecf6049a871c",
+    "pr109":  "af93c6086c5acf98fc8eb501b2041bd0a129f264",
+    "chrome":  "158.0.8127.108"
+}

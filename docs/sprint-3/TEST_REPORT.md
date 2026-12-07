@@ -73,6 +73,20 @@ The mock API cases ran on the QA branch at PR #96 head `257f18db380eb375098a43e4
 
 The initial #103 browser run stopped before duplicate validation because the Playwright request context lacked a base URL. The runner was corrected and both cases were rerun with fresh temporary SQLite. The [initial failure JSON](evidence/frontend-qa/FE-AUTH-03/initial-runner-failure.json) and [screenshot](evidence/frontend-qa/FE-AUTH-03/initial-runner-failure.png) are retained. The initial Vite commands also hit a Windows sandbox access error before tests could start. The permitted reruns passed. Deployment validation and screen-reader announcements were outside this run.
 
+### Issue #69 takip testi · Windows tarayıcı bildirimi · 2026-12-07
+
+**Manuel sonuç: Fail (Windows'ta görünür bildirim).** Pelin, `http://127.0.0.1:65194/` adresinde sentetik test hesabıyla giriş yaptığını, üç test aboneliğinin arayüzde göründüğünü ve bildirim ayarlarını uyguladığını bildirdi. Ekranda bildirim balonu ve Windows Bildirim Merkezi'nde kayıt görmedi. Ücretsiz deneme için ayrı bir Chrome çağrısı ve yenilemenin görsel sonucu doğrulanamadı.
+
+| Kontrol | Gözlem |
+|---|---|
+| Manuel Chrome profili · kayıtlı ayarlar | Yerel siteye bildirim izni verilmişti. Cihaz tercihi `sts.notify.browser=1`, kayıtlı hatırlatma aralığı yalnızca `1 gün önce` idi. Chrome'un yerel depolama günlüğünde `P\|SUB-8091\|2026-12-08\|2026-12-07` anahtarı vardı. `SUB-8092` ücretsiz deneme bitişine ait bir anahtar gözlenmedi. Manuel sekmenin Console kaydı doğrudan okunamadı. |
+| Önceki otomatik Chrome koşusu · ödeme ve ücretsiz deneme | PR #109 adayı `9fb208f`, headless Chrome. Ödeme ve ücretsiz deneme bitişi için iki gerçek `Notification` nesnesi oluşturuldu. Yenileme yeni çağrı üretmedi. [Önceki QA yorumu](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7465431408) |
+| Görünür Chrome · otomasyonla izlenen kontrollü ödeme | Chrome 158.0.8127.108, ayrı geçici profil, yerel build `ca5e2cd` ve geçici SQLite. İzin DevTools protokolüyle `granted` yapıldı. Yeni sentetik `SUB-8094` kaydını etkinleştirmeden önce tekrar engeli kaydı boştu. Doğrudan Chrome bildirimi ve uygulamanın oluşturduğu ödeme bildirimi gerçek `Notification` nesnesi döndürdü ve ikisinde de `show` olayı kaydedildi. Kontrollü koşuda Console uyarısı, Console hatası veya bildirim `error` olayı kaydedilmedi. Bu koşuda Windows balonu ya da Bildirim Merkezi için görsel gözlem alınmadı. Ücretsiz deneme bu koşuda doğrulanmadı. [Chrome olay kaydı](evidence/frontend-qa/issue-69-visible-chrome.json) |
+| Tekrar engeli | Uygulama anahtarı `new Notification(...)` döner dönmez yazıyor ve aynı gün aynı anahtarı tekrar işlemiyor. Windows'taki görünürlüğü beklemiyor. Manuel ödeme kaydının mevcut anahtarı, sayfayı aynı gün yenileyerek yeniden tetiklemeyi engeller. |
+| Chrome izni reddedilince | Ayrı görünür profilde izin `denied` yapılıp sayfa yenilendi. Hatırlatmalar penceresindeki tarayıcı bildirimi kutusu işaretsiz ve devre dışıydı. “Notifications are blocked in this browser. Allow them in the site settings.” metni göründü. |
+
+**Teknik değerlendirme.** Kontrollü ödeme kaydı uygulamanın zamanlama ve gerçek Chrome API çağrısı aşamalarından geçti. Manuel koşudaki görünürlük sorununun kesin nedeni belirlenemedi. Chrome'un `show` olayı, kullanıcının Windows balonunu gördüğünü doğrulamıyor. Chrome profili ve Windows bildirim sunumu arasındaki farkı kesinleştirmek için ikisinin aynı görünür oturumda gözlenmesi gerekiyor. Ücretsiz deneme bildirimi için manuel profilde `3 gün önce` ayarının kaydedildiği ve çağrının yapıldığı doğrulanmalı. [Yayımlanan İngilizce QA yorumu](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7475572267)
+
 ### Local frontend coverage
 
 | Metric | Covered / total | Coverage |
@@ -195,3 +209,112 @@ The relevant application source is unchanged from the tested candidate. The orig
 - BUG-NOT-01 remains open on GitHub. The browser regression passed on the local develop build containing PR #98. The original failure remains in the historical browser evidence. Screen-reader behavior has not been checked.
 - The original SRS v0.2 baseline left FR numbering and catalogue prefill pending. The v0.6 draft provides the catalogue criteria used above. PR #106 implements the US-07 grouped list on the candidate. Final release sign-off remains open.
 - Coordinate the coverage command and denominator with Mona and confirm the QA revision in GitHub Actions once integrated. This local evidence does not constitute deployed MVP validation or Product Owner acceptance.
+
+## PR #109 bağımsız frontend QA · 6–7 Aralık 2026
+
+### Test edilen aday ve otomasyon
+
+| Kayıt | Sonuç |
+|---|---|
+| Develop ve PR #107 | `aba7a66` develop merge commit’i, #107 head `08549c2`. Fetch sonrası #107 kapalı ve merge edilmişti. |
+| PR #109 | `af93c60`, açık. Yalnızca bu PR develop üzerine geçici worktree’de birleştirildi. |
+| Uygulama adayı | `9fb208f866fab868ce892f09aa7473a9c2e7e9e6`. Ebeveynler `aba7a66` ve `af93c60`. Sonrasında çalışma ağacına QA betikleri, bir Vitest vakası ve rapor/kanıtlar eklendi. Chrome, aynı uygulama kaynaklarından üretilen production build’i kullandı. |
+| `npm ci`, `npm test`, `npm run test:coverage`, `npm run build` | **Pass.** Her iki test komutunda 13 dosyada **192/192**. Build başarılı. |
+| V8, `main.tsx` dahil | **%97,40 satır**, **%97,40 ifade**, **%91,15 dal**, **%89,40 fonksiyon**. Önceki satır kapsamı %98,25’ti. |
+| Korunan QA tabanı | **46/46 vaka korundu.** #107’nin 153 vakasına #109’un 38’i ve 1 bağımsız hızlı başlangıç vakası eklendi. FE-SIM-01’de 100 TRY beklentisi, yalnız Spotify ve iki abonelikli istek, 80 TRY tutarı, kaçınılan ücret metni ve aboneliklere yazılmadığı kontrolleri duruyor. FE-SIM-02, FE-BUD-09 ve FE-GROUP-01 geçti. |
+| Ortam | Windows üzerinde Chrome 158.0.8127.108, Playwright 1.65.2, Node.js 22.23.5. Loopback Express, izole geçici SQLite ve sentetik hesaplar. Test token’ları, dış SMTP ve zamanlayıcı kapalı. |
+| Yedek doğrulaması | Eski worktree’nin Git durum kaydı ve yedeklenen 113 yerel dosyanın SHA-256 değerleri karşılaştırıldı. Önceki rapor ve kanıtlar tarihsel bölümlerinde duruyor. |
+
+[Çıkış kodları](evidence/frontend-qa/PR109/npm-exit-codes.json) · [Kapsam JSON](evidence/frontend-qa/PR109/coverage-summary.json) · [Aday bilgileri](evidence/frontend-qa/PR109/environment.json)
+
+### Yeni UI özellikleri
+
+| Özellik | Durum | Doğrulama |
+|---|---|---|
+| Tema | Pass | Açık/koyu geçişi, yenilemede kalıcılık. Sistem temasını izleme Vitest’te geçti. |
+| Cam efekti ve azaltılmış saydamlık | Pass | Cam/düz seçimi yenilemeden sonra korundu. Chrome üzerinden azaltılmış saydamlık emülasyonunda otomatik düz yüzey uygulandı. |
+| Komut paleti | Pass | Ctrl+K, giriş odağı, arama, ok tuşu/Enter ve Escape. Dil ve para birimi komutları Vitest’te geçti. |
+| Abonelik detay paneli | Pass | Gerçek API’den yıllık gider ve sonraki ödeme. Detay açma ve Escape. |
+| Masaüstü, tablet ve mobil gezinme | Pass / Fail | 1366/768/390 px’de dört sekme açıldı ve `aria-current` güncellendi. **Fail** 1366 px’de dört düğmenin erişilebilir adı iki kez oluşuyor. Örnek `Subscriptions Subscriptions`. 768 ve 390 px’de adlar tekil. |
+| Hızlı başlangıç ve katalog | Pass | Gerçek API’de Netflix seçimi, fiyat/tarih ve tek POST. Vitest’te iki hizmet, eksik alan engeli ve kısmi başarısızlıktan sonra yalnız kalan kaydın yeniden denenmesi. |
+| Yıllık özet ve PNG | Pass | Özet açıldı ve kaydedilen dosyanın PNG imzası doğrulandı. |
+| Yükleme iskeleti | Pass | Özet yanıtı bekletildiğinde dekoratif iskelet ve erişilebilir yükleme durumu göründü. Yanıt devam ettiğinde iskelet kalktı. |
+| Arama, sıralama ve CSV | Pass | Gruplanmış gerçek liste araması ve isim sıralaması. İndirilen dosya UTF-8 BOM içeriyor ve yalnız filtrelenen satırı taşıyor. Locale ayracı ve formül nötrleştirme Vitest’te geçti. |
+| Tanıtım turu | Pass | Gerçek kayıt sonrası teklif, dört adım, tamamlama ve yenilemede tekrar görünmeme. |
+| Aylık/yıllık görünüm ve kategori grafiği | Pass | API değerleri 50/600 TRY. Kategori üzerine gelindiğinde ilgili dilim ve merkez bilgisi güncellendi. |
+| Geri alma | Pass | Duraklatma sonrası gerçek ikinci PATCH aboneliği ACTIVE yaptı. Sayaç 7 saniye ve eylem süresi sonunda kalktı. |
+| Ödeme geri sayımı | Pass | Detay paneli üç gün sonraki ödeme için geri sayımı gösterdi. |
+| Animasyon ve azaltılmış hareket | Pass | Vitest sayım animasyonu ve azaltılmış hareketi kapsadı. Chrome’da azaltılmış harekette tutar doğrudan göründü. |
+| Kategori ve form kontrastı | Fail / Pass | **Fail** açık tema ve cam yüzeyde `Cloud & storage` **4,4861:1**, `News & reading` **4,1253:1**, eşik **4,5:1**. Diğer örnekler geçti. **Pass** formda örneklenen üç seçimin metin kontrastı ve okların `no-repeat` ayarı. İki tema ve iki yüzeyde 28 ölçüm. |
+| axe-core 4.11.1 | Pass / Blocked | Animasyonlar durduktan sonra 20 WCAG A/AA taramasında **0 otomatik ihlal**. Axe’ın kararsız bıraktığı kontrast öğeleri için kapsamlı manuel doğrulama **Blocked**. Hedeflenen kategori ve form pikselleri ayrı ölçüldü. İlk taramalarda geçiş anından kaynaklanan kontrast sinyalleri son ölçümde tekrarlanmadı. |
+| #108 Figma karşılaştırması | Blocked | Repo’daki Figma bağlantısı oturumda açılamadı. Canlı tasarım ve hotspot karşılaştırması doğrulanamadı. |
+
+[Chrome sonuçları](evidence/frontend-qa/PR109/chrome/results.json) · [Gezinme adları](evidence/frontend-qa/PR109/chrome/navigation-accessible-names.json) · [Kontrast JSON](evidence/frontend-qa/PR109/contrast/contrast.json) · [Axe JSON](evidence/frontend-qa/PR109/chrome/axe.json) · [CSV](evidence/frontend-qa/PR109/chrome/subscriptions.csv) · [PNG](evidence/frontend-qa/PR109/chrome/yearly-summary.png)
+
+### Regresyonlar
+
+| Kapsam | Durum | Doğrulama |
+|---|---|---|
+| #4 | Pass | Chrome’da EN/TR, mobil/tablet/masaüstü, uzun ve bölünmeyen metinler, gerçek %200 zoom ve form kaydetme kontrolüne erişim. |
+| #53–55 | Pass | Üretim build’inde dil değişiminde ad ve fiyat korundu, Tab ve Shift+Tab modaldan çıkmadı, Escape sonrası odak açan düğmeye döndü. |
+| #66 | Pass | Düz varsayılan görünüm, EN/TR gruplama, kategori değiştirme, düzenleme/silme ve arama/sıralama. |
+| #79 ve #104 | Pass | İki dilde 79/80/100/101 sınırları, halka/bar renkleri, gerçek yüzde ve 100 ile sınırlanan erişilebilir değer. |
+| #67, #75, #81, #82, #83 | Pass | Deneme, 12 aylık tahmin, simülatör, tasarruf ve dashboard otomasyonları. Gerçek API smoke ve hedefli tahmin çalıştırması geçti. |
+| #80 | Pass | Gerçek API üzerinden katalog ön dolumu, elle fiyat/tarih, kayıt ve hızlı başlangıç. |
+| #103 | Pass | Sentetik hesapla tekrarlanan e-posta kaydı ve orijinal hesapla yeniden oturum. |
+| #68, #95 | Pass | Takvim smoke testi, bildirim ayarları ve hata sonrası toparlanma. |
+| #69 | Pass / Not Run | Gerçek Chrome Notification API çağrısı ve yenilemede tekrar engeli **Pass**. Chrome headless oturumunda işletim sistemi bildiriminin görünmesi **Not Run**. Canlı e-posta gönderimi bu frontend çalıştırmasının kapsamında test edilmedi. |
+| #102 | Fail | EN/TR gerçek liste iptali HTTP 200 ve `CANCELLED` ile sonuçlandı. Genel durum metni ve geri alma göründü. Beklenen kaçınılan ücret metni ve tutarı yok. Simülatör geçti. #109 detay paneli doğrudan iptal eylemi sunmuyor. Uygulama düzeltmesi gelmediği için detaydan iptal yeniden doğrulaması **Not Run**. |
+| Genel Chrome smoke | Pass | **57/57**. |
+
+[Smoke](evidence/frontend-qa/PR109/chrome/smoke.log) · [#4 yerleşim](evidence/frontend-qa/PR109/ui-regression/US-04-layout/browser-results.json) · [#103](evidence/frontend-qa/PR109/targeted-regression/FE-AUTH-03/browser-results.json) · [#95](evidence/frontend-qa/PR109/targeted-regression/BUG-NOT-01-post-fix/browser-results.json) · [#69 Chrome API](evidence/frontend-qa/PR109/notifications/notification-native-api.json) · [#102](evidence/frontend-qa/PR109/pr106-confirmed/PR106-trial/browser-results.json) · [Bütçe ve kategori kanıtları](evidence/frontend-qa/PR109/pr106-confirmed/)
+
+### GitHub kaydı ve kanıtların yeniden üretimi · 7 Aralık 2026
+
+Geçici QA klasörü artık erişilebilir olmadığı için bu paketteki ekran görüntüleri ve JSON kanıtları aynı uygulama adayı `9fb208f` üzerinde yeniden üretildi. Yeniden çalıştırmada 192/192 test, 57/57 smoke, %97,40 satır ve %91,17 dal kapsamı kaydedildi. İlk çalıştırmanın ölçümleri yukarıda yer alıyor. Figma **Blocked**. Dosyalar QA teslim ağacından uygulanacak göreli yollarla saklanıyor.
+
+[#110 masaüstü gezinme](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/110) · [#111 kontrast](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/111) · [#109 değerlendirmesi](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/109#issuecomment-7465520557) · [#102 iptal](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/102#issuecomment-7465431132) · [#69 tarayıcı bildirimi](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7465431408)
+
+## PR #109 sonrası bağımsız frontend retest · 7 Aralık 2026
+
+PR #109, 7 Aralık saat 08.13'te (Türkiye saati) `develop` dalına `a464e3a` ile birleşti. `git fetch --all --prune` sonrasında temiz ayrık worktree kullanıldı. Test ortamı Windows, kurulu Chrome 158.0.8127.108, production frontend build, loopback API, geçici SQLite ve sentetik hesaplardı. SMTP ve zamanlayıcı kapalıydı. [PR #109](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/109) · [Test edilen commit](https://github.com/Subscription-Tracking-System/subscription-tracking-system/commit/a464e3a)
+
+| Kontrol | Sonuç | Kanıt |
+|---|---|---|
+| #102 · Liste ve ücretli abonelik, EN/TR | **Pass.** İlk ödeme öncesi deneme iptalinde sonraki ödemeyle eşleşen orijinal EUR tutarı gösterildi (€12.34 / €12,34). PATCH ile `CANCELLED` kaydedildi. Undo, `role=status` dışındaydı ve API durumu `ACTIVE` olarak geri geldi. Ücretli kayıtta denemeye özel metin görünmedi. | [EN liste](evidence/frontend-qa/PR109-retest/102-en-list.png) · [TR liste](evidence/frontend-qa/PR109-retest/102-tr-list.png) · [TR geri alma](evidence/frontend-qa/PR109-retest/102-tr-list-undo.png) |
+| #102 · Detay paneli, EN/TR | **Fail.** Panelde doğrudan iptal eylemi yok. **Edit / Düzenle** üzerinden durum iptal edildi olarak kaydedildiğinde PATCH ile `CANCELLED` oldu. Her iki dilde genel güncelleme mesajı çıktı. Kaçınılan ödeme metni ve Undo sunulmadı. #102 toplam sonucu **Fail**. | [Panel eylemleri](evidence/frontend-qa/PR109-retest/102-en-detail-actions.png) · [EN sonuç](evidence/frontend-qa/PR109-retest/102-en-detail.png) · [TR sonuç](evidence/frontend-qa/PR109-retest/102-tr-detail.png) |
+| #102 · Simülatör | **Pass.** EN/TR’de yalnız denemede kaçınılan 80 TRY gösterildi ve tasarruf satırı yoktu. Ücretli ve karma tasarruf 100 TRY kaldı. Karma senaryoda API farkı 180 TRY idi ve iki aboneliğin durumu `ACTIVE` kaldı. | [Karma senaryo](evidence/frontend-qa/PR109-retest/simulator-mixed.png) |
+| #110 · Gezinme | **Pass.** Chrome erişilebilirlik ağacında EN ve TR’de 1366, 768 ve 390 px’de dört düğmenin adı birer kez oluştu. Tab ve Shift+Tab sırası, Enter ve Space ile etkinleştirme, sayfa başlıkları ve `aria-current` doğrulandı. Önceki EN erişilebilirlik görüntüsü JSON’da saklandı. | [EN 1366 px](evidence/frontend-qa/PR109-retest/110-en-1366.png) · [TR 390 px](evidence/frontend-qa/PR109-retest/110-tr-390.png) |
+| #111 · Kontrast | **Pass.** Önceki dört abonelik fikstürü ve aynı Chrome piksel yöntemiyle açık camda Cloud & storage **4,4861 → 6,0846:1**, News & reading **4,1253 → 5,7407:1**. Koyu camda sırasıyla **9,8899:1** ve **11,2761:1** korundu. Dokuz kategori, iki tema ve iki yüzeydeki 36 ek örneğin hepsi 4,5:1 eşiğini geçti. En düşük değer **5,2576:1**. | [Karşılaştırma ekranı](evidence/frontend-qa/PR109-retest/contrast-comparable/111-light-glass-news.png) |
+| axe-core 4.11.1 | **Pass (otomatik bulgular).** 20 taramada 0 otomatik ihlal. Her taramada `color-contrast` eksik sonuç verdi. Kategori kontrastı işlenen piksellerden ayrıca ölçüldü. | [Axe JSON](evidence/frontend-qa/PR109-retest/axe/axe.json) |
+| Canlı Figma karşılaştırması | **Blocked.** Canlı dosya ve hotspot davranışı doğrulanamadı. | [Figma dosyası](https://www.figma.com/design/Oc6ndiEg7g6wfcoTY17YiO/Subscription-Tracking-System---Sprint-2-Prototype?node-id=0-1) |
+
+[Chrome retest JSON](evidence/frontend-qa/PR109-retest/browser-results.json) · [Önceki QA adayı](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/109#issuecomment-7465520557)
+
+`npm ci` ve `npm run build` tamamlandı. `npm test` ve `npm run test:coverage` **196/196**, mevcut Chrome smoke **57/57** geçti. Smoke içindeki mevcut test e-postası adımı yerel log taşıyıcısını kullandı. Ayrı backend veya e-posta teslimatı test paketi çalıştırılmadı. Önceki 47 QA vakası korundu. Önceki aday ve teslim klasöründeki test bildirimleri karşılaştırıldı ve eksik Quick Start kısmi hata sonrası yeniden deneme vakası geri alındı. CSV testinde URL stub’ı kaldırılmadan gecikmeli temizliğin tamamlandığı doğrulandı. [Vaka karşılaştırması](evidence/frontend-qa/PR109-retest/suite-retention.json) · [QA test yaması](../../src/frontend/src/components/refresh.test.tsx) · [Smoke günlüğü](evidence/frontend-qa/PR109-retest/smoke/smoke.log)
+
+| V8 kapsamı | Oran | Kapsanan / toplam |
+|---|---:|---:|
+| Satır | %97,45 | 2261 / 2320 |
+| İfade | %97,45 | 2261 / 2320 |
+| Dal | %91,63 | 1183 / 1291 |
+| Fonksiyon | %89,40 | 270 / 302 |
+
+[V8 kapsam JSON](evidence/frontend-qa/PR109-retest/coverage-summary.json) · [Vitest kapsam günlüğü](evidence/frontend-qa/PR109-retest/frontend-test-coverage.log)
+
+[İngilizce #102 taslağı](evidence/frontend-qa/PR109-retest/github-102-draft.md) · [İngilizce #110 taslağı](evidence/frontend-qa/PR109-retest/github-110-draft.md) · [İngilizce #111 taslağı](evidence/frontend-qa/PR109-retest/github-111-draft.md)
+
+## PR #114 · #102 bağımsız son retest · 7 Aralık 2026
+
+**Sonuç: Pass, PR #114 adayı `477ef13`.** Bu sonuç, `a464e3a` üzerindeki önceki detay akışı Fail kaydından sonra alınmıştır. PR #114, `develop` hedefli ve açık. QA teslim PR’ı #112 de açık. Testler PR #114’ün ayrık worktree’sinde, Windows’ta kurulu Chrome 158.0.8127.108, production frontend build, yerel API, geçici SQLite ve sentetik hesaplarla yapıldı. Backend fikstürü önceki aynı kaynak sürümünden kullanıldı. [PR #114](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/114) · [Test edilen commit](https://github.com/Subscription-Tracking-System/subscription-tracking-system/commit/477ef13) · [PR #112](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/112)
+
+| Kontrol | Sonuç |
+|---|---|
+| Deneme · Detay → Düzenle → İptal edildi, EN/TR | **Pass.** İlk ödeme öncesinde `CANCELLED` API’de doğrulandı. Kaçınılan gelecek ödeme mesajı bir sonraki planlı ödemeyle eşleşen orijinal EUR tutarını gösterdi (€12.34 / €12,34). Undo, `role=status` dışında yer aldı. Yalnızca durum `ACTIVE` olarak geri geldi, aynı formda yapılan ad değişikliği korundu. |
+| Deneme · listeden iptal, EN/TR | **Pass.** Aynı mesaj ve EUR tutarı, `CANCELLED` ve Undo sonrası `ACTIVE` doğrulandı. |
+| Ücretli · liste ve detaydan düzenleme, EN/TR | **Pass.** `CANCELLED` kaydedildi ve deneme mesajı görünmedi. Undo `ACTIVE` durumunu geri yükledi. |
+| Simülatör | **Pass.** Sadece denemede 80 TRY kaçınılan ödeme gösterildi ve tasarruf satırı yoktu. Ücretli ve karma senaryolarda gösterilen tasarruf 100 TRY kaldı. Simülasyon abonelik durumlarını değiştirmedi. |
+
+[Chrome JSON](evidence/frontend-qa/PR114-retest/browser-results.json) · [EN düzenleme sonucu](evidence/frontend-qa/PR114-retest/102-en-detail.png) · [TR düzenleme sonucu](evidence/frontend-qa/PR114-retest/102-tr-detail.png) · [EN geri alma](evidence/frontend-qa/PR114-retest/102-en-detail-undo.png) · [TR geri alma](evidence/frontend-qa/PR114-retest/102-tr-detail-undo.png)
+
+`npm test` ve `npm run test:coverage` **198/198** (13 dosya), `npm run build` başarılı. #112’deki önceki **47 QA vakası** korundu. Önceki test bildirimlerinin tamamı karşılaştırıldı ve adayın iki yeni testi de çalıştı. V8 kapsamı **%97,46 satır**, **%97,46 ifade**, **%91,91 dal**, **%90,09 fonksiyon**. [Test sürekliliği ve kapsam JSON](evidence/frontend-qa/PR114-retest/validation.json) · [İngilizce #102 yorum taslağı](evidence/frontend-qa/PR114-retest/github-102-draft.md)

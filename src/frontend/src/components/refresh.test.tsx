@@ -7,6 +7,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
 import type { Budget, DashboardSummary, Forecast, Insight, Subscription } from "../api/types";
+import { QuickStart } from "./QuickStart";
 import { I18nProvider } from "../i18n";
 
 const norm = (s: string | null | undefined) => (s ?? "").replace(/[  ]/g, " ");
@@ -258,6 +259,40 @@ describe("detail panel, undo and badges (items 5, 6, 8)", () => {
 });
 
 describe("quick start (item 11)", () => {
+  it("retries only the unsaved service after a partial quick-start failure", async () => {
+    const onCreate = vi.fn()
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error("Temporary network error"))
+      .mockResolvedValueOnce(undefined);
+    const onDone = vi.fn();
+    render(
+      <I18nProvider>
+        <QuickStart onClose={vi.fn()} onCreate={onCreate} onDone={onDone} />
+      </I18nProvider>,
+    );
+
+    const dialog = within(dlg());
+    fireEvent.click(dialog.getByRole("button", { name: "Netflix" }));
+    fireEvent.click(dialog.getByRole("button", { name: "Spotify" }));
+    fireEvent.click(dialog.getByRole("button", { name: "Continue (2 selected)" }));
+    for (const price of dialog.getAllByLabelText("Price")) {
+      fireEvent.change(price, { target: { value: "25" } });
+    }
+    for (const date of dialog.getAllByLabelText("Next renewal date")) {
+      fireEvent.change(date, { target: { value: "2026-12-15" } });
+    }
+
+    fireEvent.click(dialog.getByRole("button", { name: "Save 2 subscriptions" }));
+    const retry = await dialog.findByRole("button", { name: "Save 1 subscriptions" });
+    expect(onDone).not.toHaveBeenCalled();
+    expect(dialog.getAllByLabelText("Price")[0]).toHaveProperty("disabled", true);
+    expect(dialog.getAllByLabelText("Price")[1]).toHaveProperty("value", "25");
+
+    fireEvent.click(retry);
+    await waitFor(() => expect(onDone).toHaveBeenCalledOnce());
+    expect(onCreate.mock.calls.map(([row]) => row.name)).toEqual(["Netflix", "Spotify", "Spotify"]);
+  });
+
   it("adds several popular services with the price and date the user enters (US-14)", async () => {
     subs = [];
     render(<I18nProvider><App /></I18nProvider>);
