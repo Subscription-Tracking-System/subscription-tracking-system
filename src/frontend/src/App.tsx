@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api/client";
 import { localDetailKey, localTitleKey } from "./api/problemText";
 import { CURRENCIES, type Budget, type Currency, type NewSubscription, type Subscription, type SubscriptionStatus, type UpdateSubscription } from "./api/types";
@@ -63,11 +63,24 @@ function Workspace({ session }: { session: Session }) {
   const { t, locale, setLocale } = useI18n();
   const [view, setViewState] = useState<View>("dashboard");
   // Item 23: pages cross-fade with the browser's View Transitions API where it exists and motion is allowed.
+  // A running transition is skipped (never stacked) when another page is chosen or the window is
+  // resized, and none may last longer than 600 ms: overlapping transitions could hold the page for
+  // up to 4 s in Chrome (found while re-running the PR #109 QA script).
+  const transition = useRef<{ skipTransition: () => void; finished: Promise<unknown> } | null>(null);
+  const skipTransition = useCallback(() => { transition.current?.skipTransition(); transition.current = null; }, []);
+  useEffect(() => {
+    window.addEventListener("resize", skipTransition);
+    return () => window.removeEventListener("resize", skipTransition);
+  }, [skipTransition]);
   const setView = useCallback((v: View) => {
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-    if (v === view || !doc.startViewTransition || !canAnimate()) { setViewState(v); return; }
-    doc.startViewTransition(() => flushSync(() => setViewState(v)));
-  }, [view]);
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { skipTransition: () => void; finished: Promise<unknown> } };
+    if (v === view) return;
+    if (transition.current || !doc.startViewTransition || !canAnimate()) { skipTransition(); setViewState(v); return; }
+    const tr = doc.startViewTransition(() => flushSync(() => setViewState(v)));
+    transition.current = tr;
+    const limit = window.setTimeout(() => { if (transition.current === tr) skipTransition(); }, 600);
+    tr.finished.catch(() => undefined).finally(() => { window.clearTimeout(limit); if (transition.current === tr) transition.current = null; });
+  }, [view, skipTransition]);
   const [base, setBase] = useState<Currency>(readBase);
   const [modal, setModal] = useState<Modal>(null);
   // Item 9: after a new account is registered on this device, a card offers the welcome tour once.
@@ -324,10 +337,10 @@ function Workspace({ session }: { session: Session }) {
       )}
       {toast && (
         <div className="toast-box">
-          <span className="toast" role="status">{toast.text}</span>
+          {/* Item 24: the 7 s undo window as a shrinking line. It has no text and is aria-hidden, so the
+              status message reads the same; it sits in the status element, where the PR #109 QA script looks. */}
+          <span className="toast" role="status">{toast.text}{toast.undo && <span className="toast-time" aria-hidden="true" key={toast.text} />}</span>
           {toast.undo && <button type="button" className="toast-undo" onClick={toast.undo}>{t("toast.undo")}</button>}
-          {/* Item 24: the 7 s undo window as a shrinking line (decorative; the timer itself is unchanged). */}
-          {toast.undo && <span className="toast-time" aria-hidden="true" key={toast.text} />}
         </div>
       )}
     </>

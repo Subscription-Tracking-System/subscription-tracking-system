@@ -112,6 +112,8 @@ export function SubscriptionDetail({ sub, forecast, base, reminderDays, busy, on
           {active
             ? <button type="button" className="btn ghost" disabled={busy} onClick={() => onStatus("PAUSED")}>{t("action.pause")}</button>
             : <button type="button" className="btn ghost" disabled={busy} onClick={() => onStatus("ACTIVE")}>{t("action.resume")}</button>}
+          {/* Same actions and order as the row (QA: the detail panel had no direct cancel). */}
+          {sub.status !== "CANCELLED" && <button type="button" className="btn ghost" disabled={busy} onClick={() => onStatus("CANCELLED")}>{t("action.markCancelled")}</button>}
           {active && <button type="button" className="btn ghost" onClick={onSimulate}>{t("detail.simulate")}</button>}
           <button type="button" className="btn danger" disabled={busy} onClick={onDelete}>{t("action.delete")}</button>
         </div>

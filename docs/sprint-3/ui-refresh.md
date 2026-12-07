@@ -100,3 +100,36 @@ The branch now contains develop with #107 (merge commit); the acceptance script 
 | The toast's status region also contained the Undo button, so it was read as part of the message ("Status changed to Cancelled.Undo") | The status region holds the message only; Undo and the timer line sit beside it in the same toast, same look | Unit test; acceptance script reads the exact message |
 | #102, second QA pass on develop: cancelling from the detail panel through Edit → Status: Cancelled showed neither the avoided charge nor Undo | Status changes saved from the edit form get the same message as the row buttons ("Subscription updated. Status changed to Cancelled. {name}: You avoided a future charge of {amount} …" for a trial) and Undo, which puts back the previous status only | Unit tests for a trial and a paid subscription from the detail panel; browser check EN/TR incl. Undo |
 | Found while re-checking: simulator prices on phones 4.38:1 in the light glass theme; the toast's "Undo" wrapped on long messages | Darker price ink; "Undo" stays on one line | Rendered-pixel check; screenshot |
+
+## Glass interactions (PR A)
+
+Visual behaviour only. No API, backend, database, total, label, role, test id or row-button order changes; every effect respects *Reduce motion*, and the glass ones respect the solid-surface setting.
+
+| # | What | Why it does not conflict with earlier work |
+|---|---|---|
+| 1 | Sliding pill behind the pressed option in the status filters, the Monthly/Yearly switch and the TR/EN switch | The thumb is an extra `aria-hidden` element; the buttons, their names and `aria-pressed` are unchanged |
+| 2 | Clickable controls dip slightly when pressed and spring back | Clickable controls only (non-clickable cards do not move, so nothing looks clickable that is not) |
+| 3 | After scrolling past the heading, the page name appears small in the top bar (desktop and tablet) | Rendered only after scrolling and `aria-hidden`; each page keeps its own `h1` |
+| 6 | Calendar: hovering a day shows its payments with amounts in a glass box | Amounts are the forecast's; mouse only and `aria-hidden`, the same payments stay listed under the grid |
+| 8 | Charts draw in on first view (donut, rings, forecast bars) | CSS animation to the values already in the DOM; nothing recomputed |
+| 9 | Our own simple drawings in the empty list, empty month and no-suggestions states | `aria-hidden`; the existing texts and buttons stay |
+
+Compatibility fixes made while re-running every QA script on this branch:
+
+- **Detail panel actions** now match the row: Edit, Pause/Resume, **Mark as cancelled**, Simulate cancelling, Delete (the QA report noted that the detail panel had no direct cancel). Edit stays first and Delete last; Delete keeps its confirmation.
+- **Rail buttons** carry `data-label` again as a plain attribute (used by `e2e/pr109_acceptance.py`). No CSS generated text, so each button still has one accessible name.
+- **Command palette button:** its name now contains the visible shortcut ("Open command palette, Ctrl K"), WCAG 2.5.3 *Label in Name*. axe-core 4.14 reports this; 4.11 did not.
+- **Undo line in the toast** sits inside the status element. It has no text and is `aria-hidden`, so the status message reads exactly as before.
+- **Page transitions:** a running transition is skipped when another page is chosen or the window is resized, and none lasts longer than 600 ms. Before this, quick page changes followed by a resize could hold Chrome for about 4 s. That was measured on develop too and made the navigation case of `pr109_acceptance.py` time out at random.
+
+QA scripts on this branch:
+
+| Script | Result |
+|---|---|
+| `pr106_acceptance.py` | #102, #79/#104, #66 pass |
+| `pr109_retest.py` | exit 0: #102 list, detail and paid in EN/TR, #110, #111, axe 0 violations in 20 scans, smoke |
+| `pr109_acceptance.py` | All cases pass except `undo`. That historical case expects the Undo button inside `.toast`, while the later acceptance (`pr106_acceptance.py`: exact status text; `pr109_retest.py`: no button in the status element) requires it outside. The later acceptance is kept. |
+| `smoke_test.py` | 57/57 |
+| `budget_boundaries.py`, `targeted_regressions.py` | 4/4; #103 and #95 pass |
+
+Frontend tests: 203 (5 new). Rendered-pixel contrast: pages 4.51:1 lowest, dialogs 4.68:1; axe-core 0 violations.

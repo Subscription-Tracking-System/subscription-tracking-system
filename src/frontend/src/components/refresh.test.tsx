@@ -5,6 +5,7 @@
 import { signIn } from "../lib/session";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { onTestFinished } from "vitest";
 import { App } from "../App";
 import type { Budget, DashboardSummary, Forecast, Insight, Subscription } from "../api/types";
 import { QuickStart } from "./QuickStart";
@@ -192,7 +193,8 @@ describe("command palette (item 3)", () => {
 
   it("finds a subscription and opens its details; Escape closes", async () => {
     await renderApp();
-    fireEvent.click(screen.getByRole("button", { name: "Open command palette" }));
+    // WCAG 2.5.3 label in name: the visible shortcut is part of the name.
+    fireEvent.click(screen.getByRole("button", { name: "Open command palette, Ctrl K" }));
     const box = screen.getByRole("combobox");
     fireEvent.change(box, { target: { value: "spot" } });
     fireEvent.keyDown(box, { key: "ArrowDown" });
@@ -409,7 +411,8 @@ describe("QA fixes on PR #109", () => {
     const names = within(nav).getAllByRole("button").map((b) => norm(b.textContent));
     expect(names).toEqual(["Dashboard", "Subscriptions", "Calendar", "Simulator"]);
     expect(within(nav).getByRole("button", { name: "Subscriptions" })).toBeTruthy();
-    expect(nav.querySelector("[data-label]")).toBeNull();
+    // data-label is a plain attribute (kept for the PR #109 QA scripts); it adds nothing to the name.
+    for (const b of within(nav).getAllByRole("button")) expect(b.getAttribute("data-label")).toBe(norm(b.textContent));
   });
 
   it("#102: cancelling a subscription still in its free trial tells the avoided charge in the status message", async () => {
@@ -474,5 +477,71 @@ describe("#102 from the edit form (QA on develop)", () => {
     await waitFor(() => expect(norm(toast.textContent)).toContain("Status changed to Cancelled."));
     expect(norm(toast.textContent)).not.toContain("avoided");
     expect(within(toast.parentElement!).getByRole("button", { name: "Undo" })).toBeTruthy();
+  });
+});
+
+describe("PR A: glass interactions (visual only; names, roles and values unchanged)", () => {
+  it("sliding pill: a decorative thumb behind the pressed filter; buttons and aria-pressed unchanged", async () => {
+    // jsdom has no layout; give buttons a width so the thumb is measured.
+    const ow = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetWidth")!;
+    Object.defineProperty(HTMLElement.prototype, "offsetWidth", { configurable: true, get: () => 60 });
+    onTestFinished(() => { Object.defineProperty(HTMLElement.prototype, "offsetWidth", ow); });
+    await renderApp();
+    go("Subscriptions");
+    const group = screen.getByRole("group", { name: /filter/i });
+    const thumb = group.querySelector(".seg-thumb")!;
+    expect(thumb.getAttribute("aria-hidden")).toBe("true");
+    expect(within(group).getAllByRole("button").map((b) => b.textContent)).toEqual(["All", "Active", "Paused", "Cancelled"]);
+    fireEvent.click(within(group).getByRole("button", { name: "Paused" }));
+    expect(within(group).getByRole("button", { name: "Paused" }).getAttribute("aria-pressed")).toBe("true");
+    expect(group.querySelectorAll(".seg-thumb")).toHaveLength(1);
+  });
+
+  it("detail panel offers Mark as cancelled like the row, in the same order (Edit first, Delete last)", async () => {
+    await renderApp();
+    go("Subscriptions");
+    fireEvent.click(screen.getByRole("link", { name: "Spotify" }));
+    const sheet = await screen.findByRole("dialog", { name: "Spotify" });
+    const names = [...sheet.querySelectorAll(".sheet-actions button")].map((b) => b.textContent);
+    expect(names).toEqual(["Edit", "Pause", "Mark as cancelled", "Simulate cancelling", "Delete"]);
+    fireEvent.click(within(sheet).getByRole("button", { name: "Mark as cancelled" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "PATCH" && (c.body as { status?: string }).status === "CANCELLED")).toBe(true));
+  });
+
+  it("calendar: hovering a day shows its payments with forecast amounts, aria-hidden; leaving hides it", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-30T09:00:00Z"));
+    await renderApp();
+    go("Calendar");
+    fireEvent.click(screen.getByRole("button", { name: /next month/i }));
+    const cell = document.querySelector('[data-day="2026-12-03"]')!;
+    expect(cell.querySelector(".cal-pop")).toBeNull();
+    fireEvent.mouseEnter(cell);
+    const pop = cell.querySelector(".cal-pop")!;
+    expect(pop.getAttribute("aria-hidden")).toBe("true");
+    expect(norm(pop.textContent)).toContain("Apple Music");
+    expect(norm(pop.textContent)).toContain("TRY 80.00");
+    fireEvent.mouseLeave(cell);
+    expect(cell.querySelector(".cal-pop")).toBeNull();
+  });
+
+  it("top bar shows the page name only after scrolling, aria-hidden; the page h1 stays", async () => {
+    await renderApp();
+    expect(document.querySelector(".topbar-title")).toBeNull();
+    Object.defineProperty(window, "scrollY", { value: 200, configurable: true });
+    fireEvent.scroll(window);
+    await waitFor(() => expect(document.querySelector(".topbar-title")).not.toBeNull());
+    expect(document.querySelector(".topbar-title")!.getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByRole("heading", { level: 1 })).toBeTruthy();
+    Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
+    fireEvent.scroll(window);
+    await waitFor(() => expect(document.querySelector(".topbar-title")).toBeNull());
+  });
+
+  it("empty states keep their text and add only decorative drawings", async () => {
+    insights = [];
+    await renderApp();
+    const art = document.querySelector(".empty-ill svg.ill")!;
+    expect(art.getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByText(/no savings suggestions|no suggestions/i)).toBeTruthy();
   });
 });

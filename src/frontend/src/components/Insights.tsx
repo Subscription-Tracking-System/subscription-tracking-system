@@ -1,3 +1,4 @@
+import { NoInsightsArt } from "./Illustrations";
 import type { Insight, Subscription } from "../api/types";
 import { useI18n } from "../i18n";
 import { dayLabel } from "../lib/dates";
@@ -44,7 +45,7 @@ export function Insights({ items, subs, onSimulate }: { items: Insight[]; subs: 
   return (
     <article className="card insights" aria-labelledby="in-title">
       <h2 className="section-title" id="in-title">{t("insights.title")}</h2>
-      {items.length === 0 ? <p className="help">{t("insights.empty")}</p> : (
+      {items.length === 0 ? <div className="empty-ill"><NoInsightsArt /><p className="help">{t("insights.empty")}</p></div> : (
         <ul className="plain insight-list">
           {items.map((i, n) => (
             <li key={`${i.type}-${n}`} className={`insight ${i.type}`}>

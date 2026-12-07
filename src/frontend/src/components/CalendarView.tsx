@@ -1,3 +1,4 @@
+import { EmptyCalendarArt } from "./Illustrations";
 import { useState } from "react";
 import type { Forecast } from "../api/types";
 import { useI18n } from "../i18n";
@@ -11,6 +12,7 @@ import { formatMoney } from "../lib/money";
 export function CalendarView({ forecast, today = todayKey() }: { forecast: Forecast; today?: string }) {
   const { t, locale } = useI18n();
   const [index, setIndex] = useState(0);
+  const [peek, setPeek] = useState<string | null>(null);
   const month = forecast.months[Math.min(index, forecast.months.length - 1)]!;
   const [y, m] = month.month.split("-").map(Number) as [number, number];
   const first = new Date(Date.UTC(y, m - 1, 1));
@@ -44,10 +46,19 @@ export function CalendarView({ forecast, today = todayKey() }: { forecast: Forec
                 const pays = month.payments.filter((p) => p.date === k);
                 const cls = ["cal-cell", k === today ? "today" : "", k < today ? "past" : "", pays.length ? "has" : ""].join(" ").trim();
                 return (
-                  <div role="gridcell" className={cls} key={c} aria-label={`${dayLabel(k, locale)}${pays.length ? `, ${t("calendar.payments", { n: pays.length })}` : ""}`} data-day={k}>
+                  <div role="gridcell" className={cls} key={c} aria-label={`${dayLabel(k, locale)}${pays.length ? `, ${t("calendar.payments", { n: pays.length })}` : ""}`} data-day={k}
+                    onMouseEnter={pays.length ? () => setPeek(k) : undefined} onMouseLeave={pays.length ? () => setPeek(null) : undefined}>
                     <span className="cal-day">{d}</span>
                     {pays.slice(0, 2).map((p) => <span key={p.subscriptionId} className={`cal-pay cat-bg-${p.category}`} title={`${p.name} · ${money(p.amount)}`}>{p.name}</span>)}
                     {pays.length > 2 && <span className="cal-more">+{pays.length - 2}</span>}
+                    {/* Hover preview of the day's payments (amounts from the forecast). Mouse only and
+                        aria-hidden: the same payments are listed under the grid for everyone. */}
+                    {peek === k && (
+                      <div className={`cal-pop${c >= 4 ? " left" : ""}`} aria-hidden="true">
+                        <p className="cal-pop-day">{dayLabel(k, locale)}</p>
+                        <ul>{pays.map((p) => <li key={p.subscriptionId}><span className={`dot cat-bg-${p.category}`} />{p.name}<b>{money(p.amount)}</b></li>)}</ul>
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -56,7 +67,7 @@ export function CalendarView({ forecast, today = todayKey() }: { forecast: Forec
         </div>
       </div>
       <div className="card">
-        {month.payments.length === 0 ? <p className="help">{t("calendar.none")}</p> : (
+        {month.payments.length === 0 ? <div className="empty-ill"><EmptyCalendarArt /><p className="help">{t("calendar.none")}</p></div> : (
           <ul className="plain">
             {month.payments.map((p) => (
               <li className={`up-row${p.date < today ? " past" : ""}`} key={`${p.subscriptionId}-${p.date}`}>

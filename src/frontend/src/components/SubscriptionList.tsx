@@ -5,6 +5,8 @@ import { daysBetween, todayKey } from "../lib/dates";
 import { formatDate, formatMoney } from "../lib/money";
 import { Avatar } from "./Avatar";
 import { downloadText, subscriptionsCsv } from "../lib/csv";
+import { useThumb } from "../lib/useThumb";
+import { EmptyListArt } from "./Illustrations";
 import { FOCUS_FALLBACK_ID } from "./useDialog";
 
 interface Props {
@@ -28,6 +30,9 @@ const fold = (s: string, locale: string) => s.toLocaleLowerCase(locale).normaliz
 export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus, onDelete, onOpen, onExported }: Props) {
   const { t, locale } = useI18n();
   const [filter, setFilter] = useState<"ALL" | SubscriptionStatus>("ALL");
+  // Sliding pill behind the pressed filter (visual only).
+  const filtersRef = useRef<HTMLDivElement>(null);
+  const thumb = useThumb(filtersRef, filter);
   // Items 7 and 8: search by name or category, sort by name or renewal date. Sorting by price is left
   // out on purpose: comparing prices in different currencies would mean converting them in the UI.
   const [query, setQuery] = useState("");
@@ -102,7 +107,8 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
   return (
     <>
       <div className="list-toolbar">
-      <div className="filters" role="group" aria-label={t("list.filterLabel")}>
+      <div className={`filters seg-slide${thumb ? " has-thumb" : ""}`} role="group" aria-label={t("list.filterLabel")} ref={filtersRef}>
+        {thumb && <span className="seg-thumb" style={thumb} aria-hidden="true" />}
         {(["ALL", ...STATUSES] as const).map((f) => (
           <button type="button" key={f} className="chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
             {f === "ALL" ? t("filter.all") : t(`status.${f}`)}
@@ -151,9 +157,7 @@ export function EmptyState({ onAdd, onQuick }: { onAdd: () => void; onQuick?: ()
   const { t } = useI18n();
   return (
     <div className="card empty">
-      <div className="art" aria-hidden="true">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3 10h18M7 15h4" /></svg>
-      </div>
+      <EmptyListArt />
       <h2>{t("empty.title")}</h2>
       <p>{t("empty.body")}</p>
       <div className="empty-actions">

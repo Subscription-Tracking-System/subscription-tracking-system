@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { CURRENCIES, type Currency } from "../api/types";
 import { useI18n } from "../i18n";
 import { useTheme } from "../lib/theme";
@@ -21,16 +22,27 @@ const NAV_ICON: Record<View, JSX.Element> = {
 };
 
 export function Header({ view, onView, base, onBase, onNotifications, email, onSignOut, onPalette }: Props) {
+  // iOS-style large title: once the page has scrolled past its heading, the page name appears small in
+  // the top bar. Decorative (aria-hidden); the page's own h1 stays where it is.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 72);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   const { t } = useI18n();
   const { theme, toggle, glass, toggleGlass } = useTheme();
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform ?? "");
   return (
     <header className="topbar">
       <div className="wrap">
-        <div className="brand"><span className="logo" aria-hidden="true"><Logo /></span><span className="brand-name">{t("app.name")}</span></div>
+        <div className="brand"><span className="logo" aria-hidden="true"><Logo /></span><span className="brand-name">{t("app.name")}</span>
+          {/* Rendered only after scrolling, so the page name is never duplicated in the normal view. */}
+          {scrolled && <span className="topbar-title" aria-hidden="true" key={view}>{t(`nav.${view}`)}</span>}</div>
         <nav className="nav" aria-label={t("nav.label")}>
           {VIEWS.map((v) => (
-            <button type="button" key={v} aria-current={view === v ? "page" : undefined} onClick={() => onView(v)}>
+            <button type="button" key={v} aria-current={view === v ? "page" : undefined} onClick={() => onView(v)} data-label={t(`nav.${v}`)}>
               <svg className="nav-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{NAV_ICON[v]}</svg>
               <span className="nav-txt">{t(`nav.${v}`)}</span>
             </button>
@@ -38,7 +50,7 @@ export function Header({ view, onView, base, onBase, onNotifications, email, onS
         </nav>
         <div className="controls">
           {onPalette && (
-            <button type="button" className="palette-btn" onClick={onPalette} aria-label={t("palette.open")} aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}>
+            <button type="button" className="palette-btn" onClick={onPalette} aria-label={`${t("palette.open")}, ${isMac ? "⌘K" : "Ctrl K"}`} aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
               <span className="palette-hint" aria-hidden="true">{t("palette.hint")}</span>
               <kbd aria-hidden="true">{isMac ? "⌘K" : "Ctrl K"}</kbd>
