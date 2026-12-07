@@ -1,0 +1,269 @@
+# Software Requirements Specification (SRS)
+## Subscription Tracking System – Sprint 3 Addendum
+
+**Document Version:** 0.6  
+**Status:** Draft – For Team Review  
+**Team:** Team 5 – SENG 321  
+**Project:** Subscription Tracking System  
+**Related Document:** Sprint 2 SRS
+
+---
+
+## 1. Purpose
+
+This document extends the Sprint 2 Software Requirements Specification (SRS) by defining the additional scope, functional requirements, acceptance criteria, business rules, and known limitations for Sprint 3.
+
+The existing Sprint 2 requirements remain valid unless explicitly changed by an approved requirement update.
+
+## 2. Sprint 3 Scope
+
+Sprint 3 expands the subscription tracking system with the following capabilities:
+
+1. Subscription categories and category-based charts.
+2. Free-trial tracking.
+3. Payment calendar and reminders.
+4. Twelve-month expense forecast.
+5. Monthly budget limits and warnings.
+6. Scenario simulator.
+7. Smart savings assistant.
+8. One-click subscription addition from a predefined list.
+9. Persistent database storage.
+10. User registration, sign-in, and user-scoped data.
+
+## 3. User Stories and Acceptance Criteria
+
+### US-07: Subscription Categories and Category Chart
+
+**User Story:**
+
+As a user, I want to assign categories to my subscriptions and view category-based spending so that I can understand where my money goes.
+
+**Acceptance Criteria:**
+- Users can assign a category to a subscription.
+- Users can view subscriptions grouped by category.
+- The dashboard displays a category-based spending chart.
+- Category totals are calculated using the applicable subscription amounts.
+- The chart reflects changes when subscriptions are added, updated, or deleted.
+
+### US-08: Free-Trial Tracking
+
+**User Story:**
+
+As a user, I want to track free-trial periods so that I can identify trials that may soon become paid subscriptions.
+
+**Acceptance Criteria:**
+- Users can identify a subscription as a free trial.
+- Trial information includes the relevant trial end date.
+- The system displays trial status and end-date information.
+- The user can identify trials approaching their end date.
+- Trial information remains associated with the relevant subscription.
+- When a user cancels a free-trial subscription before its first charge, the system displays the message: **“You avoided a future charge of {amount} by canceling your free trial.”**
+- For an uncharged free trial, the system must not describe the upcoming charge amount as money already saved (for example, it must not display “You saved {amount}”).
+- The avoided-charge amount must correspond to the upcoming payment that would have been charged if the trial had not been canceled.
+
+### US-09: Payment Calendar and Reminders
+
+**User Story:**
+
+As a user, I want to see upcoming subscription payments in a calendar and receive reminders so that I do not miss payment dates.
+
+**Acceptance Criteria:**
+- The system displays upcoming payment dates in a calendar.
+- Users can identify which subscription is associated with each payment.
+- The system supports reminder notifications 1, 3, or 7 days before a payment.
+- Email and browser-based reminders are included in the Sprint 3 scope.
+- Reminder information is associated with the relevant user's subscriptions.
+
+### US-10: Twelve-Month Forecast
+
+**User Story:**
+
+As a user, I want to see a twelve-month subscription expense forecast so that I can plan my future spending.
+
+**Acceptance Criteria:**
+- The system calculates an estimated subscription expense for the next twelve months.
+- The forecast uses the available subscription amounts and billing cycles.
+- The forecast presents future expenses in a clear monthly format.
+- Changes to subscription information are reflected in the forecast.
+- Forecast values are estimates and do not represent actual future bank transactions.
+
+### US-11: Monthly Budget Limit and Warning
+
+**User Story:**
+
+As a user, I want to define a monthly subscription budget and receive warnings when spending approaches or exceeds it so that I can control my expenses.
+
+**Acceptance Criteria:**
+- Users can define a monthly budget limit.
+- The system calculates the relevant monthly subscription spending.
+- The system compares spending with the defined budget.
+- The system displays a `WARNING` status when monthly spending reaches 80% of the budget limit.
+- The system displays an `EXCEEDED` status when monthly spending exceeds the budget limit.
+- The displayed budget status is updated when subscription information changes.
+
+### US-12: Scenario Simulator
+
+**User Story:**
+
+As a user, I want to simulate cancelling a subscription so that I can understand the potential savings before making a decision.
+
+**Acceptance Criteria:**
+- Users can select an existing subscription for simulation.
+- The system uses the selected subscription's available price and billing-cycle information in the simulation.
+- The system calculates the estimated savings based on the selected subscription.
+- The result is presented in a clear and understandable format.
+- The simulation provides an estimate of the potential savings without actually cancelling the subscription.
+- The simulation does not modify the user's stored subscription data.
+- Users can review the simulation result without committing to any changes.
+
+### US-13: Smart Savings Assistant
+
+**User Story:**
+
+As a user, I want to receive rule-based savings suggestions so that I can identify opportunities to reduce subscription expenses.
+
+**Acceptance Criteria:**
+- The assistant evaluates available subscription information using defined rules.
+- It supports the following rules:
+  - `TRIAL_ENDING`: A free trial is approaching its end date.
+  - `BUDGET_EXCEEDED`: Monthly spending exceeds the user's budget.
+  - `PRICE_INCREASE`: A subscription price has increased.
+  - `SAME_CATEGORY`: Two or more subscriptions belong to the same category, excluding `OTHER`.
+  - `HIGH_SHARE`: One subscription accounts for more than 40% of the monthly subscription total, provided that the user has at least two active subscriptions.
+- The assistant provides relevant savings suggestions when these conditions are identified.
+- Suggestions are presented to the user with understandable explanations.
+- Suggestions do not automatically modify, pause, or cancel subscriptions.
+
+### US-14: One-Click Subscription Addition
+
+**User Story:**
+
+As a user, I want to select a subscription from a predefined list so that I can add commonly used services more easily and quickly.
+
+**Acceptance Criteria:**
+- The system provides a predefined list of popular subscription services.
+- Each predefined service includes its name, display color, category, currency, and billing cycle.
+- Users can search for and select a service from the predefined list.
+- When a service is selected, its name, category, currency, and billing cycle are automatically populated in the subscription form.
+- Users must manually enter the subscription price and renewal date.
+- Users can review and edit all populated information before saving.
+- Selecting a predefined service does not automatically save the subscription.
+- Real service logos are not required for this release.
+
+**Scope Clarification:** The predefined subscription catalog contains the service name, display color, category, currency, and billing cycle. These fields are automatically populated when a user selects a service. The user must enter the subscription price and renewal date manually. All fields can be reviewed and edited before saving.
+
+## 4. Persistent Database Requirements
+
+### S3-DB-01: Persistent Storage
+
+The system shall store subscription data in a persistent SQLite database.
+
+**Acceptance Criteria:**
+- Subscription records are stored persistently.
+- Data remains available after the application is restarted.
+- Database schema changes are handled through schema migrations.
+- The application uses the database instead of relying only on temporary in-memory storage.
+
+### S3-DB-02: User Data Ownership
+
+The system shall associate subscription data with the relevant user.
+
+**Acceptance Criteria:**
+- Each user's subscription records are associated with that user.
+- Users can access their own subscription data.
+- Users cannot access another user's private subscription records through normal application operations.
+
+## 5. Authentication Requirements
+
+### S3-AUTH-01: Registration and Sign-In
+
+The system shall support user registration and sign-in.
+
+**Acceptance Criteria:**
+- A user can register an account.
+- A registered user can sign in.
+- Authentication is required for access to user-specific data.
+- Subscription data is scoped to the authenticated user.
+- Authentication failures are handled without exposing private account information.
+
+## 6. Business Rules
+
+- Existing Sprint 2 business rules remain applicable unless explicitly updated.
+- Subscription calculations continue to use the existing billing-cycle rules.
+- Forecasts and savings simulations are estimates, not actual financial transactions.
+- Scenario simulations must not modify stored subscription records.
+- Savings suggestions must not automatically cancel, pause, or change subscriptions.
+- User-specific subscription data must remain isolated between accounts.
+- Reminder schedules must be associated with the correct user's subscriptions.
+- The predefined subscription catalog contains the service name, display color, category, currency, and billing cycle.
+- The service name, category, currency, and billing cycle are automatically populated when a predefined service is selected.
+- The user must enter the subscription price and renewal date.
+- The user must be able to review and edit the information before saving.
+- Savings suggestions are generated based on available subscription information and defined rules.
+- The `WARNING` budget status is triggered when monthly spending reaches 80% of the budget limit.
+- The `EXCEEDED` budget status is triggered when monthly spending exceeds the budget limit.
+- `SAME_CATEGORY` identifies two or more subscriptions in the same category, excluding `OTHER`.
+- `HIGH_SHARE` identifies a subscription accounting for more than 40% of the monthly subscription total when the user has at least two active subscriptions.
+- When a free-trial subscription is canceled before its first charge, the UI must describe the amount as an avoided future charge, not as money already saved.
+- The avoided-charge amount for an uncharged free trial must match the upcoming payment that would otherwise have been charged.
+
+## 7. Known Limitations
+
+The following limitations are documented for the current release:
+
+1. Currency conversion uses fixed test rates: USD = 50 and EUR = 56.
+2. Password reset is not included in Release 1.
+3. Email verification is not included in Release 1.
+4. Reminder delivery depends on the configured email and browser notification environment.
+5. Forecasts and scenario simulations are estimates and do not execute real financial transactions.
+6. The predefined subscription list does not require real service logos.
+7. The system does not automatically cancel subscriptions on behalf of users.
+
+**Database Note:** Subscription data is stored persistently and should remain available when the application restarts.
+
+## 8. Validation Plan
+
+The Product Owner shall validate the deployed MVP against the requirements and acceptance criteria documented in this SRS.
+
+Validation shall begin when the live application URL is available.
+
+The validation process shall record:
+
+- Requirement or user story ID.
+- Expected behavior.
+- Observed behavior.
+- Pass or Fail status.
+- Relevant notes and evidence.
+- Known limitations and outstanding issues.
+
+A separate **MVP Validation Report** shall be prepared after testing the deployed application.
+
+## 9. Requirements Traceability
+
+| User Story | Feature |
+|---|---|
+| US-07 | Categories and category chart |
+| US-08 | Free-trial tracking |
+| US-09 | Payment calendar and reminders |
+| US-10 | Twelve-month forecast |
+| US-11 | Monthly budget and warning |
+| US-12 | Scenario simulator |
+| US-13 | Smart savings assistant |
+| US-14 | One-click subscription addition |
+
+Persistent database and authentication requirements are documented separately in Sections 4 and 5.
+
+**Requirement Numbering Note:** The team announcement refers to FR-14 through FR-19, while the scope-addition document uses a different starting point for the new functional requirement numbering. The final FR identifiers and their traceability mapping must be confirmed against the team's agreed scope and OpenAPI specification before approval.
+
+## 10. Approval Status
+
+This document is a Sprint 3 requirements addendum submitted for team review.
+
+Final approval requires confirmation of:
+
+- Functional requirement numbering.
+- Consistency of the one-click subscription fields with the agreed Product Owner scope.
+- Consistency with the agreed Sprint 3 scope.
+- Consistency with the implemented API and deployed MVP.
+
+**Document Status:** Draft – Pending Team Review
