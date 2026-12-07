@@ -146,3 +146,14 @@ QA scripts on this branch:
 | `budget_boundaries.py`, `targeted_regressions.py` | 4/4; #103 and #95 pass |
 
 Frontend tests: 208 with #117 merged in (5 new here). Rendered-pixel contrast: pages 4.51:1 lowest, dialogs 4.68:1; axe-core 0 violations.
+
+## Bottom sheet and row menu (PR B)
+
+Two extra ways to do what the screen already offers. No API, backend, database, total, label, role, test id or row-button change.
+
+| # | What | Compatibility |
+|---|---|---|
+| 4 | **Phones (≤ 620 px):** the detail panel is a bottom sheet with a handle. Pulling the handle or the title area down far enough (a quarter of the panel, at most 140 px) or flicking it closes it; a short pull springs back. | Still `role="dialog"` with the same name; the Close button, Escape, focus trap and focus return are unchanged. The handle is `aria-hidden`. Desktop and tablet keep the side panel. Buttons in the title area work as before. |
+| 5 | **Row menu:** right-click, long-press (touch, 0.5 s) or the Menu key / Shift+F10 on a subscription's name opens a glass menu with *Show details, Edit, Pause/Resume, Mark as cancelled, Delete*. | The row keeps all its buttons in the same order. The menu only calls the same handlers: Delete still asks for confirmation, status changes send the same `PATCH`. WAI-ARIA menu pattern (Up/Down/Home/End, Enter, Escape and Tab close, focus goes back to the row). A long-press does not also open the detail panel, and scrolling with a finger on a row does not open the menu. |
+
+Checks: frontend 213 tests (5 new); in Chromium the menu was opened by right-click, Shift+F10 and a real touch long-press, and the sheet was pulled with real touch events (light/dark, glass/solid, EN/TR). Menu text contrast is at least 6.31:1, axe-core reports 0 violations with the menu and the bottom sheet open, and every QA script gives the same result as for PR A.

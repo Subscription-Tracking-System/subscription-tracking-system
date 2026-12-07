@@ -358,5 +358,7 @@
   "final.endsToday": "Access ends today.",
   "final.ended": "Access ended on {date}.",
   "final.trial": "The free trial ends on {date}; no charge will be made.",
-  "final.note": "Cancelled subscriptions are not counted in the totals or the forecast."
+  "final.note": "Cancelled subscriptions are not counted in the totals or the forecast.",
+  "menu.label": "Actions for {name}",
+  "menu.details": "Show details"
 }

@@ -358,5 +358,7 @@
   "final.endsToday": "Erişimin bugün sona eriyor.",
   "final.ended": "Erişimin {date} tarihinde sona erdi.",
   "final.trial": "Ücretsiz deneme {date} tarihinde biter; ücret alınmaz.",
-  "final.note": "İptal edilen abonelikler toplamlara ve tahmine katılmaz."
+  "final.note": "İptal edilen abonelikler toplamlara ve tahmine katılmaz.",
+  "menu.label": "{name} için işlemler",
+  "menu.details": "Ayrıntıları göster"
 }

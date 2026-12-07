@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { CATEGORIES, STATUSES, type Subscription, type SubscriptionStatus } from "../api/types";
 import { useI18n } from "../i18n";
 import { daysBetween, todayKey } from "../lib/dates";
@@ -8,6 +8,7 @@ import { downloadText, subscriptionsCsv } from "../lib/csv";
 import { useThumb } from "../lib/useThumb";
 import { EmptyListArt } from "./Illustrations";
 import { finalPayment } from "../lib/finalPayment";
+import { RowMenu, type RowMenuItem } from "./RowMenu";
 import { FOCUS_FALLBACK_ID } from "./useDialog";
 
 interface Props {
@@ -74,12 +75,74 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
     // The row may be hidden by the status filter now; then fall back to the page heading.
     (row?.querySelector<HTMLElement>(".sub-actions button") ?? document.getElementById(FOCUS_FALLBACK_ID))?.focus();
   }, [busyId]);
+  // Context menu (right-click, long-press, Menu key or Shift+F10 on a row). It offers the row's own
+  // actions in the same order, plus "Show details"; the row's buttons are unchanged.
+  const [menu, setMenu] = useState<{ id: string; x: number; y: number } | null>(null);
+  const press = useRef<{ id: number; x: number; y: number; timer: number } | null>(null);
+  const swallowClick = useRef(false);
+  useEffect(() => () => { if (press.current) window.clearTimeout(press.current.timer); }, []);
+  const rowEl = (id: string) => Array.from(document.querySelectorAll<HTMLElement>("article.sub")).find((el) => el.dataset.testid === `sub-${id}`);
+  /** Where focus goes back to: the row's name link, or its first button when there is no detail panel. */
+  const rowFocus = (id: string) => rowEl(id)?.querySelector<HTMLElement>(".sub-open, .sub-actions button") ?? null;
+  const openMenu = (s: Subscription, x: number, y: number) => setMenu({ id: s.id, x, y });
+  const closeMenu = (restore: boolean) => {
+    const id = menu?.id;
+    setMenu(null);
+    if (restore && id) rowFocus(id)?.focus();
+  };
+  const menuHandlers = (s: Subscription) => ({
+    onContextMenu: (e: ReactMouseEvent<HTMLElement>) => {
+      e.preventDefault();
+      // From the keyboard the event has no pointer position: open at the row's name instead.
+      if (e.clientX === 0 && e.clientY === 0) {
+        const r = (rowFocus(s.id) ?? e.currentTarget).getBoundingClientRect();
+        openMenu(s, r.left, r.bottom + 4);
+      } else openMenu(s, e.clientX, e.clientY);
+    },
+    // Long-press on touch screens (iOS does not send contextmenu for it).
+    onPointerDown: (e: ReactPointerEvent<HTMLElement>) => {
+      swallowClick.current = false;
+      if (e.pointerType === "mouse" || (e.target as Element).closest("button, input, select")) return;
+      if (press.current) window.clearTimeout(press.current.timer);
+      const { clientX: x, clientY: y } = e;
+      press.current = { id: e.pointerId, x, y, timer: window.setTimeout(() => {
+        press.current = null;
+        swallowClick.current = true;
+        window.setTimeout(() => { swallowClick.current = false; }, 800);
+        openMenu(s, x, y);
+      }, 500) };
+    },
+    onPointerMove: (e: ReactPointerEvent<HTMLElement>) => {
+      const p = press.current;
+      if (p && p.id === e.pointerId && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 10) { window.clearTimeout(p.timer); press.current = null; }
+    },
+    onPointerUp: () => { if (press.current) { window.clearTimeout(press.current.timer); press.current = null; } },
+    onPointerCancel: () => { if (press.current) { window.clearTimeout(press.current.timer); press.current = null; } },
+    // The finger lifting after a long-press must not also open the detail panel.
+    onClickCapture: (e: ReactMouseEvent<HTMLElement>) => { if (swallowClick.current) { swallowClick.current = false; e.preventDefault(); e.stopPropagation(); } },
+  });
+  const menuSub = menu ? subs.find((s) => s.id === menu.id) : undefined;
+  const menuItems = (s: Subscription): RowMenuItem[] => {
+    // Focus goes back to the row first, so a dialog opened from the menu returns focus there.
+    const run = (fn: () => void) => () => { setMenu(null); rowFocus(s.id)?.focus(); fn(); };
+    const status = (st: SubscriptionStatus) => run(() => { lastRow.current = s.id; onStatus(s, st); });
+    const busy = busyId === s.id;
+    const items: RowMenuItem[] = [];
+    if (onOpen) items.push({ key: "details", label: t("menu.details"), run: run(() => onOpen(s)) });
+    items.push({ key: "edit", label: t("action.edit"), run: run(() => onEdit(s)) });
+    if (s.status === "ACTIVE") items.push({ key: "pause", label: t("action.pause"), disabled: busy, run: status("PAUSED") });
+    else items.push({ key: "resume", label: t("action.resume"), disabled: busy, run: status("ACTIVE") });
+    if (s.status !== "CANCELLED") items.push({ key: "cancel", label: t("action.markCancelled"), disabled: busy, run: status("CANCELLED") });
+    items.push({ key: "delete", label: t("action.delete"), danger: true, disabled: busy, run: run(() => onDelete(s)) });
+    return items;
+  };
+
   const btn = (s: Subscription, status: SubscriptionStatus, label: string) => (
     <button type="button" className="btn ghost small" disabled={busyId === s.id} onClick={() => { lastRow.current = s.id; onStatus(s, status); }}>{label}</button>
   );
 
   const row = (s: Subscription) => (
-    <article className="sub" key={s.id} data-testid={`sub-${s.id}`} aria-busy={busyId === s.id}>
+    <article className={`sub${menu?.id === s.id ? " menu-open" : ""}`} key={s.id} data-testid={`sub-${s.id}`} aria-busy={busyId === s.id} {...menuHandlers(s)}>
       <div className="sub-main">
         <Avatar name={s.name} category={s.category} />
         <div className="sub-id">
@@ -153,6 +216,9 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
         <div className="list">
           {shown.map((s) => row(s))}
         </div>
+      )}
+      {menu && menuSub && (
+        <RowMenu label={t("menu.label", { name: menuSub.name })} x={menu.x} y={menu.y} items={menuItems(menuSub)} onClose={closeMenu} />
       )}
     </>
   );

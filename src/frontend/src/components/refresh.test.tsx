@@ -3,7 +3,7 @@
 // forecast highlight, savings actions, command palette, detail panel, undo, badges, quick start and
 // the yearly summary card. Same fake API as features.test.tsx; every amount shown comes from it.
 import { signIn } from "../lib/session";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { onTestFinished } from "vitest";
 import { App } from "../App";
@@ -543,5 +543,113 @@ describe("PR A: glass interactions (visual only; names, roles and values unchang
     const art = document.querySelector(".empty-ill svg.ill")!;
     expect(art.getAttribute("aria-hidden")).toBe("true");
     expect(screen.getByText(/no savings suggestions|no suggestions/i)).toBeTruthy();
+  });
+});
+
+describe("PR B: bottom sheet drag and row context menu (extra ways in; buttons, names and order unchanged)", () => {
+  // jsdom 25 has no PointerEvent; a MouseEvent with pointerId and pointerType is enough for React.
+  const usePointerEvents = () => {
+    class FakePointerEvent extends MouseEvent {
+      pointerId: number; pointerType: string;
+      constructor(type: string, init: PointerEventInit = {}) { super(type, init); this.pointerId = init.pointerId ?? 1; this.pointerType = init.pointerType ?? "mouse"; }
+    }
+    vi.stubGlobal("PointerEvent", FakePointerEvent);
+  };
+  const row = (name: string) => screen.getByRole("link", { name }).closest("article")!;
+
+  it("right-click on a row opens a menu with the row's actions in order; arrows move, Escape closes and returns focus", async () => {
+    await renderApp();
+    go("Subscriptions");
+    const before = [...row("Spotify").querySelectorAll(".sub-actions button")].map((b) => b.textContent);
+    fireEvent.contextMenu(row("Spotify"), { clientX: 120, clientY: 200 });
+    const menu = screen.getByRole("menu", { name: "Actions for Spotify" });
+    const items = within(menu).getAllByRole("menuitem");
+    expect(items.map((i) => i.textContent)).toEqual(["Show details", "Edit", "Pause", "Mark as cancelled", "Delete"]);
+    expect(document.activeElement).toBe(items[0]);
+    fireEvent.keyDown(menu, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(items[1]);
+    fireEvent.keyDown(menu, { key: "ArrowUp" }); fireEvent.keyDown(menu, { key: "ArrowUp" });
+    expect(document.activeElement).toBe(items[4]); // wraps to Delete
+    fireEvent.keyDown(menu, { key: "Escape" });
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Spotify" }));
+    expect([...row("Spotify").querySelectorAll(".sub-actions button")].map((b) => b.textContent)).toEqual(before);
+  });
+
+  it("menu actions go through the normal flows: Delete asks first, Pause sends the same PATCH", async () => {
+    await renderApp();
+    go("Subscriptions");
+    fireEvent.contextMenu(row("Spotify"), { clientX: 10, clientY: 10 });
+    fireEvent.click(within(screen.getByRole("menu")).getByRole("menuitem", { name: "Delete" }));
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(await screen.findByRole("alertdialog", { name: "Delete this subscription?" })).toBeTruthy();
+    expect(calls.some((c) => c.method === "DELETE")).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Keep subscription" }));
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("link", { name: "Spotify" })));
+    fireEvent.contextMenu(row("Spotify"), { clientX: 10, clientY: 10 });
+    fireEvent.click(within(screen.getByRole("menu")).getByRole("menuitem", { name: "Pause" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "PATCH" && (c.body as { status?: string }).status === "PAUSED")).toBe(true));
+  });
+
+  it("keyboard (Menu key / Shift+F10 on the name link) opens it too; Tab closes it", async () => {
+    await renderApp();
+    go("Subscriptions");
+    const link = screen.getByRole("link", { name: "Apple Music" });
+    link.focus();
+    fireEvent.contextMenu(link); // keyboard-opened: no pointer position
+    const menu = screen.getByRole("menu", { name: "Actions for Apple Music" });
+    expect(document.activeElement).toBe(within(menu).getAllByRole("menuitem")[0]);
+    fireEvent.keyDown(menu, { key: "Tab" });
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(document.activeElement).toBe(link);
+  });
+
+  it("long-press on a touch screen opens the menu and the lifted finger does not open the detail panel", async () => {
+    usePointerEvents();
+    await renderApp();
+    go("Subscriptions");
+    const link = screen.getByRole("link", { name: "Spotify" });
+    fireEvent.pointerDown(link, { pointerId: 7, pointerType: "touch", clientX: 50, clientY: 60 });
+    await act(() => new Promise((r) => setTimeout(r, 560)));
+    fireEvent.pointerUp(link, { pointerId: 7, pointerType: "touch" });
+    fireEvent.click(link);
+    expect(screen.getByRole("menu", { name: "Actions for Spotify" })).toBeTruthy();
+    expect(screen.queryByRole("dialog", { name: "Spotify" })).toBeNull();
+    // A short tap is still a tap.
+    fireEvent.pointerDown(document.body, { pointerId: 8, pointerType: "touch" }); // closes the menu
+    expect(screen.queryByRole("menu")).toBeNull();
+    fireEvent.click(link);
+    expect(await screen.findByRole("dialog", { name: "Spotify" })).toBeTruthy();
+  });
+
+  it("phone: pulling the sheet down far enough closes it, a small pull springs back; desktop is unchanged", async () => {
+    usePointerEvents();
+    const oh = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetHeight")!;
+    Object.defineProperty(HTMLElement.prototype, "offsetHeight", { configurable: true, get: () => 700 });
+    onTestFinished(() => { Object.defineProperty(HTMLElement.prototype, "offsetHeight", oh); });
+    let phone = true;
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("max-width") ? phone : q.includes("reduced-motion"), media: q, addEventListener: () => {}, removeEventListener: () => {} }));
+    await renderApp();
+    go("Subscriptions");
+    screen.getByRole("link", { name: "Spotify" }).focus();
+    fireEvent.click(screen.getByRole("link", { name: "Spotify" }));
+    const sheet = await screen.findByRole("dialog", { name: "Spotify" });
+    const grab = sheet.querySelector(".sheet-grab")!;
+    expect(grab.getAttribute("aria-hidden")).toBe("true");
+    const pull = (dy: number) => {
+      fireEvent.pointerDown(grab, { pointerId: 1, pointerType: "touch", button: 0, clientY: 100 });
+      fireEvent.pointerMove(grab, { pointerId: 1, pointerType: "touch", clientY: 100 + dy });
+      fireEvent.pointerUp(grab, { pointerId: 1, pointerType: "touch", clientY: 100 + dy });
+    };
+    pull(20);
+    expect(screen.getByRole("dialog", { name: "Spotify" })).toBeTruthy();
+    expect((sheet as HTMLElement).style.transform).toBe("");
+    phone = false;
+    pull(300);
+    expect(screen.getByRole("dialog", { name: "Spotify" })).toBeTruthy();
+    phone = true;
+    pull(300);
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Spotify" })).toBeNull());
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Spotify" }));
   });
 });

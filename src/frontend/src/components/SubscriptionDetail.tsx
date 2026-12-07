@@ -5,6 +5,7 @@ import { useI18n } from "../i18n";
 import { dayLabel, daysBetween, todayKey } from "../lib/dates";
 import { finalPayment } from "../lib/finalPayment";
 import { formatDate, formatMoney } from "../lib/money";
+import { useSheetDrag } from "../lib/useSheetDrag";
 import { Avatar } from "./Avatar";
 import { useDialog } from "./useDialog";
 
@@ -31,6 +32,8 @@ export function SubscriptionDetail({ sub, forecast, base, reminderDays, busy, on
   const { t, locale } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   useDialog(ref, onClose);
+  // Phones: the panel is a bottom sheet that can be pulled down to close (Close and Escape still work).
+  const drag = useSheetDrag(ref, onClose);
   const [yearly, setYearly] = useState<number | null>(null);
   const active = sub.status === "ACTIVE";
   useEffect(() => {
@@ -54,7 +57,8 @@ export function SubscriptionDetail({ sub, forecast, base, reminderDays, busy, on
   return (
     <div className="overlay sheet-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title" ref={ref} data-testid="detail">
-        <div className="sheet-head">
+        <div className="sheet-grab" aria-hidden="true" {...drag}><span /></div>
+        <div className="sheet-head" {...drag}>
           <Avatar name={sub.name} category={sub.category} size={48} />
           <div className="sheet-title">
             <h2 id="detail-title">{sub.name}</h2>
