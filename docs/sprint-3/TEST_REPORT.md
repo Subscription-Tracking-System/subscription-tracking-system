@@ -303,3 +303,18 @@ PR #109, 7 Aralık saat 08.13'te (Türkiye saati) `develop` dalına `a464e3a` il
 [V8 kapsam JSON](evidence/frontend-qa/PR109-retest/coverage-summary.json) · [Vitest kapsam günlüğü](evidence/frontend-qa/PR109-retest/frontend-test-coverage.log)
 
 [İngilizce #102 taslağı](evidence/frontend-qa/PR109-retest/github-102-draft.md) · [İngilizce #110 taslağı](evidence/frontend-qa/PR109-retest/github-110-draft.md) · [İngilizce #111 taslağı](evidence/frontend-qa/PR109-retest/github-111-draft.md)
+
+## PR #114 · #102 bağımsız son retest · 7 Aralık 2026
+
+**Sonuç: Pass, PR #114 adayı `477ef13`.** Bu sonuç, `a464e3a` üzerindeki önceki detay akışı Fail kaydından sonra alınmıştır. PR #114, `develop` hedefli ve açık. QA teslim PR’ı #112 de açık. Testler PR #114’ün ayrık worktree’sinde, Windows’ta kurulu Chrome 158.0.8127.108, production frontend build, yerel API, geçici SQLite ve sentetik hesaplarla yapıldı. Backend fikstürü önceki aynı kaynak sürümünden kullanıldı. [PR #114](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/114) · [Test edilen commit](https://github.com/Subscription-Tracking-System/subscription-tracking-system/commit/477ef13) · [PR #112](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/112)
+
+| Kontrol | Sonuç |
+|---|---|
+| Deneme · Detay → Düzenle → İptal edildi, EN/TR | **Pass.** İlk ödeme öncesinde `CANCELLED` API’de doğrulandı. Kaçınılan gelecek ödeme mesajı bir sonraki planlı ödemeyle eşleşen orijinal EUR tutarını gösterdi (€12.34 / €12,34). Undo, `role=status` dışında yer aldı. Yalnızca durum `ACTIVE` olarak geri geldi, aynı formda yapılan ad değişikliği korundu. |
+| Deneme · listeden iptal, EN/TR | **Pass.** Aynı mesaj ve EUR tutarı, `CANCELLED` ve Undo sonrası `ACTIVE` doğrulandı. |
+| Ücretli · liste ve detaydan düzenleme, EN/TR | **Pass.** `CANCELLED` kaydedildi ve deneme mesajı görünmedi. Undo `ACTIVE` durumunu geri yükledi. |
+| Simülatör | **Pass.** Sadece denemede 80 TRY kaçınılan ödeme gösterildi ve tasarruf satırı yoktu. Ücretli ve karma senaryolarda gösterilen tasarruf 100 TRY kaldı. Simülasyon abonelik durumlarını değiştirmedi. |
+
+[Chrome JSON](evidence/frontend-qa/PR114-retest/browser-results.json) · [EN düzenleme sonucu](evidence/frontend-qa/PR114-retest/102-en-detail.png) · [TR düzenleme sonucu](evidence/frontend-qa/PR114-retest/102-tr-detail.png) · [EN geri alma](evidence/frontend-qa/PR114-retest/102-en-detail-undo.png) · [TR geri alma](evidence/frontend-qa/PR114-retest/102-tr-detail-undo.png)
+
+`npm test` ve `npm run test:coverage` **198/198** (13 dosya), `npm run build` başarılı. #112’deki önceki **47 QA vakası** korundu. Önceki test bildirimlerinin tamamı karşılaştırıldı ve adayın iki yeni testi de çalıştı. V8 kapsamı **%97,46 satır**, **%97,46 ifade**, **%91,91 dal**, **%90,09 fonksiyon**. [Test sürekliliği ve kapsam JSON](evidence/frontend-qa/PR114-retest/validation.json) · [İngilizce #102 yorum taslağı](evidence/frontend-qa/PR114-retest/github-102-draft.md)

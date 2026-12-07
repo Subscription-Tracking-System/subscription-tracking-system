@@ -78,3 +78,9 @@ Geçici QA klasörü artık erişilebilir olmadığı için bu paketteki ekran g
 | Live Figma comparison | **Blocked.** Live access and hotspot behavior could not be verified. | [Figma file](https://www.figma.com/design/Oc6ndiEg7g6wfcoTY17YiO/Subscription-Tracking-System---Sprint-2-Prototype?node-id=0-1) |
 
 [Post-merge report](TEST_REPORT.md#pr-109-sonrası-bağımsız-frontend-retest--7-aralık-2026) · [PR #109](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/109)
+
+## PR #114 frontend retest · 2026-12-07
+
+| Requirement | Result | Evidence |
+|---|---|---|
+| US-08 / US-12 · #102 · detail edit and list cancellation | **Pass on PR #114 head `477ef13`.** In EN/TR, cancelling an uncharged trial through Detail → Edit or the list persisted CANCELLED and displayed the next charge in the original EUR currency. Undo was outside the status region and restored ACTIVE. On the edit route, the name change remained saved. Paid controls and simulator savings passed. The earlier edit-route Fail belongs to `a464e3a`. | [Browser JSON](evidence/frontend-qa/PR114-retest/browser-results.json) · [Suite validation](evidence/frontend-qa/PR114-retest/validation.json) · [PR #114](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/114) |

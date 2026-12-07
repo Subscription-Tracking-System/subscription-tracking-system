@@ -1,0 +1,61 @@
+
+> subscription-tracking-frontend@0.2.0 test
+> vitest run
+
+
+ RUN  v2.1.9 <LOCAL_USER>/AppData/Local/Temp/sts-qa102-pr114-477ef13/src/frontend
+
+ ✓ src/lib/catalog.test.ts (5 tests) 29ms
+ ✓ src/lib/money.test.ts (22 tests) 46ms
+ ✓ src/api/client.test.ts (7 tests) 30ms
+ ✓ src/i18n/i18n.test.ts (2 tests) 39ms
+ ✓ src/components/BudgetDialog.test.tsx (9 tests) 319ms
+ ✓ src/components/extras.test.tsx (16 tests) 1095ms
+ ✓ src/i18n/coverage.test.tsx (3 tests) 2062ms
+   ✓ the whole UI follows the selected language > shows no English text after switching to TR 1255ms
+   ✓ the whole UI follows the selected language > shows no Turkish text after switching back to EN 731ms
+ ✓ src/components/auth.test.tsx (18 tests) 2743ms
+   ✓ sign-in screen > is shown without a session and signs in to the user's own data 424ms
+   ✓ sign-in screen > creates an account 336ms
+   ✓ session > FE-AUTH-01 (S3-AUTH-01): restores a stored session and shows only B's subscription after switching accounts 471ms
+   ✓ session > FE-NOT-02: loads the new account's own notification preferences 373ms
+ ✓ src/components/dialogs.test.tsx (15 tests) 2863ms
+   ✓ #53 switching the language keeps the entered form data > keeps name and price when TR is chosen inside the open form 632ms
+   ✓ #53 switching the language keeps the entered form data > translates validation messages that are already shown 338ms
+ ✓ src/App.test.tsx (19 tests) 3626ms
+   ✓ dashboard (US-03, US-06) > FE-DASH-01 / FE-CUR-01 (US-03, US-06): displays EUR independently of the selected language 427ms
+   ✓ add subscription form (US-02) > posts numeric price + UTC date, then refetches list and summary 325ms
+   ✓ add subscription form (US-02) > FE-LANG-01: translates visible price and renewal-date validation messages both ways 373ms
+stderr | src/components/refresh.test.tsx > yearly summary card (item 12) > shows API values, picks the biggest category and payment, and survives a browser without canvas
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (<LOCAL_USER>\AppData\Local\Temp\sts-qa102-pr114-477ef13\src\frontend\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (<LOCAL_USER>\AppData\Local\Temp\sts-qa102-pr114-477ef13\src\frontend\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (<LOCAL_USER>\AppData\Local\Temp\sts-qa102-pr114-477ef13\src\frontend\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at downloadPng (<LOCAL_USER>\AppData\Local\Temp\sts-qa102-pr114-477ef13\src\frontend\src\components\SummaryCard.tsx:44:22)
+    at onClick (<LOCAL_USER>\AppData\Local\Temp\sts-qa102-pr114-477ef13\src\frontend\src\components\SummaryCard.tsx:100:72)
+    at HTMLUnknownElement.callCallback (<LOCAL_USER>\AppData\Local\Temp\sts-qa102-pr114-477ef13\src\frontend\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (<LOCAL_USER>\AppData\Local\Temp\sts-qa102-pr114-477ef13\src\frontend\node_modules\jsdom\lib\jsdom\living\generated\EventListener.js:26:30)
+    at innerInvokeEventListeners (<LOCAL_USER>\AppData\Local\Temp\sts-qa102-pr114-477ef13\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:350:25)
+    at invokeEventListeners (<LOCAL_USER>\AppData\Local\Temp\sts-qa102-pr114-477ef13\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<LOCAL_USER>\AppData\Local\Temp\sts-qa102-pr114-477ef13\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9) undefined
+
+ ✓ src/components/notifications.test.tsx (13 tests) 3732ms
+   ✓ reminder settings dialog (#69) > FE-NOT-02: turns off e-mail and device notifications and retains the saved preferences 789ms
+   ✓ reminder settings dialog (#69) > FE-NOT-03: shows the load error and reloads settings when reopened 441ms
+   ✓ reminder settings dialog (#69) > saves e-mail reminders with the chosen days 370ms
+   ✓ reminder settings dialog (#69) > checks the address and the days before saving 429ms
+   ✓ reminder settings dialog (#69) > sends a test e-mail and says where it went 624ms
+ ✓ src/components/refresh.test.tsx (29 tests) 4743ms
+   ✓ theme (item 9) > toggles light and dark, remembers the choice and follows the system setting by default 703ms
+   ✓ command palette (item 3) > switches the language and the currency 391ms
+   ✓ quick start (item 11) > adds several popular services with the price and date the user enters (US-14) 339ms
+ ✓ src/components/features.test.tsx (40 tests) 6575ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-FOR-03 (US-10): keeps the forecast period and explanation aligned when switching from EN to TR 637ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-CAT-01 (US-07): displays category amounts and shares after subscription writes 1287ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-BUD-07 (US-11): updates the dashboard budget after adding, editing and deleting a subscription 428ms
+   ✓ FE-GROUP-01 (#66): refreshes grouped membership after create, edit, move and delete 374ms
+
+ Test Files  13 passed (13)
+      Tests  198 passed (198)
+   Start at  11:43:50
+   Duration  16.17s (transform 1.75s, setup 0ms, collect 19.00s, tests 27.90s, environment 30.56s, prepare 5.47s)
