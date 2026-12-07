@@ -101,6 +101,19 @@ The branch now contains develop with #107 (merge commit); the acceptance script 
 | #102, second QA pass on develop: cancelling from the detail panel through Edit → Status: Cancelled showed neither the avoided charge nor Undo | Status changes saved from the edit form get the same message as the row buttons ("Subscription updated. Status changed to Cancelled. {name}: You avoided a future charge of {amount} …" for a trial) and Undo, which puts back the previous status only | Unit tests for a trial and a paid subscription from the detail panel; browser check EN/TR incl. Undo |
 | Found while re-checking: simulator prices on phones 4.38:1 in the light glass theme; the toast's "Undo" wrapped on long messages | Darker price ink; "Undo" stays on one line | Rendered-pixel check; screenshot |
 
+## Final payment of a cancelled subscription
+
+Common in subscription trackers: once a subscription is marked as cancelled, the app says that no more payments follow and when access ends. Here it uses only data that is already stored, so the API contract (v0.6.1), the backend, the database and every total stay as they are; cancelled subscriptions were already left out of the totals and the forecast (Sprint 1–2 rules).
+
+| Where | Shown for a cancelled subscription |
+|---|---|
+| List row | The date label reads "Access ends" (or "Ended" once past) instead of "Renews"; the date is the stored renewal date |
+| Detail panel | "No more payments" with "Access ends on {date} ({n} days left)", "… tomorrow", "… today" or "Access ended on {date}"; for a cancelled free trial "The free trial ends on {date}; no charge will be made"; plus "Cancelled subscriptions are not counted in the totals or the forecast". The facts tile shows the same date as "Access ends" |
+
+No amount is computed: only the stored renewal date or trial end and the number of days from today (`src/lib/finalPayment.ts`). Active and paused subscriptions are unchanged. The #102 wording ("You avoided a future charge …") stays in the cancellation message only.
+
+Checks: 200 frontend tests (5 new in `final-payment.test.tsx`), smoke 57/57, `pr106_acceptance.py`, budget and targeted regressions pass; rendered-pixel contrast lowest 4.51:1 (pages) and 4.68:1 (dialogs); axe 0 violations.
+
 ## Glass interactions (PR A)
 
 Visual behaviour only. No API, backend, database, total, label, role, test id or row-button order changes; every effect respects *Reduce motion*, and the glass ones respect the solid-surface setting.
@@ -132,4 +145,4 @@ QA scripts on this branch:
 | `smoke_test.py` | 57/57 |
 | `budget_boundaries.py`, `targeted_regressions.py` | 4/4; #103 and #95 pass |
 
-Frontend tests: 203 (5 new). Rendered-pixel contrast: pages 4.51:1 lowest, dialogs 4.68:1; axe-core 0 violations.
+Frontend tests: 208 with #117 merged in (5 new here). Rendered-pixel contrast: pages 4.51:1 lowest, dialogs 4.68:1; axe-core 0 violations.

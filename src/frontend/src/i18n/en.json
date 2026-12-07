@@ -349,5 +349,14 @@
   "detail.countdownLabel": "Next payment",
   "detail.countdownDays": "in {n} days",
   "detail.countdownTomorrow": "tomorrow",
-  "detail.countdownToday": "today"
+  "detail.countdownToday": "today",
+  "list.accessEnds": "Access ends",
+  "list.accessEnded": "Ended",
+  "final.title": "No more payments",
+  "final.ends": "Access ends on {date} ({n} days left).",
+  "final.endsTomorrow": "Access ends tomorrow, {date}.",
+  "final.endsToday": "Access ends today.",
+  "final.ended": "Access ended on {date}.",
+  "final.trial": "The free trial ends on {date}; no charge will be made.",
+  "final.note": "Cancelled subscriptions are not counted in the totals or the forecast."
 }

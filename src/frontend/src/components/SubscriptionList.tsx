@@ -7,6 +7,7 @@ import { Avatar } from "./Avatar";
 import { downloadText, subscriptionsCsv } from "../lib/csv";
 import { useThumb } from "../lib/useThumb";
 import { EmptyListArt } from "./Illustrations";
+import { finalPayment } from "../lib/finalPayment";
 import { FOCUS_FALLBACK_ID } from "./useDialog";
 
 interface Props {
@@ -91,7 +92,12 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
         </div>
       </div>
       <div className="sub-price"><strong>{formatMoney(s.price, locale, s.currency)}</strong><span>{t(s.billingCycle === "YEARLY" ? "cycle.perYear" : "cycle.perMonth")}</span></div>
-      <div className="sub-renew"><span className="lbl">{t("list.renews")}</span>{formatDate(s.renewalDate, locale)}</div>
+      {/* Cancelled: the date is when access ends, not a renewal (final payment feature). */}
+      {(() => {
+        const fp = finalPayment(s, today);
+        if (!fp) return <div className="sub-renew"><span className="lbl">{t("list.renews")}</span>{formatDate(s.renewalDate, locale)}</div>;
+        return <div className="sub-renew"><span className="lbl">{t(fp.daysLeft < 0 ? "list.accessEnded" : "list.accessEnds")}</span>{formatDate(fp.endsOn, locale)}</div>;
+      })()}
       <span className={`badge sub-status ${s.status}`}>{t(`status.${s.status}`)}</span>
       <div className="sub-actions">
         <button type="button" className="btn ghost small" onClick={() => onEdit(s)}>{t("action.edit")}</button>

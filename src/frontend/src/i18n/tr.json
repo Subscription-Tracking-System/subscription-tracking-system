@@ -349,5 +349,14 @@
   "detail.countdownLabel": "Sonraki ödeme",
   "detail.countdownDays": "{n} gün sonra",
   "detail.countdownTomorrow": "yarın",
-  "detail.countdownToday": "bugün"
+  "detail.countdownToday": "bugün",
+  "list.accessEnds": "Erişim bitişi",
+  "list.accessEnded": "Sona erdi",
+  "final.title": "Bundan sonra ödeme yok",
+  "final.ends": "Erişimin {date} tarihinde biter ({n} gün kaldı).",
+  "final.endsTomorrow": "Erişimin yarın, {date} tarihinde biter.",
+  "final.endsToday": "Erişimin bugün sona eriyor.",
+  "final.ended": "Erişimin {date} tarihinde sona erdi.",
+  "final.trial": "Ücretsiz deneme {date} tarihinde biter; ücret alınmaz.",
+  "final.note": "İptal edilen abonelikler toplamlara ve tahmine katılmaz."
 }
