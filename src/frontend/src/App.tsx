@@ -131,12 +131,23 @@ function Workspace({ session }: { session: Session }) {
   // that still exists (or to the page heading if the row is gone, #55).
 
   const save = async (body: NewSubscription | UpdateSubscription) => {
-    const editing = modal?.type === "edit";
-    if (modal?.type === "edit") await api.updateSubscription(locale, modal.sub.id, body as UpdateSubscription);
-    else await api.createSubscription(locale, body as NewSubscription);
+    if (modal?.type !== "edit") {
+      await api.createSubscription(locale, body as NewSubscription);
+      await refresh();
+      setModal(null);
+      setToast(t("toast.created"));
+      return;
+    }
+    const before = modal.sub;
+    const updated = await api.updateSubscription(locale, before.id, body as UpdateSubscription);
     await refresh();
     setModal(null);
-    setToast(t(editing ? "toast.updated" : "toast.created"));
+    // #102 (QA on the edit flow): a status changed in the edit form gets the same message and Undo as
+    // the row buttons. Undo puts back the previous status only; the other edits stay.
+    const after = { ...before, ...(body as UpdateSubscription), ...(updated ?? {}) } as Subscription;
+    if (after.status === before.status) { setToast(t("toast.updated")); return; }
+    setToast(`${t("toast.updated")} ${statusMessage(before, after)}`,
+      () => { setToastState(null); void changeStatus(after, before.status, false); });
   };
 
   const savedNotifications = (s: NotificationSettings) => {
@@ -163,6 +174,13 @@ function Workspace({ session }: { session: Session }) {
     }
   };
 
+  /** "Status changed to X." plus, for a trial that is cancelled, the avoided first charge (#102). */
+  const statusMessage = (before: Subscription, after: Subscription) => {
+    const changed = t("toast.statusChanged", { status: t(`status.${after.status}`) });
+    const avoided = after.status === "CANCELLED" && before.status !== "CANCELLED" && inTrial(after);
+    return avoided ? `${changed} ${t("simulator.trialAvoided", { name: after.name, amount: formatMoney(after.price, locale, after.currency) })}` : changed;
+  };
+
   const changeStatus = async (s: Subscription, status: SubscriptionStatus, undoable = true) => {
     if (busyId) return;
     setBusyId(s.id);
@@ -175,10 +193,7 @@ function Workspace({ session }: { session: Session }) {
       const before = s.status;
       // #102: cancelling a subscription that is still in its free trial avoids its first charge
       // (the stored price, in its own currency; the same wording as the simulator).
-      const avoided = status === "CANCELLED" && before !== "CANCELLED" && inTrial(s);
-      setToast(avoided
-        ? `${t("toast.statusChanged", { status: t(`status.${status}`) })} ${t("simulator.trialAvoided", { name: s.name, amount: formatMoney(s.price, locale, s.currency) })}`
-        : t("toast.statusChanged", { status: t(`status.${status}`) }),
+      setToast(statusMessage(s, { ...s, status }),
         undoable && before !== status ? () => { setToastState(null); void changeStatus({ ...s, status }, before, false); } : undefined);
     } catch (e) {
       await refresh();
