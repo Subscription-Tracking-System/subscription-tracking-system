@@ -3,8 +3,9 @@
 // forecast highlight, savings actions, command palette, detail panel, undo, badges, quick start and
 // the yearly summary card. Same fake API as features.test.tsx; every amount shown comes from it.
 import { signIn } from "../lib/session";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { onTestFinished } from "vitest";
 import { App } from "../App";
 import type { Budget, DashboardSummary, Forecast, Insight, Subscription } from "../api/types";
 import { QuickStart } from "./QuickStart";
@@ -192,7 +193,8 @@ describe("command palette (item 3)", () => {
 
   it("finds a subscription and opens its details; Escape closes", async () => {
     await renderApp();
-    fireEvent.click(screen.getByRole("button", { name: "Open command palette" }));
+    // WCAG 2.5.3 label in name: the visible shortcut is part of the name.
+    fireEvent.click(screen.getByRole("button", { name: "Open command palette, Ctrl K" }));
     const box = screen.getByRole("combobox");
     fireEvent.change(box, { target: { value: "spot" } });
     fireEvent.keyDown(box, { key: "ArrowDown" });
@@ -409,7 +411,8 @@ describe("QA fixes on PR #109", () => {
     const names = within(nav).getAllByRole("button").map((b) => norm(b.textContent));
     expect(names).toEqual(["Dashboard", "Subscriptions", "Calendar", "Simulator"]);
     expect(within(nav).getByRole("button", { name: "Subscriptions" })).toBeTruthy();
-    expect(nav.querySelector("[data-label]")).toBeNull();
+    // data-label is a plain attribute (kept for the PR #109 QA scripts); it adds nothing to the name.
+    for (const b of within(nav).getAllByRole("button")) expect(b.getAttribute("data-label")).toBe(norm(b.textContent));
   });
 
   it("#102: cancelling a subscription still in its free trial tells the avoided charge in the status message", async () => {
@@ -474,5 +477,313 @@ describe("#102 from the edit form (QA on develop)", () => {
     await waitFor(() => expect(norm(toast.textContent)).toContain("Status changed to Cancelled."));
     expect(norm(toast.textContent)).not.toContain("avoided");
     expect(within(toast.parentElement!).getByRole("button", { name: "Undo" })).toBeTruthy();
+  });
+});
+
+describe("PR A: glass interactions (visual only; names, roles and values unchanged)", () => {
+  it("sliding pill: a decorative thumb behind the pressed filter; buttons and aria-pressed unchanged", async () => {
+    // jsdom has no layout; give buttons a width so the thumb is measured.
+    const ow = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetWidth")!;
+    Object.defineProperty(HTMLElement.prototype, "offsetWidth", { configurable: true, get: () => 60 });
+    onTestFinished(() => { Object.defineProperty(HTMLElement.prototype, "offsetWidth", ow); });
+    await renderApp();
+    go("Subscriptions");
+    const group = screen.getByRole("group", { name: /filter/i });
+    const thumb = group.querySelector(".seg-thumb")!;
+    expect(thumb.getAttribute("aria-hidden")).toBe("true");
+    expect(within(group).getAllByRole("button").map((b) => b.textContent)).toEqual(["All", "Active", "Paused", "Cancelled"]);
+    fireEvent.click(within(group).getByRole("button", { name: "Paused" }));
+    expect(within(group).getByRole("button", { name: "Paused" }).getAttribute("aria-pressed")).toBe("true");
+    expect(group.querySelectorAll(".seg-thumb")).toHaveLength(1);
+  });
+
+  it("detail panel offers Mark as cancelled like the row, in the same order (Edit first, Delete last)", async () => {
+    await renderApp();
+    go("Subscriptions");
+    fireEvent.click(screen.getByRole("link", { name: "Spotify" }));
+    const sheet = await screen.findByRole("dialog", { name: "Spotify" });
+    const names = [...sheet.querySelectorAll(".sheet-actions button")].map((b) => b.textContent);
+    expect(names).toEqual(["Edit", "Pause", "Mark as cancelled", "Simulate cancelling", "Delete"]);
+    fireEvent.click(within(sheet).getByRole("button", { name: "Mark as cancelled" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "PATCH" && (c.body as { status?: string }).status === "CANCELLED")).toBe(true));
+  });
+
+  it("calendar: hovering a day shows its payments with forecast amounts, aria-hidden; leaving hides it", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-30T09:00:00Z"));
+    await renderApp();
+    go("Calendar");
+    fireEvent.click(screen.getByRole("button", { name: /next month/i }));
+    const cell = document.querySelector('[data-day="2026-12-03"]')!;
+    expect(cell.querySelector(".cal-pop")).toBeNull();
+    fireEvent.mouseEnter(cell);
+    const pop = cell.querySelector(".cal-pop")!;
+    expect(pop.getAttribute("aria-hidden")).toBe("true");
+    expect(norm(pop.textContent)).toContain("Apple Music");
+    expect(norm(pop.textContent)).toContain("TRY 80.00");
+    fireEvent.mouseLeave(cell);
+    expect(cell.querySelector(".cal-pop")).toBeNull();
+  });
+
+  it("top bar shows the page name only after scrolling, aria-hidden; the page h1 stays", async () => {
+    await renderApp();
+    expect(document.querySelector(".topbar-title")).toBeNull();
+    Object.defineProperty(window, "scrollY", { value: 200, configurable: true });
+    fireEvent.scroll(window);
+    await waitFor(() => expect(document.querySelector(".topbar-title")).not.toBeNull());
+    expect(document.querySelector(".topbar-title")!.getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByRole("heading", { level: 1 })).toBeTruthy();
+    Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
+    fireEvent.scroll(window);
+    await waitFor(() => expect(document.querySelector(".topbar-title")).toBeNull());
+  });
+
+  it("empty states keep their text and add only decorative drawings", async () => {
+    insights = [];
+    await renderApp();
+    const art = document.querySelector(".empty-ill svg.ill")!;
+    expect(art.getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByText(/no savings suggestions|no suggestions/i)).toBeTruthy();
+  });
+});
+
+describe("PR B: bottom sheet drag and row context menu (extra ways in; buttons, names and order unchanged)", () => {
+  // jsdom 25 has no PointerEvent; a MouseEvent with pointerId and pointerType is enough for React.
+  const usePointerEvents = () => {
+    class FakePointerEvent extends MouseEvent {
+      pointerId: number; pointerType: string;
+      constructor(type: string, init: PointerEventInit = {}) { super(type, init); this.pointerId = init.pointerId ?? 1; this.pointerType = init.pointerType ?? "mouse"; }
+    }
+    vi.stubGlobal("PointerEvent", FakePointerEvent);
+  };
+  const row = (name: string) => screen.getByRole("link", { name }).closest("article")!;
+
+  it("right-click on a row opens a menu with the row's actions in order; arrows move, Escape closes and returns focus", async () => {
+    await renderApp();
+    go("Subscriptions");
+    const before = [...row("Spotify").querySelectorAll(".sub-actions button")].map((b) => b.textContent);
+    fireEvent.contextMenu(row("Spotify"), { clientX: 120, clientY: 200 });
+    const menu = screen.getByRole("menu", { name: "Actions for Spotify" });
+    const items = within(menu).getAllByRole("menuitem");
+    expect(items.map((i) => i.textContent)).toEqual(["Show details", "Edit", "Pause", "Mark as cancelled", "Delete"]);
+    expect(document.activeElement).toBe(items[0]);
+    fireEvent.keyDown(menu, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(items[1]);
+    fireEvent.keyDown(menu, { key: "ArrowUp" }); fireEvent.keyDown(menu, { key: "ArrowUp" });
+    expect(document.activeElement).toBe(items[4]); // wraps to Delete
+    fireEvent.keyDown(menu, { key: "Escape" });
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Spotify" }));
+    expect([...row("Spotify").querySelectorAll(".sub-actions button")].map((b) => b.textContent)).toEqual(before);
+  });
+
+  it("menu actions go through the normal flows: Delete asks first, Pause sends the same PATCH", async () => {
+    await renderApp();
+    go("Subscriptions");
+    fireEvent.contextMenu(row("Spotify"), { clientX: 10, clientY: 10 });
+    fireEvent.click(within(screen.getByRole("menu")).getByRole("menuitem", { name: "Delete" }));
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(await screen.findByRole("alertdialog", { name: "Delete this subscription?" })).toBeTruthy();
+    expect(calls.some((c) => c.method === "DELETE")).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Keep subscription" }));
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("link", { name: "Spotify" })));
+    fireEvent.contextMenu(row("Spotify"), { clientX: 10, clientY: 10 });
+    fireEvent.click(within(screen.getByRole("menu")).getByRole("menuitem", { name: "Pause" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "PATCH" && (c.body as { status?: string }).status === "PAUSED")).toBe(true));
+  });
+
+  it("keyboard (Menu key / Shift+F10 on the name link) opens it too; Tab closes it", async () => {
+    await renderApp();
+    go("Subscriptions");
+    const link = screen.getByRole("link", { name: "Apple Music" });
+    link.focus();
+    fireEvent.contextMenu(link); // keyboard-opened: no pointer position
+    const menu = screen.getByRole("menu", { name: "Actions for Apple Music" });
+    expect(document.activeElement).toBe(within(menu).getAllByRole("menuitem")[0]);
+    fireEvent.keyDown(menu, { key: "Tab" });
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(document.activeElement).toBe(link);
+  });
+
+  it("long-press on a touch screen opens the menu and the lifted finger does not open the detail panel", async () => {
+    usePointerEvents();
+    await renderApp();
+    go("Subscriptions");
+    const link = screen.getByRole("link", { name: "Spotify" });
+    fireEvent.pointerDown(link, { pointerId: 7, pointerType: "touch", clientX: 50, clientY: 60 });
+    await act(() => new Promise((r) => setTimeout(r, 560)));
+    fireEvent.pointerUp(link, { pointerId: 7, pointerType: "touch" });
+    fireEvent.click(link);
+    expect(screen.getByRole("menu", { name: "Actions for Spotify" })).toBeTruthy();
+    expect(screen.queryByRole("dialog", { name: "Spotify" })).toBeNull();
+    // A short tap is still a tap.
+    fireEvent.pointerDown(document.body, { pointerId: 8, pointerType: "touch" }); // closes the menu
+    expect(screen.queryByRole("menu")).toBeNull();
+    fireEvent.click(link);
+    expect(await screen.findByRole("dialog", { name: "Spotify" })).toBeTruthy();
+  });
+
+  it("phone: pulling the sheet down far enough closes it, a small pull springs back; desktop is unchanged", async () => {
+    usePointerEvents();
+    const oh = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetHeight")!;
+    Object.defineProperty(HTMLElement.prototype, "offsetHeight", { configurable: true, get: () => 700 });
+    onTestFinished(() => { Object.defineProperty(HTMLElement.prototype, "offsetHeight", oh); });
+    let phone = true;
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("max-width") ? phone : q.includes("reduced-motion"), media: q, addEventListener: () => {}, removeEventListener: () => {} }));
+    await renderApp();
+    go("Subscriptions");
+    screen.getByRole("link", { name: "Spotify" }).focus();
+    fireEvent.click(screen.getByRole("link", { name: "Spotify" }));
+    const sheet = await screen.findByRole("dialog", { name: "Spotify" });
+    const grab = sheet.querySelector(".sheet-grab")!;
+    expect(grab.getAttribute("aria-hidden")).toBe("true");
+    const pull = (dy: number) => {
+      fireEvent.pointerDown(grab, { pointerId: 1, pointerType: "touch", button: 0, clientY: 100 });
+      fireEvent.pointerMove(grab, { pointerId: 1, pointerType: "touch", clientY: 100 + dy });
+      fireEvent.pointerUp(grab, { pointerId: 1, pointerType: "touch", clientY: 100 + dy });
+    };
+    pull(20);
+    expect(screen.getByRole("dialog", { name: "Spotify" })).toBeTruthy();
+    expect((sheet as HTMLElement).style.transform).toBe("");
+    phone = false;
+    pull(300);
+    expect(screen.getByRole("dialog", { name: "Spotify" })).toBeTruthy();
+    phone = true;
+    pull(300);
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Spotify" })).toBeNull());
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Spotify" }));
+  });
+});
+
+describe("PR C: settings panel, keyboard shortcuts, year at a glance", () => {
+  it("'?' opens the shortcuts window; single keys are ignored while typing or with a window open", async () => {
+    await renderApp();
+    go("Subscriptions");
+    const search = screen.getByRole("searchbox");
+    search.focus();
+    fireEvent.keyDown(search, { key: "?" });
+    fireEvent.keyDown(search, { key: "n" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.keyDown(document.body, { key: "?", shiftKey: true });
+    const sc = screen.getByRole("dialog", { name: "Keyboard shortcuts" });
+    expect(norm(sc.textContent)).toContain("Add a subscription");
+    expect([...sc.querySelectorAll("dt")].map((d) => d.textContent)).toEqual(["CtrlK", "CtrlP", "?", "N", "1234", "/", "J", "K", "Enter", "ShiftF10", "Esc"]);
+    fireEvent.keyDown(document.body, { key: "n" }); // a window is open: no Add form
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("N opens the Add form, 1–4 switch pages, J/K move through the rows, '/' focuses the search", async () => {
+    await renderApp();
+    fireEvent.keyDown(document.body, { key: "3" });
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Payment calendar"));
+    fireEvent.keyDown(document.body, { key: "2" });
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Subscriptions"));
+    fireEvent.keyDown(document.body, { key: "j" });
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Spotify" }));
+    fireEvent.keyDown(document.activeElement!, { key: "j" });
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Apple Music" }));
+    fireEvent.keyDown(document.activeElement!, { key: "k" });
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Spotify" }));
+    fireEvent.keyDown(document.activeElement!, { key: "/", shiftKey: true }); // Turkish Q layout
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("searchbox")));
+    (document.activeElement as HTMLElement).blur();
+    fireEvent.keyDown(document.body, { key: "n" });
+    expect(await screen.findByRole("dialog", { name: "Add subscription" })).toBeTruthy();
+  });
+
+  it("settings panel: theme, surfaces, language and currency apply at once and the top-bar controls stay", async () => {
+    await renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    const set = screen.getByRole("dialog", { name: "Settings" });
+    fireEvent.click(within(set).getByRole("radio", { name: "Dark" }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(localStorage.getItem("sts.theme")).toBe("dark");
+    fireEvent.click(within(set).getByRole("radio", { name: "Solid" }));
+    expect(document.documentElement.dataset.glass).toBe("solid");
+    fireEvent.click(within(set).getByRole("radio", { name: "USD" }));
+    expect(localStorage.getItem("sts.base")).toBe("USD");
+    await waitFor(() => expect(calls.some((c) => c.url.includes("baseCurrency=USD"))).toBe(true));
+    fireEvent.click(within(set).getByRole("radio", { name: "Türkçe" }));
+    expect(await screen.findByRole("dialog", { name: "Ayarlar" })).toBeTruthy();
+    expect(within(screen.getByRole("dialog")).getByRole("radio", { name: "Türkçe" })).toHaveProperty("checked", true);
+    fireEvent.click(screen.getByRole("button", { name: "Tamam" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    // Existing controls are still there.
+    expect(screen.getByRole("button", { name: "TR" })).toBeTruthy();
+    expect((screen.getByRole("combobox", { name: /para birimi/i }) as HTMLSelectElement).value).toBe("USD");
+  });
+
+  it("year at a glance: one button per forecast month with the payment count only; choosing one opens it above", async () => {
+    await renderApp();
+    go("Calendar");
+    const map = screen.getByRole("region", { name: "Year at a glance" });
+    const months = within(map).getAllByRole("button");
+    expect(months).toHaveLength(3);
+    expect(months.map((b) => norm(b.textContent))).toEqual(["November 2026No payments", "December 20262 payments", "January 20271 payment"]);
+    expect(norm(map.textContent)).not.toMatch(/TRY|₺/);
+    expect(months[0]!.getAttribute("aria-current")).toBe("true");
+    fireEvent.click(months[2]!);
+    expect(screen.getByRole("heading", { level: 2, name: "January 2027" })).toBeTruthy();
+    expect(months[2]!.getAttribute("aria-current")).toBe("true");
+    expect(map.querySelector(".ym-dots")!.getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
+describe("PR D: sample data, print, installable app", () => {
+  it("'Try with sample data' adds 6 clearly named examples through the normal POST; a 409 is skipped", async () => {
+    subs = [];
+    let n = 0;
+    vi.stubGlobal("fetch", vi.fn((url: string, init: RequestInit = {}) => {
+      if (url === "/subscriptions" && init.method === "POST") {
+        const body = JSON.parse(init.body as string);
+        calls.push({ url, method: "POST", body });
+        if (body.name.startsWith("Spotify")) return Promise.resolve(new Response(JSON.stringify({ type: "about:blank", title: "Conflict", status: 409, code: "DUPLICATE_SUBSCRIPTION" }), { status: 409 }));
+        const created = { ...body, id: `SUB-S${++n}`, status: "ACTIVE" };
+        subs.push(created);
+        return Promise.resolve(new Response(JSON.stringify(created), { status: 201 }));
+      }
+      return fakeFetch(url, init);
+    }));
+    render(<I18nProvider><App /></I18nProvider>);
+    const btn = await screen.findByRole("button", { name: "Try with sample data" });
+    expect(btn.getAttribute("aria-describedby")).toBe("sample-hint");
+    fireEvent.click(btn);
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Added 5 sample subscriptions. Edit or delete them any time."));
+    const posts = calls.filter((c) => c.method === "POST").map((c) => c.body as { name: string; price: number; currency: string; trialEndsAt?: string });
+    expect(posts).toHaveLength(6);
+    expect(posts.every((p) => p.name.endsWith(" (sample)"))).toBe(true);
+    expect(posts.some((p) => p.currency === "USD")).toBe(true);
+    expect(posts.filter((p) => p.trialEndsAt)).toHaveLength(1);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("printing switches to the light, solid look and puts the screen settings back afterwards", async () => {
+    localStorage.setItem("sts.theme", "dark"); localStorage.setItem("sts.glass", "glass");
+    await renderApp();
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    window.dispatchEvent(new Event("beforeprint"));
+    window.dispatchEvent(new Event("beforeprint")); // a second one must not overwrite the saved look
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(document.documentElement.dataset.glass).toBe("solid");
+    window.dispatchEvent(new Event("afterprint"));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(document.documentElement.dataset.glass).toBe("glass");
+    expect(document.querySelector(".page-head")!.getAttribute("data-print")).toMatch(/^Printed on .+\. Amounts in TRY\.$/);
+  });
+
+  it("web app manifest: own icons, standalone, no service worker", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const root = path.resolve(__dirname, "../..");
+    const m = JSON.parse(fs.readFileSync(path.join(root, "public/manifest.webmanifest"), "utf8"));
+    expect(m.display).toBe("standalone");
+    expect(m.start_url).toBe("/");
+    for (const icon of m.icons) expect(fs.existsSync(path.join(root, "public", icon.src))).toBe(true);
+    expect(m.icons.some((i: { purpose: string; sizes: string }) => i.purpose === "maskable" && i.sizes === "512x512")).toBe(true);
+    const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+    expect(html).toContain('rel="manifest" href="/manifest.webmanifest"');
+    expect(html).not.toMatch(/serviceWorker/);
+    expect(fs.readdirSync(path.join(root, "src"), { recursive: true }).some((f) => /sw\.|service-?worker/i.test(String(f)))).toBe(false);
   });
 });

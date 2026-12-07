@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
-import { api } from "./api/client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { api, ApiProblem } from "./api/client";
 import { localDetailKey, localTitleKey } from "./api/problemText";
 import { CURRENCIES, type Budget, type Currency, type NewSubscription, type Subscription, type SubscriptionStatus, type UpdateSubscription } from "./api/types";
 import { BudgetDialog } from "./components/BudgetDialog";
@@ -17,6 +17,9 @@ import { inTrial } from "./lib/trial";
 import { AuthScreen } from "./components/AuthScreen";
 import { Skeleton } from "./components/Skeleton";
 import { Tour, takeTourPending } from "./components/Tour";
+import { SettingsDialog } from "./components/SettingsDialog";
+import { ShortcutsDialog, isMac } from "./components/ShortcutsDialog";
+import { sampleSubscriptions } from "./lib/samples";
 import { Header, type View } from "./components/Header";
 import type { Locale } from "./api/types";
 import { NotificationsDialog } from "./components/NotificationsDialog";
@@ -26,7 +29,7 @@ import { SubscriptionForm } from "./components/SubscriptionForm";
 import { FOCUS_FALLBACK_ID } from "./components/useDialog";
 import { toLoadError, useSubscriptionData } from "./hooks";
 import { useI18n, type MessageKey } from "./i18n";
-import { dayLabel } from "./lib/dates";
+import { dayLabel, todayKey } from "./lib/dates";
 import { dueItems, notify } from "./lib/browserNotify";
 import { formatMoney } from "./lib/money";
 import { signOut, useSession, type Session } from "./lib/session";
@@ -40,7 +43,7 @@ const readBase = (): Currency => {
   return "TRY"; // US-06 / FR-09 default
 };
 
-type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | { type: "budget" } | { type: "notifications" } | { type: "summary" } | { type: "detail"; id: string } | { type: "palette" } | { type: "quick" } | { type: "tour" } | null;
+type Modal = { type: "add" } | { type: "edit"; sub: Subscription } | { type: "delete"; sub: Subscription } | { type: "budget" } | { type: "notifications" } | { type: "summary" } | { type: "detail"; id: string } | { type: "palette" } | { type: "quick" } | { type: "tour" } | { type: "settings" } | { type: "shortcuts" } | null;
 
 const TITLES: Record<View, [MessageKey, MessageKey]> = {
   dashboard: ["dashboard.title", "dashboard.subtitle"],
@@ -63,11 +66,24 @@ function Workspace({ session }: { session: Session }) {
   const { t, locale, setLocale } = useI18n();
   const [view, setViewState] = useState<View>("dashboard");
   // Item 23: pages cross-fade with the browser's View Transitions API where it exists and motion is allowed.
+  // A running transition is skipped (never stacked) when another page is chosen or the window is
+  // resized, and none may last longer than 600 ms: overlapping transitions could hold the page for
+  // up to 4 s in Chrome (found while re-running the PR #109 QA script).
+  const transition = useRef<{ skipTransition: () => void; finished: Promise<unknown> } | null>(null);
+  const skipTransition = useCallback(() => { transition.current?.skipTransition(); transition.current = null; }, []);
+  useEffect(() => {
+    window.addEventListener("resize", skipTransition);
+    return () => window.removeEventListener("resize", skipTransition);
+  }, [skipTransition]);
   const setView = useCallback((v: View) => {
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-    if (v === view || !doc.startViewTransition || !canAnimate()) { setViewState(v); return; }
-    doc.startViewTransition(() => flushSync(() => setViewState(v)));
-  }, [view]);
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { skipTransition: () => void; finished: Promise<unknown> } };
+    if (v === view) return;
+    if (transition.current || !doc.startViewTransition || !canAnimate()) { skipTransition(); setViewState(v); return; }
+    const tr = doc.startViewTransition(() => flushSync(() => setViewState(v)));
+    transition.current = tr;
+    const limit = window.setTimeout(() => { if (transition.current === tr) skipTransition(); }, 600);
+    tr.finished.catch(() => undefined).finally(() => { window.clearTimeout(limit); if (transition.current === tr) transition.current = null; });
+  }, [view, skipTransition]);
   const [base, setBase] = useState<Currency>(readBase);
   const [modal, setModal] = useState<Modal>(null);
   // Item 9: after a new account is registered on this device, a card offers the welcome tour once.
@@ -123,6 +139,65 @@ function Workspace({ session }: { session: Session }) {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
+  }, []);
+  // Single-key shortcuts (listed in the "?" window). Never while typing, with a modifier, or while a
+  // window or menu is open, so they cannot interfere with forms, dialogs or screen-reader keys.
+  const keys = useRef({ modal, view, add: () => {}, setView: (_: View) => {} });
+  useEffect(() => {
+    const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    const focusSoon = (find: () => HTMLElement | null, tries = 20) => {
+      const el = find();
+      if (el) { el.focus(); return; }
+      if (tries > 0) window.setTimeout(() => focusSoon(find, tries - 1), 50);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
+      if (keys.current.modal !== null || document.querySelector("[role=menu]")) return;
+      const k = keys.current;
+      const search = () => document.querySelector<HTMLInputElement>(".list-tools input[type=search]");
+      if (e.key === "?") { e.preventDefault(); setModal({ type: "shortcuts" }); return; }
+      // "/" needs Shift on some layouts (Turkish Q: Shift+7), so it is checked before the Shift rule.
+      if (e.key === "/") {
+        e.preventDefault();
+        if (k.view !== "subscriptions") k.setView("subscriptions");
+        focusSoon(search);
+        return;
+      }
+      if (e.shiftKey) return;
+      if (e.key === "n" || e.key === "N") { e.preventDefault(); k.add(); return; }
+      const page = ["1", "2", "3", "4"].indexOf(e.key);
+      if (page >= 0) { e.preventDefault(); k.setView(VIEWS[page]!); return; }
+      if ((e.key === "j" || e.key === "k" || e.key === "J" || e.key === "K") && k.view === "subscriptions") {
+        const links = Array.from(document.querySelectorAll<HTMLElement>("article.sub .sub-open"));
+        if (links.length === 0) return;
+        e.preventDefault();
+        const row = (document.activeElement as HTMLElement | null)?.closest("article.sub");
+        const at = row ? links.findIndex((l) => row.contains(l)) : -1;
+        const down = e.key.toLowerCase() === "j";
+        const next = at < 0 ? (down ? 0 : links.length - 1) : Math.max(0, Math.min(links.length - 1, at + (down ? 1 : -1)));
+        links[next]!.focus();
+        links[next]!.closest("article")?.scrollIntoView?.({ block: "nearest" });
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  // PR D: printing (Ctrl+P or the palette) always uses the light, solid look, whatever is on screen;
+  // the screen settings come back right after.
+  useEffect(() => {
+    const root = document.documentElement;
+    let saved: { theme?: string; glass?: string } | null = null;
+    const before = () => { if (!saved) saved = { theme: root.dataset.theme, glass: root.dataset.glass }; root.dataset.theme = "light"; root.dataset.glass = "solid"; };
+    const after = () => {
+      if (!saved) return;
+      if (saved.theme) root.dataset.theme = saved.theme; else delete root.dataset.theme;
+      if (saved.glass) root.dataset.glass = saved.glass; else delete root.dataset.glass;
+      saved = null;
+    };
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => { window.removeEventListener("beforeprint", before); window.removeEventListener("afterprint", after); };
   }, []);
 
   const chooseBase = (c: Currency) => { setBase(c); try { localStorage.setItem(BASE_KEY, c); } catch { /* ignore */ } };
@@ -204,6 +279,28 @@ function Workspace({ session }: { session: Session }) {
     }
   };
 
+  // PR D: "Try with sample data" on an empty account. Normal POSTs; a 409 (same name already there)
+  // is skipped, any other error stops and shows the usual banner.
+  const [sampleBusy, setSampleBusy] = useState(false);
+  const trySample = async () => {
+    if (sampleBusy) return;
+    setSampleBusy(true);
+    let added = 0;
+    try {
+      for (const body of sampleSubscriptions(todayKey(), t("sample.suffix"))) {
+        try { await api.createSubscription(locale, body); added++; }
+        catch (e) { if (!(e instanceof ApiProblem && e.problem.status === 409)) throw e; }
+      }
+      await refresh();
+      setToast(t("sample.done", { n: added }));
+    } catch (e) {
+      await refresh();
+      setError(toLoadError(e));
+    } finally {
+      setSampleBusy(false);
+    }
+  };
+
   const remove = async (s: Subscription) => {
     if (busyId) return;
     setBusyId(s.id);
@@ -222,6 +319,7 @@ function Workspace({ session }: { session: Session }) {
   };
 
   const add = () => setModal({ type: "add" });
+  keys.current = { modal, view, add, setView };
   const loaded = data !== null;
   const empty = loaded && data.subs.length === 0;
   // Texts the UI knows are rendered from the code, so the banner follows a language switch.
@@ -244,6 +342,9 @@ function Workspace({ session }: { session: Session }) {
     { id: "lang", group: t("palette.groupPrefs"), label: t("palette.language", { lang: otherLocale === "tr-TR" ? "Türkçe" : "English" }), keywords: "language dil türkçe english", icon: ico("M3 5h12M9 3v2m1.05 9.5A18 18 0 0 1 6.4 9M12.5 18h7M14 21l5-10 5 10"), run: () => setLocale(otherLocale) },
     ...CURRENCIES.filter((c) => c !== base).map((c) => ({ id: `cur-${c}`, group: t("palette.groupPrefs"), label: t("palette.currency", { currency: c }), keywords: "currency para birimi", icon: ico("M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"), run: () => chooseBase(c) })),
     ...(data?.subs ?? []).map((sub) => ({ id: `sub-${sub.id}`, group: t("palette.groupSubs"), label: sub.name, hint: formatMoney(sub.price, locale, sub.currency), keywords: t(`category.${sub.category}`), icon: <Avatar name={sub.name} category={sub.category} size={22} />, run: () => setModal({ type: "detail", id: sub.id }) })),
+    { id: "print", group: t("palette.groupActions"), label: t("print.open"), hint: isMac() ? "⌘P" : "Ctrl P", keywords: "print yazdır pdf", icon: ico("M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"), run: () => window.setTimeout(() => window.print(), 50) },
+    { id: "settings", group: t("palette.groupPrefs"), label: t("settings.open"), keywords: "settings ayarlar theme tema dil language currency para", icon: ico("M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.7H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10.3 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"), run: () => setModal({ type: "settings" }) },
+    { id: "shortcuts", group: t("palette.groupPrefs"), label: t("shortcuts.open"), hint: "?", keywords: "keyboard klavye kısayol shortcuts", icon: ico("M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10"), run: () => setModal({ type: "shortcuts" }) },
     { id: "tour", group: t("palette.groupPrefs"), label: t("palette.tour"), keywords: "help yardım tour tur", icon: ico("M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"), run: () => setModal({ type: "tour" }) },
     { id: "logout", group: t("palette.groupPrefs"), label: t("auth.logout"), icon: ico("M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"), run: () => signOut() },
   ];
@@ -252,7 +353,7 @@ function Workspace({ session }: { session: Session }) {
   return (
     <>
       <Header view={view} onView={setView} base={base} onBase={chooseBase} onNotifications={() => setModal({ type: "notifications" })} email={session.email} onSignOut={() => signOut()}
-        onPalette={() => setModal({ type: "palette" })} />
+        onPalette={() => setModal({ type: "palette" })} onSettings={() => setModal({ type: "settings" })} />
       <main>
         <div className="wrap">
           {error && (
@@ -265,7 +366,7 @@ function Workspace({ session }: { session: Session }) {
               <button type="button" className="btn ghost small" onClick={() => setError(null)}>{t("action.dismiss")}</button>
             </div>
           )}
-          <div className="page-head">
+          <div className="page-head" data-print={t("print.meta", { date: dayLabel(todayKey(), locale), currency: base })}>
             <div>
               <h1 id={FOCUS_FALLBACK_ID} tabIndex={-1}>{t(title)}</h1>
               <p>{t(subtitle)}</p>
@@ -286,7 +387,7 @@ function Workspace({ session }: { session: Session }) {
             </section>
           )}
           {!loaded && !error && <><p className="help" role="status" aria-busy="true">{t("loading.text")}</p><Skeleton /></>}
-          {loaded && empty && <EmptyState onAdd={add} onQuick={() => setModal({ type: "quick" })} />}
+          {loaded && empty && <EmptyState onAdd={add} onQuick={() => setModal({ type: "quick" })} onSample={() => void trySample()} sampleBusy={sampleBusy} />}
           {loaded && !empty && view === "dashboard" && (
             <Dashboard data={data} email={session.email} onBudget={() => setModal({ type: "budget" })} onRemoveBudget={() => void removeBudget()}
               onSimulate={simulate} onSummary={() => setModal({ type: "summary" })} />
@@ -315,6 +416,11 @@ function Workspace({ session }: { session: Session }) {
       )}
       {modal?.type === "summary" && data && <SummaryCard data={data} onClose={() => setModal(null)} />}
       {modal?.type === "tour" && <Tour onClose={() => setModal(null)} />}
+      {modal?.type === "settings" && (
+        <SettingsDialog base={base} onBase={chooseBase} onClose={() => setModal(null)}
+          onShortcuts={() => setModal({ type: "shortcuts" })} onTour={() => setModal({ type: "tour" })} />
+      )}
+      {modal?.type === "shortcuts" && <ShortcutsDialog onClose={() => setModal(null)} />}
       {modal?.type === "palette" && <CommandPalette commands={commands} onClose={() => setModal(null)} />}
       {detailSub && data && (
         <SubscriptionDetail sub={detailSub} forecast={data.forecast} base={base} reminderDays={reminderDays} busy={busyId === detailSub.id}
@@ -324,10 +430,10 @@ function Workspace({ session }: { session: Session }) {
       )}
       {toast && (
         <div className="toast-box">
-          <span className="toast" role="status">{toast.text}</span>
+          {/* Item 24: the 7 s undo window as a shrinking line. It has no text and is aria-hidden, so the
+              status message reads the same; it sits in the status element, where the PR #109 QA script looks. */}
+          <span className="toast" role="status">{toast.text}{toast.undo && <span className="toast-time" aria-hidden="true" key={toast.text} />}</span>
           {toast.undo && <button type="button" className="toast-undo" onClick={toast.undo}>{t("toast.undo")}</button>}
-          {/* Item 24: the 7 s undo window as a shrinking line (decorative; the timer itself is unchanged). */}
-          {toast.undo && <span className="toast-time" aria-hidden="true" key={toast.text} />}
         </div>
       )}
     </>

@@ -1,5 +1,5 @@
 import type { Category } from "../api/types";
-import { CATALOG, badgeText, initials } from "../lib/catalog";
+import { CATALOG, badgeText, baseName, initials } from "../lib/catalog";
 
 /**
  * UI refresh, item 8: initials badge for a subscription. A service from the one-click catalog keeps its
@@ -14,7 +14,7 @@ export const CATEGORY_HEX: Record<Category, string> = {
 const fold = (s: string) => s.trim().toLocaleLowerCase("en-US").normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
 export function badgeColor(name: string, category: Category): string {
-  const hit = CATALOG.find((c) => fold(c.name) === fold(name));
+  const hit = CATALOG.find((c) => fold(c.name) === fold(baseName(name))); // "Netflix (sample)" keeps Netflix's colour
   return hit?.color ?? CATEGORY_HEX[category];
 }
 

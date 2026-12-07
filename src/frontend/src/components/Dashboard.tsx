@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { AppData } from "../hooks";
 import { useI18n } from "../i18n";
 import { useCountUp } from "../lib/motion";
+import { useThumb } from "../lib/useThumb";
 import { formatMoney } from "../lib/money";
 import { BudgetCard } from "./BudgetCard";
 import { CategoryChart } from "./CategoryChart";
@@ -69,6 +70,8 @@ export function Dashboard({ data, onBudget, onRemoveBudget, email, onSimulate, o
   const yearMode = period === "year" && hasYearly;
   const heroValue = yearMode ? summary.totalYearlyExpense! : summary.totalMonthlyExpense;
   const counting = useCountUp(heroValue, period);
+  const periodRef = useRef<HTMLDivElement>(null);
+  const periodThumb = useThumb(periodRef, period);
   return (
     <div className="dash-stack">
       <div className="greet-row">
@@ -85,7 +88,8 @@ export function Dashboard({ data, onBudget, onRemoveBudget, email, onSimulate, o
           <div className="hero-top">
             <div className="label">{t(yearMode ? "dashboard.totalYear" : "dashboard.total")}</div>
             {hasYearly && (
-              <div className="period-switch" role="group" aria-label={t("period.label")}>
+              <div className={`period-switch seg-slide${periodThumb ? " has-thumb" : ""}`} role="group" aria-label={t("period.label")} ref={periodRef}>
+                {periodThumb && <span className="seg-thumb" style={periodThumb} aria-hidden="true" />}
                 <button type="button" aria-pressed={period === "month"} onClick={() => setPeriod("month")}>{t("period.month")}</button>
                 <button type="button" aria-pressed={period === "year"} onClick={() => setPeriod("year")}>{t("period.year")}</button>
               </div>

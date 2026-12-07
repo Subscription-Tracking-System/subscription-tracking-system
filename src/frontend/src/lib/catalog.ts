@@ -53,9 +53,13 @@ export function searchCatalog(query: string, locale: string): CatalogService[] {
   return q ? CATALOG.filter((s) => fold(s.name).includes(q)) : [...CATALOG];
 }
 
-/** Up to two letters for the service badge, e.g. "YouTube Premium" -> "YP". */
+/** The name without a trailing note in brackets: "Netflix (family)" -> "Netflix". */
+export const baseName = (name: string) => name.replace(/\s*\([^()]*\)\s*$/, "").trim() || name.trim();
+
+/** Up to two letters for the service badge, e.g. "YouTube Premium" -> "YP", "Netflix (sample)" -> "N". */
 export const initials = (name: string) =>
-  name.split(/[\s+]+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toLocaleUpperCase()).join("") || "?";
+  baseName(name).split(/[\s+]+/).map((w) => w.match(/[\p{L}\p{N}]/u)?.[0]).filter((c): c is string => !!c)
+    .slice(0, 2).map((c) => c.toLocaleUpperCase()).join("") || "?";
 
 /** Relative luminance (WCAG 2.2) of a #RRGGBB colour. */
 export function luminance(hex: string): number {

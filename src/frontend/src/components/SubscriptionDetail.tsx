@@ -3,7 +3,9 @@ import { api } from "../api/client";
 import type { Currency, Forecast, ReminderDay, Subscription, SubscriptionStatus } from "../api/types";
 import { useI18n } from "../i18n";
 import { dayLabel, daysBetween, todayKey } from "../lib/dates";
+import { finalPayment } from "../lib/finalPayment";
 import { formatDate, formatMoney } from "../lib/money";
+import { useSheetDrag } from "../lib/useSheetDrag";
 import { Avatar } from "./Avatar";
 import { useDialog } from "./useDialog";
 
@@ -30,6 +32,8 @@ export function SubscriptionDetail({ sub, forecast, base, reminderDays, busy, on
   const { t, locale } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   useDialog(ref, onClose);
+  // Phones: the panel is a bottom sheet that can be pulled down to close (Close and Escape still work).
+  const drag = useSheetDrag(ref, onClose);
   const [yearly, setYearly] = useState<number | null>(null);
   const active = sub.status === "ACTIVE";
   useEffect(() => {
@@ -48,11 +52,13 @@ export function SubscriptionDetail({ sub, forecast, base, reminderDays, busy, on
   const period = sub.billingCycle === "YEARLY" ? 365 : 30;
   const fill = daysLeft === null ? 0 : Math.max(0, Math.min(1, 1 - daysLeft / period));
   const RING = 2 * Math.PI * 26;
+  const fp = finalPayment(sub, today);
 
   return (
     <div className="overlay sheet-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title" ref={ref} data-testid="detail">
-        <div className="sheet-head">
+        <div className="sheet-grab" aria-hidden="true" {...drag}><span /></div>
+        <div className="sheet-head" {...drag}>
           <Avatar name={sub.name} category={sub.category} size={48} />
           <div className="sheet-title">
             <h2 id="detail-title">{sub.name}</h2>
@@ -62,6 +68,20 @@ export function SubscriptionDetail({ sub, forecast, base, reminderDays, busy, on
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12" /></svg>
           </button>
         </div>
+
+        {fp && (
+          <div className="final-pay" data-testid="detail-final">
+            <p className="cd-label">{t("final.title")}</p>
+            <p className="cd-when">
+              {fp.trial ? t("final.trial", { date: formatDate(fp.endsOn, locale) })
+                : fp.daysLeft < 0 ? t("final.ended", { date: formatDate(fp.endsOn, locale) })
+                : fp.daysLeft === 0 ? t("final.endsToday")
+                : fp.daysLeft === 1 ? t("final.endsTomorrow", { date: formatDate(fp.endsOn, locale) })
+                : t("final.ends", { date: formatDate(fp.endsOn, locale), n: fp.daysLeft })}
+            </p>
+            <p className="final-note">{t("final.note")}</p>
+          </div>
+        )}
 
         {daysLeft !== null && (
           <div className="countdown" data-testid="detail-countdown">
@@ -83,7 +103,9 @@ export function SubscriptionDetail({ sub, forecast, base, reminderDays, busy, on
         <dl className="facts">
           <div><dt>{t("detail.price")}</dt><dd className="num">{money(sub.price, sub.currency)} <small>{t(sub.billingCycle === "YEARLY" ? "cycle.perYear" : "cycle.perMonth")}</small></dd></div>
           <div><dt>{t("detail.status")}</dt><dd><span className={`badge ${sub.status}`}>{t(`status.${sub.status}`)}</span></dd></div>
-          <div><dt>{t("list.renews")}</dt><dd>{formatDate(sub.renewalDate, locale)}</dd></div>
+          {fp
+            ? <div><dt>{t(fp.daysLeft < 0 ? "list.accessEnded" : "list.accessEnds")}</dt><dd>{formatDate(fp.endsOn, locale)}</dd></div>
+            : <div><dt>{t("list.renews")}</dt><dd>{formatDate(sub.renewalDate, locale)}</dd></div>}
           {trialLeft >= 0 && <div><dt>{t("detail.trial")}</dt><dd>{dayLabel(sub.trialEndsAt!.slice(0, 10), locale)}</dd></div>}
           <div className="wide">
             <dt>{t("detail.yearly", { currency: base })}</dt>
@@ -112,6 +134,8 @@ export function SubscriptionDetail({ sub, forecast, base, reminderDays, busy, on
           {active
             ? <button type="button" className="btn ghost" disabled={busy} onClick={() => onStatus("PAUSED")}>{t("action.pause")}</button>
             : <button type="button" className="btn ghost" disabled={busy} onClick={() => onStatus("ACTIVE")}>{t("action.resume")}</button>}
+          {/* Same actions and order as the row (QA: the detail panel had no direct cancel). */}
+          {sub.status !== "CANCELLED" && <button type="button" className="btn ghost" disabled={busy} onClick={() => onStatus("CANCELLED")}>{t("action.markCancelled")}</button>}
           {active && <button type="button" className="btn ghost" onClick={onSimulate}>{t("detail.simulate")}</button>}
           <button type="button" className="btn danger" disabled={busy} onClick={onDelete}>{t("action.delete")}</button>
         </div>

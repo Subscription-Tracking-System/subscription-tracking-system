@@ -100,3 +100,99 @@ The branch now contains develop with #107 (merge commit); the acceptance script 
 | The toast's status region also contained the Undo button, so it was read as part of the message ("Status changed to Cancelled.Undo") | The status region holds the message only; Undo and the timer line sit beside it in the same toast, same look | Unit test; acceptance script reads the exact message |
 | #102, second QA pass on develop: cancelling from the detail panel through Edit → Status: Cancelled showed neither the avoided charge nor Undo | Status changes saved from the edit form get the same message as the row buttons ("Subscription updated. Status changed to Cancelled. {name}: You avoided a future charge of {amount} …" for a trial) and Undo, which puts back the previous status only | Unit tests for a trial and a paid subscription from the detail panel; browser check EN/TR incl. Undo |
 | Found while re-checking: simulator prices on phones 4.38:1 in the light glass theme; the toast's "Undo" wrapped on long messages | Darker price ink; "Undo" stays on one line | Rendered-pixel check; screenshot |
+
+## Final payment of a cancelled subscription
+
+Common in subscription trackers: once a subscription is marked as cancelled, the app says that no more payments follow and when access ends. Here it uses only data that is already stored, so the API contract (v0.6.1), the backend, the database and every total stay as they are; cancelled subscriptions were already left out of the totals and the forecast (Sprint 1–2 rules).
+
+| Where | Shown for a cancelled subscription |
+|---|---|
+| List row | The date label reads "Access ends" (or "Ended" once past) instead of "Renews"; the date is the stored renewal date |
+| Detail panel | "No more payments" with "Access ends on {date} ({n} days left)", "… tomorrow", "… today" or "Access ended on {date}"; for a cancelled free trial "The free trial ends on {date}; no charge will be made"; plus "Cancelled subscriptions are not counted in the totals or the forecast". The facts tile shows the same date as "Access ends" |
+
+No amount is computed: only the stored renewal date or trial end and the number of days from today (`src/lib/finalPayment.ts`). Active and paused subscriptions are unchanged. The #102 wording ("You avoided a future charge …") stays in the cancellation message only.
+
+Checks: 200 frontend tests (5 new in `final-payment.test.tsx`), smoke 57/57, `pr106_acceptance.py`, budget and targeted regressions pass; rendered-pixel contrast lowest 4.51:1 (pages) and 4.68:1 (dialogs); axe 0 violations.
+
+## Glass interactions (PR A)
+
+Visual behaviour only. No API, backend, database, total, label, role, test id or row-button order changes; every effect respects *Reduce motion*, and the glass ones respect the solid-surface setting.
+
+| # | What | Why it does not conflict with earlier work |
+|---|---|---|
+| 1 | Sliding pill behind the pressed option in the status filters, the Monthly/Yearly switch and the TR/EN switch | The thumb is an extra `aria-hidden` element; the buttons, their names and `aria-pressed` are unchanged |
+| 2 | Clickable controls dip slightly when pressed and spring back | Clickable controls only (non-clickable cards do not move, so nothing looks clickable that is not) |
+| 3 | After scrolling past the heading, the page name appears small in the top bar (desktop and tablet) | Rendered only after scrolling and `aria-hidden`; each page keeps its own `h1` |
+| 6 | Calendar: hovering a day shows its payments with amounts in a glass box | Amounts are the forecast's; mouse only and `aria-hidden`, the same payments stay listed under the grid |
+| 8 | Charts draw in on first view (donut, rings, forecast bars) | CSS animation to the values already in the DOM; nothing recomputed |
+| 9 | Our own simple drawings in the empty list, empty month and no-suggestions states | `aria-hidden`; the existing texts and buttons stay |
+
+Compatibility fixes made while re-running every QA script on this branch:
+
+- **Detail panel actions** now match the row: Edit, Pause/Resume, **Mark as cancelled**, Simulate cancelling, Delete (the QA report noted that the detail panel had no direct cancel). Edit stays first and Delete last; Delete keeps its confirmation.
+- **Rail buttons** carry `data-label` again as a plain attribute (used by `e2e/pr109_acceptance.py`). No CSS generated text, so each button still has one accessible name.
+- **Command palette button:** its name now contains the visible shortcut ("Open command palette, Ctrl K"), WCAG 2.5.3 *Label in Name*. axe-core 4.14 reports this; 4.11 did not.
+- **Undo line in the toast** sits inside the status element. It has no text and is `aria-hidden`, so the status message reads exactly as before.
+- **Page transitions:** a running transition is skipped when another page is chosen or the window is resized, and none lasts longer than 600 ms. Before this, quick page changes followed by a resize could hold Chrome for about 4 s. That was measured on develop too and made the navigation case of `pr109_acceptance.py` time out at random.
+
+QA scripts on this branch:
+
+| Script | Result |
+|---|---|
+| `pr106_acceptance.py` | #102, #79/#104, #66 pass |
+| `pr109_retest.py` | exit 0: #102 list, detail and paid in EN/TR, #110, #111, axe 0 violations in 20 scans, smoke |
+| `pr109_acceptance.py` | All cases pass except `undo`. That historical case expects the Undo button inside `.toast`, while the later acceptance (`pr106_acceptance.py`: exact status text; `pr109_retest.py`: no button in the status element) requires it outside. The later acceptance is kept. |
+| `smoke_test.py` | 57/57 |
+| `budget_boundaries.py`, `targeted_regressions.py` | 4/4; #103 and #95 pass |
+
+Frontend tests: 208 with #117 merged in (5 new here). Rendered-pixel contrast: pages 4.51:1 lowest, dialogs 4.68:1; axe-core 0 violations.
+
+## Bottom sheet and row menu (PR B)
+
+Two extra ways to do what the screen already offers. No API, backend, database, total, label, role, test id or row-button change.
+
+| # | What | Compatibility |
+|---|---|---|
+| 4 | **Phones (≤ 620 px):** the detail panel is a bottom sheet with a handle. Pulling the handle or the title area down far enough (a quarter of the panel, at most 140 px) or flicking it closes it; a short pull springs back. | Still `role="dialog"` with the same name; the Close button, Escape, focus trap and focus return are unchanged. The handle is `aria-hidden`. Desktop and tablet keep the side panel. Buttons in the title area work as before. |
+| 5 | **Row menu:** right-click, long-press (touch, 0.5 s) or the Menu key / Shift+F10 on a subscription's name opens a glass menu with *Show details, Edit, Pause/Resume, Mark as cancelled, Delete*. | The row keeps all its buttons in the same order. The menu only calls the same handlers: Delete still asks for confirmation, status changes send the same `PATCH`. WAI-ARIA menu pattern (Up/Down/Home/End, Enter, Escape and Tab close, focus goes back to the row). A long-press does not also open the detail panel, and scrolling with a finger on a row does not open the menu. |
+
+Checks: frontend 213 tests (5 new); in Chromium the menu was opened by right-click, Shift+F10 and a real touch long-press, and the sheet was pulled with real touch events (light/dark, glass/solid, EN/TR). Menu text contrast is at least 6.31:1, axe-core reports 0 violations with the menu and the bottom sheet open, and every QA script gives the same result as for PR A.
+
+## Settings, keyboard shortcuts and year at a glance (PR C)
+
+No API, backend, database or total change. Existing controls, labels, roles, test ids and row-button order are unchanged.
+
+| # | What | Compatibility |
+|---|---|---|
+| 7 | **Year at a glance** (Calendar page, below the month list): the 12 forecast months as small dot calendars. Days with planned payments are filled, and each month shows its number of payments. Choosing a month opens it in the calendar above. | Counts come from `GET /dashboard/forecast`; no amount is shown or computed. Each month is a button whose text gives its name ("December 2026 2 payments"). The dots are `aria-hidden`. The month title above is the existing live region. |
+| 10 | **Settings panel** (gear in the top bar; on phones at the right of the logo row; also in the command palette): theme (System/Light/Dark), surfaces (Automatic/Glass/Solid), language, base currency, keyboard shortcuts, welcome tour. | Applied at once and stored in the existing keys (`sts.theme`, `sts.glass`, `sts.lang`, `sts.base`). The top-bar theme, glass, TR/EN and currency controls stay and show the same state. The panel is a modal dialog with radio groups (`fieldset`/`legend`). |
+| 11 | **Keyboard shortcuts** window (`?`, the command palette or Settings) and single-key shortcuts: `N` add, `1`–`4` pages, `/` search the list, `J`/`K` next/previous row, plus the existing `Ctrl K`, `Enter`, `Shift F10`, `Esc`. | Single keys never fire while typing in a field, with Ctrl/Alt/⌘, or while a window or menu is open. `/` also works where it needs Shift (Turkish Q layout). The palette's existing "N" hint on *Add subscription* now matches a real shortcut. |
+
+Found and fixed while checking this PR: past payments in the calendar list were dimmed with `opacity: .6`, so on solid surfaces their text fell under 4.5:1 (axe-core: 3.16:1 in light, 3.93:1 in dark). This was the case since the calendar was added; the default glass mode hid it from the automatic checks because axe cannot measure text on blurred backgrounds. They now use the muted text colour and keep the "· Past" label. axe-core then reported 0 violations on all four pages and the yearly summary, in light/dark, glass/solid, desktop and phone.
+
+Checks: frontend 217 tests (4 new). Settings and shortcuts windows and the year map were checked in Chromium (desktop and 390 px, light/dark, glass/solid, EN/TR): axe-core 0 violations, lowest text contrast 4.84:1, and the keys worked in a real browser. The QA scripts gave the same results as for PR A and PR B.
+
+## Installable app, print / PDF and sample data (PR D)
+
+No API, backend, database or total change. Sample data goes through the existing `POST /subscriptions`.
+
+| # | What | Compatibility |
+|---|---|---|
+| 12 | **Installable web app:** `manifest.webmanifest` (standalone, theme colour, start URL `/`) and our own icons generated from the existing logo (SVG, 192 and 512 px PNG, a 512 px maskable icon, the Apple touch icon). Chrome reports no installability or manifest errors. | **No service worker**, on purpose: the app always shows fresh data from the API and nothing is cached offline. The files are served by the existing static server (`application/manifest+json`). |
+| 13 | **Print / save as PDF** (Ctrl+P, ⌘P or the command palette): a print style sheet hides the bar, buttons and menus, prints cards on white without blur and keeps cards whole on a page. A line under the page title says the print date and the currency. Printing always uses the light, solid look; the screen settings come back afterwards. | CSS `@media print` plus `beforeprint`/`afterprint`; nothing changes on screen. The date line is a CSS attribute (`data-print`), not text on screen. |
+| 14 | **"Try with sample data"** on an empty account: 6 example subscriptions covering both currencies, a yearly plan, a free trial and several categories, spread over the next weeks. | Each is one normal `POST /subscriptions`; a `409` (name already there) is skipped, and any other error shows the usual banner. Names end in "(sample)" / "(örnek)" and the prices are round example figures, not current prices (the catalog keeps no prices for that reason). They are ordinary subscriptions that can be edited or deleted. |
+
+Also: badge initials ignore a note in brackets ("Netflix (sample)" → "N", before: "N(") and keep the service's colour.
+
+Checks: frontend 221 tests (4 new). In Chromium:
+- The manifest and icons return 200 with the right types, and installability and manifest errors are empty.
+- Sample data was added on new TR and EN accounts: 6 subscriptions, toast, totals from the API.
+- PDFs of Dashboard, Subscriptions and Calendar were printed from light and dark screens, and the look was restored afterwards.
+- axe-core reports 0 violations on the empty state, and its lowest contrast is 6.5:1.
+
+The QA scripts gave the same results as for PR A–C.
+
+## Smoke test in CI and Lighthouse report (PR E)
+
+- **New workflow `.github/workflows/e2e-smoke.yml`, check "E2E smoke - real browser against the production build".** It builds the frontend and the backend, then starts them as one Node process with a fresh SQLite file (as in the Docker image). The existing `src/frontend/e2e/smoke_test.py` runs in Chromium against it (57 checks). The step screenshots and the logs are uploaded as the `e2e-smoke` artifact. It is a separate workflow, so App CI, Contract CI and their check names do not change. Before publishing, it was run from a clean checkout with the same commands and environment: 57/57 and 13 screenshots.
+- **Lighthouse report** in `docs/sprint-3/evidence/lighthouse/`. It covers the Dashboard (signed in) and the sign-in page on desktop and mobile. Accessibility, best practices and SEO are 100 everywhere. Performance is 100 on desktop, 90 for the mobile Dashboard and 77 for the mobile sign-in page. The README there explains the mobile results and how to run the report again.
