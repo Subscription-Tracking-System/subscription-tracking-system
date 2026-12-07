@@ -84,3 +84,14 @@ Geçici QA klasörü artık erişilebilir olmadığı için bu paketteki ekran g
 | Requirement | Result | Evidence |
 |---|---|---|
 | US-08 / US-12 · #102 · detail edit and list cancellation | **Pass on PR #114 head `477ef13`.** In EN/TR, cancelling an uncharged trial through Detail → Edit or the list persisted CANCELLED and displayed the next charge in the original EUR currency. Undo was outside the status region and restored ACTIVE. On the edit route, the name change remained saved. Paid controls and simulator savings passed. The earlier edit-route Fail belongs to `a464e3a`. | [Browser JSON](evidence/frontend-qa/PR114-retest/browser-results.json) · [Suite validation](evidence/frontend-qa/PR114-retest/validation.json) · [PR #114](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/114) |
+
+## Final merged develop verification · 2026-12-07
+
+| Requirement | Final result on `e4a55ad` | Evidence |
+|---|---|---|
+| US-08 / US-12 · #102 | **Pass.** EN/TR list and Detail → Edit cancellation persisted CANCELLED. The trial message showed the next payment in EUR. Undo restored ACTIVE and preserved the name edit. Paid and simulator controls passed. | [Browser results](evidence/frontend-qa/DEVELOP-e4a55ad/browser-results.json) · [PR #114](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/114) |
+| Navigation · #110 | **Pass.** Every navigation button had one accessible name in Chrome at 1366, 768 and 390 px in EN/TR. Keyboard focus and activation passed. | [Browser results](evidence/frontend-qa/DEVELOP-e4a55ad/browser-results.json) |
+| Category labels · #111 | **Pass.** Light glass measured 6.0846:1 for Cloud & storage and 5.7407:1 for News & reading. All 36 expanded samples met 4.5:1. Axe recorded no automated violations across 20 scans and left contrast checks incomplete. | [Browser results](evidence/frontend-qa/DEVELOP-e4a55ad/browser-results.json) · [Axe JSON](evidence/frontend-qa/DEVELOP-e4a55ad/axe/axe.json) |
+| #69 manual Windows visibility / live Figma | Existing **Fail / Blocked** records retained. | [#69 manual result](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7475572267) |
+
+**Regression:** 47 previous QA cases retained, Vitest **198/198**, Chrome smoke **57/57**. [Merged develop commit](https://github.com/Subscription-Tracking-System/subscription-tracking-system/commit/e4a55ad97816d7590d1efb8ef158e899c6b26edf) · [Validation JSON](evidence/frontend-qa/DEVELOP-e4a55ad/validation.json)
