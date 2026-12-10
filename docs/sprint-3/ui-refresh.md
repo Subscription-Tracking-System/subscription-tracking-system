@@ -202,9 +202,9 @@ The QA scripts gave the same results as for PR A–C.
 A team member reported that the downloaded subscription CSV was not readable. A CSV is split into columns with the separators of the computer that opens it. When the app language and Excel's region differ, for example an English app with Turkish Excel (or the other way round), every row lands in one column.
 
 - **New "Download Excel" button** (`.xlsx`) before "Download CSV". It has real cells, so Excel, Google Sheets, Numbers and LibreOffice open it the same way in any language. Prices are numbers with 2 decimals, renewal and trial dates are dates, and the header is bold, frozen and has filters. Text is stored as inline strings and never as formulas, so names such as `=HYPERLINK(...)` cannot run. The file is built in the browser (`src/lib/xlsx.ts`), with no new dependency. It contains the rows on screen, like the CSV.
-- **The CSV stays exactly as it was:** UTF-8 BOM, the app language's separators and formula neutralisation. `pr109_acceptance.py` keeps passing its `list_csv` case.
+- **CSV separators now follow the computer that opens the file**, not the app language. An English app on a Turkish computer writes `;` and decimal commas, so each value goes into its own column in Turkish Excel (the team's report). The browser does not expose Excel's region, so the check uses the browser languages and the time zone: Turkish if any browser language is Turkish or the clock is set to Istanbul. Other decimal-comma locales (de, fr…) also get `;`. Headers and labels still follow the app language. The UTF-8 BOM and formula neutralisation are unchanged, and `pr109_acceptance.py` keeps passing its `list_csv` case.
 
 Checks:
-- Frontend 223 tests (2 new: ZIP parts, CRC, numbers/dates/escaping, no formulas; button order, file type and name, toast).
+- Frontend 225 tests (4 new: ZIP parts, CRC, numbers/dates/escaping, no formulas; button order, file type and name, toast; reader locale; an EN app on a Turkish computer writes `;` and `59,99`).
 - In Chromium, the files downloaded in TR and EN opened with `openpyxl` and LibreOffice: localised headers and labels, numeric prices, real dates.
 - axe-core 0 violations. The QA scripts gave the same results as before.

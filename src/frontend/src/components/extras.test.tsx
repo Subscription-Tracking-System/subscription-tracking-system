@@ -272,3 +272,32 @@ describe("Excel export: readable whatever the language of the app or of Excel", 
     }
   });
 });
+
+describe("CSV separators follow the computer that opens the file, not the app language", () => {
+  it("separatorFor covers decimal-comma locales; readerLocale uses browser languages and the Istanbul clock", async () => {
+    const { readerLocale } = await import("../lib/csv");
+    expect([separatorFor("de-DE"), separatorFor("fr-FR"), separatorFor("en-GB")]).toEqual([";", ";", ","]);
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["en-US", "tr"]);
+    expect(readerLocale()).toBe("tr-TR");
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["en-GB"]);
+    vi.spyOn(navigator, "language", "get").mockReturnValue("en-GB");
+    const tz = vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions");
+    tz.mockReturnValue({ ...new Intl.DateTimeFormat().resolvedOptions(), timeZone: "Europe/London" });
+    expect(readerLocale()).toBe("en-GB");
+    tz.mockReturnValue({ ...new Intl.DateTimeFormat("en-GB", { timeZone: "UTC" }).resolvedOptions(), timeZone: "Europe/Istanbul" });
+    expect(readerLocale()).toBe("tr-TR");
+  });
+
+  it("an English app on a Turkish computer writes ';' and decimal commas, with English headers", async () => {
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["tr-TR"]);
+    const created: Blob[] = [];
+    vi.stubGlobal("URL", Object.assign(Object.create(URL), { createObjectURL: (b: Blob) => { created.push(b); return "blob:x"; }, revokeObjectURL: vi.fn() }));
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(noop);
+    renderList();
+    fireEvent.click(screen.getByRole("button", { name: "Download CSV" }));
+    const text = await new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.readAsText(created[0]!); });
+    const lines = text.split("\r\n");
+    expect(lines[0]!.replace(/^\uFEFF/, "")).toBe("Name;Category;Price;Currency;Billing cycle;Next renewal;Status;Trial ends"); // FileReader drops the BOM
+    expect(lines[1]).toBe("Spotify;Music;59,99;TRY;Monthly;2026-12-08;Active;");
+  });
+});

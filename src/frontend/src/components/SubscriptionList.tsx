@@ -4,7 +4,7 @@ import { useI18n } from "../i18n";
 import { daysBetween, todayKey } from "../lib/dates";
 import { formatDate, formatMoney } from "../lib/money";
 import { Avatar } from "./Avatar";
-import { downloadText, subscriptionsCsv, subscriptionsXlsx, XLSX_TYPE, type CsvLabels } from "../lib/csv";
+import { downloadText, readerLocale, subscriptionsCsv, subscriptionsXlsx, XLSX_TYPE, type CsvLabels } from "../lib/csv";
 import { useThumb } from "../lib/useThumb";
 import { EmptyListArt } from "./Illustrations";
 import { finalPayment } from "../lib/finalPayment";
@@ -49,7 +49,8 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
     category: (s) => t(`category.${s.category}`), cycle: (s) => t(`cycle.${s.billingCycle}`), status: (s) => t(`status.${s.status}`),
   });
   const exportCsv = () => {
-    downloadText(subscriptionsCsv(shown, locale, exportLabels()), `subscriptions-${todayKey()}.csv`);
+    // Separators follow the computer that opens the file (Excel), labels follow the app language.
+    downloadText(subscriptionsCsv(shown, readerLocale(), exportLabels()), `subscriptions-${todayKey()}.csv`);
     onExported?.(shown.length);
   };
   // Excel file with real cells: readable whatever the language of the app or of Excel.
