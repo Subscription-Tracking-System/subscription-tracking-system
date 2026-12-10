@@ -69,18 +69,24 @@ function Workspace({ session }: { session: Session }) {
   // A running transition is skipped (never stacked) when another page is chosen or the window is
   // resized, and none may last longer than 600 ms: overlapping transitions could hold the page for
   // up to 4 s in Chrome (found while re-running the PR #109 QA script).
-  const transition = useRef<{ skipTransition: () => void; finished: Promise<unknown> } | null>(null);
+  // Every promise of a transition is handled: when Chrome aborts one (window resized, page hidden) or it
+  // is skipped, `ready` and `updateCallbackDone` reject, and unhandled they show up as page errors
+  // ("Transition was aborted because of invalid state", caught by the E2E smoke job on develop).
+  type ViewTransitionLike = { skipTransition: () => void; finished: Promise<unknown>; ready?: Promise<unknown>; updateCallbackDone?: Promise<unknown> };
+  const transition = useRef<ViewTransitionLike | null>(null);
   const skipTransition = useCallback(() => { transition.current?.skipTransition(); transition.current = null; }, []);
   useEffect(() => {
     window.addEventListener("resize", skipTransition);
     return () => window.removeEventListener("resize", skipTransition);
   }, [skipTransition]);
   const setView = useCallback((v: View) => {
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => { skipTransition: () => void; finished: Promise<unknown> } };
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => ViewTransitionLike };
     if (v === view) return;
     if (transition.current || !doc.startViewTransition || !canAnimate()) { skipTransition(); setViewState(v); return; }
     const tr = doc.startViewTransition(() => flushSync(() => setViewState(v)));
     transition.current = tr;
+    tr.ready?.catch(() => undefined);
+    tr.updateCallbackDone?.catch(() => undefined);
     const limit = window.setTimeout(() => { if (transition.current === tr) skipTransition(); }, 600);
     tr.finished.catch(() => undefined).finally(() => { window.clearTimeout(limit); if (transition.current === tr) transition.current = null; });
   }, [view, skipTransition]);
