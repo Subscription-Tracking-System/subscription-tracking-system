@@ -24,7 +24,7 @@ interface Props {
  * Glass context menu for a subscription row (right-click, long-press, or the Menu key / Shift+F10).
  * It only offers the actions the row already has, in the same order, plus "Show details"; the row's
  * buttons stay as they are. WAI-ARIA menu pattern: focus starts on the first item, Up/Down/Home/End
- * move, Enter/Space run, Escape and Tab close. Delete still goes through the confirmation dialog.
+ * move, Enter/Space run, Escape closes, Tab/Shift+Tab close and move on. Delete still goes through the confirmation dialog.
  */
 export function RowMenu({ label, x, y, items, onClose }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -73,7 +73,9 @@ export function RowMenu({ label, x, y, items, onClose }: Props) {
       case "Home": go(0); break;
       case "End": go(buttons.length - 1); break;
       case "Escape": e.preventDefault(); e.stopPropagation(); close.current(true); break;
-      case "Tab": e.preventDefault(); close.current(true); break;
+      // Tab / Shift+Tab: focus goes back to the row first and the key is NOT cancelled, so the browser
+      // moves on from there to the next / previous control in one press (QA P2: it needed two).
+      case "Tab": close.current(true); break;
     }
   };
 

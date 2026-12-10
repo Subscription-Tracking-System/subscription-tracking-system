@@ -819,3 +819,37 @@ describe("view transitions: no unhandled rejections (E2E smoke on develop)", () 
     expect(unhandled).toEqual([]);
   });
 });
+
+describe("QA P2 fixes (Pelin, 10 Dec)", () => {
+  it("pressing 2 then 3 at once ends on page 3: a skipped transition's late update does not win", async () => {
+    const pending: (() => void)[] = [];
+    Object.defineProperty(document, "startViewTransition", { configurable: true, writable: true,
+      value: (cb: () => void) => { pending.push(cb); const ok = Promise.resolve(); return { skipTransition: () => {}, finished: ok, ready: ok, updateCallbackDone: ok }; } });
+    onTestFinished(() => { Reflect.deleteProperty(document, "startViewTransition"); });
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: false, media: q, addEventListener: () => {}, removeEventListener: () => {} }));
+    await renderApp();
+    fireEvent.keyDown(document.body, { key: "2" });
+    fireEvent.keyDown(document.body, { key: "3" });
+    act(() => { pending.splice(0).forEach((cb) => cb()); }); // the skipped transition's callback runs late
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Payment calendar");
+    fireEvent.keyDown(document.body, { key: "3" }); // same page: nothing to do
+    fireEvent.keyDown(document.body, { key: "2" });
+    act(() => { pending.splice(0).forEach((cb) => cb()); });
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Subscriptions");
+  });
+
+  it("Tab in the row menu is not cancelled: focus returns to the row so the browser moves on in one press", async () => {
+    await renderApp();
+    go("Subscriptions");
+    const link = screen.getByRole("link", { name: "Spotify" });
+    for (const shiftKey of [false, true]) {
+      link.focus();
+      fireEvent.contextMenu(link);
+      const menu = screen.getByRole("menu");
+      const notCancelled = fireEvent.keyDown(menu, { key: "Tab", shiftKey });
+      expect(notCancelled).toBe(true);
+      expect(document.activeElement).toBe(link);
+      expect(screen.queryByRole("menu")).toBeNull();
+    }
+  });
+});
