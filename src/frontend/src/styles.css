@@ -1024,3 +1024,7 @@ main{view-transition-name:page}
   a.sub-open{text-decoration:none;color:inherit}
   .sub.menu-open{outline:none}
 }
+
+/* Note under the list tools: prices stay in their own currency (team request). */
+.list-note{margin:-4px 0 14px;font-size:13px;color:var(--ink-700);padding:8px 12px;border-radius:12px;background:var(--glass-strong);border:1px solid var(--glass-border);width:fit-content;max-width:100%}
+:root[data-glass="solid"] .list-note{background:var(--surface);border-color:var(--line)}

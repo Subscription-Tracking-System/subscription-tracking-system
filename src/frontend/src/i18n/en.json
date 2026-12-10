@@ -402,5 +402,7 @@
   "print.open": "Print or save as PDF",
   "print.meta": "Printed on {date}. Amounts in {currency}.",
   "list.exportXlsx": "Download Excel",
-  "list.exportedXlsx": "Excel file downloaded: {n} subscriptions."
+  "list.exportedXlsx": "Excel file downloaded: {n} subscriptions.",
+  "currency.switched": "Base currency: {c}. Totals and charts are converted; each subscription keeps its own price and currency.",
+  "list.currencyNote": "Prices are shown as entered, in each subscription's own currency. Totals on the Dashboard are converted to {base}."
 }

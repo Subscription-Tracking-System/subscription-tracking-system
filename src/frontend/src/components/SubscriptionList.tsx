@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { CATEGORIES, STATUSES, type Subscription, type SubscriptionStatus } from "../api/types";
+import { CATEGORIES, STATUSES, type Currency, type Subscription, type SubscriptionStatus } from "../api/types";
 import { useI18n } from "../i18n";
 import { daysBetween, todayKey } from "../lib/dates";
 import { formatDate, formatMoney } from "../lib/money";
@@ -23,13 +23,15 @@ interface Props {
   onOpen?: (s: Subscription) => void;
   /** Called after the CSV download with the number of rows (item 8). */
   onExported?: (n: number, kind?: "csv" | "xlsx") => void;
+  /** Base currency of the totals, for the note that prices stay in their own currency. */
+  base?: Currency;
 }
 
 type SortKey = "added" | "name" | "renewal";
 /** Case and accent insensitive, so "spo" finds "Spotify" and "muzik" finds "Müzik". */
 const fold = (s: string, locale: string) => s.toLocaleLowerCase(locale).normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
-export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus, onDelete, onOpen, onExported }: Props) {
+export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus, onDelete, onOpen, onExported, base }: Props) {
   const { t, locale } = useI18n();
   const [filter, setFilter] = useState<"ALL" | SubscriptionStatus>("ALL");
   // Sliding pill behind the pressed filter (visual only).
@@ -207,6 +209,7 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
         <button type="button" className="btn ghost" onClick={exportXlsx} disabled={shown.length === 0}>{t("list.exportXlsx")}</button>
         <button type="button" className="btn ghost" onClick={exportCsv} disabled={shown.length === 0}>{t("list.exportCsv")}</button>
       </div>
+      {base && <p className="help list-note" data-testid="currency-note">{t("list.currencyNote", { base })}</p>}
       {shown.length === 0 ? <div className="card empty"><p>{needle ? t("list.noMatch", { q: query.trim() }) : t("empty.filtered")}</p></div> : grouped ? (
         <div className="groups" data-testid="grouped-list">
           {groups.map((g) => (

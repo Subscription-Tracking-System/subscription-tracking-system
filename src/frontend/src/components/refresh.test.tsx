@@ -788,6 +788,17 @@ describe("PR D: sample data, print, installable app", () => {
   });
 });
 
+describe("original price note (team request)", () => {
+  it("switching the base currency says what changes and the list says prices stay in their own currency", async () => {
+    await renderApp();
+    fireEvent.change(screen.getByRole("combobox", { name: /base currency/i }), { target: { value: "USD" } });
+    expect(screen.getByRole("status").textContent).toBe("Base currency: USD. Totals and charts are converted; each subscription keeps its own price and currency.");
+    go("Subscriptions");
+    expect(screen.getByTestId("currency-note").textContent).toBe("Prices are shown as entered, in each subscription's own currency. Totals on the Dashboard are converted to USD.");
+    // Rows still show the price as entered (Spotify TRY 60.00), not a converted amount.
+    expect(norm(screen.getByRole("link", { name: "Spotify" }).closest("article")!.textContent)).toMatch(/TRY\s?60\.00/);
+  });
+});
 describe("view transitions: no unhandled rejections (E2E smoke on develop)", () => {
   it("an aborted or skipped transition leaves no unhandled promise rejection", async () => {
     const unhandled: unknown[] = [];
@@ -807,4 +818,24 @@ describe("view transitions: no unhandled rejections (E2E smoke on develop)", () 
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Payment calendar");
     expect(unhandled).toEqual([]);
   });
+});
+
+describe("#137: a base-currency switch never removes Undo", () => {
+  for (const [action, label] of [["pause", "Pause"], ["cancel", "Mark as cancelled"]] as const) {
+    it(`after ${action}, switching the base currency keeps the message and its Undo`, async () => {
+      await renderApp();
+      go("Subscriptions");
+      const row = screen.getByRole("link", { name: "Spotify" }).closest("article")!;
+      fireEvent.click(within(row as HTMLElement).getByRole("button", { name: label }));
+      const undo = await screen.findByRole("button", { name: "Undo" });
+      const before = screen.getByRole("status").textContent;
+      fireEvent.change(screen.getByRole("combobox", { name: /base currency/i }), { target: { value: "EUR" } });
+      expect(screen.getByRole("button", { name: "Undo" })).toBe(undo);
+      expect(screen.getByRole("status").textContent).toBe(before);
+      expect(screen.getByTestId("currency-note").textContent).toContain("EUR");
+      const patches = calls.filter((c) => c.method === "PATCH").length;
+      fireEvent.click(undo);
+      await waitFor(() => expect(calls.filter((c) => c.method === "PATCH").length).toBe(patches + 1));
+    });
+  }
 });

@@ -208,3 +208,13 @@ Checks:
 - Frontend 225 tests (4 new: ZIP parts, CRC, numbers/dates/escaping, no formulas; button order, file type and name, toast; reader locale; an EN app on a Turkish computer writes `;` and `59,99`).
 - In Chromium, the files downloaded in TR and EN opened with `openpyxl` and LibreOffice: localised headers and labels, numeric prices, real dates.
 - axe-core 0 violations. The QA scripts gave the same results as before.
+
+## Note on original prices (team request)
+
+By design (US-06), changing the base currency converts the totals and charts, which come back from the API in the chosen currency. Each subscription keeps the price and currency it was entered with. The app now says this:
+- **When the base currency is switched**, a status message appears for a few seconds: "Base currency: USD. Totals and charts are converted; each subscription keeps its own price and currency." It works from the top bar and from the Settings panel.
+- **On the Subscriptions page**, a short note under the search and sort tools says that prices are shown as entered, in each subscription's own currency, and that the Dashboard totals are converted to the base currency.
+
+**#137 (Pelin's review):** right after a cancel or pause, switching the base currency replaced the message that offers Undo. A message with Undo is now never replaced by the currency message; the note on the Subscriptions page still explains the rule. This is covered for both pause and cancel, and in TR and EN.
+
+No amount is converted or computed in the UI. The note has a glass background so it keeps at least 4.5:1 on any backdrop (lowest measured 4.51:1).
