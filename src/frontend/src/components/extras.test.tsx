@@ -227,3 +227,77 @@ describe("count-up (item 20)", () => {
     expect(canAnimate()).toBe(false);
   });
 });
+
+describe("Excel export: readable whatever the language of the app or of Excel", () => {
+  const labels = { header: ["Name", "Category", "Price", "Currency", "Billing cycle", "Next renewal", "Status", "Trial ends"], category: (s: Subscription) => s.category, cycle: (s: Subscription) => s.billingCycle, status: (s: Subscription) => s.status };
+  const text = (u: Uint8Array) => new TextDecoder().decode(u);
+
+  it("writes a ZIP package with the workbook parts, real numbers and dates, and text that is never a formula", async () => {
+    const { crc32, colName, dateSerial } = await import("../lib/xlsx");
+    const { subscriptionsXlsx } = await import("../lib/csv");
+    expect(crc32(new TextEncoder().encode("123456789"))).toBe(0xcbf43926);
+    expect([colName(0), colName(7), colName(26)]).toEqual(["A", "H", "AA"]);
+    expect(dateSerial("2026-12-14")).toBe(46370);
+    const evil = { ...SUBS[0]!, name: '=HYPERLINK("http://x") & <b>' };
+    const file = subscriptionsXlsx([evil, ...SUBS.slice(1)], labels, "Subscriptions");
+    expect([...file.slice(0, 4)]).toEqual([0x50, 0x4b, 0x03, 0x04]);
+    const all = text(file);
+    for (const part of ["[Content_Types].xml", "xl/workbook.xml", "xl/styles.xml", "xl/worksheets/sheet1.xml", "_rels/.rels", "xl/_rels/workbook.xml.rels"]) expect(all).toContain(part);
+    expect(all).toContain('<c r="C2" s="3"><v>59.99</v></c>');
+    expect(all).toContain('<c r="F4" s="2"><v>46370</v></c>');
+    expect(all).toContain("=HYPERLINK(&quot;http://x&quot;) &amp; &lt;b&gt;");
+    expect(all).not.toMatch(/<f>/);
+    expect(all).toContain('<sheet name="Subscriptions"');
+  });
+
+  it("the Excel button sits before the CSV one, downloads an .xlsx of the rows on screen and reports it", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
+    try {
+      const created: Blob[] = [];
+      vi.stubGlobal("URL", Object.assign(Object.create(URL), { createObjectURL: (b: Blob) => { created.push(b); return "blob:x"; }, revokeObjectURL: vi.fn() }));
+      let filename = "";
+      vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) { filename = this.download; });
+      const onExported = vi.fn();
+      renderList(onExported);
+      const buttons = [...document.querySelectorAll(".list-tools button")].map((b) => b.textContent);
+      expect(buttons.indexOf("Download Excel")).toBe(buttons.indexOf("Download CSV") - 1);
+      fireEvent.change(screen.getByRole("searchbox", { name: "Search subscriptions" }), { target: { value: "o" } });
+      fireEvent.click(screen.getByRole("button", { name: "Download Excel" }));
+      expect(created[0]!.type).toBe("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+      expect(filename).toMatch(/^subscriptions-\d{4}-\d{2}-\d{2}\.xlsx$/);
+      expect(onExported).toHaveBeenCalledWith(3, "xlsx");
+      vi.runOnlyPendingTimers();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe("CSV separators follow the computer that opens the file, not the app language", () => {
+  it("separatorFor covers decimal-comma locales; readerLocale uses browser languages and the Istanbul clock", async () => {
+    const { readerLocale } = await import("../lib/csv");
+    expect([separatorFor("de-DE"), separatorFor("fr-FR"), separatorFor("en-GB")]).toEqual([";", ";", ","]);
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["en-US", "tr"]);
+    expect(readerLocale()).toBe("tr-TR");
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["en-GB"]);
+    vi.spyOn(navigator, "language", "get").mockReturnValue("en-GB");
+    const tz = vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions");
+    tz.mockReturnValue({ ...new Intl.DateTimeFormat().resolvedOptions(), timeZone: "Europe/London" });
+    expect(readerLocale()).toBe("en-GB");
+    tz.mockReturnValue({ ...new Intl.DateTimeFormat("en-GB", { timeZone: "UTC" }).resolvedOptions(), timeZone: "Europe/Istanbul" });
+    expect(readerLocale()).toBe("tr-TR");
+  });
+
+  it("an English app on a Turkish computer writes ';' and decimal commas, with English headers", async () => {
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["tr-TR"]);
+    const created: Blob[] = [];
+    vi.stubGlobal("URL", Object.assign(Object.create(URL), { createObjectURL: (b: Blob) => { created.push(b); return "blob:x"; }, revokeObjectURL: vi.fn() }));
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(noop);
+    renderList();
+    fireEvent.click(screen.getByRole("button", { name: "Download CSV" }));
+    const text = await new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.readAsText(created[0]!); });
+    const lines = text.split("\r\n");
+    expect(lines[0]!.replace(/^\uFEFF/, "")).toBe("Name;Category;Price;Currency;Billing cycle;Next renewal;Status;Trial ends"); // FileReader drops the BOM
+    expect(lines[1]).toBe("Spotify;Music;59,99;TRY;Monthly;2026-12-08;Active;");
+  });
+});

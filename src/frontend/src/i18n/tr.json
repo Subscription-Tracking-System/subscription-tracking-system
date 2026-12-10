@@ -400,5 +400,7 @@
   "sample.hint": "6 örnek abonelik ekler (adları “(örnek)” ile biter, fiyatlar örnektir). İstediğiniz zaman düzenleyip silebilirsiniz.",
   "sample.done": "{n} örnek abonelik eklendi. İstediğiniz zaman düzenleyip silebilirsiniz.",
   "print.open": "Yazdır veya PDF olarak kaydet",
-  "print.meta": "{date} tarihinde yazdırıldı. Tutarlar {currency} cinsinden."
+  "print.meta": "{date} tarihinde yazdırıldı. Tutarlar {currency} cinsinden.",
+  "list.exportXlsx": "Excel indir",
+  "list.exportedXlsx": "Excel dosyası indirildi: {n} abonelik."
 }

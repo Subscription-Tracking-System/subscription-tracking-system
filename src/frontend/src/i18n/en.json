@@ -400,5 +400,7 @@
   "sample.hint": "Adds 6 example subscriptions (names end in “(sample)”, prices are examples). You can edit or delete them any time.",
   "sample.done": "Added {n} sample subscriptions. Edit or delete them any time.",
   "print.open": "Print or save as PDF",
-  "print.meta": "Printed on {date}. Amounts in {currency}."
+  "print.meta": "Printed on {date}. Amounts in {currency}.",
+  "list.exportXlsx": "Download Excel",
+  "list.exportedXlsx": "Excel file downloaded: {n} subscriptions."
 }
