@@ -819,3 +819,23 @@ describe("view transitions: no unhandled rejections (E2E smoke on develop)", () 
     expect(unhandled).toEqual([]);
   });
 });
+
+describe("#137: a base-currency switch never removes Undo", () => {
+  for (const [action, label] of [["pause", "Pause"], ["cancel", "Mark as cancelled"]] as const) {
+    it(`after ${action}, switching the base currency keeps the message and its Undo`, async () => {
+      await renderApp();
+      go("Subscriptions");
+      const row = screen.getByRole("link", { name: "Spotify" }).closest("article")!;
+      fireEvent.click(within(row as HTMLElement).getByRole("button", { name: label }));
+      const undo = await screen.findByRole("button", { name: "Undo" });
+      const before = screen.getByRole("status").textContent;
+      fireEvent.change(screen.getByRole("combobox", { name: /base currency/i }), { target: { value: "EUR" } });
+      expect(screen.getByRole("button", { name: "Undo" })).toBe(undo);
+      expect(screen.getByRole("status").textContent).toBe(before);
+      expect(screen.getByTestId("currency-note").textContent).toContain("EUR");
+      const patches = calls.filter((c) => c.method === "PATCH").length;
+      fireEvent.click(undo);
+      await waitFor(() => expect(calls.filter((c) => c.method === "PATCH").length).toBe(patches + 1));
+    });
+  }
+});

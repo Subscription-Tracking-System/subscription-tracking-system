@@ -209,7 +209,9 @@ function Workspace({ session }: { session: Session }) {
   // Team request: say what a base-currency switch does. Totals and charts come back converted from the
   // API; each subscription keeps the price and currency it was entered with (by design, US-06).
   const chooseBase = (c: Currency) => {
-    if (c !== base) setToast(t("currency.switched", { c }));
+    // #137: a message that offers Undo (just cancelled or paused) is never replaced by this one;
+    // the note on the Subscriptions page still explains the currency rule.
+    if (c !== base) setToastState((cur) => (cur?.undo ? cur : { text: t("currency.switched", { c }) }));
     setBase(c);
     try { localStorage.setItem(BASE_KEY, c); } catch { /* ignore */ }
   };
