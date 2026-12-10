@@ -799,3 +799,23 @@ describe("original price note (team request)", () => {
     expect(norm(screen.getByRole("link", { name: "Spotify" }).closest("article")!.textContent)).toMatch(/TRY\s?60\.00/);
   });
 });
+describe("view transitions: no unhandled rejections (E2E smoke on develop)", () => {
+  it("an aborted or skipped transition leaves no unhandled promise rejection", async () => {
+    const unhandled: unknown[] = [];
+    const onUnhandled = (e: unknown) => { unhandled.push(e); };
+    process.on("unhandledRejection", onUnhandled);
+    onTestFinished(() => { process.off("unhandledRejection", onUnhandled); });
+    const abort = () => Promise.reject(new DOMException("Transition was aborted because of invalid state. Viewport size changed", "InvalidStateError"));
+    Object.defineProperty(document, "startViewTransition", { configurable: true, writable: true,
+      value: (cb: () => void) => { cb(); return { skipTransition: () => {}, finished: abort(), ready: abort(), updateCallbackDone: abort() }; } });
+    onTestFinished(() => { Reflect.deleteProperty(document, "startViewTransition"); });
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: false, media: q, addEventListener: () => {}, removeEventListener: () => {} }));
+    await renderApp();
+    go("Subscriptions");
+    go("Calendar");
+    window.dispatchEvent(new Event("resize"));
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Payment calendar");
+    expect(unhandled).toEqual([]);
+  });
+});
