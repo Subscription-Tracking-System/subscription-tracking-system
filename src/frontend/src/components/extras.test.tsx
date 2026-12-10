@@ -227,3 +227,48 @@ describe("count-up (item 20)", () => {
     expect(canAnimate()).toBe(false);
   });
 });
+
+describe("Excel export: readable whatever the language of the app or of Excel", () => {
+  const labels = { header: ["Name", "Category", "Price", "Currency", "Billing cycle", "Next renewal", "Status", "Trial ends"], category: (s: Subscription) => s.category, cycle: (s: Subscription) => s.billingCycle, status: (s: Subscription) => s.status };
+  const text = (u: Uint8Array) => new TextDecoder().decode(u);
+
+  it("writes a ZIP package with the workbook parts, real numbers and dates, and text that is never a formula", async () => {
+    const { crc32, colName, dateSerial } = await import("../lib/xlsx");
+    const { subscriptionsXlsx } = await import("../lib/csv");
+    expect(crc32(new TextEncoder().encode("123456789"))).toBe(0xcbf43926);
+    expect([colName(0), colName(7), colName(26)]).toEqual(["A", "H", "AA"]);
+    expect(dateSerial("2026-12-14")).toBe(46370);
+    const evil = { ...SUBS[0]!, name: '=HYPERLINK("http://x") & <b>' };
+    const file = subscriptionsXlsx([evil, ...SUBS.slice(1)], labels, "Subscriptions");
+    expect([...file.slice(0, 4)]).toEqual([0x50, 0x4b, 0x03, 0x04]);
+    const all = text(file);
+    for (const part of ["[Content_Types].xml", "xl/workbook.xml", "xl/styles.xml", "xl/worksheets/sheet1.xml", "_rels/.rels", "xl/_rels/workbook.xml.rels"]) expect(all).toContain(part);
+    expect(all).toContain('<c r="C2" s="3"><v>59.99</v></c>');
+    expect(all).toContain('<c r="F4" s="2"><v>46370</v></c>');
+    expect(all).toContain("=HYPERLINK(&quot;http://x&quot;) &amp; &lt;b&gt;");
+    expect(all).not.toMatch(/<f>/);
+    expect(all).toContain('<sheet name="Subscriptions"');
+  });
+
+  it("the Excel button sits before the CSV one, downloads an .xlsx of the rows on screen and reports it", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
+    try {
+      const created: Blob[] = [];
+      vi.stubGlobal("URL", Object.assign(Object.create(URL), { createObjectURL: (b: Blob) => { created.push(b); return "blob:x"; }, revokeObjectURL: vi.fn() }));
+      let filename = "";
+      vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) { filename = this.download; });
+      const onExported = vi.fn();
+      renderList(onExported);
+      const buttons = [...document.querySelectorAll(".list-tools button")].map((b) => b.textContent);
+      expect(buttons.indexOf("Download Excel")).toBe(buttons.indexOf("Download CSV") - 1);
+      fireEvent.change(screen.getByRole("searchbox", { name: "Search subscriptions" }), { target: { value: "o" } });
+      fireEvent.click(screen.getByRole("button", { name: "Download Excel" }));
+      expect(created[0]!.type).toBe("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+      expect(filename).toMatch(/^subscriptions-\d{4}-\d{2}-\d{2}\.xlsx$/);
+      expect(onExported).toHaveBeenCalledWith(3, "xlsx");
+      vi.runOnlyPendingTimers();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

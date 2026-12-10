@@ -196,3 +196,15 @@ The QA scripts gave the same results as for PR A–C.
 
 - **New workflow `.github/workflows/e2e-smoke.yml`, check "E2E smoke - real browser against the production build".** It builds the frontend and the backend, then starts them as one Node process with a fresh SQLite file (as in the Docker image). The existing `src/frontend/e2e/smoke_test.py` runs in Chromium against it (57 checks). The step screenshots and the logs are uploaded as the `e2e-smoke` artifact. It is a separate workflow, so App CI, Contract CI and their check names do not change. Before publishing, it was run from a clean checkout with the same commands and environment: 57/57 and 13 screenshots.
 - **Lighthouse report** in `docs/sprint-3/evidence/lighthouse/`. It covers the Dashboard (signed in) and the sign-in page on desktop and mobile. Accessibility, best practices and SEO are 100 everywhere. Performance is 100 on desktop, 90 for the mobile Dashboard and 77 for the mobile sign-in page. The README there explains the mobile results and how to run the report again.
+
+## Excel download next to CSV
+
+A team member reported that the downloaded subscription CSV was not readable. A CSV is split into columns with the separators of the computer that opens it. When the app language and Excel's region differ, for example an English app with Turkish Excel (or the other way round), every row lands in one column.
+
+- **New "Download Excel" button** (`.xlsx`) before "Download CSV". It has real cells, so Excel, Google Sheets, Numbers and LibreOffice open it the same way in any language. Prices are numbers with 2 decimals, renewal and trial dates are dates, and the header is bold, frozen and has filters. Text is stored as inline strings and never as formulas, so names such as `=HYPERLINK(...)` cannot run. The file is built in the browser (`src/lib/xlsx.ts`), with no new dependency. It contains the rows on screen, like the CSV.
+- **The CSV stays exactly as it was:** UTF-8 BOM, the app language's separators and formula neutralisation. `pr109_acceptance.py` keeps passing its `list_csv` case.
+
+Checks:
+- Frontend 223 tests (2 new: ZIP parts, CRC, numbers/dates/escaping, no formulas; button order, file type and name, toast).
+- In Chromium, the files downloaded in TR and EN opened with `openpyxl` and LibreOffice: localised headers and labels, numeric prices, real dates.
+- axe-core 0 violations. The QA scripts gave the same results as before.

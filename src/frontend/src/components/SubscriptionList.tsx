@@ -4,7 +4,7 @@ import { useI18n } from "../i18n";
 import { daysBetween, todayKey } from "../lib/dates";
 import { formatDate, formatMoney } from "../lib/money";
 import { Avatar } from "./Avatar";
-import { downloadText, subscriptionsCsv } from "../lib/csv";
+import { downloadText, subscriptionsCsv, subscriptionsXlsx, XLSX_TYPE, type CsvLabels } from "../lib/csv";
 import { useThumb } from "../lib/useThumb";
 import { EmptyListArt } from "./Illustrations";
 import { finalPayment } from "../lib/finalPayment";
@@ -22,7 +22,7 @@ interface Props {
   /** Opens the detail panel (item 6). */
   onOpen?: (s: Subscription) => void;
   /** Called after the CSV download with the number of rows (item 8). */
-  onExported?: (n: number) => void;
+  onExported?: (n: number, kind?: "csv" | "xlsx") => void;
 }
 
 type SortKey = "added" | "name" | "renewal";
@@ -44,13 +44,18 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
   const matched = subs.filter((s) => (filter === "ALL" || s.status === filter) && (!needle || fold(`${s.name} ${t(`category.${s.category}`)}`, locale).includes(needle)));
   const shown = sort === "added" ? matched : [...matched].sort((a, b) =>
     sort === "name" ? a.name.localeCompare(b.name, locale, { sensitivity: "base" }) : a.renewalDate.localeCompare(b.renewalDate) || a.name.localeCompare(b.name, locale));
+  const exportLabels = (): CsvLabels => ({
+    header: (["name", "category", "price", "currency", "cycle", "renewal", "status", "trialEnds"] as const).map((k) => t(`csv.${k}`)),
+    category: (s) => t(`category.${s.category}`), cycle: (s) => t(`cycle.${s.billingCycle}`), status: (s) => t(`status.${s.status}`),
+  });
   const exportCsv = () => {
-    const csv = subscriptionsCsv(shown, locale, {
-      header: (["name", "category", "price", "currency", "cycle", "renewal", "status", "trialEnds"] as const).map((k) => t(`csv.${k}`)),
-      category: (s) => t(`category.${s.category}`), cycle: (s) => t(`cycle.${s.billingCycle}`), status: (s) => t(`status.${s.status}`),
-    });
-    downloadText(csv, `subscriptions-${todayKey()}.csv`);
+    downloadText(subscriptionsCsv(shown, locale, exportLabels()), `subscriptions-${todayKey()}.csv`);
     onExported?.(shown.length);
+  };
+  // Excel file with real cells: readable whatever the language of the app or of Excel.
+  const exportXlsx = () => {
+    downloadText(subscriptionsXlsx(shown, exportLabels(), t("nav.subscriptions")), `subscriptions-${todayKey()}.xlsx`, XLSX_TYPE);
+    onExported?.(shown.length, "xlsx");
   };
   // #66 (SRS v0.6 US-07): optional view of the list grouped by category, in the fixed category order.
   const [grouped, setGrouped] = useState(false);
@@ -198,6 +203,7 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
           <option value="name">{t("list.sortName")}</option>
           <option value="renewal">{t("list.sortRenewal")}</option>
         </select>
+        <button type="button" className="btn ghost" onClick={exportXlsx} disabled={shown.length === 0}>{t("list.exportXlsx")}</button>
         <button type="button" className="btn ghost" onClick={exportCsv} disabled={shown.length === 0}>{t("list.exportCsv")}</button>
       </div>
       {shown.length === 0 ? <div className="card empty"><p>{needle ? t("list.noMatch", { q: query.trim() }) : t("empty.filtered")}</p></div> : grouped ? (

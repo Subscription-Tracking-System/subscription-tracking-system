@@ -394,7 +394,7 @@ function Workspace({ session }: { session: Session }) {
           )}
           {loaded && !empty && view === "subscriptions" && (
             <SubscriptionList subs={data.subs} busyId={busyId} onAdd={add} onOpen={(sub) => setModal({ type: "detail", id: sub.id })} onEdit={(sub) => setModal({ type: "edit", sub })} onStatus={(sub, st) => void changeStatus(sub, st)} onDelete={(sub) => setModal({ type: "delete", sub })}
-              onExported={(n) => setToast(t("list.exported", { n }))} />
+              onExported={(n, kind) => setToast(t(kind === "xlsx" ? "list.exportedXlsx" : "list.exported", { n }))} />
           )}
           {loaded && !empty && view === "calendar" && <CalendarView forecast={data.forecast} />}
           {loaded && !empty && view === "simulator" && <SimulatorView key={simOff.n} initialOff={simOff.ids} subs={data.subs} base={base} onError={setError} />}
