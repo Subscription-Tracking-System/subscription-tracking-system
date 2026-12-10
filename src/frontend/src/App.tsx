@@ -79,17 +79,24 @@ function Workspace({ session }: { session: Session }) {
     window.addEventListener("resize", skipTransition);
     return () => window.removeEventListener("resize", skipTransition);
   }, [skipTransition]);
+  // The page the user asked for last. A skipped transition still runs its update callback later, so
+  // each request gets a number and only the newest one may change the page (QA P2: pressing 2 then 3
+  // quickly showed page 2, because the skipped 2 landed after 3).
+  const wanted = useRef<View>("dashboard");
+  const navSeq = useRef(0);
   const setView = useCallback((v: View) => {
     const doc = document as Document & { startViewTransition?: (cb: () => void) => ViewTransitionLike };
-    if (v === view) return;
+    if (v === wanted.current) return;
+    wanted.current = v;
+    const seq = ++navSeq.current;
     if (transition.current || !doc.startViewTransition || !canAnimate()) { skipTransition(); setViewState(v); return; }
-    const tr = doc.startViewTransition(() => flushSync(() => setViewState(v)));
+    const tr = doc.startViewTransition(() => { if (seq === navSeq.current) flushSync(() => setViewState(v)); });
     transition.current = tr;
     tr.ready?.catch(() => undefined);
     tr.updateCallbackDone?.catch(() => undefined);
     const limit = window.setTimeout(() => { if (transition.current === tr) skipTransition(); }, 600);
     tr.finished.catch(() => undefined).finally(() => { window.clearTimeout(limit); if (transition.current === tr) transition.current = null; });
-  }, [view, skipTransition]);
+  }, [skipTransition]);
   const [base, setBase] = useState<Currency>(readBase);
   const [modal, setModal] = useState<Modal>(null);
   // Item 9: after a new account is registered on this device, a card offers the welcome tour once.

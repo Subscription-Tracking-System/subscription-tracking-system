@@ -218,3 +218,9 @@ By design (US-06), changing the base currency converts the totals and charts, wh
 **#137 (Pelin's review):** right after a cancel or pause, switching the base currency replaced the message that offers Undo. A message with Undo is now never replaced by the currency message; the note on the Subscriptions page still explains the rule. This is covered for both pause and cancel, and in TR and EN.
 
 No amount is converted or computed in the UI. The note has a glass background so it keeps at least 4.5:1 on any backdrop (lowest measured 4.51:1).
+## QA P2 fixes (Pelin's Chrome report, 10 December)
+
+- **Fast page keys (2 then 3 almost at once) showed page 2.** The skipped transition for page 2 still ran its update after page 3 had been set. Each page request now gets a number, and only the newest one may change the page. Before the fix, 15 of 16 attempts in Chromium ended on the wrong page; after it, 0 of 16 on desktop (EN) and on phone (TR). Mixed sequences such as 3→2, 2→1, 4→3→2→1 and rapid clicks on the rail were also checked.
+- **Tab / Shift+Tab in the row menu needed two presses.** Tab was cancelled and only closed the menu. Now focus goes back to the row and the key is not cancelled, so the browser moves on to the next or previous control in one press, as in the WAI-ARIA menu pattern. Before the fix, 8 of 8 attempts were wrong; after it, 0 of 8 on desktop and on phone.
+
+Both are covered by unit tests that fail without the fix. Frontend 229 tests on this branch; the QA scripts gave the same results as before.
