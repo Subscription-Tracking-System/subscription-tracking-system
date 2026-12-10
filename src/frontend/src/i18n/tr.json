@@ -402,5 +402,7 @@
   "print.open": "Yazdır veya PDF olarak kaydet",
   "print.meta": "{date} tarihinde yazdırıldı. Tutarlar {currency} cinsinden.",
   "list.exportXlsx": "Excel indir",
-  "list.exportedXlsx": "Excel dosyası indirildi: {n} abonelik."
+  "list.exportedXlsx": "Excel dosyası indirildi: {n} abonelik.",
+  "currency.switched": "Ana para birimi: {c}. Toplamlar ve grafikler bu para birimine çevrildi; her abonelik kendi fiyatı ve para biriminde kalır.",
+  "list.currencyNote": "Fiyatlar girildiği gibi, aboneliğin kendi para biriminde gösterilir. Paneldeki toplamlar {base} cinsine çevrilir."
 }

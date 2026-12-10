@@ -787,3 +787,15 @@ describe("PR D: sample data, print, installable app", () => {
     expect(fs.readdirSync(path.join(root, "src"), { recursive: true }).some((f) => /sw\.|service-?worker/i.test(String(f)))).toBe(false);
   });
 });
+
+describe("original price note (team request)", () => {
+  it("switching the base currency says what changes and the list says prices stay in their own currency", async () => {
+    await renderApp();
+    fireEvent.change(screen.getByRole("combobox", { name: /base currency/i }), { target: { value: "USD" } });
+    expect(screen.getByRole("status").textContent).toBe("Base currency: USD. Totals and charts are converted; each subscription keeps its own price and currency.");
+    go("Subscriptions");
+    expect(screen.getByTestId("currency-note").textContent).toBe("Prices are shown as entered, in each subscription's own currency. Totals on the Dashboard are converted to USD.");
+    // Rows still show the price as entered (Spotify TRY 60.00), not a converted amount.
+    expect(norm(screen.getByRole("link", { name: "Spotify" }).closest("article")!.textContent)).toMatch(/TRY\s?60\.00/);
+  });
+});

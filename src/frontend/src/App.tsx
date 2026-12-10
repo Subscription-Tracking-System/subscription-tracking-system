@@ -200,7 +200,13 @@ function Workspace({ session }: { session: Session }) {
     return () => { window.removeEventListener("beforeprint", before); window.removeEventListener("afterprint", after); };
   }, []);
 
-  const chooseBase = (c: Currency) => { setBase(c); try { localStorage.setItem(BASE_KEY, c); } catch { /* ignore */ } };
+  // Team request: say what a base-currency switch does. Totals and charts come back converted from the
+  // API; each subscription keeps the price and currency it was entered with (by design, US-06).
+  const chooseBase = (c: Currency) => {
+    if (c !== base) setToast(t("currency.switched", { c }));
+    setBase(c);
+    try { localStorage.setItem(BASE_KEY, c); } catch { /* ignore */ }
+  };
 
   // After a write the data is refreshed BEFORE the dialog closes, so focus can return to a control
   // that still exists (or to the page heading if the row is gone, #55).
@@ -394,7 +400,7 @@ function Workspace({ session }: { session: Session }) {
           )}
           {loaded && !empty && view === "subscriptions" && (
             <SubscriptionList subs={data.subs} busyId={busyId} onAdd={add} onOpen={(sub) => setModal({ type: "detail", id: sub.id })} onEdit={(sub) => setModal({ type: "edit", sub })} onStatus={(sub, st) => void changeStatus(sub, st)} onDelete={(sub) => setModal({ type: "delete", sub })}
-              onExported={(n, kind) => setToast(t(kind === "xlsx" ? "list.exportedXlsx" : "list.exported", { n }))} />
+              base={base} onExported={(n, kind) => setToast(t(kind === "xlsx" ? "list.exportedXlsx" : "list.exported", { n }))} />
           )}
           {loaded && !empty && view === "calendar" && <CalendarView forecast={data.forecast} />}
           {loaded && !empty && view === "simulator" && <SimulatorView key={simOff.n} initialOff={simOff.ids} subs={data.subs} base={base} onError={setError} />}
