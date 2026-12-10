@@ -327,6 +327,9 @@ fieldset.days legend{padding:0;margin-bottom:2px;width:100%}
 .pw-row .input{flex:1;min-width:0}
 .auth-switch{margin:18px 0 0;text-align:center;color:var(--ink-600);font-size:14px}
 .auth-switch .link-btn{display:inline;min-height:0;padding:0}
+.auth-forgot{display:block;margin:-8px 0 0}
+.auth-back{width:100%}
+.err-text .link-btn{display:inline;min-height:0;padding:0}
 .notice{background:var(--primary-50);border:1px solid var(--primary-200);color:var(--accent-text);border-radius:var(--radius-md);padding:10px 12px;font-weight:600;font-size:14px;margin:0 0 14px}
 .sim-trial{color:var(--ink-600);font-weight:500}
 .sim-avoided{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--primary-50);color:var(--ink-900)}

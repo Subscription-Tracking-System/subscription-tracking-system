@@ -94,9 +94,10 @@ Decisions (closing the Sprint 2 [TBD] items on hosting, persistence and the Dock
 | `CORS_ORIGINS` | none | Comma-separated origins allowed to call the API from a browser on another origin. Not needed when the API serves the UI. |
 | `STATIC_DIR` | unset (API only) | Folder of the built UI (`frontend/dist` in the image). |
 | `DB_PATH` | unset (in-memory) | SQLite file, `/data/subscriptions.db` in the image. |
-| `SMTP_URL` | unset (e-mails go to the log) | SMTP server for reminder e-mails, e.g. `smtp://mailpit:1025`. |
+| `SMTP_URL` | unset (e-mails go to the log) | SMTP server for reminder and password reset e-mails, e.g. `smtp://mailpit:1025`. |
 | `MAIL_FROM` | built-in default sender | Sender of reminder e-mails. |
 | `REMINDER_INTERVAL_MINUTES` | `60` | Minutes between reminder runs, a whole number from 0 to 1440; `0` switches the scheduler off. |
+| `APP_URL` | `http://localhost:<PORT>` | Public address of the app, used for the link in password reset e-mails. |
 | `JWT_SECRET` | unset (random per start) | Signs session tokens, at least 32 characters, kept as a platform secret. |
 | `AUTH_TEST_TOKENS` | `off` when `NODE_ENV=production`, otherwise `on` | `on` or `off`; accepts the Sprint 1 test tokens. |
 | `NODE_ENV` | set by the deployment | `production` switches the test tokens off. |

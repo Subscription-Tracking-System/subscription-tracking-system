@@ -158,6 +158,18 @@ describe.skipIf(!specPath)("responses conform to api/openapi.yaml", () => {
     conforms("deleteSubscription", await request(app).delete(`/subscriptions/${id}`).set("Accept-Language", "tr"));
     conforms("deleteSubscription", await request(app).delete(`/subscriptions/${id}`));
 
+    // forgot password (v0.7.0)
+    const mailer = new LogMailer(() => undefined);
+    const resetApp = createApp({ now: () => new Date("2026-11-30T12:00:00Z"), mailer });
+    await request(resetApp).post("/auth/register").send({ email: "reset@example.com", password: "old password 1" });
+    conforms("requestPasswordReset", await request(resetApp).post("/auth/forgot-password").set("Accept-Language", "tr-TR").send({ email: "reset@example.com" }));
+    conforms("requestPasswordReset", await request(resetApp).post("/auth/forgot-password").send({ email: "nope" }));
+    await new Promise((r) => setTimeout(r, 0));
+    const resetToken = /\?reset=([\w-]+)/.exec(mailer.sent[0]!.text)![1]!;
+    conforms("resetPassword", await request(resetApp).post("/auth/reset-password").send({ token: resetToken, password: "new password 2" }));
+    conforms("resetPassword", await request(resetApp).post("/auth/reset-password").set("Accept-Language", "tr-TR").send({ token: resetToken, password: "new password 3" }));
+    conforms("resetPassword", await request(resetApp).post("/auth/reset-password").send({ token: "short", password: "x" }));
+
     // every documented status of every operation was produced at least once
     const documented = Object.values(ops).flatMap((op) => Object.keys(op.responses).map((s) => `${op.operationId} ${s}`));
     expect(documented.filter((d) => !checked.has(d))).toEqual([]);

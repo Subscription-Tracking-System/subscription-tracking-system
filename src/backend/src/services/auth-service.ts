@@ -1,7 +1,11 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { hashPassword, verifyPassword } from "../auth/password.js";
 import type { TokenService } from "../auth/tokens.js";
-import { emailTaken, invalidCredentials, tooManyAttempts } from "../errors.js";
+import { emailTaken, invalidCredentials, invalidResetToken, tooManyAttempts } from "../errors.js";
+import type { Mailer } from "../mail/mailer.js";
+import { passwordResetEmail } from "../mail/password-reset-email.js";
+import { InMemoryPasswordResetRepository, type PasswordResetRepository } from "../repository/password-reset-repository.js";
+import type { Locale } from "../types.js";
 import { EmailTakenError, emailKey, type AccountRepository } from "../repository/account-repository.js";
 
 export interface AuthResult {
@@ -13,6 +17,22 @@ export interface AuthResult {
 /** Failed sign-ins allowed per e-mail address within the window before 429. */
 export const MAX_FAILED_LOGINS = 5;
 export const FAILED_LOGIN_WINDOW_MS = 15 * 60 * 1000;
+/** A reset link works once and for this long. */
+export const RESET_TTL_MINUTES = 30;
+/** Reset e-mails per address within the window; further requests are answered the same but send nothing. */
+export const MAX_RESET_REQUESTS = 3;
+export const RESET_WINDOW_MS = 15 * 60 * 1000;
+
+const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
+
+/** What a password reset needs besides the accounts: where the links point and how to send them. */
+export interface PasswordResetOptions {
+  resets?: PasswordResetRepository;
+  mailer?: Mailer;
+  /** Public address of the web UI, e.g. https://example.com (APP_URL). The link is <appUrl>/?reset=<token>. */
+  appUrl?: string;
+  log?: (line: string) => void;
+}
 
 /**
  * Local accounts: sign-up and sign-in with e-mail and password, issuing a session token.
@@ -23,11 +43,17 @@ export class AuthService {
   private readonly failures = new Map<string, { count: number; since: number }>();
   private dummyHash: Promise<string> | undefined;
 
+  private readonly resetRequests = new Map<string, { count: number; since: number }>();
+  private readonly resets: PasswordResetRepository;
+
   constructor(
     private readonly accounts: AccountRepository,
     private readonly tokens: TokenService,
     private readonly now: () => Date = () => new Date(),
-  ) {}
+    private readonly reset: PasswordResetOptions = {},
+  ) {
+    this.resets = reset.resets ?? new InMemoryPasswordResetRepository();
+  }
 
   async register(email: string, password: string): Promise<AuthResult> {
     if (this.accounts.findByEmail(email)) throw emailTaken();
@@ -58,6 +84,53 @@ export class AuthService {
     }
     this.failures.delete(key);
     return this.result(account.userId, account.email);
+  }
+
+  /**
+   * Forgot password: e-mails a one-time link to the account's address. The answer is the same whether
+   * or not the address has an account, and the e-mail is sent in the background, so neither the reply
+   * nor its timing tells who has an account. Only the SHA-256 of the token is stored.
+   */
+  requestPasswordReset(email: string, locale: Locale): void {
+    const key = emailKey(email);
+    const now = this.now();
+    const r = this.resetRequests.get(key);
+    const fresh = !r || now.getTime() - r.since >= RESET_WINDOW_MS;
+    if (!fresh && r.count >= MAX_RESET_REQUESTS) return;
+    this.resetRequests.set(key, { count: fresh ? 1 : r.count + 1, since: fresh ? now.getTime() : r.since });
+    const account = this.accounts.findByEmail(email);
+    if (!account || !this.reset.mailer) return;
+    const token = randomBytes(32).toString("base64url");
+    this.resets.create({
+      tokenHash: sha256(token),
+      userId: account.userId,
+      createdAt: now.toISOString(),
+      expiresAt: new Date(now.getTime() + RESET_TTL_MINUTES * 60_000).toISOString(),
+    });
+    const base = (this.reset.appUrl ?? "http://localhost:8000").replace(/\/+$/, "");
+    const mail = passwordResetEmail(`${base}/?reset=${token}`, RESET_TTL_MINUTES, locale);
+    const log = this.reset.log ?? console.error;
+    void this.reset.mailer.send({ to: account.email, ...mail }).catch((e: unknown) => log(`[mail] password reset e-mail failed: ${e instanceof Error ? e.message : String(e)}`));
+  }
+
+  /**
+   * Sets a new password with the token from the e-mail and signs the user in. The token works once;
+   * other open links of the user stop working, and session tokens issued before now are rejected.
+   */
+  async resetPassword(token: string, password: string): Promise<AuthResult> {
+    const nowIso = this.now().toISOString();
+    const userId = this.resets.consume(sha256(token), nowIso);
+    const account = userId ? this.accounts.findByUserId(userId) : undefined;
+    if (!userId || !account) throw invalidResetToken();
+    this.accounts.updatePassword(userId, await hashPassword(password), nowIso);
+    this.resets.deleteForUser(userId);
+    this.failures.delete(emailKey(account.email));
+    return this.result(userId, account.email);
+  }
+
+  /** When the user's password was last reset (for the Auth Filter), if ever. */
+  passwordChangedAt(userId: string): string | undefined {
+    return this.accounts.findByUserId(userId)?.passwordChangedAt;
   }
 
   /** The signed-in user; email is null for the development test users, which have no account. */

@@ -404,5 +404,19 @@
   "list.exportXlsx": "Download Excel",
   "list.exportedXlsx": "Excel file downloaded: {n} subscriptions.",
   "currency.switched": "Base currency: {c}. Totals and charts are converted; each subscription keeps its own price and currency.",
-  "list.currencyNote": "Prices are shown as entered, in each subscription's own currency. Totals on the Dashboard are converted to {base}."
+  "list.currencyNote": "Prices are shown as entered, in each subscription's own currency. Totals on the Dashboard are converted to {base}.",
+  "auth.forgot": "Forgot password?",
+  "auth.forgotTitle": "Reset your password",
+  "auth.forgotIntro": "Enter the e-mail address of your account. We will send you a link to set a new password.",
+  "auth.forgotButton": "Send reset link",
+  "auth.forgotSent": "If an account exists for {email}, a reset link is on its way. It works once and for 30 minutes. Check your spam folder too.",
+  "auth.backToLogin": "Back to sign in",
+  "auth.resetTitle": "Set a new password",
+  "auth.resetIntro": "Choose a new password for your account. You will be signed in afterwards.",
+  "auth.newPassword": "New password",
+  "auth.confirmPassword": "Repeat the new password",
+  "auth.resetButton": "Save new password",
+  "auth.err.mismatch": "The two passwords are not the same.",
+  "auth.err.resetToken": "This reset link is invalid, already used or expired.",
+  "auth.requestNew": "Request a new link"
 }

@@ -11,6 +11,7 @@ export type ErrorCode =
   | "EMAIL_TAKEN"
   | "INVALID_CREDENTIALS"
   | "TOO_MANY_ATTEMPTS"
+  | "INVALID_RESET_TOKEN"
   | "INTERNAL_ERROR";
 
 /** Stable codes with localized title/detail. The code never changes with the locale. */
@@ -26,6 +27,7 @@ const titles: Record<Locale, Record<ErrorCode, string>> = {
     EMAIL_TAKEN: "Conflict",
     INVALID_CREDENTIALS: "Unauthorized",
     TOO_MANY_ATTEMPTS: "Too Many Requests",
+    INVALID_RESET_TOKEN: "Bad Request",
     INTERNAL_ERROR: "Internal Server Error",
   },
   "tr-TR": {
@@ -39,6 +41,7 @@ const titles: Record<Locale, Record<ErrorCode, string>> = {
     EMAIL_TAKEN: "Çakışma",
     INVALID_CREDENTIALS: "Yetkisiz",
     TOO_MANY_ATTEMPTS: "Çok Fazla İstek",
+    INVALID_RESET_TOKEN: "Geçersiz İstek",
     INTERNAL_ERROR: "Sunucu Hatası",
   },
 };
@@ -71,7 +74,10 @@ export type DetailKey =
   | "credentials"
   | "emailTaken"
   | "invalidCredentials"
-  | "tooManyAttempts";
+  | "tooManyAttempts"
+  | "email"
+  | "resetRequest"
+  | "resetToken";
 
 const details: Record<Locale, Record<DetailKey, string>> = {
   "en-US": {
@@ -103,6 +109,9 @@ const details: Record<Locale, Record<DetailKey, string>> = {
     emailTaken: "An account with this e-mail address already exists.",
     invalidCredentials: "The e-mail address or password is incorrect.",
     tooManyAttempts: "Too many failed sign-in attempts. Try again in 15 minutes.",
+    email: "Enter a valid e-mail address.",
+    resetRequest: "Send the reset token from the e-mail and a new password of 8 to 128 characters.",
+    resetToken: "This password reset link is invalid, already used or expired. Request a new one.",
   },
   "tr-TR": {
     price: "Fiyat sıfır veya pozitif bir sayı olmalıdır.",
@@ -133,6 +142,9 @@ const details: Record<Locale, Record<DetailKey, string>> = {
     emailTaken: "Bu e-posta adresiyle bir hesap zaten var.",
     invalidCredentials: "E-posta adresi veya şifre hatalı.",
     tooManyAttempts: "Çok fazla hatalı giriş denemesi. 15 dakika sonra tekrar deneyin.",
+    email: "Geçerli bir e-posta adresi girin.",
+    resetRequest: "E-postadaki sıfırlama kodunu ve 8–128 karakterlik yeni bir şifre gönderin.",
+    resetToken: "Bu şifre sıfırlama bağlantısı geçersiz, kullanılmış veya süresi dolmuş. Yeni bir bağlantı isteyin.",
   },
 };
 

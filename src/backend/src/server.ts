@@ -1,7 +1,7 @@
 import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { openDatabase, type Database } from "./db/database.js";
-import { SqliteAccountRepository, SqliteBudgetRepository, SqliteNotificationRepository, SqliteSubscriptionRepository } from "./db/sqlite-repositories.js";
+import { SqliteAccountRepository, SqliteBudgetRepository, SqliteNotificationRepository, SqlitePasswordResetRepository, SqliteSubscriptionRepository } from "./db/sqlite-repositories.js";
 import { LogMailer, SmtpMailer } from "./mail/mailer.js";
 
 const config = loadConfig();
@@ -18,9 +18,11 @@ const { app, notifications } = buildApp({
   staticDir: config.staticDir,
   mailer,
   testTokens: config.testTokens,
+  appUrl: config.appUrl,
   ...(config.jwtSecret && { tokenSecret: Buffer.from(config.jwtSecret, "utf8") }),
   ...(db && {
     accounts: new SqliteAccountRepository(db),
+    passwordResets: new SqlitePasswordResetRepository(db),
     repo: new SqliteSubscriptionRepository(db),
     budgets: new SqliteBudgetRepository(db),
     notifications: new SqliteNotificationRepository(db),

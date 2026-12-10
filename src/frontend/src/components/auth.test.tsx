@@ -283,3 +283,96 @@ describe("session", () => {
     await waitFor(() => expect((screen.getByLabelText("E-mail address") as HTMLInputElement).value).toBe("furkan@example.com"));
   });
 });
+
+// Forgot password (contract v0.7.0): requestPasswordReset (202, no body) and resetPassword (AuthResult).
+describe("forgot password", () => {
+  afterEach(() => window.history.replaceState(null, "", "/"));
+
+  it("sends a reset link and shows the same message for any address", async () => {
+    authReply = { status: 202 };
+    renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "Forgot password?" }));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Reset your password");
+    expect(document.title).toBe("Reset your password · Subscription Tracking System");
+    expect(screen.queryByLabelText("Password")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Send reset link" }));
+    expect(screen.getByRole("alert").textContent).toBe("Enter a valid e-mail address.");
+    expect(calls).toHaveLength(0);
+    fireEvent.change(screen.getByLabelText("E-mail address"), { target: { value: " who@example.com " } });
+    fireEvent.click(screen.getByRole("button", { name: "Send reset link" }));
+    const sent = await screen.findByRole("status");
+    expect(sent.textContent).toContain("If an account exists for who@example.com");
+    expect(calls).toEqual([{ url: "/auth/forgot-password", method: "POST", auth: undefined, body: { email: "who@example.com" } }]);
+    expect(getSession()).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Back to sign in" }));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sign in");
+  });
+
+  it("says so when the server cannot be reached", async () => {
+    authReply = "network";
+    renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "Forgot password?" }));
+    fireEvent.change(screen.getByLabelText("E-mail address"), { target: { value: "a@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send reset link" }));
+    expect((await screen.findByRole("alert")).textContent).toMatch(/server/i);
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("button", { name: "Send reset link" })).toBeTruthy();
+  });
+
+  it("opens the reset form from the link, hides the token and signs in with the new password", async () => {
+    window.history.replaceState(null, "", "/?reset=abcdefghijklmnopqrstuvwxyz012345&x=1#top");
+    authReply = ok("tok-a", "furkan@example.com");
+    renderApp();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Set a new password");
+    expect(window.location.search).toBe("?x=1");
+    expect(window.location.hash).toBe("#top");
+    expect(screen.queryByLabelText("E-mail address")).toBeNull();
+    expect(screen.getByLabelText("New password").getAttribute("autocomplete")).toBe("new-password");
+    fireEvent.change(screen.getByLabelText("New password"), { target: { value: "new secret 1" } });
+    fireEvent.change(screen.getByLabelText("Repeat the new password"), { target: { value: "new secret 2" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save new password" }));
+    expect(screen.getByRole("alert").textContent).toBe("The two passwords are not the same.");
+    expect(calls).toHaveLength(0);
+    fireEvent.change(screen.getByLabelText("Repeat the new password"), { target: { value: "new secret 1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save new password" }));
+    await screen.findByTestId("total");
+    expect(calls[0]).toEqual({ url: "/auth/reset-password", method: "POST", auth: undefined, body: { token: "abcdefghijklmnopqrstuvwxyz012345", password: "new secret 1" } });
+    expect(getSession()).toEqual({ token: "tok-a", email: "furkan@example.com" });
+  });
+
+  it("explains a used or expired link and offers a new one", async () => {
+    window.history.replaceState(null, "", "/?reset=abcdefghijklmnopqrstuvwxyz012345");
+    authReply = problem(400, "INVALID_RESET_TOKEN");
+    renderApp();
+    fireEvent.change(screen.getByLabelText("New password"), { target: { value: "new secret 1" } });
+    fireEvent.change(screen.getByLabelText("Repeat the new password"), { target: { value: "new secret 1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save new password" }));
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toContain("This reset link is invalid, already used or expired.");
+    fireEvent.click(within(alert).getByRole("button", { name: "Request a new link" }));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Reset your password");
+    expect(getSession()).toBeNull();
+  });
+
+  it("opens the reset form even when this browser is still signed in, and replaces the session", async () => {
+    signIn({ token: "tok-b", email: "old@example.com" });
+    window.history.replaceState(null, "", "/?reset=abcdefghijklmnopqrstuvwxyz012345");
+    authReply = ok("tok-a", "furkan@example.com");
+    renderApp();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Set a new password");
+    fireEvent.change(screen.getByLabelText("New password"), { target: { value: "new secret 1" } });
+    fireEvent.change(screen.getByLabelText("Repeat the new password"), { target: { value: "new secret 1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save new password" }));
+    await screen.findByTestId("total");
+    expect(getSession()?.token).toBe("tok-a");
+  });
+
+  it("goes back to the signed-in workspace when the reset is left", async () => {
+    signIn({ token: "tok-b", email: "old@example.com" });
+    window.history.replaceState(null, "", "/?reset=abcdefghijklmnopqrstuvwxyz012345");
+    renderApp();
+    fireEvent.click(screen.getByRole("button", { name: "Back to sign in" }));
+    await screen.findByTestId("total");
+    expect(getSession()?.token).toBe("tok-b");
+  });
+});

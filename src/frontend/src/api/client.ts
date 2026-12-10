@@ -55,6 +55,9 @@ export const api = {
   register: (l: Locale, c: Credentials) => call<AuthResult>(l, "POST", "/auth/register", c),
   login: (l: Locale, c: Credentials) => call<AuthResult>(l, "POST", "/auth/login", c),
   me: (l: Locale) => call<CurrentUser>(l, "GET", "/auth/me"),
+  // contract v0.7.0: forgot password
+  requestPasswordReset: (l: Locale, email: string) => call<void>(l, "POST", "/auth/forgot-password", { email }),
+  resetPassword: (l: Locale, token: string, password: string) => call<AuthResult>(l, "POST", "/auth/reset-password", { token, password }),
   listSubscriptions: (l: Locale, status?: SubscriptionStatus) =>
     call<Subscription[]>(l, "GET", `/subscriptions${status ? `?status=${status}` : ""}`),
   createSubscription: (l: Locale, b: NewSubscription) => call<Subscription>(l, "POST", "/subscriptions", b),

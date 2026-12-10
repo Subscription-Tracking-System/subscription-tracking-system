@@ -12,6 +12,7 @@ services:
       DB_PATH: /data/subscriptions.db
       SMTP_URL: ${SMTP_URL:-smtp://mailpit:1025}
       MAIL_FROM: ${MAIL_FROM:-Team 5 <no-reply@example.com>}
+      APP_URL: ${APP_URL:-http://localhost:8000}
       REMINDER_INTERVAL_MINUTES: ${REMINDER_INTERVAL_MINUTES:-60}
       JWT_SECRET: ${JWT_SECRET:-}
       AUTH_TEST_TOKENS: ${AUTH_TEST_TOKENS:-}

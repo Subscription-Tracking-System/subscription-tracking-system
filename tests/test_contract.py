@@ -40,16 +40,18 @@ class ContractAcceptanceTests(unittest.TestCase):
             "GET /notifications/settings", "PUT /notifications/settings", "POST /notifications/test",
             # v0.6.0 local accounts
             "POST /auth/register", "POST /auth/login", "GET /auth/me",
+            # v0.7.0 forgot password
+            "POST /auth/forgot-password", "POST /auth/reset-password",
         })
 
-    def test_only_sign_up_and_sign_in_work_without_a_token(self):
+    def test_only_sign_up_sign_in_and_password_reset_work_without_a_token(self):
         public = sorted(
             f"{method.upper()} {path}"
             for path, item in self.document["paths"].items()
             for method, op in item.items()
             if method in {"get", "post", "put", "patch", "delete"} and op.get("security") == []
         )
-        self.assertEqual(public, ["POST /auth/login", "POST /auth/register"])
+        self.assertEqual(public, ["POST /auth/forgot-password", "POST /auth/login", "POST /auth/register", "POST /auth/reset-password"])
         self.assertEqual(self.document["security"], [{"BearerAuth": []}])
 
     def test_credentials_need_an_email_and_a_password_of_8_to_128_characters(self):
@@ -58,6 +60,18 @@ class ContractAcceptanceTests(unittest.TestCase):
                      {"email": "a@example.com"}, {"email": "a@example.com", "password": "12345678", "admin": True}]:
             with self.subTest(body=body):
                 self.assert_payload("Credentials", body, valid=False)
+
+    def test_password_reset_bodies(self):
+        self.assert_payload("PasswordResetRequest", {"email": "a@example.com"}, valid=True)
+        for body in [{}, {"email": "not-an-email"}, {"email": "a@example.com", "password": "12345678"}]:
+            with self.subTest(body=body):
+                self.assert_payload("PasswordResetRequest", body, valid=False)
+        token = "A" * 43
+        self.assert_payload("PasswordReset", {"token": token, "password": "12345678"}, valid=True)
+        for body in [{"token": token}, {"token": "short", "password": "12345678"}, {"token": token + "!", "password": "12345678"},
+                     {"token": token, "password": "1234567"}, {"token": token, "password": "12345678", "email": "a@example.com"}]:
+            with self.subTest(body=body):
+                self.assert_payload("PasswordReset", body, valid=False)
 
     def test_test_email_documents_the_mail_server_error(self):
         op = self.document["paths"]["/notifications/test"]["post"]

@@ -84,4 +84,18 @@ export const MIGRATIONS: readonly string[] = [
     created_at     TEXT NOT NULL
   );
   `,
+  // v4: password reset. A reset link holds a random token; only its SHA-256 is stored, it works once and
+  // for 30 minutes. password_changed_at makes session tokens issued before a reset invalid.
+  `
+  ALTER TABLE accounts ADD COLUMN password_changed_at TEXT;
+
+  CREATE TABLE password_resets (
+    token_hash  TEXT PRIMARY KEY,
+    user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at  TEXT NOT NULL,
+    expires_at  TEXT NOT NULL,
+    used_at     TEXT
+  );
+  CREATE INDEX password_resets_user ON password_resets (user_id);
+  `,
 ];

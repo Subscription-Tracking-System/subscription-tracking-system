@@ -109,12 +109,12 @@ describe("unexpected errors", () => {
 
 describe("configuration from the environment", () => {
   it("has defaults for local development", () => {
-    expect(loadConfig({})).toEqual({ port: 8000, host: "0.0.0.0", corsOrigins: [], staticDir: undefined, dbPath: undefined, smtpUrl: undefined, mailFrom: expect.stringContaining("no-reply@"), reminderIntervalMinutes: 60, jwtSecret: undefined, testTokens: true });
+    expect(loadConfig({})).toEqual({ port: 8000, host: "0.0.0.0", corsOrigins: [], staticDir: undefined, dbPath: undefined, smtpUrl: undefined, mailFrom: expect.stringContaining("no-reply@"), reminderIntervalMinutes: 60, jwtSecret: undefined, testTokens: true, appUrl: "http://localhost:8000" });
   });
 
   it("reads PORT, HOST, CORS_ORIGINS and STATIC_DIR", () => {
     expect(loadConfig({ PORT: "10000", HOST: "127.0.0.1", CORS_ORIGINS: " https://a.example.com/, https://b.example.com ,", STATIC_DIR: "/app/public" }))
-      .toEqual({ port: 10000, host: "127.0.0.1", corsOrigins: ["https://a.example.com", "https://b.example.com"], staticDir: "/app/public", dbPath: undefined, smtpUrl: undefined, mailFrom: expect.any(String), reminderIntervalMinutes: 60, jwtSecret: undefined, testTokens: true });
+      .toEqual({ port: 10000, host: "127.0.0.1", corsOrigins: ["https://a.example.com", "https://b.example.com"], staticDir: "/app/public", dbPath: undefined, smtpUrl: undefined, mailFrom: expect.any(String), reminderIntervalMinutes: 60, jwtSecret: undefined, testTokens: true, appUrl: "http://localhost:10000" });
   });
 
   it("reads the mail settings and the reminder interval", () => {
@@ -126,6 +126,7 @@ describe("configuration from the environment", () => {
   it("reads the sign-in settings: test tokens off in production unless switched on, JWT_SECRET of 32+ characters", () => {
     const secret = "x".repeat(32);
     expect(loadConfig({ JWT_SECRET: ` ${secret} ` })).toMatchObject({ jwtSecret: secret, testTokens: true });
+    expect(loadConfig({ APP_URL: " https://subs.example.com/ " }).appUrl).toBe("https://subs.example.com");
     expect(loadConfig({ NODE_ENV: "production" }).testTokens).toBe(false);
     expect(loadConfig({ NODE_ENV: "production", AUTH_TEST_TOKENS: "ON" }).testTokens).toBe(true);
     expect(loadConfig({ AUTH_TEST_TOKENS: "off" }).testTokens).toBe(false);

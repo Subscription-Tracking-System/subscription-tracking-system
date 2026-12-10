@@ -31,9 +31,20 @@ export class LocalAuthStub implements AuthStub {
  */
 export class TokenAuth implements AuthStub {
   private readonly stub = new LocalAuthStub();
-  constructor(private readonly tokens: TokenService, private readonly testTokens: boolean) {}
+  constructor(
+    private readonly tokens: TokenService,
+    private readonly testTokens: boolean,
+    /** When the account's password last changed (reset); tokens issued before that are rejected. */
+    private readonly passwordChangedAt: (userId: string) => string | undefined = () => undefined,
+  ) {}
   resolveUser(token: string) {
-    return (this.testTokens ? this.stub.resolveUser(token) : undefined) ?? this.tokens.verify(token);
+    const test = this.testTokens ? this.stub.resolveUser(token) : undefined;
+    if (test) return test;
+    const c = this.tokens.claims(token);
+    if (!c) return undefined;
+    const changed = this.passwordChangedAt(c.sub);
+    if (changed && c.iat < Math.floor(Date.parse(changed) / 1000)) return undefined;
+    return c.sub;
   }
 }
 
