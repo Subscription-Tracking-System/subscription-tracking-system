@@ -2,6 +2,25 @@
 
 Baseline: [Sprint 3 SRS v0.2 draft, `a10dbf6`](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/a10dbf6/docs/sprint-3/SRS.md). Sprint 2 requirements follow the [UI–API integration map](../sprint-2/ui-api-integration-map.md). Results refer to the local QA suite on implementation commit `653a5cd` and the associated [test report](TEST_REPORT.md).
 
+## Current verification status · 2026-12-11
+
+| Check | Status on the current revision |
+|---|---|
+| #130 / PR #131 · Exports | **5/5 CSV and 5/5 XLSX Pass** on `7506ffd`. Chrome downloads and file structure verified. Automatic opening in comma-configured Excel **Not Run**. [Export evidence](evidence/frontend-qa/2026-12-11/develop/exports/export-currency-results.json) |
+| US-06 / PR #135 · Currency note | **2/2 Pass**, EN/TR. Localized toast, persisted list note, converted dashboard total and unchanged original API/list prices verified. [Currency evidence](evidence/frontend-qa/2026-12-11/develop/exports/export-currency-results.json) |
+| US-06 / #137 · Currency switch during Undo | **8/8 Pass** on `7506ffd`, EN/TR cancel/pause with/without a currency switch. Undo remained available at approximately 5.5 s and restored ACTIVE via HTTP 200. Natural expiry measured 7003.2–7009.8 ms in 8/8 repeated checks. The earlier **Fail** remains recorded for `1e15a06`. [Undo results](evidence/frontend-qa/2026-12-11/develop/undo/results.json) · [Published #137 retest](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/137#issuecomment-7617808028) |
+| #132 and #120 / PR #136 · Navigation and keyboard focus | **Pass** on `7506ffd`. Last destination correct in 16/16 near-simultaneous native key pairs and 80/80 sequential pairs. Row-menu Tab and Shift+Tab **8/8**. [Near-simultaneous inputs](evidence/frontend-qa/2026-12-11/develop/rapid-keyboard/targeted-results.json) · [Focus and sequential inputs](evidence/frontend-qa/2026-12-11/develop/navigation/targeted-results.json) |
+| #128 · View Transition and viewport resize | **0/24** page errors on `7506ffd`. [Chrome evidence](evidence/frontend-qa/2026-12-11/develop/navigation/targeted-results.json) |
+| Frontend regression and coverage | `7506ffd`: Vitest **231/231**, Chrome smoke **57/57** and production build passed. V8 lines/statements **97.58%**, branches **90.30%**, functions **88.65%**. [Develop coverage](evidence/frontend-qa/2026-12-11/develop/coverage-summary.json) · [Chrome smoke](evidence/frontend-qa/2026-12-11/develop/smoke/run.log) |
+| PR #133 · Release integration | **Blocked** by an add/add conflict in the Sprint 2 Figma review notes. Develop CI passed. The combined main candidate is pending. |
+| #138 / PR #139 · Password reset | **Request Changes** submitted on `73290e8`. Chrome **32/40 Pass**, Vitest **237/237**. Development StrictMode and signed-in request-new-link recovery each failed **4/4**. Production reset-form entry passed **4/4**. [Chrome matrix](evidence/frontend-qa/2026-12-11/pr139/password-reset/results.json) · [#140 StrictMode](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/140) · [#141 signed-in recovery](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/141) · [Published review](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/139#pullrequestreview-6297174069) |
+| PR #139 · Backend lifecycle and SMTP | Old-session invalidation and concurrent reset lifecycle are [backend QA handoff items](evidence/frontend-qa/2026-12-11/pr139/backend-qa-handoff-en.md). Live SMTP **Not Run** in frontend QA. |
+| #69 / live Figma / comma-configured Excel | Manual Windows banner **Fail**, live Figma **Blocked**, automatic CSV open in comma-configured Excel **Not Run**. Historical evidence preserved. |
+
+[Independent retest and review](TEST_REPORT.md#bağımsız-frontend-retest--11-aralık-2026)
+
+The first parallel coverage attempts passed 228/231 on develop and 236/237 on PR #139. The passing coverage runs used one worker and a 15 s per-test timeout. The QA delivery branch passed 231/231 with the same coverage totals and a successful frontend production build. [Coverage run details](TEST_REPORT.md#bağımsız-frontend-retest--11-aralık-2026) · [QA delivery coverage](evidence/frontend-qa/2026-12-11/develop/qa-branch-verification/coverage-summary.json)
+
 **Mock API** covers React behavior with fixture responses. **Real API** refers to the local Express and SQLite browser runs. **Intercepted request** means Chrome was running against the real application while Playwright aborted the selected GET. Pass refers to the named assertion or check. The last column records unverified acceptance criteria and evidence boundaries.
 
 The #103 and #95 follow-ups use [Sprint 3 SRS v0.6 draft](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/e0e5cda304dfa292fd0535ad3acc29a4e0204f81/docs/sprint-3/SRS.md). FE-AUTH-03 mock evidence uses QA head `257f18d` plus the new parameterized test. Both Chrome follow-ups use develop `1b2e02a` and temporary SQLite. See the [test report](TEST_REPORT.md#targeted-follow-up-for-103-and-95--2026-12-05) for details.
@@ -95,3 +114,33 @@ Geçici QA klasörü artık erişilebilir olmadığı için bu paketteki ekran g
 | #69 manual Windows visibility / live Figma | Existing **Fail / Blocked** records retained. | [#69 manual result](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7475572267) |
 
 **Regression:** 47 previous QA cases retained, Vitest **198/198**, Chrome smoke **57/57**. [Merged develop commit](https://github.com/Subscription-Tracking-System/subscription-tracking-system/commit/e4a55ad97816d7590d1efb8ef158e899c6b26edf) · [Validation JSON](evidence/frontend-qa/DEVELOP-e4a55ad/validation.json)
+
+## Develop and PR #129 review · 2026-12-10
+
+| Requirement or check | Status | Evidence |
+|---|---|---|
+| #128 · Browser smoke | **Develop CI 56/57, PR #129 CI Pass.** Installed Chrome smoke passed 57/57 on each build. A targeted resize during navigation yielded one page error in 24 attempts on `8e6a50d` and zero in 24 on `2ad28f1`. Merged develop verification is pending. | [Develop CI](https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/47918723829) · [PR CI](https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/47933777540) · [Local comparison](TEST_REPORT.md#128--ci-hatası-ve-yerel-karşılaştırma) |
+| Navigation shortcuts · Last destination | **P2 confirmed on both builds.** After two near-simultaneous trusted Chrome key-down events for Subscriptions and Calendar, Calendar briefly appears and Subscriptions replaces it. Reproduced 16/16 per build across EN/TR desktop and mobile emulation with keyboard input. | [Input and view evidence](evidence/frontend-qa/2026-12-10/8e6a50d/navigation-keyboard-proof/targeted-results.json) · [Draft](evidence/frontend-qa/2026-12-10/github-rapid-navigation-draft.md) |
+| #120 · Subscription row menu keyboard navigation | **P2 confirmed on both builds.** Tab and Shift+Tab return to the subscription link. Reproduced 8/8 per build across EN/TR desktop and mobile emulation with keyboard input. | [Focus evidence](evidence/frontend-qa/2026-12-10/8e6a50d/targeted-results.json) · [Draft for #120](evidence/frontend-qa/2026-12-10/github-120-keyboard-focus-draft.md) |
+| Proposed Lighthouse accessibility regression target ≥95 | **Published accessibility samples scored 100.** The proposed target also covers the subscription list and form states in each locale. Published mobile performance scores are 90 for Dashboard and 77 for sign-in. | [Quality measures](../sprint-2/quality-measures.md) · [Lighthouse results](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/8e6a50d/docs/sprint-3/evidence/lighthouse/README.md) |
+
+## Stacked frontend verification · 2026-12-10
+
+Candidate `186f7e13` tree on develop `3c90f68`. PR #129 is merged. PRs #131, #135 and #136 are open and tested as a stack. [Stack and test environment](TEST_REPORT.md#birleşik-frontend-düzeltmeleri--10-aralık-2026)
+
+| Check | Result | Evidence |
+|---|---|---|
+| #128 · Page transitions and viewport resize | **Pass.** Installed Chrome reported 0/24 errors on the combined candidate. Post-merge develop E2E CI passed. | [Chrome results](evidence/frontend-qa/stack-186f7e1/baseline/targeted-results.json) · [Develop CI](https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/48530196516) |
+| #130 / PR #131 · Subscription CSV and Excel export | **Pass.** Five EN/TR app, browser locale and timezone combinations passed CSV and XLSX structure checks. Excel Desktop opened five XLSX and three semicolon CSV exports with all eight columns. Automatic open in comma-configured Excel **Not Run**. | [Download results](evidence/frontend-qa/stack-186f7e1/exports/export-currency-results.json) · [Excel Desktop validation](evidence/frontend-qa/stack-186f7e1/exports/excel-desktop-retry.json) |
+| US-06 / #134 / PR #135 · Original subscription price and base totals | **Pass.** EN/TR status appeared and expired. The note persisted across reload. TRY 1,964.76 converted to USD 39.30 on the Dashboard. Original amounts and currencies stayed identical in the list and API. | [Currency results](evidence/frontend-qa/stack-186f7e1/exports/export-currency-results.json) |
+| #132 / PR #136 · Last navigation destination | **Pass.** The final selection stayed on Calendar in all 16 near-simultaneous and all 80 separately awaited keyboard trials. | [Near-simultaneous inputs](evidence/frontend-qa/stack-186f7e1/keyboard/targeted-results.json) · [Separate inputs](evidence/frontend-qa/stack-186f7e1/baseline/targeted-results.json) |
+| #120 / PR #136 · Row menu keyboard exit | **Pass.** Eight EN/TR desktop and mobile checks moved to the expected control with one Tab or Shift+Tab. | [Chrome focus results](evidence/frontend-qa/stack-186f7e1/baseline/targeted-results.json) |
+| Frontend regression | **Pass.** Vitest and coverage 229/229, production build successful, smoke 57/57. | [Test](evidence/frontend-qa/stack-186f7e1/test.log) · [Coverage](evidence/frontend-qa/stack-186f7e1/test-coverage.log) · [Build](evidence/frontend-qa/stack-186f7e1/build.log) · [Smoke](evidence/frontend-qa/stack-186f7e1/smoke.log) |
+| #69 manual Windows visibility / live Figma | **Not Run** in the stacked retest. Historical **Fail / Blocked** remain recorded. | [Previous validation](TEST_REPORT.md#sprint-3-nihai-frontend-qa--birleşik-develop--7-aralık-2026) · [#69 manual evidence](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7475572267) |
+
+## PR #135 · Currency switch during status Undo
+
+| Check | Develop `10d32a3` | PR #135 `1e15a06` | Evidence |
+|---|---|---|---|
+| US-06 / #134 · Preserve the active status Undo window during a base-currency change | **Pass 4/4.** EN/TR cancel and pause with TRY → USD. At approximately 5.5 seconds, the Undo PATCH returned HTTP 200 and the API confirmed ACTIVE. | **Fail 4/4.** Undo disappeared 114.1–258.5 ms after appearing. Final API status stayed CANCELLED or PAUSED. | [Develop timing and API](evidence/frontend-qa/pr135-undo/10d32a3/results.json) · [PR timing and API](evidence/frontend-qa/pr135-undo/1e15a06/results.json) · [Request Changes draft](evidence/frontend-qa/pr135-undo/github-135-request-changes-draft.md) |
+| Status Undo control without currency switch | **Pass 4/4.** | **Pass 4/4.** EN/TR cancel and pause, Undo remained usable at approximately 5.5 seconds and restored ACTIVE. | [Targeted retest](TEST_REPORT.md#pr-135--para-birimi-değişikliğinde-undo--hedefli-chrome-retest) |
