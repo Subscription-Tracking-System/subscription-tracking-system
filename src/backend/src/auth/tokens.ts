@@ -20,8 +20,9 @@ export class TokenService {
     if (secret.length < 32) throw new Error("The token secret must be at least 32 bytes long");
   }
 
-  issue(userId: string): { token: string; expiresAt: string } {
-    const iat = Math.floor(this.now().getTime() / 1000);
+  /** `notBefore` (seconds): the token's iat is never earlier, so it outlives a password change in the same second. */
+  issue(userId: string, notBefore = 0): { token: string; expiresAt: string } {
+    const iat = Math.max(Math.floor(this.now().getTime() / 1000), notBefore);
     const exp = iat + this.ttlSeconds;
     const body = `${HEADER}.${b64({ iss: TOKEN_ISSUER, sub: userId, iat, exp })}`;
     return { token: `${body}.${this.sign(body)}`, expiresAt: new Date(exp * 1000).toISOString() };

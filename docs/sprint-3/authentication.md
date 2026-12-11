@@ -120,11 +120,11 @@ answer **401**. The server log says `Sign-in: accounts only (test tokens are off
 |---|---|
 | Account discovery | Same 202 for known and unknown addresses; the e-mail is sent in the background, so the time of the answer does not depend on the address. |
 | Reset token | 32 random bytes (base64url). Only its **SHA-256** is stored (`password_resets.token_hash`), so a copy of the database cannot be used to reset a password. |
-| Lifetime | 30 minutes, one use. Using a link removes every other open link of that user. |
+| Lifetime | 30 minutes, one use. Using a link removes every other open link of that user at once (before the new password is hashed), so of two links used at the same moment only one can set a password. |
 | Abuse | At most 3 reset e-mails per address in 15 minutes; further requests still get 202 but send nothing. |
-| Old sessions | Saving a new password records `accounts.password_changed_at`; session tokens issued before it get 401 (a stolen session ends with the reset). The failed sign-in counter of the address is cleared. |
+| Old sessions | Saving a new password records `accounts.password_changed_at`; session tokens issued before it get 401 (a stolen session ends with the reset). Tokens carry whole seconds, so the change counts from the **next whole second**: a session issued earlier in the same second is rejected too, and tokens issued after the reset start at that second. The failed sign-in counter of the address is cleared. |
 | Link address | Built only from `APP_URL`, never from the request's `Host` header (no link to a foreign site). |
-| Token in the browser | Removed from the address bar with `history.replaceState` before anything else loads, so it does not stay in the history. |
+| Token in the browser | Read once when the screen opens, then removed from the address bar with `history.replaceState` in an effect, so it does not stay in the history. (Not in a state initializer: React StrictMode runs those twice in development, see #140.) |
 
 ### Storage
 
@@ -144,4 +144,8 @@ Migration **v4** adds `accounts.password_changed_at` and the table
   addresses, one use, expiry, other links removed, old sessions rejected, the request limit.
 - `tests/contract-responses.test.ts` and `tests/test_contract.py`: the two operations match the contract.
 - Frontend `src/components/auth.test.tsx`: request form and its checks, reset form from the link (token removed
-  from the address), password mismatch, invalid link with **Request a new link**, signed-in browser.
+  from the address), password mismatch, invalid link with **Request a new link**, signed-in browser; under
+  React StrictMode the reset form opens (#140) and **Request a new link** keeps the e-mail form in a signed-in
+  browser (#141).
+- Backend QA follow-up: a session issued in the same second as the reset is rejected; of two links used at
+  the same moment only one succeeds.

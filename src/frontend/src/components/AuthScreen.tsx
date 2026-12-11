@@ -22,23 +22,25 @@ const TITLE: Record<Mode, MessageKey> = { login: "auth.login", register: "auth.r
 const INTRO: Record<Mode, MessageKey> = { login: "auth.loginIntro", register: "auth.registerIntro", forgot: "auth.forgotIntro", reset: "auth.resetIntro" };
 const BUTTON: Record<Mode, MessageKey> = { login: "auth.loginButton", register: "auth.registerButton", forgot: "auth.forgotButton", reset: "auth.resetButton" };
 
+/** The token of a reset link (APP_URL/?reset=<token>, contract v0.7.0). Only reads: safe to call twice. */
+const readResetToken = (): string | null => new URLSearchParams(window.location.search).get("reset");
+
 /**
- * The token of a reset link (APP_URL/?reset=<token>, contract v0.7.0). It is taken out of the address
- * bar at once, so it does not stay in the history or leak through the Referer header.
+ * Takes the token out of the address bar, so it does not stay in the history or leak through the Referer
+ * header. Runs in an effect, never in a state initializer: React StrictMode calls initializers twice in
+ * development, and the second call would find no token (#140).
  */
-function takeResetToken(): string | null {
+function dropResetFromUrl() {
   const url = new URL(window.location.href);
-  const token = url.searchParams.get("reset");
-  if (token === null) return null;
+  if (!url.searchParams.has("reset")) return;
   url.searchParams.delete("reset");
   window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
-  return token;
 }
 
 /** Sign-in, sign-up (contract v0.6.0) and forgot password (v0.7.0). Shown whenever there is no session. */
 export function AuthScreen({ onLeaveReset }: { onLeaveReset?: () => void } = {}) {
   const { t, locale } = useI18n();
-  const [resetToken] = useState(takeResetToken);
+  const [resetToken] = useState(readResetToken);
   const [mode, setMode] = useState<Mode>(resetToken ? "reset" : "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -52,9 +54,12 @@ export function AuthScreen({ onLeaveReset }: { onLeaveReset?: () => void } = {})
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => { document.title = `${t(TITLE[mode])} · ${t("app.name")}`; }, [t, mode]);
+  useEffect(dropResetFromUrl, []);
 
   const switchMode = (m: Mode) => {
-    if (mode === "reset") onLeaveReset?.();
+    // Only going back to sign-in leaves the reset flow (a signed-in browser then returns to its workspace).
+    // "Request a new link" stays here, so the e-mail form shows even when a session is active (#141).
+    if (m === "login") onLeaveReset?.();
     setMode(m);
     setError(null);
     setSentTo(null);

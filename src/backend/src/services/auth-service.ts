@@ -118,12 +118,18 @@ export class AuthService {
    * other open links of the user stop working, and session tokens issued before now are rejected.
    */
   async resetPassword(token: string, password: string): Promise<AuthResult> {
-    const nowIso = this.now().toISOString();
-    const userId = this.resets.consume(sha256(token), nowIso);
+    const now = this.now();
+    const userId = this.resets.consume(sha256(token), now.toISOString());
     const account = userId ? this.accounts.findByUserId(userId) : undefined;
     if (!userId || !account) throw invalidResetToken();
-    this.accounts.updatePassword(userId, await hashPassword(password), nowIso);
+    // Remove the user's other links before the first await: a second link used at the same moment must fail,
+    // so two resets can never both set a password.
     this.resets.deleteForUser(userId);
+    const hash = await hashPassword(password);
+    // Session tokens carry whole seconds (iat). The change counts from the next whole second, so a token
+    // issued earlier in this same second is rejected too; tokens issued from now on start at that second.
+    const changedAt = new Date((Math.floor(now.getTime() / 1000) + 1) * 1000).toISOString();
+    this.accounts.updatePassword(userId, hash, changedAt);
     this.failures.delete(emailKey(account.email));
     return this.result(userId, account.email);
   }
@@ -139,6 +145,8 @@ export class AuthService {
   }
 
   private result(userId: string, email: string): AuthResult {
-    return { ...this.tokens.issue(userId), user: { id: userId, email } };
+    const changed = this.passwordChangedAt(userId);
+    const notBefore = changed ? Math.floor(Date.parse(changed) / 1000) : 0;
+    return { ...this.tokens.issue(userId, notBefore), user: { id: userId, email } };
   }
 }

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 // Local accounts (contract v0.6.0): sign-in / sign-up screen, session, sign-out.
+import { StrictMode } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
@@ -374,5 +375,38 @@ describe("forgot password", () => {
     fireEvent.click(screen.getByRole("button", { name: "Back to sign in" }));
     await screen.findByTestId("total");
     expect(getSession()?.token).toBe("tok-b");
+  });
+
+  it("#140: opens the reset form under React StrictMode (as main.tsx renders the app)", async () => {
+    window.history.replaceState(null, "", "/?reset=abcdefghijklmnopqrstuvwxyz012345");
+    render(<StrictMode><I18nProvider><App /></I18nProvider></StrictMode>);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Set a new password");
+    expect(window.location.search).toBe("");
+    fireEvent.change(screen.getByLabelText("New password"), { target: { value: "new secret 1" } });
+    fireEvent.change(screen.getByLabelText("Repeat the new password"), { target: { value: "new secret 1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save new password" }));
+    await screen.findByTestId("total");
+    expect(calls[0]?.body).toEqual({ token: "abcdefghijklmnopqrstuvwxyz012345", password: "new secret 1" });
+  });
+
+  it("#141: Request a new link keeps the e-mail form when this browser is still signed in", async () => {
+    signIn({ token: "tok-b", email: "old@example.com" });
+    window.history.replaceState(null, "", "/?reset=abcdefghijklmnopqrstuvwxyz012345");
+    authReply = problem(400, "INVALID_RESET_TOKEN");
+    render(<StrictMode><I18nProvider><App /></I18nProvider></StrictMode>);
+    fireEvent.change(screen.getByLabelText("New password"), { target: { value: "new secret 1" } });
+    fireEvent.change(screen.getByLabelText("Repeat the new password"), { target: { value: "new secret 1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save new password" }));
+    fireEvent.click(within(await screen.findByRole("alert")).getByRole("button", { name: "Request a new link" }));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Reset your password");
+    expect(screen.getByLabelText("E-mail address")).toBeTruthy();
+    expect(screen.queryByTestId("total")).toBeNull();
+    authReply = { status: 202 };
+    fireEvent.change(screen.getByLabelText("E-mail address"), { target: { value: "old@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send reset link" }));
+    await screen.findByRole("status");
+    expect(getSession()?.token).toBe("tok-b");
+    fireEvent.click(screen.getByRole("button", { name: "Back to sign in" }));
+    await screen.findByTestId("total");
   });
 });

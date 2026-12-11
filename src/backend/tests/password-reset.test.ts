@@ -125,6 +125,41 @@ describe("reset password", () => {
     expect(rows[0]!.expires_at).toBe("2026-12-11T09:30:00.000Z");
     await auth.resetPassword(token, "new password 2");
     expect(db.prepare("SELECT COUNT(*) AS n FROM password_resets").get()).toEqual({ n: 0 });
-    expect((db.prepare("SELECT password_changed_at FROM accounts").get() as { password_changed_at: string }).password_changed_at).toBe("2026-12-11T09:00:00.000Z");
+    expect((db.prepare("SELECT password_changed_at FROM accounts").get() as { password_changed_at: string }).password_changed_at).toBe("2026-12-11T09:00:01.000Z") // the next whole second: tokens of 09:00:00 end too;
+  });
+});
+
+describe("password reset edge cases (QA review of #139)", () => {
+  it("rejects a session issued earlier in the same second, while the new session and a sign-in in that second work", async () => {
+    clock = new Date("2026-12-11T09:00:00.100Z");
+    const { app, mailer } = setup();
+    const old = (await register(app)).body.token as string;
+    await request(app).post("/auth/forgot-password").send({ email: "furkan@example.com" });
+    await flush();
+    clock = new Date("2026-12-11T09:00:00.600Z"); // same whole second as the old session
+    const res = await request(app).post("/auth/reset-password").send({ token: tokenOf(mailer.sent[0]!), password: "new password 2" });
+    expect(res.status).toBe(200);
+    expect((await request(app).get("/subscriptions").set("Authorization", `Bearer ${old}`)).status).toBe(401);
+    expect((await request(app).get("/subscriptions").set("Authorization", `Bearer ${res.body.token}`)).status).toBe(200);
+    const login = await request(app).post("/auth/login").send({ email: "furkan@example.com", password: "new password 2" });
+    expect((await request(app).get("/subscriptions").set("Authorization", `Bearer ${login.body.token}`)).status).toBe(200);
+  });
+
+  it("lets only one of two links used at the same moment set a password", async () => {
+    const { app, mailer } = setup();
+    await register(app);
+    await request(app).post("/auth/forgot-password").send({ email: "furkan@example.com" });
+    await request(app).post("/auth/forgot-password").send({ email: "furkan@example.com" });
+    await flush();
+    const [a, b] = mailer.sent.map(tokenOf);
+    const results = await Promise.all([
+      request(app).post("/auth/reset-password").send({ token: a, password: "password from a" }),
+      request(app).post("/auth/reset-password").send({ token: b, password: "password from b" }),
+    ]);
+    expect(results.map((r) => r.status).sort()).toEqual([200, 400]);
+    const winner = results[0]!.status === 200 ? "password from a" : "password from b";
+    const loser = winner === "password from a" ? "password from b" : "password from a";
+    expect((await request(app).post("/auth/login").send({ email: "furkan@example.com", password: winner })).status).toBe(200);
+    expect((await request(app).post("/auth/login").send({ email: "furkan@example.com", password: loser })).status).toBe(401);
   });
 });
