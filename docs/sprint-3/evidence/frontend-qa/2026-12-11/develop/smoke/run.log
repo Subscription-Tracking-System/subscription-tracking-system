@@ -1,0 +1,58 @@
+PASS sign-in screen without a session
+PASS sign-up signs the user in
+PASS wrong password is refused
+PASS empty state on a fresh backend
+PASS UI sends Bearer token and exact Accept-Language en-US (NFR-CMP-02)
+PASS US-03 total TRY 899.50 (15.99 USD x 50 + 1200 / 12)
+PASS US-03 active count 2
+PASS US-06 USD total $17.99
+PASS US-06 EUR total €16.06 (16.0625 rounded half up)
+PASS validation: name, price and date errors shown
+PASS validation: focus moves to the first invalid field
+PASS 409 duplicate (trim + case-insensitive) under the name field
+PASS #53 form switched to TR
+PASS #53 typed name kept
+PASS #53 typed price kept
+PASS #53 error shown again in Turkish
+PASS US-01 language saved
+PASS #54 Tab after Save stays in the dialog
+PASS #54 20 more Tab presses never reach the page behind
+PASS #54 page behind is inert
+PASS #55 Escape closes the dialog
+PASS #55 focus is back on Add subscription
+PASS US-01 heading in Turkish
+PASS US-01 money in Turkish format
+PASS US-01 API called with tr-TR
+PASS US-01 language kept after reload
+PASS US-05 edit price -> total TRY 999.50
+PASS pause shows PAUSED badge
+PASS paused subscription excluded: TRY 100.00, count 1
+PASS resume counts it again: TRY 999.50
+PASS delete dialog offers cancel instead; status CANCELLED
+PASS cancelled subscription excluded: TRY 899.50, count 1
+PASS delete dialog starts on Keep subscription
+PASS deleted row is gone
+PASS #55 focus moves to the page heading after the row is gone
+PASS dashboard after delete: TRY 0.00, count 0
+PASS 8 popular service fills the name
+PASS 8 and sets the category
+PASS 2 trial badge in the list
+PASS 1 total TRY 239.99
+PASS 1 yearly TRY 2,879.88
+PASS 1 category split shows Music and Software
+PASS 5 forecast total shown
+PASS 3 reminder for Apple Music in 3 days
+PASS 3 reminder for the ending trial
+PASS 4 same-category suggestion
+PASS 7 budget warning from 80%
+PASS 7 budget exceeded
+PASS 4 budget exceeded suggestion
+PASS 3 calendar shows the payment on its day
+PASS 6 simulator saving TRY 80.00 per month
+PASS 6 simulation stored nothing
+PASS 69 reminder settings saved
+PASS 69 saved address is shown again
+PASS 69 test e-mail accepted
+PASS mobile 390 px: no horizontal scroll
+PASS no unexpected console or page errors (the 409 and the wrong-password 401 are expected)
+57/57 checks passed
