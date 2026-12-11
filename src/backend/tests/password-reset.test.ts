@@ -163,3 +163,68 @@ describe("password reset edge cases (QA review of #139)", () => {
     expect((await request(app).post("/auth/login").send({ email: "furkan@example.com", password: loser })).status).toBe(401);
   });
 });
+
+describe("password reset timing windows (backend QA of d27d61b by Baran)", () => {
+  /** AuthService on SQLite, as in production, with the test clock. */
+  function service() {
+    const db = openDatabase(":memory:");
+    const mailer = new LogMailer(() => {});
+    const tokens = new TokenService(SECRET, now);
+    const accounts = new SqliteAccountRepository(db);
+    const auth = new AuthService(accounts, tokens, now, { mailer, resets: new SqlitePasswordResetRepository(db) });
+    /** Whether a session token still passes the Auth Filter's check (signature, expiry, password change). */
+    const valid = (token: string) => {
+      const c = tokens.claims(token);
+      const changed = c && auth.passwordChangedAt(c.sub);
+      return !!c && !(changed && c.iat < Math.floor(Date.parse(changed) / 1000));
+    };
+    const link = async (email = "a@example.com") => {
+      auth.requestPasswordReset(email, "en-US");
+      await flush();
+      return tokenOf(mailer.sent.at(-1)!);
+    };
+    return { auth, valid, link, mailer };
+  }
+
+  it("A: a second reset in the same second ends the session the first reset gave out", async () => {
+    const { auth, valid, link } = service();
+    await auth.register("a@example.com", "old password 1");
+    const [l1, l2] = [await link(), await link()];
+    clock = new Date("2026-12-11T09:00:00.200Z");
+    const first = await auth.resetPassword(l1, "first new pass").catch(() => undefined);
+    // the first reset removed the other link, so ask for a fresh one in the same second
+    expect(first).toBeDefined();
+    await expect(auth.resetPassword(l2, "x".repeat(10))).rejects.toMatchObject({ code: "INVALID_RESET_TOKEN" });
+    const l3 = await link();
+    clock = new Date("2026-12-11T09:00:00.700Z");
+    const second = await auth.resetPassword(l3, "second new pass");
+    expect(valid(first!.token)).toBe(false);
+    expect(valid(second.token)).toBe(true);
+    expect(valid((await auth.login("a@example.com", "second new pass")).token)).toBe(true);
+  });
+
+  it("C: a link requested while the new password is being hashed does not outlive the reset", async () => {
+    const { auth, link } = service();
+    await auth.register("a@example.com", "old password 1");
+    const l1 = await link();
+    const pending = auth.resetPassword(l1, "new password 1"); // now hashing
+    const during = await link();
+    await pending;
+    await expect(auth.resetPassword(during, "another pass 1")).rejects.toMatchObject({ code: "INVALID_RESET_TOKEN" });
+  });
+
+  it("E: a sign-in with the old password that overlaps a reset never leaves a working session", async () => {
+    for (let run = 0; run < 12; run++) {
+      const { auth, valid, link } = service();
+      await auth.register("a@example.com", "old password 1");
+      const l = await link();
+      const [login] = await Promise.allSettled([
+        auth.login("a@example.com", "old password 1"),
+        run % 2 ? auth.resetPassword(l, "new password 1") : Promise.resolve().then(() => auth.resetPassword(l, "new password 1")),
+      ]);
+      if (login.status === "fulfilled") expect(valid(login.value.token), `run ${run}`).toBe(false);
+      else expect(login.reason, `run ${run}`).toMatchObject({ code: "INVALID_CREDENTIALS" });
+      await expect(auth.login("a@example.com", "old password 1")).rejects.toMatchObject({ code: "INVALID_CREDENTIALS" });
+    }
+  });
+});

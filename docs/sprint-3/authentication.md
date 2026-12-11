@@ -120,9 +120,9 @@ answer **401**. The server log says `Sign-in: accounts only (test tokens are off
 |---|---|
 | Account discovery | Same 202 for known and unknown addresses; the e-mail is sent in the background, so the time of the answer does not depend on the address. |
 | Reset token | 32 random bytes (base64url). Only its **SHA-256** is stored (`password_resets.token_hash`), so a copy of the database cannot be used to reset a password. |
-| Lifetime | 30 minutes, one use. Using a link removes every other open link of that user at once (before the new password is hashed), so of two links used at the same moment only one can set a password. |
+| Lifetime | 30 minutes, one use. Using a link removes every other open link of that user at once (before the new password is hashed), so of two links used at the same moment only one can set a password. They are removed once more right before the new password is saved, so a link requested while the password was being hashed does not survive either. A link is used up when it is checked: if saving the new password then fails (e.g. the database is down), the user asks for a new link; nothing is half-changed. |
 | Abuse | At most 3 reset e-mails per address in 15 minutes; further requests still get 202 but send nothing. |
-| Old sessions | Saving a new password records `accounts.password_changed_at`; session tokens issued before it get 401 (a stolen session ends with the reset). Tokens carry whole seconds, so the change counts from the **next whole second**: a session issued earlier in the same second is rejected too, and tokens issued after the reset start at that second. The failed sign-in counter of the address is cleared. |
+| Old sessions | Saving a new password records `accounts.password_changed_at`; session tokens issued before it get 401 (a stolen session ends with the reset). Tokens carry whole seconds, so the change counts from the **next whole second**: a session issued earlier in the same second is rejected too, and tokens issued after the reset start at that second. Each change is also at least one second after the previous one, so a second reset in the same second still ends the session the first reset gave out. A sign-in with the old password that was being checked while the reset saved the new one is refused (the stored hash is compared again before the session is issued). The failed sign-in counter of the address is cleared. |
 | Link address | Built only from `APP_URL`, never from the request's `Host` header (no link to a foreign site). |
 | Token in the browser | Read once when the screen opens, then removed from the address bar with `history.replaceState` in an effect, so it does not stay in the history. (Not in a state initializer: React StrictMode runs those twice in development, see #140.) |
 
@@ -149,3 +149,6 @@ Migration **v4** adds `accounts.password_changed_at` and the table
   browser (#141).
 - Backend QA follow-up: a session issued in the same second as the reset is rejected; of two links used at
   the same moment only one succeeds.
+- Backend QA of d27d61b (Baran): a second reset in the same second ends the first reset's session (A); a link
+  requested during hashing does not outlive the reset (C); a sign-in with the old password overlapping a reset
+  never leaves a working session (E, 12 runs in both orders).

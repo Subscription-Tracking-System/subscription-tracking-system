@@ -74,6 +74,7 @@ export class AuthService {
     const f = this.failures.get(key);
     if (f && now - f.since < FAILED_LOGIN_WINDOW_MS && f.count >= MAX_FAILED_LOGINS) throw tooManyAttempts();
     const account = this.accounts.findByEmail(email);
+    const checkedHash = account?.passwordHash; // kept apart: a repository may update the account object in place
     const ok = account
       ? await verifyPassword(password, account.passwordHash)
       : (await verifyPassword(password, await (this.dummyHash ??= hashPassword("not-a-real-password"))), false);
@@ -82,6 +83,9 @@ export class AuthService {
       this.failures.set(key, { count: fresh ? 1 : f.count + 1, since: fresh ? now : f.since });
       throw invalidCredentials();
     }
+    // A reset may have set a new password while the old one was being checked: then the old password no
+    // longer opens the account, so no session may come out of it.
+    if (this.accounts.findByUserId(account.userId)?.passwordHash !== checkedHash) throw invalidCredentials();
     this.failures.delete(key);
     return this.result(account.userId, account.email);
   }
@@ -126,9 +130,16 @@ export class AuthService {
     // so two resets can never both set a password.
     this.resets.deleteForUser(userId);
     const hash = await hashPassword(password);
+    // A link requested while the password was being hashed must not outlive this reset either. From here
+    // to the update nothing awaits, so no new link can slip in between.
+    this.resets.deleteForUser(userId);
     // Session tokens carry whole seconds (iat). The change counts from the next whole second, so a token
     // issued earlier in this same second is rejected too; tokens issued from now on start at that second.
-    const changedAt = new Date((Math.floor(now.getTime() / 1000) + 1) * 1000).toISOString();
+    // It is also always after the previous change, so a second reset in the same second still ends the
+    // session that the first reset gave out.
+    const previous = this.passwordChangedAt(userId);
+    const sec = Math.max(Math.floor(now.getTime() / 1000) + 1, previous ? Math.floor(Date.parse(previous) / 1000) + 1 : 0);
+    const changedAt = new Date(sec * 1000).toISOString();
     this.accounts.updatePassword(userId, hash, changedAt);
     this.failures.delete(emailKey(account.email));
     return this.result(userId, account.email);
