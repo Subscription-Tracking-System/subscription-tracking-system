@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: subscription-tracking-system
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    disk:
+      name: sts-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "8000"
+      - key: STATIC_DIR
+        value: frontend/dist
+      - key: DB_PATH
+        value: /data/subscriptions.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AUTH_TEST_TOKENS
+        value: "off"
+      - key: REMINDER_INTERVAL_MINUTES
+        value: "60"
+      - key: APP_URL
+        value: https://subscription-tracking-system.onrender.com

@@ -1,0 +1,17 @@
+theme: Pass
+glass: Pass
+palette: Pass
+detail: Pass
+navigation: Fail Unexpected accessible names: see navigation-accessible-names.json
+quick: Pass
+summary: Pass
+loading: Pass
+list_csv: Pass
+tour: Pass
+period_chart_motion: Pass
+undo: Pass
+form_focus: Pass
+browser_notification: Pass
+contrast: Fail See contrast.json for failed samples
+axe: Pass
+smoke exit=0

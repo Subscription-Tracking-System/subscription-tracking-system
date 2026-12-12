@@ -1,0 +1,21 @@
+%% Overview: screen map of the first release (US-01..US-06)
+flowchart TD
+    classDef screen fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
+    classDef overlay fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef global fill:#ECFDF5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+
+    START(["User opens the web app"]):::global --> LANG["Global header<br/>Language switch TR / EN (US-01)<br/>Base currency selector (US-06)"]:::global
+    LANG --> DASH["S1 Dashboard<br/>Monthly total, active count (US-03)"]:::screen
+    DASH --> LIST["S2 Subscription list<br/>Filter by status"]:::screen
+    DASH -->|"Add subscription"| ADD["S3 Add subscription form (US-02)"]:::overlay
+    LIST -->|"Add subscription"| ADD
+    LIST -->|"Edit"| EDIT["S4 Edit subscription form (US-05)"]:::overlay
+    LIST -->|"Pause / Resume / Cancel"| STATUS["S5 Status change (PATCH status)"]:::overlay
+    LIST -->|"Delete"| DEL["S6 Delete confirmation (US-05)"]:::overlay
+    ADD -->|"Saved"| DASH
+    EDIT -->|"Saved"| DASH
+    STATUS -->|"Saved"| DASH
+    DEL -->|"Deleted"| DASH
+    LIST -.->|"No data"| EMPTY["S7 Empty state"]:::screen
+    EMPTY -->|"Add subscription"| ADD
+    DASH -.->|"Request failed"| ERR["S8 Error banner<br/>401 / 400 / 404 / 409 / network"]:::overlay

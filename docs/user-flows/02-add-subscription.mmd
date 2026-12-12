@@ -1,0 +1,27 @@
+%% US-02 Add a subscription (multi-currency)
+flowchart TD
+    classDef start fill:#ECFDF5,stroke:#059669,color:#064E3B
+    classDef step fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+    classDef decision fill:#FFF7ED,stroke:#EA580C,color:#7C2D12
+    classDef api fill:#F5F3FF,stroke:#7C3AED,color:#2E1065
+    classDef err fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D
+
+    A(["User on Dashboard or List"]):::start --> B["Click Add subscription"]:::step
+    B --> C["Open form: name, price, currency TRY/USD/EUR,<br/>billing cycle MONTHLY/YEARLY, renewal date"]:::step
+    C --> D["User fills in the fields and submits"]:::step
+    D --> E{"Client-side check:<br/>name not blank, price is a number >= 0,<br/>date present?"}:::decision
+    E -->|"No"| F["Show inline field errors<br/>(localized), keep form open"]:::err
+    F --> C
+    E -->|"Yes"| G["POST /subscriptions<br/>createSubscription"]:::api
+    G --> H{"Response"}:::decision
+    H -->|"201 Created"| I["Close form, show success toast"]:::step
+    I --> J["Refetch list and<br/>GET /dashboard/summary"]:::api
+    J --> K["New item shown with original currency<br/>formatted per UI language; total updated"]:::step
+    K --> Z(["Done"]):::start
+    H -->|"400 invalid"| L["400 INVALID_INPUT or INVALID_CURRENCY:<br/>show localized detail, keep values"]:::err
+    L --> C
+    H -->|"409 duplicate"| M["DUPLICATE_SUBSCRIPTION: name-field error<br/>(same name after trim, ignoring case)"]:::err
+    M --> C
+    H -->|"401"| N["Show session banner:<br/>valid token required"]:::err
+    H -->|"Network / 5xx"| O["Show retry banner,<br/>keep entered values"]:::err
+    O --> C

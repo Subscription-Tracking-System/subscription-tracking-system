@@ -1,0 +1,64 @@
+{
+  "develop": "e4a55ad97816d7590d1efb8ef158e899c6b26edf",
+  "chrome": "158.0.8127.108",
+  "vitest": {
+    "pass": 198,
+    "files": 13
+  },
+  "previousQaCasesRetained": 47,
+  "unchangedTestFilesFromCombinedCandidate": [
+    "src/frontend/src/App.test.tsx",
+    "src/frontend/src/api/client.test.ts",
+    "src/frontend/src/components/BudgetDialog.test.tsx",
+    "src/frontend/src/components/auth.test.tsx",
+    "src/frontend/src/components/dialogs.test.tsx",
+    "src/frontend/src/components/extras.test.tsx",
+    "src/frontend/src/components/features.test.tsx",
+    "src/frontend/src/components/notifications.test.tsx",
+    "src/frontend/src/components/refresh.test.tsx",
+    "src/frontend/src/i18n/coverage.test.tsx",
+    "src/frontend/src/i18n/i18n.test.ts",
+    "src/frontend/src/lib/catalog.test.ts",
+    "src/frontend/src/lib/money.test.ts"
+  ],
+  "coverage": {
+    "lines": {
+      "total": 2331,
+      "covered": 2272,
+      "skipped": 0,
+      "pct": 97.46
+    },
+    "statements": {
+      "total": 2331,
+      "covered": 2272,
+      "skipped": 0,
+      "pct": 97.46
+    },
+    "branches": {
+      "total": 1298,
+      "covered": 1192,
+      "skipped": 0,
+      "pct": 91.83
+    },
+    "functions": {
+      "total": 303,
+      "covered": 273,
+      "skipped": 0,
+      "pct": 90.09
+    }
+  },
+  "frontendProductionDependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "chromeSmoke": {
+    "passed": 57,
+    "total": 57
+  },
+  "appCi": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/47789697324",
+  "contractCi": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/47789697257"
+}

@@ -1,0 +1,11 @@
+{
+  "develop": "7506ffd12419bae8dba2f5dfb003b1182b0a103f",
+  "pr139": "73290e8fe278a1fcdeb1a111cbdd10b0d6919264",
+  "chrome": "158.0.8127.108",
+  "node": "22.22.0",
+  "playwright": null,
+  "mobile": "390x844 touch emulation",
+  "desktop": "1366x768",
+  "environment": "Windows, loopback only, temporary SQLite, synthetic accounts, local log mailer",
+  "coverageRetryFlags": "--maxWorkers=1 --minWorkers=1 --testTimeout=15000"
+}

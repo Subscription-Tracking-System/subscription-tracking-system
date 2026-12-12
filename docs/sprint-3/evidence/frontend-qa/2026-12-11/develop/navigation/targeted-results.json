@@ -1,0 +1,1650 @@
+{
+  "commit": "7506ffd12419bae8dba2f5dfb003b1182b0a103f",
+  "chrome": "158.0.8127.108",
+  "contexts": [
+    {
+      "locale": "en-US",
+      "size": "desktop",
+      "viewport": [
+        1366,
+        768
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Edit",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Edit</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Edit",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Edit</button>"
+          },
+          "matches_baseline": true
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Download CSV",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">Download CSV</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Download CSV",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">Download CSV</button>"
+          },
+          "matches_baseline": true
+        }
+      ],
+      "rapid_navigation": [
+        {
+          "attempt": 1,
+          "requested_gap_ms": 0,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 4419.199999999953
+            },
+            {
+              "view": "Calendar",
+              "ms": 4456.5
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 2,
+          "requested_gap_ms": 3,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 5383.699999999953
+            },
+            {
+              "view": "Calendar",
+              "ms": 5419.800000000047
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 3,
+          "requested_gap_ms": 8,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 6375.59999999986
+            },
+            {
+              "view": "Calendar",
+              "ms": 6424.899999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 4,
+          "requested_gap_ms": 16,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 7357.899999999907
+            },
+            {
+              "view": "Calendar",
+              "ms": 7395.399999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 5,
+          "requested_gap_ms": 0,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 8366.800000000047
+            },
+            {
+              "view": "Calendar",
+              "ms": 8389.5
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 6,
+          "requested_gap_ms": 3,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 9344.899999999907
+            },
+            {
+              "view": "Calendar",
+              "ms": 9374.800000000047
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 7,
+          "requested_gap_ms": 8,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 10306
+            },
+            {
+              "view": "Calendar",
+              "ms": 10329.09999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 8,
+          "requested_gap_ms": 16,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 11286.09999999986
+            },
+            {
+              "view": "Calendar",
+              "ms": 11335.899999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 9,
+          "requested_gap_ms": 0,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 12271.199999999953
+            },
+            {
+              "view": "Calendar",
+              "ms": 12289.300000000047
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 10,
+          "requested_gap_ms": 3,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 13252.300000000047
+            },
+            {
+              "view": "Calendar",
+              "ms": 13298.899999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 11,
+          "requested_gap_ms": 8,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 14263.09999999986
+            },
+            {
+              "view": "Calendar",
+              "ms": 14309.59999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 12,
+          "requested_gap_ms": 16,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 15267.800000000047
+            },
+            {
+              "view": "Calendar",
+              "ms": 15324
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 13,
+          "requested_gap_ms": 0,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 16258.800000000047
+            },
+            {
+              "view": "Calendar",
+              "ms": 16292.699999999953
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 14,
+          "requested_gap_ms": 3,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 17238.800000000047
+            },
+            {
+              "view": "Calendar",
+              "ms": 17267.09999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 15,
+          "requested_gap_ms": 8,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 18218.59999999986
+            },
+            {
+              "view": "Calendar",
+              "ms": 18269.59999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 16,
+          "requested_gap_ms": 16,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 19216.800000000047
+            },
+            {
+              "view": "Calendar",
+              "ms": 19275.09999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 17,
+          "requested_gap_ms": 0,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 20238.5
+            },
+            {
+              "view": "Calendar",
+              "ms": 20256.699999999953
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 18,
+          "requested_gap_ms": 3,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 21234.399999999907
+            },
+            {
+              "view": "Calendar",
+              "ms": 21262.800000000047
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 19,
+          "requested_gap_ms": 8,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 22241.59999999986
+            },
+            {
+              "view": "Calendar",
+              "ms": 22281.800000000047
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 20,
+          "requested_gap_ms": 16,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 23243.800000000047
+            },
+            {
+              "view": "Calendar",
+              "ms": 23294.199999999953
+            }
+          ],
+          "page_errors": []
+        }
+      ],
+      "resize_page_errors": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "all_page_errors": []
+    },
+    {
+      "locale": "en-US",
+      "size": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Edit",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Edit</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Edit",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Edit</button>"
+          },
+          "matches_baseline": true
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Download CSV",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">Download CSV</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Download CSV",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">Download CSV</button>"
+          },
+          "matches_baseline": true
+        }
+      ],
+      "rapid_navigation": [
+        {
+          "attempt": 1,
+          "requested_gap_ms": 0,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 1477.5999999998603
+            },
+            {
+              "view": "Calendar",
+              "ms": 1497.5
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 2,
+          "requested_gap_ms": 3,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 2435.0999999998603
+            },
+            {
+              "view": "Calendar",
+              "ms": 2467.2999999998137
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 3,
+          "requested_gap_ms": 8,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 3400.7999999998137
+            },
+            {
+              "view": "Calendar",
+              "ms": 3440
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 4,
+          "requested_gap_ms": 16,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 4379.59999999986
+            },
+            {
+              "view": "Calendar",
+              "ms": 4413.5
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 5,
+          "requested_gap_ms": 0,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 5353.299999999814
+            },
+            {
+              "view": "Calendar",
+              "ms": 5376.399999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 6,
+          "requested_gap_ms": 3,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 6324
+            },
+            {
+              "view": "Calendar",
+              "ms": 6349.09999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 7,
+          "requested_gap_ms": 8,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 7293.699999999953
+            },
+            {
+              "view": "Calendar",
+              "ms": 7318.59999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 8,
+          "requested_gap_ms": 16,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 8259.799999999814
+            },
+            {
+              "view": "Calendar",
+              "ms": 8304.5
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 9,
+          "requested_gap_ms": 0,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 9241.799999999814
+            },
+            {
+              "view": "Calendar",
+              "ms": 9260.699999999953
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 10,
+          "requested_gap_ms": 3,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 10216.59999999986
+            },
+            {
+              "view": "Calendar",
+              "ms": 10239.799999999814
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 11,
+          "requested_gap_ms": 8,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 11202
+            },
+            {
+              "view": "Calendar",
+              "ms": 11235.799999999814
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 12,
+          "requested_gap_ms": 16,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 12194.899999999907
+            },
+            {
+              "view": "Calendar",
+              "ms": 12237.399999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 13,
+          "requested_gap_ms": 0,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 13186.5
+            },
+            {
+              "view": "Calendar",
+              "ms": 13204.699999999953
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 14,
+          "requested_gap_ms": 3,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 14156.59999999986
+            },
+            {
+              "view": "Calendar",
+              "ms": 14185
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 15,
+          "requested_gap_ms": 8,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 15125.899999999907
+            },
+            {
+              "view": "Calendar",
+              "ms": 15178.59999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 16,
+          "requested_gap_ms": 16,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 16138
+            },
+            {
+              "view": "Calendar",
+              "ms": 16180.799999999814
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 17,
+          "requested_gap_ms": 0,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 17149.399999999907
+            },
+            {
+              "view": "Calendar",
+              "ms": 17169.299999999814
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 18,
+          "requested_gap_ms": 3,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 18117.799999999814
+            },
+            {
+              "view": "Calendar",
+              "ms": 18153.199999999953
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 19,
+          "requested_gap_ms": 8,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 19103.699999999953
+            },
+            {
+              "view": "Calendar",
+              "ms": 19142.399999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 20,
+          "requested_gap_ms": 16,
+          "final_view": "Calendar",
+          "expected": "Calendar",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 20088.699999999953
+            },
+            {
+              "view": "Calendar",
+              "ms": 20126.399999999907
+            }
+          ],
+          "page_errors": []
+        }
+      ],
+      "resize_page_errors": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "all_page_errors": []
+    },
+    {
+      "locale": "tr-TR",
+      "size": "desktop",
+      "viewport": [
+        1366,
+        768
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Düzenle",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Düzenle</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Düzenle",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Düzenle</button>"
+          },
+          "matches_baseline": true
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "CSV indir",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">CSV indir</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "CSV indir",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">CSV indir</button>"
+          },
+          "matches_baseline": true
+        }
+      ],
+      "rapid_navigation": [
+        {
+          "attempt": 1,
+          "requested_gap_ms": 0,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 2129.1999999999534
+            },
+            {
+              "view": "Takvim",
+              "ms": 2152
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 2,
+          "requested_gap_ms": 3,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 3088
+            },
+            {
+              "view": "Takvim",
+              "ms": 3122.5999999998603
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 3,
+          "requested_gap_ms": 8,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 4060.6999999999534
+            },
+            {
+              "view": "Takvim",
+              "ms": 4097.699999999953
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 4,
+          "requested_gap_ms": 16,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 5058.5
+            },
+            {
+              "view": "Takvim",
+              "ms": 5106.5
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 5,
+          "requested_gap_ms": 0,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 6045.199999999953
+            },
+            {
+              "view": "Takvim",
+              "ms": 6064
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 6,
+          "requested_gap_ms": 3,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 7005.5
+            },
+            {
+              "view": "Takvim",
+              "ms": 7030.799999999814
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 7,
+          "requested_gap_ms": 8,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 7974.399999999907
+            },
+            {
+              "view": "Takvim",
+              "ms": 8011.59999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 8,
+          "requested_gap_ms": 16,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 8950.399999999907
+            },
+            {
+              "view": "Takvim",
+              "ms": 8990.399999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 9,
+          "requested_gap_ms": 0,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 9975.09999999986
+            },
+            {
+              "view": "Takvim",
+              "ms": 9996
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 10,
+          "requested_gap_ms": 3,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 10943.5
+            },
+            {
+              "view": "Takvim",
+              "ms": 10966.399999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 11,
+          "requested_gap_ms": 8,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 11926.5
+            },
+            {
+              "view": "Takvim",
+              "ms": 11962.399999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 12,
+          "requested_gap_ms": 16,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 12910.899999999907
+            },
+            {
+              "view": "Takvim",
+              "ms": 12949.399999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 13,
+          "requested_gap_ms": 0,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 13910.899999999907
+            },
+            {
+              "view": "Takvim",
+              "ms": 13933.09999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 14,
+          "requested_gap_ms": 3,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 14886.899999999907
+            },
+            {
+              "view": "Takvim",
+              "ms": 14923.899999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 15,
+          "requested_gap_ms": 8,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 15875.199999999953
+            },
+            {
+              "view": "Takvim",
+              "ms": 15913
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 16,
+          "requested_gap_ms": 16,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 16861.59999999986
+            },
+            {
+              "view": "Takvim",
+              "ms": 16896.199999999953
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 17,
+          "requested_gap_ms": 0,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 17875
+            },
+            {
+              "view": "Takvim",
+              "ms": 17908.59999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 18,
+          "requested_gap_ms": 3,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 18884.299999999814
+            },
+            {
+              "view": "Takvim",
+              "ms": 18911.09999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 19,
+          "requested_gap_ms": 8,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 19862.5
+            },
+            {
+              "view": "Takvim",
+              "ms": 19901.799999999814
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 20,
+          "requested_gap_ms": 16,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 20851.09999999986
+            },
+            {
+              "view": "Takvim",
+              "ms": 20905.399999999907
+            }
+          ],
+          "page_errors": []
+        }
+      ],
+      "resize_page_errors": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "all_page_errors": []
+    },
+    {
+      "locale": "tr-TR",
+      "size": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Düzenle",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Düzenle</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Düzenle",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Düzenle</button>"
+          },
+          "matches_baseline": true
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "CSV indir",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">CSV indir</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "CSV indir",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">CSV indir</button>"
+          },
+          "matches_baseline": true
+        }
+      ],
+      "rapid_navigation": [
+        {
+          "attempt": 1,
+          "requested_gap_ms": 0,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 1536.1999999999534
+            },
+            {
+              "view": "Takvim",
+              "ms": 1555.8999999999069
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 2,
+          "requested_gap_ms": 3,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 2537.5999999998603
+            },
+            {
+              "view": "Takvim",
+              "ms": 2571.0999999998603
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 3,
+          "requested_gap_ms": 8,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 3534.5999999998603
+            },
+            {
+              "view": "Takvim",
+              "ms": 3566.399999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 4,
+          "requested_gap_ms": 16,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 4538.09999999986
+            },
+            {
+              "view": "Takvim",
+              "ms": 4572
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 5,
+          "requested_gap_ms": 0,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 5528.399999999907
+            },
+            {
+              "view": "Takvim",
+              "ms": 5547.399999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 6,
+          "requested_gap_ms": 3,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 6508.699999999953
+            },
+            {
+              "view": "Takvim",
+              "ms": 6647
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 7,
+          "requested_gap_ms": 8,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 7603.299999999814
+            },
+            {
+              "view": "Takvim",
+              "ms": 7635.899999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 8,
+          "requested_gap_ms": 16,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 8588.299999999814
+            },
+            {
+              "view": "Takvim",
+              "ms": 8625.899999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 9,
+          "requested_gap_ms": 0,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 9585.699999999953
+            },
+            {
+              "view": "Takvim",
+              "ms": 9603.59999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 10,
+          "requested_gap_ms": 3,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 10570.5
+            },
+            {
+              "view": "Takvim",
+              "ms": 10592.5
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 11,
+          "requested_gap_ms": 8,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 11529.899999999907
+            },
+            {
+              "view": "Takvim",
+              "ms": 11573.799999999814
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 12,
+          "requested_gap_ms": 16,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 12514.09999999986
+            },
+            {
+              "view": "Takvim",
+              "ms": 12556.699999999953
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 13,
+          "requested_gap_ms": 0,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 13510.399999999907
+            },
+            {
+              "view": "Takvim",
+              "ms": 13533.299999999814
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 14,
+          "requested_gap_ms": 3,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 14494.899999999907
+            },
+            {
+              "view": "Takvim",
+              "ms": 14528.59999999986
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 15,
+          "requested_gap_ms": 8,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 15465.5
+            },
+            {
+              "view": "Takvim",
+              "ms": 15496.299999999814
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 16,
+          "requested_gap_ms": 16,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 16436.699999999953
+            },
+            {
+              "view": "Takvim",
+              "ms": 16499
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 17,
+          "requested_gap_ms": 0,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 17457.799999999814
+            },
+            {
+              "view": "Takvim",
+              "ms": 17476.399999999907
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 18,
+          "requested_gap_ms": 3,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 18421.299999999814
+            },
+            {
+              "view": "Takvim",
+              "ms": 18458.199999999953
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 19,
+          "requested_gap_ms": 8,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 19396.199999999953
+            },
+            {
+              "view": "Takvim",
+              "ms": 19436
+            }
+          ],
+          "page_errors": []
+        },
+        {
+          "attempt": 20,
+          "requested_gap_ms": 16,
+          "final_view": "Takvim",
+          "expected": "Takvim",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 20388.799999999814
+            },
+            {
+              "view": "Takvim",
+              "ms": 20449.299999999814
+            }
+          ],
+          "page_errors": []
+        }
+      ],
+      "resize_page_errors": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "all_page_errors": []
+    }
+  ]
+}

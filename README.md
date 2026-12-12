@@ -6,7 +6,9 @@ English.
 
 This branch contains the Sprint 1 project foundation: an API contract,
 integration decisions, repository guidance, and automated contract checks.
-It does not contain an implemented frontend, backend, or deployed service.
+Sprint 2 adds interactive prototype and user-flow documentation. Sprint 3 turns the
+backend/frontend in `src/backend/` and `src/frontend/` into a working MVP: the React UI uses the
+Express API for every operation (see `docs/sprint-3/mvp-integration.md`).
 
 ## First release scope
 
@@ -19,6 +21,20 @@ It does not contain an implemented frontend, backend, or deployed service.
 
 Live banking, payment processing, automated cancellation, renewal notifications,
 forecasts, appointments, and live exchange-rate integrations are deferred.
+
+## Run the app
+
+Node.js 22. Development: `npm ci && npm run dev` in `src/backend` (API on port 8000) and in
+`src/frontend` (UI on http://localhost:5173). One process serving UI and API, as in production:
+
+```sh
+cd src/frontend && npm ci && npm run build
+cd ../backend && npm ci && npm run build && STATIC_DIR=../frontend/dist npm start   # http://localhost:8000
+```
+
+Details, environment variables and deployment notes: `docs/sprint-3/mvp-integration.md`.
+Persistent storage (`DB_PATH`): `docs/sprint-3/database.md`. E-mail reminders (`SMTP_URL`): `docs/sprint-3/reminders.md`.
+Sign-up and sign-in (`JWT_SECRET`, `AUTH_TEST_TOKENS`): `docs/sprint-3/authentication.md`.
 
 ## Validate the contract
 

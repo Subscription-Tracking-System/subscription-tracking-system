@@ -1,0 +1,10 @@
+[
+  {
+    "case": "contrast",
+    "commit": "9fb208f866fab868ce892f09aa7473a9c2e7e9e6",
+    "chrome": "158.0.8127.108",
+    "status": "Fail",
+    "detail": "See contrast.json for failed samples",
+    "screenshot": "contrast.png"
+  }
+]

@@ -1,0 +1,174 @@
+{
+  "commit": "477ef133361c8410afe3ecfb48f4986b4aa632a3",
+  "chrome": "158.0.8127.108",
+  "102-en-list": {
+    "language": "en",
+    "path": "list",
+    "editRoute": false,
+    "detailActions": null,
+    "status": "CANCELLED",
+    "expectedOriginalCurrency": "EUR",
+    "nextCharge": 12.34,
+    "expectedMessage": "QA en list: You avoided a future charge of €12.34 by canceling your free trial.",
+    "statusMessage": "Status changed to Cancelled. QA en list: You avoided a future charge of €12.34 by canceling your free trial.",
+    "avoidedMessageShown": true,
+    "undoOutsideStatus": true,
+    "restoredStatus": "ACTIVE",
+    "editedNameAfterUndo": "QA en list",
+    "result": "Pass"
+  },
+  "102-en-detail": {
+    "language": "en",
+    "path": "detail",
+    "editRoute": true,
+    "detailActions": [
+      "Edit",
+      "Pause",
+      "Simulate cancelling",
+      "Delete"
+    ],
+    "status": "CANCELLED",
+    "expectedOriginalCurrency": "EUR",
+    "nextCharge": 12.34,
+    "expectedMessage": "QA en detail edited: You avoided a future charge of €12.34 by canceling your free trial.",
+    "statusMessage": "Subscription updated. Status changed to Cancelled. QA en detail edited: You avoided a future charge of €12.34 by canceling your free trial.",
+    "avoidedMessageShown": true,
+    "undoOutsideStatus": true,
+    "restoredStatus": "ACTIVE",
+    "editedNameAfterUndo": "QA en detail edited",
+    "result": "Pass"
+  },
+  "102-en-paid": {
+    "language": "en",
+    "path": "paid",
+    "editRoute": false,
+    "detailActions": null,
+    "status": "CANCELLED",
+    "expectedOriginalCurrency": "EUR",
+    "nextCharge": 12.34,
+    "expectedMessage": null,
+    "statusMessage": "Status changed to Cancelled.",
+    "avoidedMessageShown": false,
+    "undoOutsideStatus": true,
+    "restoredStatus": "ACTIVE",
+    "editedNameAfterUndo": "QA en paid",
+    "result": "Pass"
+  },
+  "102-en-paid-detail": {
+    "language": "en",
+    "path": "paid-detail",
+    "editRoute": true,
+    "detailActions": [
+      "Edit",
+      "Pause",
+      "Simulate cancelling",
+      "Delete"
+    ],
+    "status": "CANCELLED",
+    "expectedOriginalCurrency": "EUR",
+    "nextCharge": 12.34,
+    "expectedMessage": null,
+    "statusMessage": "Subscription updated. Status changed to Cancelled.",
+    "avoidedMessageShown": false,
+    "undoOutsideStatus": true,
+    "restoredStatus": "ACTIVE",
+    "editedNameAfterUndo": "QA en paid-detail edited",
+    "result": "Pass"
+  },
+  "102-tr-list": {
+    "language": "tr",
+    "path": "list",
+    "editRoute": false,
+    "detailActions": null,
+    "status": "CANCELLED",
+    "expectedOriginalCurrency": "EUR",
+    "nextCharge": 12.34,
+    "expectedMessage": "QA tr list: Ücretsiz denemenizi iptal ederek €12,34 tutarındaki gelecek bir ödemeden kaçındınız.",
+    "statusMessage": "Durum “İptal edildi” olarak değiştirildi. QA tr list: Ücretsiz denemenizi iptal ederek €12,34 tutarındaki gelecek bir ödemeden kaçındınız.",
+    "avoidedMessageShown": true,
+    "undoOutsideStatus": true,
+    "restoredStatus": "ACTIVE",
+    "editedNameAfterUndo": "QA tr list",
+    "result": "Pass"
+  },
+  "102-tr-detail": {
+    "language": "tr",
+    "path": "detail",
+    "editRoute": true,
+    "detailActions": [
+      "Düzenle",
+      "Duraklat",
+      "İptali simüle et",
+      "Sil"
+    ],
+    "status": "CANCELLED",
+    "expectedOriginalCurrency": "EUR",
+    "nextCharge": 12.34,
+    "expectedMessage": "QA tr detail edited: Ücretsiz denemenizi iptal ederek €12,34 tutarındaki gelecek bir ödemeden kaçındınız.",
+    "statusMessage": "Abonelik güncellendi. Durum “İptal edildi” olarak değiştirildi. QA tr detail edited: Ücretsiz denemenizi iptal ederek €12,34 tutarındaki gelecek bir ödemeden kaçındınız.",
+    "avoidedMessageShown": true,
+    "undoOutsideStatus": true,
+    "restoredStatus": "ACTIVE",
+    "editedNameAfterUndo": "QA tr detail edited",
+    "result": "Pass"
+  },
+  "102-tr-paid": {
+    "language": "tr",
+    "path": "paid",
+    "editRoute": false,
+    "detailActions": null,
+    "status": "CANCELLED",
+    "expectedOriginalCurrency": "EUR",
+    "nextCharge": 12.34,
+    "expectedMessage": null,
+    "statusMessage": "Durum “İptal edildi” olarak değiştirildi.",
+    "avoidedMessageShown": false,
+    "undoOutsideStatus": true,
+    "restoredStatus": "ACTIVE",
+    "editedNameAfterUndo": "QA tr paid",
+    "result": "Pass"
+  },
+  "102-tr-paid-detail": {
+    "language": "tr",
+    "path": "paid-detail",
+    "editRoute": true,
+    "detailActions": [
+      "Düzenle",
+      "Duraklat",
+      "İptali simüle et",
+      "Sil"
+    ],
+    "status": "CANCELLED",
+    "expectedOriginalCurrency": "EUR",
+    "nextCharge": 12.34,
+    "expectedMessage": null,
+    "statusMessage": "Abonelik güncellendi. Durum “İptal edildi” olarak değiştirildi.",
+    "avoidedMessageShown": false,
+    "undoOutsideStatus": true,
+    "restoredStatus": "ACTIVE",
+    "editedNameAfterUndo": "QA tr paid-detail edited",
+    "result": "Pass"
+  },
+  "102-simulator": {
+    "paidOnly": {
+      "saving": "TRY 100.00",
+      "avoidedMessageAbsent": true
+    },
+    "trialOnly": {
+      "nextCharge": 80,
+      "currency": "TRY",
+      "en": "QA Apple Music: You avoided a future charge of TRY 80.00 by canceling your free trial.",
+      "savingRowAbsent": true,
+      "screenshot": "simulator-en.png",
+      "tr": "QA Apple Music: Ücretsiz denemenizi iptal ederek ₺80,00 tutarındaki gelecek bir ödemeden kaçındınız.",
+      "screenshotTR": "simulator-tr.png"
+    },
+    "mixed": {
+      "displayedSavingTR": "₺100,00",
+      "paidOnlyApiSaving": 100,
+      "fullScenarioApiDifference": 180,
+      "bothRecordsStillActive": true,
+      "screenshot": "simulator-mixed.png"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{"language": "EN", "viewport": "desktop", "mode": "production", "scenario": "request-form-keyboard", "keyboardOrder": ["email", "submit", "back"], "status": "Pass", "pageErrors": []}
+{"language": "EN", "viewport": "desktop", "mode": "production", "scenario": "signed-in-valid", "overlongPasswordRejected": true, "workspaceOpened": true, "status": "Pass", "pageErrors": []}
+{"language": "EN", "viewport": "mobile", "mode": "production", "scenario": "request-form-keyboard", "keyboardOrder": ["email", "submit", "back"], "status": "Pass", "pageErrors": []}
+{"language": "EN", "viewport": "mobile", "mode": "production", "scenario": "signed-in-valid", "overlongPasswordRejected": true, "workspaceOpened": true, "status": "Pass", "pageErrors": []}
+{"language": "TR", "viewport": "desktop", "mode": "production", "scenario": "request-form-keyboard", "keyboardOrder": ["email", "submit", "back"], "status": "Pass", "pageErrors": []}
+{"language": "TR", "viewport": "desktop", "mode": "production", "scenario": "signed-in-valid", "overlongPasswordRejected": true, "workspaceOpened": true, "status": "Pass", "pageErrors": []}
+{"language": "TR", "viewport": "mobile", "mode": "production", "scenario": "request-form-keyboard", "keyboardOrder": ["email", "submit", "back"], "status": "Pass", "pageErrors": []}
+{"language": "TR", "viewport": "mobile", "mode": "production", "scenario": "signed-in-valid", "overlongPasswordRejected": true, "workspaceOpened": true, "status": "Pass", "pageErrors": []}

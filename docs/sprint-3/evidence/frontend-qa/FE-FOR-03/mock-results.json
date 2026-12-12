@@ -1,0 +1,15 @@
+{
+    "scenario":  "FE-FOR-03",
+    "mode":  "Vitest and React Testing Library with mocked fetch",
+    "sourceCommit":  "dc9f537a5f6e493528f1d4129d4876a96ae3a853",
+    "workingTreeChanges":  "Two targeted QA cases",
+    "cases":  [
+                  {
+                      "title":  "FE-FOR-03 (US-10): keeps the forecast period and explanation aligned when switching from EN to TR",
+                      "status":  "passed",
+                      "failureMessages":  [
+
+                                          ]
+                  }
+              ]
+}

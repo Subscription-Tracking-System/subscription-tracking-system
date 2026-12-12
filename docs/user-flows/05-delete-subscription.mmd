@@ -1,0 +1,23 @@
+%% US-05 Delete
+flowchart TD
+    classDef start fill:#ECFDF5,stroke:#059669,color:#064E3B
+    classDef step fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+    classDef decision fill:#FFF7ED,stroke:#EA580C,color:#7C2D12
+    classDef api fill:#F5F3FF,stroke:#7C3AED,color:#2E1065
+    classDef err fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D
+
+    A(["User on Subscription list"]):::start --> B["Click Delete on an item"]:::step
+    B --> C["Confirmation dialog:<br/>permanent removal; suggest Cancel status<br/>to keep history"]:::step
+    C --> D{"User choice"}:::decision
+    D -->|"Keep it / Esc"| A
+    D -->|"Mark as cancelled instead"| P["PATCH status = CANCELLED"]:::api
+    P --> R
+    D -->|"Delete permanently"| E["DELETE /subscriptions/{id}"]:::api
+    E --> F{"Response"}:::decision
+    F -->|"204 No Content"| G["Remove row from the list,<br/>show success toast"]:::step
+    G --> R["GET /dashboard/summary<br/>total and count recalculated"]:::api
+    R --> Z(["Done"]):::start
+    F -->|"404"| H["Treat as already deleted:<br/>show notice, refetch list"]:::err
+    H --> R
+    F -->|"401"| I["Show session banner"]:::err
+    F -->|"Network / 5xx"| J["Show retry banner, row stays"]:::err

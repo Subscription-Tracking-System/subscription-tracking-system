@@ -1,0 +1,5 @@
+PASS exports EN en-US UTC ,
+PASS exports TR tr-TR UTC ;
+PASS exports EN tr-TR UTC ;
+PASS exports TR en-US UTC ,
+PASS exports EN en-US Europe/Istanbul ;

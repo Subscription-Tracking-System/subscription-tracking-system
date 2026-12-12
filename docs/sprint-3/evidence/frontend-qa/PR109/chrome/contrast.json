@@ -1,0 +1,198 @@
+[
+  {
+    "theme": "light",
+    "surface": "glass",
+    "target": "Music",
+    "ratio": 5.2086,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "glass",
+    "target": "Fitness & health",
+    "ratio": 4.9306,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "glass",
+    "target": "Cloud & storage",
+    "ratio": 4.4861,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "glass",
+    "target": "News & reading",
+    "ratio": 4.1253,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "glass",
+    "target": "f-currency",
+    "ratio": 15.1073,
+    "arrowBackgroundRepeat": "no-repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "glass",
+    "target": "f-cycle",
+    "ratio": 15.0975,
+    "arrowBackgroundRepeat": "no-repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "glass",
+    "target": "f-category",
+    "ratio": 15.0692,
+    "arrowBackgroundRepeat": "no-repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "solid",
+    "target": "Music",
+    "ratio": 5.4839,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "solid",
+    "target": "Fitness & health",
+    "ratio": 5.1784,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "solid",
+    "target": "Cloud & storage",
+    "ratio": 5.3578,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "solid",
+    "target": "News & reading",
+    "ratio": 4.9232,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "solid",
+    "target": "f-currency",
+    "ratio": 16.6996,
+    "arrowBackgroundRepeat": "no-repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "solid",
+    "target": "f-cycle",
+    "ratio": 16.6996,
+    "arrowBackgroundRepeat": "no-repeat"
+  },
+  {
+    "theme": "light",
+    "surface": "solid",
+    "target": "f-category",
+    "ratio": 16.6996,
+    "arrowBackgroundRepeat": "no-repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "glass",
+    "target": "Music",
+    "ratio": 7.4616,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "glass",
+    "target": "Fitness & health",
+    "ratio": 6.1666,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "glass",
+    "target": "Cloud & storage",
+    "ratio": 9.8899,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "glass",
+    "target": "News & reading",
+    "ratio": 11.2761,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "glass",
+    "target": "f-currency",
+    "ratio": 16.3301,
+    "arrowBackgroundRepeat": "no-repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "glass",
+    "target": "f-cycle",
+    "ratio": 16.459,
+    "arrowBackgroundRepeat": "no-repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "glass",
+    "target": "f-category",
+    "ratio": 16.459,
+    "arrowBackgroundRepeat": "no-repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "solid",
+    "target": "Music",
+    "ratio": 9.2099,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "solid",
+    "target": "Fitness & health",
+    "ratio": 7.823,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "solid",
+    "target": "Cloud & storage",
+    "ratio": 9.7973,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "solid",
+    "target": "News & reading",
+    "ratio": 11.5614,
+    "arrowBackgroundRepeat": "repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "solid",
+    "target": "f-currency",
+    "ratio": 15.7226,
+    "arrowBackgroundRepeat": "no-repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "solid",
+    "target": "f-cycle",
+    "ratio": 15.7226,
+    "arrowBackgroundRepeat": "no-repeat"
+  },
+  {
+    "theme": "dark",
+    "surface": "solid",
+    "target": "f-category",
+    "ratio": 15.7226,
+    "arrowBackgroundRepeat": "no-repeat"
+  }
+]

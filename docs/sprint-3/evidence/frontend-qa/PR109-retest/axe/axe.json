@@ -1,0 +1,2518 @@
+[
+  {
+    "theme": "light",
+    "screen": "dashboard",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 28,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".brand-name"
+          ],
+          [
+            "kbd"
+          ],
+          [
+            "button[lang=\"tr\"]"
+          ],
+          [
+            "button[lang=\"en\"]"
+          ],
+          [
+            "select"
+          ],
+          [
+            ".me"
+          ],
+          [
+            ".hero-top > .label"
+          ],
+          [
+            ".period-switch > button:nth-child(1)"
+          ],
+          [
+            ".period-switch > button:nth-child(2)"
+          ],
+          [
+            ".amount"
+          ],
+          [
+            ".hero > .hint"
+          ],
+          [
+            ".strong"
+          ],
+          [
+            "p[data-testid=\"daily\"]"
+          ],
+          [
+            ".rates"
+          ],
+          [
+            "#month-title"
+          ],
+          [
+            ".month-name"
+          ],
+          [
+            ".month-count"
+          ],
+          [
+            ".month-sub"
+          ],
+          [
+            ".month-label"
+          ],
+          [
+            ".month-amount"
+          ],
+          [
+            ".month-next"
+          ],
+          [
+            ".month-next-label"
+          ],
+          [
+            "strong"
+          ],
+          [
+            "#bd-title"
+          ],
+          [
+            ".budget > .help"
+          ],
+          [
+            ".budget > .ghost.small.btn"
+          ],
+          [
+            ".green > .label"
+          ],
+          [
+            "div[data-testid=\"active-count\"]"
+          ],
+          [
+            ".amber > .label"
+          ],
+          [
+            ".amber > .value"
+          ],
+          [
+            ".slate > .label"
+          ],
+          [
+            ".slate > .value"
+          ],
+          [
+            "#strip-title"
+          ],
+          [
+            ".strip-head > .help"
+          ],
+          [
+            ".today > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            ".today > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 8, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 8, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 9, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 9, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 10, 2026: Alpha TRY\u00a020.00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 10, 2026: Alpha TRY\u00a020.00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 11, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 11, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 12, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 12, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 13, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 13, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 14, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 14, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 15, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 15, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 16, 2026: Zulu TRY\u00a030.00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 16, 2026: Zulu TRY\u00a030.00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 17, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 17, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 18, 2026: Nimbus TRY\u00a012.00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 18, 2026: Nimbus TRY\u00a012.00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 19, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 19, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 20, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 20, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 21, 2026: Daily TRY\u00a011.00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 21, 2026: Daily TRY\u00a011.00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 22, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 22, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 23, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 23, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 24, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 24, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 25, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 25, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 26, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 26, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 27, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 27, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 28, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 28, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 29, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 29, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 30, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 30, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 31, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 31, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 1, 2027: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 1, 2027: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 2, 2027: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 2, 2027: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 3, 2027: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 3, 2027: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 4, 2027: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 4, 2027: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 5, 2027: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 5, 2027: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            ".strip-legend > span:nth-child(1)"
+          ],
+          [
+            ".strip-legend > span:nth-child(2)"
+          ],
+          [
+            "#cat-title"
+          ],
+          [
+            "li:nth-child(1) > .legend-name"
+          ],
+          [
+            "li:nth-child(1) > .legend-val"
+          ],
+          [
+            "li:nth-child(1) > .legend-pct"
+          ],
+          [
+            "li:nth-child(2) > .legend-name"
+          ],
+          [
+            "li:nth-child(2) > .legend-val"
+          ],
+          [
+            "li:nth-child(2) > .legend-pct"
+          ],
+          [
+            "li:nth-child(3) > .legend-name"
+          ],
+          [
+            "li:nth-child(3) > .legend-val"
+          ],
+          [
+            "li:nth-child(3) > .legend-pct"
+          ],
+          [
+            "li:nth-child(4) > .legend-name"
+          ],
+          [
+            "li:nth-child(4) > .legend-val"
+          ],
+          [
+            "li:nth-child(4) > .legend-pct"
+          ],
+          [
+            "#fc-title"
+          ],
+          [
+            ".fc-total"
+          ],
+          [
+            "p[data-testid=\"forecast-period\"]"
+          ],
+          [
+            ".now > .bar-track > .bar > .bar-tip"
+          ],
+          [
+            ".now > .bar-label"
+          ],
+          [
+            "div[title=\"January 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"February 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"March 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"April 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"May 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"June 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"July 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"August 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"September 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"October 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"November 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            ".help:nth-child(5)"
+          ],
+          [
+            "#rm-title"
+          ],
+          [
+            ".when"
+          ],
+          [
+            ".up-name"
+          ],
+          [
+            ".up-meta"
+          ],
+          [
+            "#in-title"
+          ],
+          [
+            ".insight-text"
+          ],
+          [
+            ".link-btn"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "screen": "dashboard",
+    "locale": "tr",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 28,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".brand-name"
+          ],
+          [
+            "kbd"
+          ],
+          [
+            "button[lang=\"tr\"]"
+          ],
+          [
+            "button[lang=\"en\"]"
+          ],
+          [
+            "select"
+          ],
+          [
+            ".me"
+          ],
+          [
+            ".hero-top > .label"
+          ],
+          [
+            ".period-switch > button:nth-child(1)"
+          ],
+          [
+            ".period-switch > button:nth-child(2)"
+          ],
+          [
+            ".amount"
+          ],
+          [
+            ".hero > .hint"
+          ],
+          [
+            ".strong"
+          ],
+          [
+            "p[data-testid=\"daily\"]"
+          ],
+          [
+            ".rates"
+          ],
+          [
+            "#month-title"
+          ],
+          [
+            ".month-name"
+          ],
+          [
+            ".month-count"
+          ],
+          [
+            ".month-sub"
+          ],
+          [
+            ".month-label"
+          ],
+          [
+            ".month-amount"
+          ],
+          [
+            ".month-next"
+          ],
+          [
+            ".month-next-label"
+          ],
+          [
+            "strong"
+          ],
+          [
+            "#bd-title"
+          ],
+          [
+            ".budget > .help"
+          ],
+          [
+            ".budget > .ghost.small.btn"
+          ],
+          [
+            ".green > .label"
+          ],
+          [
+            "div[data-testid=\"active-count\"]"
+          ],
+          [
+            ".amber > .label"
+          ],
+          [
+            ".amber > .value"
+          ],
+          [
+            ".slate > .label"
+          ],
+          [
+            ".slate > .value"
+          ],
+          [
+            "#strip-title"
+          ],
+          [
+            ".strip-head > .help"
+          ],
+          [
+            ".today > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            ".today > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"8 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"8 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"9 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"9 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"10 Ara 2026: Alpha \u20ba20,00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"10 Ara 2026: Alpha \u20ba20,00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"11 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"11 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"12 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"12 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"13 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"13 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"14 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"14 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"15 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"15 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"16 Ara 2026: Zulu \u20ba30,00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"16 Ara 2026: Zulu \u20ba30,00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"17 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"17 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"18 Ara 2026: Nimbus \u20ba12,00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"18 Ara 2026: Nimbus \u20ba12,00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"19 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"19 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"20 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"20 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"21 Ara 2026: Daily \u20ba11,00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"21 Ara 2026: Daily \u20ba11,00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"22 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"22 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"23 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"23 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"24 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"24 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"25 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"25 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"26 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"26 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"27 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"27 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"28 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"28 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"29 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"29 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"30 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"30 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"31 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"31 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"1 Oca 2027: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"1 Oca 2027: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"2 Oca 2027: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"2 Oca 2027: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"3 Oca 2027: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"3 Oca 2027: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"4 Oca 2027: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"4 Oca 2027: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"5 Oca 2027: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"5 Oca 2027: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            ".strip-legend > span:nth-child(1)"
+          ],
+          [
+            ".strip-legend > span:nth-child(2)"
+          ],
+          [
+            "#cat-title"
+          ],
+          [
+            "li:nth-child(1) > .legend-name"
+          ],
+          [
+            "li:nth-child(1) > .legend-val"
+          ],
+          [
+            "li:nth-child(1) > .legend-pct"
+          ],
+          [
+            "li:nth-child(2) > .legend-name"
+          ],
+          [
+            "li:nth-child(2) > .legend-val"
+          ],
+          [
+            "li:nth-child(2) > .legend-pct"
+          ],
+          [
+            "li:nth-child(3) > .legend-name"
+          ],
+          [
+            "li:nth-child(3) > .legend-val"
+          ],
+          [
+            "li:nth-child(3) > .legend-pct"
+          ],
+          [
+            "li:nth-child(4) > .legend-name"
+          ],
+          [
+            "li:nth-child(4) > .legend-val"
+          ],
+          [
+            "li:nth-child(4) > .legend-pct"
+          ],
+          [
+            "#fc-title"
+          ],
+          [
+            ".fc-total"
+          ],
+          [
+            "p[data-testid=\"forecast-period\"]"
+          ],
+          [
+            ".now > .bar-track > .bar > .bar-tip"
+          ],
+          [
+            ".now > .bar-label"
+          ],
+          [
+            "div[title=\"Ocak 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"\u015eubat 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Mart 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Nisan 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"May\u0131s 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Haziran 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Temmuz 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"A\u011fustos 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Eyl\u00fcl 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Ekim 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Kas\u0131m 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            ".help:nth-child(5)"
+          ],
+          [
+            "#rm-title"
+          ],
+          [
+            ".when"
+          ],
+          [
+            ".up-name"
+          ],
+          [
+            ".up-meta"
+          ],
+          [
+            "#in-title"
+          ],
+          [
+            ".insight-text"
+          ],
+          [
+            ".link-btn"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "screen": "list",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 27,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".brand-name"
+          ],
+          [
+            "button[aria-current=\"page\"] > .nav-txt"
+          ],
+          [
+            "kbd"
+          ],
+          [
+            "button[lang=\"tr\"]"
+          ],
+          [
+            "button[lang=\"en\"]"
+          ],
+          [
+            "select[title=\"Base currency\"]"
+          ],
+          [
+            ".me"
+          ],
+          [
+            "#\\:r1\\:"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "screen": "detail",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 26,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#detail-title"
+          ],
+          [
+            ".sheet-title > .sub-meta"
+          ],
+          [
+            ".sheet-title > .sub-meta > .cat-MUSIC.cat-text"
+          ],
+          [
+            "text"
+          ],
+          [
+            ".cd-label"
+          ],
+          [
+            ".cd-when"
+          ],
+          [
+            "div:nth-child(1) > dt"
+          ],
+          [
+            "div:nth-child(1) > dd"
+          ],
+          [
+            "small"
+          ],
+          [
+            "div:nth-child(2) > dt"
+          ],
+          [
+            ".big"
+          ],
+          [
+            "#detail-next"
+          ],
+          [
+            "li:nth-child(1) > .tl-date"
+          ],
+          [
+            "li:nth-child(1) > .tl-amt.num"
+          ],
+          [
+            "li:nth-child(2) > .tl-date"
+          ],
+          [
+            "li:nth-child(2) > .tl-amt.num"
+          ],
+          [
+            "li:nth-child(3) > .tl-date"
+          ],
+          [
+            "li:nth-child(3) > .tl-amt.num"
+          ],
+          [
+            "li:nth-child(4) > .tl-date"
+          ],
+          [
+            "li:nth-child(4) > .tl-amt.num"
+          ],
+          [
+            "#detail-rem"
+          ],
+          [
+            ".help"
+          ],
+          [
+            ".sheet-actions > .ghost.btn:nth-child(2)"
+          ],
+          [
+            ".sheet-actions > .ghost.btn:nth-child(3)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "screen": "palette",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 25,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "li:nth-child(1) > .palette-group"
+          ],
+          [
+            "#cmd-go-subscriptions > .palette-label"
+          ],
+          [
+            "#cmd-go-calendar > .palette-label"
+          ],
+          [
+            "#cmd-notify > .palette-label"
+          ],
+          [
+            "#cmd-budget > .palette-label"
+          ],
+          [
+            "#cmd-summary > .palette-label"
+          ],
+          [
+            "li:nth-child(9) > .palette-group"
+          ],
+          [
+            "#cmd-theme > .palette-label"
+          ],
+          [
+            "#cmd-glass > .palette-label"
+          ],
+          [
+            "#cmd-lang > .palette-label"
+          ],
+          [
+            "span:nth-child(1) > kbd:nth-child(1)"
+          ],
+          [
+            "kbd:nth-child(2)"
+          ],
+          [
+            "span:nth-child(2) > kbd"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "screen": "form",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 27,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#mt"
+          ],
+          [
+            ".seg-compact > button[lang=\"tr\"][type=\"button\"]"
+          ],
+          [
+            "legend"
+          ],
+          [
+            "label[for=\"f-price\"]"
+          ],
+          [
+            "label[for=\"f-currency\"]"
+          ],
+          [
+            "#f-currency"
+          ],
+          [
+            "#currency-hint"
+          ],
+          [
+            "label[for=\"f-cycle\"]"
+          ],
+          [
+            "#f-cycle"
+          ],
+          [
+            "label[for=\"f-date\"]"
+          ],
+          [
+            "label[for=\"f-category\"]"
+          ],
+          [
+            "#f-category"
+          ],
+          [
+            ".check > span"
+          ],
+          [
+            ".modal-actions > .ghost.btn[type=\"button\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "screen": "yearly",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 22,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".wr-kicker"
+          ],
+          [
+            "#wr-title"
+          ],
+          [
+            ".wr-label"
+          ],
+          [
+            "div:nth-child(1) > dt"
+          ],
+          [
+            "div:nth-child(1) > dd"
+          ],
+          [
+            "div:nth-child(2) > dt"
+          ],
+          [
+            "div:nth-child(2) > dd"
+          ],
+          [
+            "div:nth-child(3) > dt"
+          ],
+          [
+            "div:nth-child(3) > dd"
+          ],
+          [
+            "div:nth-child(4) > dt"
+          ],
+          [
+            "div:nth-child(4) > dd"
+          ],
+          [
+            "div:nth-child(5) > dt"
+          ],
+          [
+            "div:nth-child(5) > dd"
+          ],
+          [
+            ".wr-foot"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "screen": "dashboard",
+    "locale": "en",
+    "surface": "solid",
+    "version": "4.11.1",
+    "passes": 28,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".brand-name"
+          ],
+          [
+            "kbd"
+          ],
+          [
+            "button[lang=\"tr\"]"
+          ],
+          [
+            "button[lang=\"en\"]"
+          ],
+          [
+            "select"
+          ],
+          [
+            ".me"
+          ],
+          [
+            ".hero-top > .label"
+          ],
+          [
+            ".period-switch > button:nth-child(1)"
+          ],
+          [
+            ".period-switch > button:nth-child(2)"
+          ],
+          [
+            ".amount"
+          ],
+          [
+            ".hero > .hint"
+          ],
+          [
+            ".strong"
+          ],
+          [
+            "p[data-testid=\"daily\"]"
+          ],
+          [
+            ".rates"
+          ],
+          [
+            ".month-count"
+          ],
+          [
+            ".month-sub"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "screen": "list",
+    "locale": "en",
+    "surface": "solid",
+    "version": "4.11.1",
+    "passes": 27,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".brand-name"
+          ],
+          [
+            "button[aria-current=\"page\"] > .nav-txt"
+          ],
+          [
+            "kbd"
+          ],
+          [
+            "button[lang=\"tr\"]"
+          ],
+          [
+            "button[lang=\"en\"]"
+          ],
+          [
+            "select[title=\"Base currency\"]"
+          ],
+          [
+            ".me"
+          ],
+          [
+            "#\\:r3\\:"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "screen": "form",
+    "locale": "en",
+    "surface": "solid",
+    "version": "4.11.1",
+    "passes": 27,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#f-currency"
+          ],
+          [
+            "#f-cycle"
+          ],
+          [
+            "#f-category"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "screen": "dashboard",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 28,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".brand-name"
+          ],
+          [
+            "kbd"
+          ],
+          [
+            "button[lang=\"tr\"]"
+          ],
+          [
+            "button[lang=\"en\"]"
+          ],
+          [
+            "select"
+          ],
+          [
+            ".me"
+          ],
+          [
+            ".hero-top > .label"
+          ],
+          [
+            ".period-switch > button:nth-child(1)"
+          ],
+          [
+            ".period-switch > button:nth-child(2)"
+          ],
+          [
+            ".amount"
+          ],
+          [
+            ".hero > .hint"
+          ],
+          [
+            ".strong"
+          ],
+          [
+            "p[data-testid=\"daily\"]"
+          ],
+          [
+            ".rates"
+          ],
+          [
+            "#month-title"
+          ],
+          [
+            ".month-name"
+          ],
+          [
+            ".month-count"
+          ],
+          [
+            ".month-sub"
+          ],
+          [
+            ".month-label"
+          ],
+          [
+            ".month-amount"
+          ],
+          [
+            ".month-next"
+          ],
+          [
+            ".month-next-label"
+          ],
+          [
+            "strong"
+          ],
+          [
+            "#bd-title"
+          ],
+          [
+            ".budget > .help"
+          ],
+          [
+            ".budget > .ghost.small.btn"
+          ],
+          [
+            ".green > .label"
+          ],
+          [
+            "div[data-testid=\"active-count\"]"
+          ],
+          [
+            ".amber > .label"
+          ],
+          [
+            ".amber > .value"
+          ],
+          [
+            ".slate > .label"
+          ],
+          [
+            ".slate > .value"
+          ],
+          [
+            "#strip-title"
+          ],
+          [
+            ".strip-head > .help"
+          ],
+          [
+            ".today > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            ".today > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 8, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 8, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 9, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 9, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 10, 2026: Alpha TRY\u00a020.00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 10, 2026: Alpha TRY\u00a020.00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 11, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 11, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 12, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 12, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 13, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 13, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 14, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 14, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 15, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 15, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 16, 2026: Zulu TRY\u00a030.00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 16, 2026: Zulu TRY\u00a030.00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 17, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 17, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 18, 2026: Nimbus TRY\u00a012.00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 18, 2026: Nimbus TRY\u00a012.00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 19, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 19, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 20, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 20, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 21, 2026: Daily TRY\u00a011.00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 21, 2026: Daily TRY\u00a011.00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 22, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 22, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 23, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 23, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 24, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 24, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 25, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 25, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 26, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 26, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 27, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 27, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 28, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 28, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 29, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 29, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 30, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 30, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 31, 2026: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Dec 31, 2026: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 1, 2027: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 1, 2027: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 2, 2027: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 2, 2027: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 3, 2027: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 3, 2027: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 4, 2027: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 4, 2027: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 5, 2027: no payments\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"Jan 5, 2027: no payments\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            ".strip-legend > span:nth-child(1)"
+          ],
+          [
+            ".strip-legend > span:nth-child(2)"
+          ],
+          [
+            "#cat-title"
+          ],
+          [
+            "li:nth-child(1) > .legend-name"
+          ],
+          [
+            "li:nth-child(1) > .legend-val"
+          ],
+          [
+            "li:nth-child(1) > .legend-pct"
+          ],
+          [
+            "li:nth-child(2) > .legend-name"
+          ],
+          [
+            "li:nth-child(2) > .legend-val"
+          ],
+          [
+            "li:nth-child(2) > .legend-pct"
+          ],
+          [
+            "li:nth-child(3) > .legend-name"
+          ],
+          [
+            "li:nth-child(3) > .legend-val"
+          ],
+          [
+            "li:nth-child(3) > .legend-pct"
+          ],
+          [
+            "li:nth-child(4) > .legend-name"
+          ],
+          [
+            "li:nth-child(4) > .legend-val"
+          ],
+          [
+            "li:nth-child(4) > .legend-pct"
+          ],
+          [
+            "#fc-title"
+          ],
+          [
+            ".fc-total"
+          ],
+          [
+            "p[data-testid=\"forecast-period\"]"
+          ],
+          [
+            ".now > .bar-track > .bar > .bar-tip"
+          ],
+          [
+            ".now > .bar-label"
+          ],
+          [
+            "div[title=\"January 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"February 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"March 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"April 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"May 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"June 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"July 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"August 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"September 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"October 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"November 2027: TRY\u00a073.00\"] > .bar-label"
+          ],
+          [
+            ".help:nth-child(5)"
+          ],
+          [
+            "#rm-title"
+          ],
+          [
+            ".when"
+          ],
+          [
+            ".up-name"
+          ],
+          [
+            ".up-meta"
+          ],
+          [
+            "#in-title"
+          ],
+          [
+            ".insight-text"
+          ],
+          [
+            ".link-btn"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "screen": "dashboard",
+    "locale": "tr",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 28,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".brand-name"
+          ],
+          [
+            "kbd"
+          ],
+          [
+            "button[lang=\"tr\"]"
+          ],
+          [
+            "button[lang=\"en\"]"
+          ],
+          [
+            "select"
+          ],
+          [
+            ".me"
+          ],
+          [
+            ".hero-top > .label"
+          ],
+          [
+            ".period-switch > button:nth-child(1)"
+          ],
+          [
+            ".period-switch > button:nth-child(2)"
+          ],
+          [
+            ".amount"
+          ],
+          [
+            ".hero > .hint"
+          ],
+          [
+            ".strong"
+          ],
+          [
+            "p[data-testid=\"daily\"]"
+          ],
+          [
+            ".rates"
+          ],
+          [
+            "#month-title"
+          ],
+          [
+            ".month-name"
+          ],
+          [
+            ".month-count"
+          ],
+          [
+            ".month-sub"
+          ],
+          [
+            ".month-label"
+          ],
+          [
+            ".month-amount"
+          ],
+          [
+            ".month-next"
+          ],
+          [
+            ".month-next-label"
+          ],
+          [
+            "strong"
+          ],
+          [
+            "#bd-title"
+          ],
+          [
+            ".budget > .help"
+          ],
+          [
+            ".budget > .ghost.small.btn"
+          ],
+          [
+            ".green > .label"
+          ],
+          [
+            "div[data-testid=\"active-count\"]"
+          ],
+          [
+            ".amber > .label"
+          ],
+          [
+            ".amber > .value"
+          ],
+          [
+            ".slate > .label"
+          ],
+          [
+            ".slate > .value"
+          ],
+          [
+            "#strip-title"
+          ],
+          [
+            ".strip-head > .help"
+          ],
+          [
+            ".today > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            ".today > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"8 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"8 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"9 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"9 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"10 Ara 2026: Alpha \u20ba20,00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"10 Ara 2026: Alpha \u20ba20,00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"11 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"11 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"12 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"12 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"13 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"13 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"14 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"14 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"15 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"15 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"16 Ara 2026: Zulu \u20ba30,00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"16 Ara 2026: Zulu \u20ba30,00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"17 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"17 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"18 Ara 2026: Nimbus \u20ba12,00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"18 Ara 2026: Nimbus \u20ba12,00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"19 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"19 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"20 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"20 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"21 Ara 2026: Daily \u20ba11,00\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"21 Ara 2026: Daily \u20ba11,00\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"22 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"22 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"23 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"23 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"24 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"24 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"25 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"25 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"26 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"26 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"27 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"27 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"28 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"28 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"29 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"29 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"30 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"30 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"31 Ara 2026: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"31 Ara 2026: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"1 Oca 2027: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"1 Oca 2027: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"2 Oca 2027: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"2 Oca 2027: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"3 Oca 2027: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"3 Oca 2027: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"4 Oca 2027: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"4 Oca 2027: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"5 Oca 2027: \u00f6deme yok\"] > .strip-wd[aria-hidden=\"true\"]"
+          ],
+          [
+            "li[title=\"5 Oca 2027: \u00f6deme yok\"] > .strip-num[aria-hidden=\"true\"]"
+          ],
+          [
+            ".strip-legend > span:nth-child(1)"
+          ],
+          [
+            ".strip-legend > span:nth-child(2)"
+          ],
+          [
+            "#cat-title"
+          ],
+          [
+            "li:nth-child(1) > .legend-name"
+          ],
+          [
+            "li:nth-child(1) > .legend-val"
+          ],
+          [
+            "li:nth-child(1) > .legend-pct"
+          ],
+          [
+            "li:nth-child(2) > .legend-name"
+          ],
+          [
+            "li:nth-child(2) > .legend-val"
+          ],
+          [
+            "li:nth-child(2) > .legend-pct"
+          ],
+          [
+            "li:nth-child(3) > .legend-name"
+          ],
+          [
+            "li:nth-child(3) > .legend-val"
+          ],
+          [
+            "li:nth-child(3) > .legend-pct"
+          ],
+          [
+            "li:nth-child(4) > .legend-name"
+          ],
+          [
+            "li:nth-child(4) > .legend-val"
+          ],
+          [
+            "li:nth-child(4) > .legend-pct"
+          ],
+          [
+            "#fc-title"
+          ],
+          [
+            ".fc-total"
+          ],
+          [
+            "p[data-testid=\"forecast-period\"]"
+          ],
+          [
+            ".now > .bar-track > .bar > .bar-tip"
+          ],
+          [
+            ".now > .bar-label"
+          ],
+          [
+            "div[title=\"Ocak 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"\u015eubat 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Mart 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Nisan 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"May\u0131s 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Haziran 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Temmuz 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"A\u011fustos 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Eyl\u00fcl 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Ekim 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            "div[title=\"Kas\u0131m 2027: \u20ba73,00\"] > .bar-label"
+          ],
+          [
+            ".help:nth-child(5)"
+          ],
+          [
+            "#rm-title"
+          ],
+          [
+            ".when"
+          ],
+          [
+            ".up-name"
+          ],
+          [
+            ".up-meta"
+          ],
+          [
+            "#in-title"
+          ],
+          [
+            ".insight-text"
+          ],
+          [
+            ".link-btn"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "screen": "list",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 27,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".brand-name"
+          ],
+          [
+            "button[aria-current=\"page\"] > .nav-txt"
+          ],
+          [
+            "kbd"
+          ],
+          [
+            "button[lang=\"tr\"]"
+          ],
+          [
+            "button[lang=\"en\"]"
+          ],
+          [
+            "select[title=\"Base currency\"]"
+          ],
+          [
+            ".me"
+          ],
+          [
+            "#\\:r5\\:"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "screen": "detail",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 26,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#detail-title"
+          ],
+          [
+            ".sheet-title > .sub-meta"
+          ],
+          [
+            ".sheet-title > .sub-meta > .cat-MUSIC.cat-text"
+          ],
+          [
+            "text"
+          ],
+          [
+            ".cd-label"
+          ],
+          [
+            ".cd-when"
+          ],
+          [
+            "div:nth-child(1) > dt"
+          ],
+          [
+            "div:nth-child(1) > dd"
+          ],
+          [
+            "small"
+          ],
+          [
+            "div:nth-child(2) > dt"
+          ],
+          [
+            ".big"
+          ],
+          [
+            "#detail-next"
+          ],
+          [
+            "li:nth-child(1) > .tl-date"
+          ],
+          [
+            "li:nth-child(1) > .tl-amt.num"
+          ],
+          [
+            "li:nth-child(2) > .tl-date"
+          ],
+          [
+            "li:nth-child(2) > .tl-amt.num"
+          ],
+          [
+            "li:nth-child(3) > .tl-date"
+          ],
+          [
+            "li:nth-child(3) > .tl-amt.num"
+          ],
+          [
+            "li:nth-child(4) > .tl-date"
+          ],
+          [
+            "li:nth-child(4) > .tl-amt.num"
+          ],
+          [
+            "#detail-rem"
+          ],
+          [
+            ".help"
+          ],
+          [
+            ".sheet-actions > .ghost.btn:nth-child(2)"
+          ],
+          [
+            ".sheet-actions > .ghost.btn:nth-child(3)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "screen": "palette",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 25,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "li:nth-child(1) > .palette-group"
+          ],
+          [
+            "#cmd-go-subscriptions > .palette-label"
+          ],
+          [
+            "#cmd-go-calendar > .palette-label"
+          ],
+          [
+            "#cmd-notify > .palette-label"
+          ],
+          [
+            "#cmd-budget > .palette-label"
+          ],
+          [
+            "#cmd-summary > .palette-label"
+          ],
+          [
+            "li:nth-child(9) > .palette-group"
+          ],
+          [
+            "#cmd-theme > .palette-label"
+          ],
+          [
+            "#cmd-glass > .palette-label"
+          ],
+          [
+            "#cmd-lang > .palette-label"
+          ],
+          [
+            "span:nth-child(1) > kbd:nth-child(1)"
+          ],
+          [
+            "kbd:nth-child(2)"
+          ],
+          [
+            "span:nth-child(2) > kbd"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "screen": "form",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 27,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#mt"
+          ],
+          [
+            ".seg-compact > button[lang=\"tr\"][type=\"button\"]"
+          ],
+          [
+            "legend"
+          ],
+          [
+            "label[for=\"f-price\"]"
+          ],
+          [
+            "label[for=\"f-currency\"]"
+          ],
+          [
+            "#f-currency"
+          ],
+          [
+            "#currency-hint"
+          ],
+          [
+            "label[for=\"f-cycle\"]"
+          ],
+          [
+            "#f-cycle"
+          ],
+          [
+            "label[for=\"f-date\"]"
+          ],
+          [
+            "label[for=\"f-category\"]"
+          ],
+          [
+            "#f-category"
+          ],
+          [
+            ".check > span"
+          ],
+          [
+            ".modal-actions > .ghost.btn[type=\"button\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "screen": "yearly",
+    "locale": "en",
+    "surface": "glass",
+    "version": "4.11.1",
+    "passes": 22,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".wr-kicker"
+          ],
+          [
+            "#wr-title"
+          ],
+          [
+            ".wr-label"
+          ],
+          [
+            "div:nth-child(1) > dt"
+          ],
+          [
+            "div:nth-child(1) > dd"
+          ],
+          [
+            "div:nth-child(2) > dt"
+          ],
+          [
+            "div:nth-child(2) > dd"
+          ],
+          [
+            "div:nth-child(3) > dt"
+          ],
+          [
+            "div:nth-child(3) > dd"
+          ],
+          [
+            "div:nth-child(4) > dt"
+          ],
+          [
+            "div:nth-child(4) > dd"
+          ],
+          [
+            "div:nth-child(5) > dt"
+          ],
+          [
+            "div:nth-child(5) > dd"
+          ],
+          [
+            ".wr-foot"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "screen": "dashboard",
+    "locale": "en",
+    "surface": "solid",
+    "version": "4.11.1",
+    "passes": 28,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".brand-name"
+          ],
+          [
+            "kbd"
+          ],
+          [
+            "button[lang=\"tr\"]"
+          ],
+          [
+            "button[lang=\"en\"]"
+          ],
+          [
+            "select"
+          ],
+          [
+            ".me"
+          ],
+          [
+            ".hero-top > .label"
+          ],
+          [
+            ".period-switch > button:nth-child(1)"
+          ],
+          [
+            ".period-switch > button:nth-child(2)"
+          ],
+          [
+            ".amount"
+          ],
+          [
+            ".hero > .hint"
+          ],
+          [
+            ".strong"
+          ],
+          [
+            "p[data-testid=\"daily\"]"
+          ],
+          [
+            ".rates"
+          ],
+          [
+            ".month-count"
+          ],
+          [
+            ".month-sub"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "screen": "list",
+    "locale": "en",
+    "surface": "solid",
+    "version": "4.11.1",
+    "passes": 27,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".brand-name"
+          ],
+          [
+            "button[aria-current=\"page\"] > .nav-txt"
+          ],
+          [
+            "kbd"
+          ],
+          [
+            "button[lang=\"tr\"]"
+          ],
+          [
+            "button[lang=\"en\"]"
+          ],
+          [
+            "select[title=\"Base currency\"]"
+          ],
+          [
+            ".me"
+          ],
+          [
+            "#\\:r7\\:"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "screen": "form",
+    "locale": "en",
+    "surface": "solid",
+    "version": "4.11.1",
+    "passes": 27,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#f-currency"
+          ],
+          [
+            "#f-cycle"
+          ],
+          [
+            "#f-category"
+          ]
+        ]
+      }
+    ]
+  }
+]

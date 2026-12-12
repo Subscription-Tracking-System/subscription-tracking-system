@@ -1,0 +1,47 @@
+
+> subscription-tracking-frontend@0.2.0 test
+> vitest run
+
+
+ RUN  v2.1.9 <USER_HOME>/AppData/Local/Temp/sts-qa-stack-433c05f9793440179784d446e0937c1a/src/frontend
+
+ ✓ src/lib/money.test.ts (22 tests) 46ms
+ ✓ src/lib/catalog.test.ts (6 tests) 36ms
+ ✓ src/api/client.test.ts (7 tests) 37ms
+ ✓ src/i18n/i18n.test.ts (2 tests) 50ms
+ ✓ src/components/final-payment.test.tsx (5 tests) 159ms
+ ✓ src/components/BudgetDialog.test.tsx (9 tests) 348ms
+ ✓ src/components/extras.test.tsx (20 tests) 1305ms
+ ✓ src/i18n/coverage.test.tsx (3 tests) 2082ms
+   ✓ the whole UI follows the selected language > shows no English text after switching to TR 1246ms
+   ✓ the whole UI follows the selected language > shows no Turkish text after switching back to EN 775ms
+ ✓ src/components/auth.test.tsx (18 tests) 2610ms
+   ✓ sign-in screen > is shown without a session and signs in to the user's own data 413ms
+   ✓ session > FE-AUTH-01 (S3-AUTH-01): restores a stored session and shows only B's subscription after switching accounts 467ms
+   ✓ session > FE-NOT-02: loads the new account's own notification preferences 359ms
+ ✓ src/components/dialogs.test.tsx (15 tests) 2796ms
+   ✓ #53 switching the language keeps the entered form data > keeps name and price when TR is chosen inside the open form 637ms
+   ✓ #53 switching the language keeps the entered form data > translates validation messages that are already shown 306ms
+ ✓ src/App.test.tsx (19 tests) 3477ms
+   ✓ dashboard (US-03, US-06) > FE-DASH-01 / FE-CUR-01 (US-03, US-06): displays EUR independently of the selected language 436ms
+ ✓ src/components/notifications.test.tsx (13 tests) 3680ms
+   ✓ reminder settings dialog (#69) > FE-NOT-02: turns off e-mail and device notifications and retains the saved preferences 775ms
+   ✓ reminder settings dialog (#69) > FE-NOT-03: shows the load error and reloads settings when reopened 448ms
+   ✓ reminder settings dialog (#69) > saves e-mail reminders with the chosen days 374ms
+   ✓ reminder settings dialog (#69) > checks the address and the days before saving 407ms
+   ✓ reminder settings dialog (#69) > sends a test e-mail and says where it went 589ms
+ ✓ src/components/features.test.tsx (40 tests) 6557ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-FOR-03 (US-10): keeps the forecast period and explanation aligned when switching from EN to TR 668ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-CAT-01 (US-07): displays category amounts and shares after subscription writes 1242ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-BUD-07 (US-11): updates the dashboard budget after adding, editing and deleting a subscription 408ms
+   ✓ FE-GROUP-01 (#66): refreshes grouped membership after create, edit, move and delete 392ms
+ ✓ src/components/refresh.test.tsx (50 tests) 7147ms
+   ✓ theme (item 9) > toggles light and dark, remembers the choice and follows the system setting by default 691ms
+   ✓ command palette (item 3) > switches the language and the currency 365ms
+   ✓ PR B: bottom sheet drag and row context menu (extra ways in; buttons, names and order unchanged) > long-press on a touch screen opens the menu and the lifted finger does not open the detail panel 633ms
+   ✓ PR C: settings panel, keyboard shortcuts, year at a glance > settings panel: theme, surfaces, language and currency apply at once and the top-bar controls stay 363ms
+
+ Test Files  14 passed (14)
+      Tests  229 passed (229)
+   Start at  17:02:06
+   Duration  12.69s (transform 2.07s, setup 0ms, collect 16.78s, tests 30.33s, environment 19.23s, prepare 5.80s)

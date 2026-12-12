@@ -1,0 +1,72 @@
+{
+  "issues": [
+    66
+  ],
+  "implementationCommit": "9fb208f866fab868ce892f09aa7473a9c2e7e9e6",
+  "qaCommit": "e80a1076ac2dba1e70216b7ae8744d6366d60341",
+  "chrome": "158.0.8127.108",
+  "storage": "Loopback API and temporary SQLite",
+  "flatDefault": "flat-default.png",
+  "stages": {
+    "grouped": {
+      "Music": [
+        "QA Music"
+      ],
+      "Video & TV": [
+        "QA Video"
+      ]
+    },
+    "created": {
+      "Music": [
+        "QA Music"
+      ],
+      "Video & TV": [
+        "QA Video"
+      ],
+      "Other": [
+        "QA Other"
+      ]
+    },
+    "edited": {
+      "Music": [
+        "QA Music"
+      ],
+      "Video & TV": [
+        "QA Video"
+      ],
+      "Other": [
+        "QA Renamed"
+      ]
+    },
+    "categoryChanged": {
+      "Music": [
+        "QA Music",
+        "QA Renamed"
+      ],
+      "Video & TV": [
+        "QA Video"
+      ]
+    },
+    "deleted": {
+      "Music": [
+        "QA Music"
+      ],
+      "Video & TV": [
+        "QA Video"
+      ]
+    },
+    "groupedTR": {
+      "Müzik": [
+        "QA Music"
+      ],
+      "Video ve dizi": [
+        "QA Video"
+      ]
+    }
+  },
+  "groupedEN": "grouped-en.png",
+  "afterMove": "category-moved.png",
+  "groupedTR": "grouped-tr.png",
+  "flatRestored": true,
+  "result": "pass"
+}
