@@ -764,19 +764,19 @@ sequenceDiagram
     W-->>U: If an account exists, a link is on its way
     U->>W: Open the link, enter the new password twice
     W->>A: POST /auth/reset-password {token, password}
-    alt body invalid or password rules broken
+    alt body missing, token not a string, or password rules broken
         A-->>W: 400 INVALID_INPUT (localized)
     else valid
         A->>S: resetPassword(token, password)
         S->>P: consume(SHA-256 of token, now)
-        alt unknown, used or expired
+        alt malformed, unknown, used or expired
             S-->>A: InvalidResetToken
             A-->>W: 400 INVALID_RESET_TOKEN (Request a new link)
         else token accepted
             S->>P: deleteForUser(userId) (other links stop working)
             S->>S: hash the new password (scrypt)
             S->>P: deleteForUser(userId) again (a link made meanwhile also stops)
-            S->>R: updatePassword(userId, hash, changedAt = next whole second)
+            S->>R: updatePassword(userId, hash, changedAt = next whole second, at least 1 s after the previous change)
             S->>S: clear the failed sign-in counter of the e-mail
             S-->>A: new token, expiresAt, user
             A-->>W: 200 {token, expiresAt, user}
