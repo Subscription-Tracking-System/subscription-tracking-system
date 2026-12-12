@@ -1,6 +1,7 @@
 import { normalizeName } from "../domain/name-normalizer.js";
 import { EmailTakenError, emailKey, type Account, type AccountRepository } from "../repository/account-repository.js";
 import type { BudgetRepository } from "../repository/budget-repository.js";
+import type { PasswordReset, PasswordResetRepository } from "../repository/password-reset-repository.js";
 import type { NotificationRepository, SentReminderKey } from "../repository/notification-repository.js";
 import { DuplicateNameError, type SubscriptionRepository } from "../repository/subscription-repository.js";
 import type { Budget, Category, Currency, Locale, NotificationSettings, PriceChange, ReminderDay, Subscription, SubscriptionStatus } from "../types.js";
@@ -202,9 +203,34 @@ export class SqliteAccountRepository implements AccountRepository {
       throw e;
     }
   }
+  updatePassword(userId: string, passwordHash: string, changedAt: string) {
+    this.db.prepare("UPDATE accounts SET password_hash = ?, password_changed_at = ? WHERE user_id = ?").run(passwordHash, changedAt, userId);
+  }
   private toAccount(row: unknown): Account | undefined {
     if (!row) return undefined;
-    const r = row as { user_id: string; email: string; password_hash: string; created_at: string };
-    return { userId: r.user_id, email: r.email, passwordHash: r.password_hash, createdAt: r.created_at };
+    const r = row as { user_id: string; email: string; password_hash: string; created_at: string; password_changed_at: string | null };
+    const a: Account = { userId: r.user_id, email: r.email, passwordHash: r.password_hash, createdAt: r.created_at };
+    if (r.password_changed_at) a.passwordChangedAt = r.password_changed_at;
+    return a;
+  }
+}
+
+/** Password resets on SQLite (migration v4). consume() is one UPDATE, so a token works only once. */
+export class SqlitePasswordResetRepository implements PasswordResetRepository {
+  constructor(private readonly db: Database) {}
+
+  create(reset: PasswordReset) {
+    this.db
+      .prepare("INSERT INTO password_resets (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
+      .run(reset.tokenHash, reset.userId, reset.createdAt, reset.expiresAt);
+  }
+  consume(tokenHash: string, now: string) {
+    const row = this.db
+      .prepare("UPDATE password_resets SET used_at = ? WHERE token_hash = ? AND used_at IS NULL AND expires_at > ? RETURNING user_id")
+      .get(now, tokenHash, now) as { user_id: string } | undefined;
+    return row?.user_id;
+  }
+  deleteForUser(userId: string) {
+    this.db.prepare("DELETE FROM password_resets WHERE user_id = ?").run(userId);
   }
 }

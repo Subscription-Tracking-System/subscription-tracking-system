@@ -190,7 +190,7 @@ describe("account stores", () => {
     new SqliteAccountRepository(db).create(account("a@example.com", "usr_1"));
     expect(db.prepare("SELECT id FROM users").all()).toEqual([{ id: "usr_1" }]);
     expect(db.prepare("SELECT email_key FROM accounts").get()).toEqual({ email_key: "a@example.com" });
-    expect(() => db.prepare("INSERT INTO accounts VALUES ('usr_x', 'a', 'k', 'h', 'now')").run()).toThrow(/CHECK|FOREIGN/);
+    expect(() => db.prepare("INSERT INTO accounts (user_id, email, email_key, password_hash, created_at) VALUES ('usr_x', 'a', 'k', 'h', 'now')").run()).toThrow(/CHECK|FOREIGN/);
   });
 
   it("SQLite passes on errors other than a duplicate e-mail", () => {
@@ -206,7 +206,7 @@ describe("account stores", () => {
     const results = await Promise.allSettled([service.register("a@example.com", "12345678"), service.register("A@example.com", "12345678")]);
     expect(results.map((r) => r.status).sort()).toEqual(["fulfilled", "rejected"]);
     expect((results.find((r) => r.status === "rejected") as PromiseRejectedResult).reason.code).toBe("EMAIL_TAKEN");
-    const failing = new AuthService({ findByEmail: () => undefined, findByUserId: () => undefined, create: () => { throw new Error("disk full"); } }, new TokenService(SECRET), now);
+    const failing = new AuthService({ findByEmail: () => undefined, findByUserId: () => undefined, create: () => { throw new Error("disk full"); }, updatePassword: () => {} }, new TokenService(SECRET), now);
     await expect(failing.register("a@example.com", "12345678")).rejects.toThrow("disk full");
   });
 });

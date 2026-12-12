@@ -60,8 +60,9 @@ arithmetic on 3000 random portfolios.
 | `STATIC_DIR` | unset | Folder with the built UI (`src/frontend/dist`). When set, the API also serves the UI on the same origin |
 | `DB_PATH` | unset | SQLite database file, e.g. `/data/subscriptions.db`. Unset = in-memory storage (data is lost on restart) |
 | `CORS_ORIGINS` | unset | Comma-separated browser origins allowed to call the API when the UI is hosted elsewhere |
-| `SMTP_URL` | unset | Mail server for reminder e-mails, e.g. `smtp://mailpit:1025` or `smtps://user:pass@smtp.example.com:465`. Unset = e-mails are written to the server log |
+| `SMTP_URL` | unset | Mail server for reminder and password reset e-mails, e.g. `smtp://mailpit:1025` or `smtps://user:pass@smtp.example.com:465`. Unset = e-mails are written to the server log |
 | `MAIL_FROM` | `Subscription Tracking System <no-reply@subscription-tracker.local>` | Sender of reminder e-mails |
+| `APP_URL` | `http://localhost:<PORT>` | Public address of the app, used for the link in password reset e-mails, e.g. `https://subscription-tracking-system.onrender.com`. Never taken from the request |
 | `JWT_SECRET` | random per start | Secret for session tokens, 32+ characters. Set it on a deployment, otherwise sign-ins end on restart |
 | `AUTH_TEST_TOKENS` | `off` if `NODE_ENV=production`, else `on` | Accept the Sprint 1 test tokens. Must be off on a public deployment (NFR-SEC-04) |
 | `REMINDER_INTERVAL_MINUTES` | `60` | How often the reminder run checks for due reminders (0 turns it off, max 1440) |

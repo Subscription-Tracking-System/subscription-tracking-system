@@ -59,7 +59,11 @@ export function App() {
 
 function Root() {
   const session = useSession();
-  return session ? <Workspace key={session.token} session={session} /> : <AuthScreen />;
+  // A password reset link (?reset=…) opens the reset form even in a browser that is still signed in.
+  const [resetLink, setResetLink] = useState(() => new URLSearchParams(window.location.search).has("reset"));
+  return session && !resetLink
+    ? <Workspace key={session.token} session={session} />
+    : <AuthScreen onLeaveReset={() => setResetLink(false)} />;
 }
 
 function Workspace({ session }: { session: Session }) {

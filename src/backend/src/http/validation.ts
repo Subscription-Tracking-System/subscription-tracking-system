@@ -1,4 +1,4 @@
-import { invalidCurrency, invalidInput } from "../errors.js";
+import { invalidCurrency, invalidInput, invalidResetToken } from "../errors.js";
 import {
   BILLING_CYCLES,
   CATEGORIES,
@@ -158,4 +158,25 @@ export function parseCredentials(body: unknown): { email: string; password: stri
   if (typeof email !== "string" || email.trim().length > 254 || !EMAIL.test(email.trim())) throw invalidInput("credentials");
   if (typeof password !== "string" || password.length < 8 || password.length > 128) throw invalidInput("credentials");
   return { email: email.trim(), password };
+}
+
+/** POST /auth/forgot-password: { email }. */
+export function parseForgotPassword(body: unknown): { email: string } {
+  if (!isObject(body)) throw invalidInput("email");
+  assertKnownFields(body, ["email"]);
+  const { email } = body;
+  if (typeof email !== "string" || email.trim().length > 254 || !EMAIL.test(email.trim())) throw invalidInput("email");
+  return { email: email.trim() };
+}
+
+/** POST /auth/reset-password: { token, password } (token from the e-mail link, new password 8 to 128). */
+export function parseResetPassword(body: unknown): { token: string; password: string } {
+  if (!isObject(body)) throw invalidInput("resetRequest");
+  assertKnownFields(body, ["token", "password"]);
+  const { token, password } = body;
+  if (typeof token !== "string") throw invalidInput("resetRequest");
+  if (typeof password !== "string" || password.length < 8 || password.length > 128) throw invalidInput("resetRequest");
+  // A cut-off or altered link is a token that does not work, not a programming error.
+  if (!/^[A-Za-z0-9_-]{20,200}$/.test(token)) throw invalidResetToken();
+  return { token, password };
 }

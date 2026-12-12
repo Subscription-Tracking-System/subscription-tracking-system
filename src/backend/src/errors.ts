@@ -19,3 +19,4 @@ export const budgetNotFound = () => new ApiError(404, "BUDGET_NOT_FOUND", "budge
 export const emailTaken = () => new ApiError(409, "EMAIL_TAKEN", "emailTaken");
 export const invalidCredentials = () => new ApiError(401, "INVALID_CREDENTIALS", "invalidCredentials");
 export const tooManyAttempts = () => new ApiError(429, "TOO_MANY_ATTEMPTS", "tooManyAttempts");
+export const invalidResetToken = () => new ApiError(400, "INVALID_RESET_TOKEN", "resetToken");

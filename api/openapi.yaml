@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Subscription Tracking System API
-  version: 0.6.1
+  version: 0.7.0
   description: |
     Sprint 1 contract draft for the subscription-only first release.
     This document describes planned behavior; an API server is not delivered here.
@@ -34,6 +34,14 @@ info:
     free trial, sent by a server-side job). Every new
     amount uses the same fixed rates and is rounded to two decimals half up
     after exact arithmetic. Fields added to existing requests are optional.
+
+    v0.7.0 (additive): forgot password. POST /auth/forgot-password needs no
+    token and always answers 202, with or without an account for the address;
+    an account gets an e-mail with a one-time link (APP_URL/?reset=<token>,
+    30 minutes). POST /auth/reset-password sets a new password with that token
+    and signs the user in; session tokens issued before the reset stop
+    working. New error code INVALID_RESET_TOKEN (400). No existing operation
+    changes.
 
     v0.6.1 (additive): POST /notifications/test documents its 500 response
     (code INTERNAL_ERROR) for a mail server that refuses the e-mail; the
@@ -138,6 +146,72 @@ paths:
           $ref: '#/components/responses/InvalidCredentials'
         '429':
           $ref: '#/components/responses/TooManyAttempts'
+  /auth/forgot-password:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Auth]
+      operationId: requestPasswordReset
+      summary: E-mail a password reset link
+      description: |
+        Always 202 with no body, whether or not the address has an account, so
+        the answer does not reveal who has an account. An account gets an
+        e-mail in the request's language with a one-time link
+        (APP_URL/?reset=<token>) that is valid for 30 minutes; only the SHA-256
+        of the token is stored. At most 3 e-mails per address within 15
+        minutes; further requests are answered the same way but send nothing.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequest'
+            examples:
+              forgot:
+                value:
+                  email: furkan@example.com
+      responses:
+        '202':
+          description: Accepted; if the address has an account, a reset e-mail is on its way
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /auth/reset-password:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Auth]
+      operationId: resetPassword
+      summary: Set a new password with the token from the e-mail
+      description: |
+        The token works once and only within 30 minutes; after a successful
+        reset, the user's other open links stop working and session tokens
+        issued before the reset are rejected (401). The user is signed in with
+        the new password.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordReset'
+            examples:
+              reset:
+                value:
+                  token: Zm9yZ290LXBhc3N3b3JkLWV4YW1wbGUtdG9rZW4tMTIz
+                  password: new horse 2
+      responses:
+        '200':
+          description: Password changed; the user is signed in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResult'
+              examples:
+                signedIn:
+                  $ref: '#/components/examples/SignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidResetToken'
   /auth/me:
     parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
@@ -1194,6 +1268,29 @@ components:
           minLength: 8
           maxLength: 128
           writeOnly: true
+    PasswordResetRequest:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+    PasswordReset:
+      type: object
+      additionalProperties: false
+      required: [token, password]
+      properties:
+        token:
+          type: string
+          description: The token from the reset link (base64url)
+          pattern: '^[A-Za-z0-9_-]{20,200}$'
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          writeOnly: true
     CurrentUser:
       type: object
       additionalProperties: false
@@ -1425,6 +1522,30 @@ components:
                 status: 401
                 code: INVALID_CREDENTIALS
                 detail: The e-mail address or password is incorrect.
+    InvalidResetToken:
+      description: Invalid body (INVALID_INPUT), or a reset token that is malformed, unknown, used or expired (INVALID_RESET_TOKEN)
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            invalidResetToken:
+              value:
+                type: about:blank
+                title: Bad Request
+                status: 400
+                code: INVALID_RESET_TOKEN
+                detail: This password reset link is invalid, already used or expired. Request a new one.
+            invalidResetTokenTurkish:
+              value:
+                type: about:blank
+                title: Geçersiz İstek
+                status: 400
+                code: INVALID_RESET_TOKEN
+                detail: Bu şifre sıfırlama bağlantısı geçersiz, kullanılmış veya süresi dolmuş. Yeni bir bağlantı isteyin.
     TooManyAttempts:
       description: Too many failed sign-ins for this e-mail address
       headers:

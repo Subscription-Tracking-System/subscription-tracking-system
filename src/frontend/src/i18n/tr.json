@@ -404,5 +404,19 @@
   "list.exportXlsx": "Excel indir",
   "list.exportedXlsx": "Excel dosyası indirildi: {n} abonelik.",
   "currency.switched": "Ana para birimi: {c}. Toplamlar ve grafikler bu para birimine çevrildi; her abonelik kendi fiyatı ve para biriminde kalır.",
-  "list.currencyNote": "Fiyatlar girildiği gibi, aboneliğin kendi para biriminde gösterilir. Paneldeki toplamlar {base} cinsine çevrilir."
+  "list.currencyNote": "Fiyatlar girildiği gibi, aboneliğin kendi para biriminde gösterilir. Paneldeki toplamlar {base} cinsine çevrilir.",
+  "auth.forgot": "Şifremi unuttum",
+  "auth.forgotTitle": "Şifrenizi sıfırlayın",
+  "auth.forgotIntro": "Hesabınızın e-posta adresini yazın. Yeni şifre belirlemeniz için bir bağlantı göndereceğiz.",
+  "auth.forgotButton": "Sıfırlama bağlantısı gönder",
+  "auth.forgotSent": "{email} adresine ait bir hesap varsa sıfırlama bağlantısı yolda. Bağlantı bir kez ve 30 dakika boyunca çalışır. İstenmeyen klasörünü de kontrol edin.",
+  "auth.backToLogin": "Girişe dön",
+  "auth.resetTitle": "Yeni şifre belirle",
+  "auth.resetIntro": "Hesabınız için yeni bir şifre seçin. Ardından giriş yapmış olacaksınız.",
+  "auth.newPassword": "Yeni şifre",
+  "auth.confirmPassword": "Yeni şifreyi tekrar yazın",
+  "auth.resetButton": "Yeni şifreyi kaydet",
+  "auth.err.mismatch": "İki şifre aynı değil.",
+  "auth.err.resetToken": "Bu sıfırlama bağlantısı geçersiz, kullanılmış veya süresi dolmuş.",
+  "auth.requestNew": "Yeni bağlantı iste"
 }

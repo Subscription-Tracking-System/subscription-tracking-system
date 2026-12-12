@@ -28,6 +28,7 @@ Serving the frontend from Express via `STATIC_DIR=frontend/dist` puts UI and API
 | `STATIC_DIR` | `frontend/dist` | `frontend/dist` | Built frontend directory served by Express. |
 | `PORT` | `8000` | `8000` (or platform `$PORT`) | HTTP listening port. |
 | `SMTP_URL` | `smtp://mailpit:1025` | Provider SMTP URL (secret) | When unset, reminder e-mails are written to stdout logs (`transport: "log"`). |
+| `APP_URL` | `http://localhost:8000` | **Public URL of the app**, e.g. `https://subscription-tracking-system.onrender.com` | Base of the link in password reset e-mails (contract v0.7.0). |
 | `MAIL_FROM` | `Team 5 <no-reply@example.com>` | Sender address | `From` header for reminder e-mails. |
 | `REMINDER_INTERVAL_MINUTES` | `60` | `60` | Background reminder check interval (`0` disables scheduler). |
 
@@ -72,7 +73,8 @@ Because SQLite stores state in `/data/subscriptions.db`, the hosting platform **
 1. Push the branch with `Dockerfile` and `render.yaml` to GitHub.
 2. In Render Dashboard: **New** -> **Blueprint** -> select the repository.
 3. Render reads `render.yaml`, builds `./Dockerfile`, mounts a 1 GB persistent disk at `/data`, sets `NODE_ENV=production`, `DB_PATH=/data/subscriptions.db`, `STATIC_DIR=frontend/dist`, `PORT=8000`, `AUTH_TEST_TOKENS=off`, and auto-generates a secure `JWT_SECRET`.
-4. (Optional) Add `SMTP_URL` and `MAIL_FROM` in the Render service's **Environment** secrets if live SMTP delivery is desired.
+4. `render.yaml` sets `APP_URL=https://subscription-tracking-system.onrender.com`; change it if the service gets another address.
+5. (Optional) Add `SMTP_URL` and `MAIL_FROM` in the Render service's **Environment** secrets if live SMTP delivery is desired. Without them, reminder and password reset e-mails are only written to the service log.
 
 ### Option B: Fly.io (`fly.toml`)
 

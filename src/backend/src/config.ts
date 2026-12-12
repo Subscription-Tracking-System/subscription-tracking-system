@@ -22,6 +22,11 @@ export interface Config {
   jwtSecret: string | undefined;
   /** Accept the Sprint 1 test tokens. AUTH_TEST_TOKENS on|off; default off when NODE_ENV=production, otherwise on. */
   testTokens: boolean;
+  /**
+   * Public address of the web UI, used in password reset e-mails. APP_URL, default http://localhost:PORT.
+   * Never taken from the request's Host header, so a forged header cannot point the link elsewhere.
+   */
+  appUrl: string;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -48,5 +53,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     reminderIntervalMinutes: interval,
     jwtSecret,
     testTokens,
+    appUrl: (env.APP_URL?.trim() || `http://localhost:${port}`).replace(/\/+$/, ""),
   };
 }
