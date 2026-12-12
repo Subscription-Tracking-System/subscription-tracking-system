@@ -1,13 +1,14 @@
 # Sprint 3 Architecture: Subscription Tracking System
 
-Owner: Ece Koçak (Lead Architect). Source of truth for the API: `api/openapi.yaml` (v0.6.1).
+Owner: Ece Koçak (Lead Architect). Source of truth for the API: `api/openapi.yaml` (v0.7.0).
 Items marked **[TBD]** need a team decision. Items marked **[Pending]** wait for the confirmation of Berrin Şule (SRS owner), see Section 9, item 8.
 
 ## What changed since Sprint 2
 
-- Contract v0.4.0 to v0.6.1, additive only: subscription category and free-trial end, monthly budget, dashboard split by category, 12-month forecast (also the payment calendar), what-if simulation, rule-based insights, reminder settings, local accounts (register, login, current user).
+- Contract v0.4.0 to v0.7.0, additive only: subscription category and free-trial end, monthly budget, dashboard split by category, 12-month forecast (also the payment calendar), what-if simulation, rule-based insights, reminder settings, local accounts (register, login, current user), forgot password (request a reset link, set a new password).
 - Storage: SQLite (`node:sqlite`) behind the repository interfaces; the in-memory repositories remain for tests and quick local runs.
 - Identity: local accounts (scrypt password hashes, HS256 session tokens) replace the test-token stub for real use; the Sprint 1 test tokens are accepted only while `AUTH_TEST_TOKENS` is on (default: on, except with `NODE_ENV=production`).
+- Password reset (#138, contract v0.7.0): `POST /auth/forgot-password` and `POST /auth/reset-password`, a one-time link by e-mail (30 minutes), migration v4. Section 5.6 shows the flow, Section 7 the new table.
 - Reminders: a scheduler in the API process, a Mailer (SMTP or log) and browser notifications in the frontend.
 - Deployment: one Docker image serves the API and the built UI; Docker Compose adds Mailpit; Render and Fly.io configurations; App CI next to Contract CI.
 - One-click add (#80): the add form can be prefilled from a built-in list of popular services. It is frontend-only: the subscription is created with the normal `POST /subscriptions`, and no logos or prices are stored. Which fields the list prefills is defined by the SRS addendum (US-14).
@@ -34,7 +35,7 @@ Identity is part of the system now (local accounts, Section 3 and 5.4). The Spri
 
 Browser notifications are shown by the frontend on the user's device and need no external system.
 
-Out of scope for this release: payments, live banking data, an external identity provider, a live FX API, password reset and e-mail verification.
+Out of scope for this release: payments, live banking data, an external identity provider, a live FX API and e-mail verification.
 
 ## 2. C4 Level 2: Containers
 
@@ -45,8 +46,8 @@ flowchart TB
     subgraph SYS ["Subscription Tracking System"]
         direction TB
         Web["<b>Web Frontend</b><br/>[Container: React + Vite + TypeScript]<br/>EN/TR UI, sign-in, dashboard, budget,<br/>forecast and calendar, reminder dialog,<br/>browser notifications, one-click add from a<br/>built-in list of popular services (no API),<br/>sends Accept-Language (exactly tr-TR or en-US),<br/>session token in the browser"]
-        Api["<b>REST API</b><br/>[Container: Node.js 22.13+ + Express 5 + TypeScript]<br/>Implements api/openapi.yaml v0.6.1.<br/>Accounts and tokens, validation, business rules,<br/>conversion, forecast, insights, reminder scheduler,<br/>localized errors. Also serves the built UI<br/>and GET /health"]
-        Db[("<b>Data Store</b><br/>[Container: SQLite file via node:sqlite (DB_PATH);<br/>in-memory repositories without DB_PATH]<br/>users, accounts, subscriptions, budgets,<br/>reminder settings and sent reminders")]
+        Api["<b>REST API</b><br/>[Container: Node.js 22.13+ + Express 5 + TypeScript]<br/>Implements api/openapi.yaml v0.7.0.<br/>Accounts and tokens, validation, business rules,<br/>conversion, forecast, insights, reminder scheduler,<br/>localized errors. Also serves the built UI<br/>and GET /health"]
+        Db[("<b>Data Store</b><br/>[Container: SQLite file via node:sqlite (DB_PATH);<br/>in-memory repositories without DB_PATH]<br/>users, accounts, password resets, subscriptions,<br/>budgets, reminder settings and sent reminders")]
     end
 
     FX["<b>Mock Exchange Rate Service</b><br/>[stub behind an interface]"]
@@ -116,7 +117,7 @@ flowchart TB
         direction TB
         Ops["<b>Operational routes</b><br/>security headers, optional CORS,<br/>GET /health, static UI<br/>(outside the contract)"]
         Loc["<b>Locale Resolver</b><br/>Accept-Language: tr-TR/en-US,<br/>default en-US, else 400"]
-        PubC["<b>Public Auth Controller</b><br/>POST /auth/register, POST /auth/login<br/>(no token, own JSON parsing)"]
+        PubC["<b>Public Auth Controller</b><br/>POST /auth/register, /auth/login,<br/>/auth/forgot-password, /auth/reset-password<br/>(no token, own JSON parsing)"]
         AuthF["<b>Auth Filter</b><br/>Bearer token check, 401 if<br/>missing, unknown, altered or expired"]
         MeC["<b>Me Controller</b><br/>GET /auth/me"]
         SubC["<b>Subscriptions Controller</b><br/>list, create, get, update, delete"]
@@ -124,7 +125,7 @@ flowchart TB
         BudC["<b>Budget Controller</b><br/>get, set, delete budget"]
         NotC["<b>Notification Controller</b><br/>settings, test e-mail"]
         Val["<b>Request Validator</b><br/>schema rules for every request,<br/>query parameters and credentials"]
-        AuthS["<b>Auth Service</b><br/>register, login, current user,<br/>failed-login limit"]
+        AuthS["<b>Auth Service</b><br/>register, login, current user,<br/>password reset, failed-login limit"]
         Tok["<b>Token Service</b><br/>HS256 JWT: issue, verify"]
         Pwd["<b>Password hashing</b><br/>scrypt, salted,<br/>constant-time check"]
         SubS["<b>Subscription Service</b><br/>uniqueness per user, status changes,<br/>price history"]
@@ -135,7 +136,7 @@ flowchart TB
         NotS["<b>Notification Service</b><br/>settings, test e-mail,<br/>reminder run"]
         Sched["<b>Payment Schedule</b><br/>monthly, yearly and month-end<br/>payment days (domain/schedule.ts)"]
         Rates["<b>Exchange Rate Provider</b><br/>interface + fixed-rate stub"]
-        Repos["<b>Repositories</b><br/>Subscription, Budget, Notification, Account;<br/>in-memory and SQLite, scoped by user"]
+        Repos["<b>Repositories</b><br/>Subscription, Budget, Notification, Account,<br/>Password Reset; in-memory and SQLite, scoped by user"]
         Mailer["<b>Mailer</b><br/>interface: SMTP (nodemailer)<br/>or log"]
         Job["<b>Reminder Scheduler</b><br/>runs at start-up and every<br/>REMINDER_INTERVAL_MINUTES"]
         Err["<b>Problem Mapper</b><br/>stable error code, localized title and detail,<br/>500 without internals"]
@@ -153,6 +154,7 @@ flowchart TB
     AuthS --> Pwd
     AuthS --> Tok
     AuthS --> Repos
+    AuthS --> Mailer
     AuthF --> Tok
     AuthF --> MeC
     AuthF --> SubC
@@ -192,9 +194,9 @@ flowchart TB
     NotC -.->|"on error"| Err
 ```
 
-Order of checks (decided on PR #39 and unchanged for the existing operations): operational routes (`/health`, UI) need neither locale nor token. For the API, the Locale Resolver comes first: an unsupported `Accept-Language` returns 400 with the default English message even if the token is also bad. The two public routes (`register`, `login`) then parse and validate their own body (400, localized). Every other route goes through the Auth Filter next: a valid language with a missing or bad token returns a localized 401, and only after that the body is parsed and validated (400), the resource is looked up (404) and uniqueness is checked (409). `login` adds 401 for wrong credentials and 429 after 5 failed attempts. The contract does not define this order; it follows the implementation and the QA test cases.
+Order of checks (decided on PR #39 and unchanged for the existing operations): operational routes (`/health`, UI) need neither locale nor token. For the API, the Locale Resolver comes first: an unsupported `Accept-Language` returns 400 with the default English message even if the token is also bad. The four public routes (`register`, `login`, `forgot-password`, `reset-password`) then parse and validate their own body (400, localized). Every other route goes through the Auth Filter next: a valid language with a missing or bad token returns a localized 401, and only after that the body is parsed and validated (400), the resource is looked up (404) and uniqueness is checked (409). `login` adds 401 for wrong credentials and 429 after 5 failed attempts. The contract does not define this order; it follows the implementation and the QA test cases.
 
-Auth Filter detail: `TokenAuth` verifies the session token of a local account (HS256, issuer, subject, expiry) and, only while `AUTH_TEST_TOKENS` is on, the two Sprint 1 test tokens. The Sprint 2 `AuthStub` interface is the abstraction the filter depends on.
+Auth Filter detail: `TokenAuth` verifies the session token of a local account (HS256, issuer, subject, expiry) and, only while `AUTH_TEST_TOKENS` is on, the two Sprint 1 test tokens. A token issued before the account's last password reset is rejected with 401 (the filter compares the token's `iat` with `accounts.password_changed_at`). The Sprint 2 `AuthStub` interface is the abstraction the filter depends on.
 
 ## 4. UML Class Diagrams
 
@@ -414,10 +416,12 @@ classDiagram
     class AuthService {
         +register(email, password) AuthResult
         +login(email, password) AuthResult
+        +requestPasswordReset(email, locale) void
+        +resetPassword(token, password) AuthResult
         +me(userId) CurrentUser
     }
     class TokenService {
-        +issue(userId) IssuedToken
+        +issue(userId, notBefore) IssuedToken
         +verify(token) UserId
     }
     class Account {
@@ -425,12 +429,20 @@ classDiagram
         +String email
         +String passwordHash
         +Instant createdAt
+        +Instant passwordChangedAt
     }
     class AccountRepository {
         <<interface>>
         +findByEmail(email) Account
         +findByUserId(userId) Account
         +create(Account) void
+        +updatePassword(userId, hash, changedAt) void
+    }
+    class PasswordResetRepository {
+        <<interface>>
+        +create(PasswordReset) void
+        +consume(tokenHash, now) UserId
+        +deleteForUser(userId) void
     }
     class AuthStub {
         <<interface>>
@@ -482,8 +494,9 @@ classDiagram
     class ReminderScheduler
 
     note for AuthService "Same 401 and a dummy hash check for an unknown e-mail. After 5 failed sign-ins for an e-mail within 15 minutes: 429 until the 15 minutes are over. The counter is kept in memory."
-    note for TokenService "HS256 JWT with iss, sub, iat, exp (7 days). Secret from JWT_SECRET, at least 32 characters."
-    note for TokenAuth "Verifies session tokens; accepts the two Sprint 1 test tokens only while AUTH_TEST_TOKENS is on. That it implements AuthStub is an assumption. Method names in this diagram are illustrative."
+    note for TokenService "HS256 JWT with iss, sub, iat, exp (7 days). Secret from JWT_SECRET, at least 32 characters. notBefore keeps iat from being earlier than the last password change."
+    note for PasswordResetRepository "Stores only the SHA-256 of the link token. consume marks it used and returns the user, or nothing if it is unknown, used or expired."
+    note for TokenAuth "Verifies session tokens; accepts the two Sprint 1 test tokens only while AUTH_TEST_TOKENS is on, and rejects tokens issued before the account's last password change. That it implements AuthStub is an assumption. Method names in this diagram are illustrative."
     note for NotificationService "runOnce: at most one e-mail per user and run; a reminder is marked as sent only after a successful send, so a failed send is retried by the next run."
     note for DueReminder "Illustrative: the fields only show what a reminder e-mail needs."
     note for ReminderScheduler "Implemented in server.ts: one run at start-up, then every REMINDER_INTERVAL_MINUTES; a run never overlaps the previous one."
@@ -491,6 +504,8 @@ classDiagram
 
     AuthService --> AccountRepository
     AuthService --> TokenService
+    AuthService --> PasswordResetRepository
+    AuthService --> Mailer
     AccountRepository ..> Account
     AuthStub <|.. TokenAuth
     TokenAuth --> TokenService
@@ -506,7 +521,7 @@ classDiagram
     ReminderScheduler --> NotificationService
 ```
 
-`SubscriptionRepository`, `BudgetRepository`, `AccountRepository` and `NotificationRepository` each have an in-memory and a SQLite implementation (`InMemory...Repository`, `Sqlite...Repository`). The services depend only on the interfaces.
+`SubscriptionRepository`, `BudgetRepository`, `AccountRepository`, `PasswordResetRepository` and `NotificationRepository` each have an in-memory and a SQLite implementation (`InMemory...Repository`, `Sqlite...Repository`). The services depend only on the interfaces.
 
 ## 5. UML Sequence Diagrams
 
@@ -716,6 +731,62 @@ sequenceDiagram
 
 Browser notifications do not use the server: the frontend shows them on that device while the app is open, once per item and day, after the user allowed them.
 
+### 5.6 Forgot password and reset (POST /auth/forgot-password, POST /auth/reset-password)
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant W as Web Frontend
+    participant A as REST API
+    participant S as Auth Service
+    participant P as Password Reset Repository
+    participant R as Account Repository
+    participant M as Mailer
+
+    U->>W: Forgot password, enter the e-mail
+    W->>A: POST /auth/forgot-password (Accept-Language, no token)
+    alt e-mail format invalid
+        A-->>W: 400 Problem (localized)
+    else valid
+        A->>S: requestPasswordReset(email, locale)
+        alt 3 requests for this e-mail within 15 minutes already
+            S-->>A: nothing to send
+        else request allowed
+            S->>R: findByEmail(email)
+            opt account exists
+                S->>S: make a random token, keep only its SHA-256
+                S->>P: create(tokenHash, userId, expiresAt = now + 30 minutes)
+                S-)M: send the link APP_URL/?reset=token (in the background)
+            end
+        end
+        A-->>W: 202 without a body (same answer in every case)
+    end
+    W-->>U: If an account exists, a link is on its way
+    U->>W: Open the link, enter the new password twice
+    W->>A: POST /auth/reset-password {token, password}
+    alt body invalid or password rules broken
+        A-->>W: 400 INVALID_INPUT (localized)
+    else valid
+        A->>S: resetPassword(token, password)
+        S->>P: consume(SHA-256 of token, now)
+        alt unknown, used or expired
+            S-->>A: InvalidResetToken
+            A-->>W: 400 INVALID_RESET_TOKEN (Request a new link)
+        else token accepted
+            S->>P: deleteForUser(userId) (other links stop working)
+            S->>S: hash the new password (scrypt)
+            S->>P: deleteForUser(userId) again (a link made meanwhile also stops)
+            S->>R: updatePassword(userId, hash, changedAt = next whole second)
+            S->>S: clear the failed sign-in counter of the e-mail
+            S-->>A: new token, expiresAt, user
+            A-->>W: 200 {token, expiresAt, user}
+        end
+    end
+    W-->>U: Signed in with the new password, or the invalid link message
+```
+
+Sessions issued before `password_changed_at` get 401 from the Auth Filter, so a stolen session ends with the reset. A sign-in with the old password that was being checked during the reset is refused as well (`docs/sprint-3/authentication.md`, section 8).
+
 ## 6. State machine: subscription status
 
 ```mermaid
@@ -740,6 +811,7 @@ stateDiagram-v2
 erDiagram
     users ||--o{ subscriptions : owns
     users ||--o| accounts : "signs in with"
+    users ||--o{ password_resets : requested
     users ||--o| budgets : sets
     users ||--o{ price_changes : owns
     users ||--o| notification_settings : has
@@ -755,7 +827,15 @@ erDiagram
         TEXT email
         TEXT email_key UK "trim + lower case"
         TEXT password_hash "salted scrypt"
+        TEXT password_changed_at "nullable, set by a password reset"
         TEXT created_at
+    }
+    password_resets {
+        TEXT token_hash PK "SHA-256 of the link token"
+        TEXT user_id FK
+        TEXT created_at
+        TEXT expires_at "30 minutes later"
+        TEXT used_at "nullable"
     }
     subscriptions {
         TEXT id PK "SUB-8091"
@@ -811,7 +891,7 @@ erDiagram
     }
 ```
 
-The exact DDL is the single source in `src/backend/src/db/migrations.ts` (v1 core tables, v2 reminders, v3 accounts). Details: `docs/sprint-3/database.md`, `reminders.md` and `authentication.md`.
+The exact DDL is the single source in `src/backend/src/db/migrations.ts` (v1 core tables, v2 reminders, v3 accounts, v4 password reset). Details: `docs/sprint-3/database.md`, `reminders.md` and `authentication.md`.
 
 **How the Sprint 3 plan entities map to the schema** (the plan asked for categories, trials, payment calendar, templates, savings rules and scenario results):
 
@@ -829,11 +909,11 @@ The exact DDL is the single source in `src/backend/src/db/migrations.ts` (v1 cor
 
 - Monthly and yearly totals, category totals, budget status, forecast, simulation and insights are computed on each request from the stored subscriptions, the budget and the fixed rates. A simulation never changes stored data.
 - The exchange rates are fixed in code (fixture `sprint-1-fixed-v2`), not in the database.
-- Session tokens are stateless JWTs and are not stored, so there is no server-side sign-out.
+- Session tokens are stateless JWTs and are not stored, so there is no server-side sign-out. A password reset ends older sessions through `accounts.password_changed_at` (Section 5.6).
 - Browser notifications are shown by the frontend on the device and use no table.
-- Passwords are never stored, only a salted scrypt hash.
+- Passwords are never stored, only a salted scrypt hash. Reset link tokens are never stored either, only their SHA-256 (the e-mail holds the token).
 
-**Personal data stored:** the user id, the account e-mail and its password hash, the reminder e-mail address and the user's subscription data.
+**Personal data stored:** the user id, the account e-mail and its password hash, the SHA-256 of open reset links (valid 30 minutes, one use), the reminder e-mail address and the user's subscription data.
 
 Other data rules: every query filters by `user_id`; `sent_reminders.subscription_id` has no foreign key so the history survives a deleted subscription; deleting a subscription removes its price history (`ON DELETE CASCADE`); deleting a user would remove all of their rows (`ON DELETE CASCADE`).
 
@@ -846,19 +926,19 @@ Other data rules: every query filters by `user_id`; `sent_reminders.subscription
 | Operational routes | `GET /health` (200 `{"status":"ok"}`, 503 `{"status":"unavailable"}` when the database cannot be reached), static UI, CORS, security headers; they need neither locale nor token | Accepted. Deliberately outside the contract; documented here only. |
 | 500 response | A failing SMTP server on `POST /notifications/test` returns a 500 problem (`INTERNAL_ERROR`) without internals. Other unexpected errors return the same kind of 500 problem | The test e-mail case is in the contract since v0.6.1 (`MailServerError`, `Problem.status` allows 500). The 500 for the other operations is not listed in the contract: accepted, open follow-up (Section 9, item 7). |
 | Unknown routes | 404 problem with code `NOT_FOUND` | Accepted. Not listed in the contract. |
-| Contract introduction | The first paragraph of `api/openapi.yaml` still uses Sprint 1 wording ("contract draft", "local Bearer-token stub"); the v0.6.0 and v0.6.1 paragraphs describe the accounts and the 500 of the test e-mail | Accepted, wording only. |
+| Contract introduction | The first paragraph of `api/openapi.yaml` still uses Sprint 1 wording ("contract draft", "local Bearer-token stub"); the v0.6.0, v0.6.1 and v0.7.0 paragraphs describe the accounts, the 500 of the test e-mail and forgot password | Accepted, wording only. |
 
 Further deliberate differences between the architecture and the integration are listed in `docs/sprint-3/mvp-integration.md`, section 7.
 
 ### 8.2 Known limitations of release 1
 
-- **Accounts:** no password reset, e-mail verification, password change, account deletion or server-side sign-out (a token stays valid for 7 days). The failed-sign-in counter is kept in memory per process, so it restarts with the server, and anyone can block an e-mail address for 15 minutes with 5 wrong attempts. The session token is kept in the browser's `localStorage`.
+- **Accounts:** password reset exists (a one-time link by e-mail, 30 minutes, `docs/sprint-3/authentication.md` section 8). There is still no e-mail verification, password change while signed in, account deletion or server-side sign-out (a token stays valid for 7 days, or until the next password reset). The failed-sign-in counter and the reset e-mail limit (3 per address in 15 minutes) are kept in memory per process, so they restart with the server, and anyone can block an e-mail address for 15 minutes with 5 wrong attempts. The session token is kept in the browser's `localStorage`.
 - **Test tokens:** they are on unless `NODE_ENV=production` or `AUTH_TEST_TOKENS=off`. After every deployment `curl <url>/subscriptions -H "Authorization: Bearer test-token-user-1"` must answer 401.
 - **Secret:** without `JWT_SECRET` the server makes a random secret at each start, so all sign-ins end on a restart.
 - **Storage:** one SQLite file means one API instance. Backup and restore are manual (`docs/sprint-3/database.md`, section 5): there is no backup command or endpoint and no automated restore test. The manual procedure is accepted for release 1 as a documented limitation (decision on #64). A restore drill was done once by hand with the app stopped, on Windows and not in Docker, and recorded on #85 (`docs/sprint-3/backend-test-report.md`, section 9). The online `.backup` method needs the `sqlite3` program in the image; a commit for it is on #64 and was not reviewed here, so it is not claimed as done.
-- **Reminders:** the job runs inside the API process, so the service has to keep running (`fly.toml` keeps one machine running). Delivery depends on the SMTP configuration; without `SMTP_URL` the e-mails are only written to the server log. Browser notifications only appear while the app is open in that browser.
+- **Reminders:** the job runs inside the API process, so the service has to keep running (`fly.toml` keeps one machine running). Delivery depends on the SMTP configuration; without `SMTP_URL` the e-mails (reminders and password reset links) are only written to the server log. Browser notifications only appear while the app is open in that browser.
 - **Currency:** fixed mock rates (TRY 1, USD 50, EUR 56), not market rates.
-- **Dependencies:** `npm ci` reports 11 vulnerabilities (6 moderate, 1 high, 4 critical); they were not changed in Sprint 3 (backend test report, section 9).
+- **Dependencies:** `npm ci` reports 11 vulnerabilities (6 moderate, 1 high, 4 critical); they are all in development dependencies (`npm audit --omit=dev` finds none) and are unchanged.
 
 ## 9. Open points
 
