@@ -92,7 +92,7 @@ export function buildApp(options: AppOptions = {}) {
   //    localized 400 and never hides a 401 (order agreed on PR #39, G7).
   app.use(localeResolver);
   app.use(publicAuthController(auth)); // sign-up, sign-in and password reset need no token
-  app.use(authFilter(options.auth ?? new TokenAuth(tokens, options.testTokens ?? true, (id) => auth.passwordChangedAt(id))));
+  app.use(authFilter(options.auth ?? new TokenAuth(tokens, options.testTokens ?? true, (id) => auth.sessionAccount(id))));
   app.use(express.json());
 
   app.use(meController(auth));

@@ -34,15 +34,21 @@ export class TokenAuth implements AuthStub {
   constructor(
     private readonly tokens: TokenService,
     private readonly testTokens: boolean,
-    /** When the account's password last changed (reset); tokens issued before that are rejected. */
-    private readonly passwordChangedAt: (userId: string) => string | undefined = () => undefined,
+    /**
+     * The account a session token belongs to: undefined when it no longer exists (for example after the
+     * database was lost or reset), so the token is rejected and the app shows the sign-in screen again
+     * instead of an empty workspace. passwordChangedAt: tokens issued before a password reset are rejected.
+     */
+    private readonly account: (userId: string) => { passwordChangedAt?: string } | undefined = () => ({}),
   ) {}
   resolveUser(token: string) {
     const test = this.testTokens ? this.stub.resolveUser(token) : undefined;
     if (test) return test;
     const c = this.tokens.claims(token);
     if (!c) return undefined;
-    const changed = this.passwordChangedAt(c.sub);
+    const account = this.account(c.sub);
+    if (!account) return undefined;
+    const changed = account.passwordChangedAt;
     if (changed && c.iat < Math.floor(Date.parse(changed) / 1000)) return undefined;
     return c.sub;
   }
