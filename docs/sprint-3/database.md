@@ -62,7 +62,7 @@ erDiagram
     }
 ```
 
-The exact DDL is the single source in `src/backend/src/db/migrations.ts`. Migration v2 (reminder settings and sent reminders, #69) is described in [reminders.md](reminders.md), migration v3 (local accounts) in [authentication.md](authentication.md).
+The exact DDL is the single source in `src/backend/src/db/migrations.ts`. Migration v2 (reminder settings and sent reminders, #69) is described in [reminders.md](reminders.md), migration v3 (local accounts) in [authentication.md](authentication.md), migration v4 (password reset: `accounts.password_changed_at` and the `password_resets` table, #138) in [authentication.md](authentication.md), section 8. The full ERD with these tables is in `docs/architecture/architecture.md`, section 7.
 
 ## 3. How the data is protected
 
@@ -76,7 +76,7 @@ The exact DDL is the single source in `src/backend/src/db/migrations.ts`. Migrat
 | Deleting data | Deleting a subscription removes its price history (`ON DELETE CASCADE`). |
 | Money | Prices are stored as REAL (IEEE 754 double), exactly the JavaScript number the API received, so nothing drifts. All arithmetic stays in the services (exact decimals). |
 | Schema changes | Numbered migrations recorded in `schema_version` and applied once at start-up, each in a transaction. An app refuses a database whose schema is newer than itself. |
-| Personal data | Only the user id from the token and the subscription data are stored. |
+| Personal data | The user id, the account e-mail and its salted scrypt password hash, the SHA-256 of open password reset links (30 minutes, one use), the reminder e-mail address and the subscription data. Passwords and reset link tokens themselves are never stored. |
 
 ## 4. Running with the database
 
@@ -110,3 +110,4 @@ The recovery demo is automated in `tests/database.test.ts` ("keeps all data afte
 | Every HTTP test suite (API, contract responses, features, operations) runs twice: in memory and on SQLite | `vitest.workspace.ts`, `tests/helpers.ts` |
 | The same repository contract on both storages: CRUD per user, order, unique names, price history, budgets, exact prices | `tests/database.test.ts` |
 | Restart keeps data, migrations run once, newer schema refused, CHECK and FOREIGN KEY constraints, rollback, health 503 | `tests/database.test.ts` |
+| Password reset on both storages: one use, expiry, other links removed, older sessions rejected, timing windows (migration v4) | `tests/password-reset.test.ts` |
