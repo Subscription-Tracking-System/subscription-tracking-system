@@ -1,8 +1,8 @@
 # Software Requirements Specification (SRS)
 ## Subscription Tracking System – Sprint 3 Addendum
 
-**Document Version:** 0.6  
-**Status:** Draft – For Team Review  
+**Document Version:** 0.7  
+**Status:** Draft – For Team Review (updated after MVP validation on 13 December 2026)  
 **Team:** Team 5 – SENG 321  
 **Project:** Subscription Tracking System  
 **Related Document:** Sprint 2 SRS
@@ -57,6 +57,9 @@ As a user, I want to track free-trial periods so that I can identify trials that
 - The system displays trial status and end-date information.
 - The user can identify trials approaching their end date.
 - Trial information remains associated with the relevant subscription.
+- While a free trial is active, the subscription row and detail panel display **“First charge”** using the first paid payment date supplied by the forecast; they do not present a free payment date inside the trial as a renewal date.
+- After the trial ends, or when the forecast contains no upcoming payment, the subscription row displays **“Renews”** as usual.
+- The first-charge date is sourced from the forecast rather than independently recalculated in the UI.
 - When a user cancels a free-trial subscription before its first charge, the system displays the message: **“You avoided a future charge of {amount} by canceling your free trial.”**
 - For an uncharged free trial, the system must not describe the upcoming charge amount as money already saved (for example, it must not display “You saved {amount}”).
 - The avoided-charge amount must correspond to the upcoming payment that would have been charged if the trial had not been canceled.
@@ -70,8 +73,12 @@ As a user, I want to see upcoming subscription payments in a calendar and receiv
 **Acceptance Criteria:**
 - The system displays upcoming payment dates in a calendar.
 - Users can identify which subscription is associated with each payment.
-- The system supports reminder notifications 1, 3, or 7 days before a payment.
+- The system supports reminder notifications 1, 3, or 7 days before a payment or trial end date.
+- A reminder is due only when the relevant payment or trial end is exactly 1, 3, or 7 days away.
 - Email and browser-based reminders are included in the Sprint 3 scope.
+- The Reminders dialog provides a **“Send a test notification”** action so users can check notification permission and delivery immediately without waiting for a scheduled reminder.
+- On Android Chrome, browser notifications are delivered through a registered service worker; desktop browsers retain the existing notification behavior.
+- If the browser cannot display a notification, the UI communicates that it could not be shown.
 - Reminder information is associated with the relevant user's subscriptions.
 
 ### US-10: Twelve-Month Forecast
@@ -195,6 +202,7 @@ The system shall support user registration and sign-in.
 - Savings suggestions must not automatically cancel, pause, or change subscriptions.
 - User-specific subscription data must remain isolated between accounts.
 - Reminder schedules must be associated with the correct user's subscriptions.
+- The test-notification action is an immediate diagnostic and does not replace scheduled reminder delivery.
 - The predefined subscription catalog contains the service name, display color, category, currency, and billing cycle.
 - The service name, category, currency, and billing cycle are automatically populated when a predefined service is selected.
 - The user must enter the subscription price and renewal date.
@@ -214,13 +222,15 @@ The following limitations are documented for the current release:
 1. Currency conversion uses fixed test rates: USD = 50 and EUR = 56.
 2. Password reset is not included in Release 1.
 3. Email verification is not included in Release 1.
-4. Reminder delivery depends on the configured email and browser notification environment.
+4. Reminder delivery depends on the configured email and browser notification environment. Android Chrome browser notifications require the registered service worker; iOS Safari notifications require the web app to be added to the Home Screen on supported iOS versions.
+5. Scheduled email reminder delivery and persistence after a server restart depend on the deployment environment and its available services/storage. The current Render free-plan behavior has been reported by the team as a limitation; a deployment decision is pending. This does not remove the functional requirement for persistent storage or scheduled reminders.
+6. The immediate test-notification action verifies browser notification capability; it does not prove that a future scheduled reminder will be delivered.
 5. Forecasts and scenario simulations are estimates and do not execute real financial transactions.
 6. The predefined subscription list does not require real service logos.
 7. The system does not automatically cancel subscriptions on behalf of users.
 8. Browser push notifications may not appear on some Windows configurations due to OS-level permission or Focus Assist settings; email reminders remain the primary notification channel.
 
-**Database Note:** Subscription data is stored persistently and should remain available when the application restarts.
+**Database Note:** Subscription data is stored in SQLite and is required to remain available after an application restart. Deployment must provide durable storage for the database file (for example, a persistent volume); an ephemeral free hosting filesystem does not satisfy this acceptance criterion.
 
 ## 8. Validation Plan
 
@@ -256,7 +266,16 @@ Persistent database and authentication requirements are documented separately in
 
 **Requirement Numbering Note:** The team announcement refers to FR-14 through FR-19, while the scope-addition document uses a different starting point for the new functional requirement numbering. The final FR identifiers and their traceability mapping must be confirmed against the team's agreed scope and OpenAPI specification before approval.
 
-## 10. Approval Status
+## 10. Validation Follow-up from 13 December 2026
+
+The Product Owner's MVP validation report records the following clarifications and follow-up items:
+
+- The observed TRY 0.00 twelve-month forecast was expected in the tested case because the next Netflix renewal date (13 December 2027) fell outside the displayed forecast window (December 2026–November 2027). This observation is not, by itself, evidence of a forecast calculation defect.
+- The team reported Android Chrome notification and free-trial first-charge display fixes in PR #150. The PR is open and awaiting review; the changes must be independently revalidated after merge.
+- Scheduled email reminder delivery and persistence after a server restart remain open deployment checks because the current Render free-plan environment was reported to impose limitations. The team must decide on an appropriate deployment/storage arrangement and verify the acceptance criteria in that environment.
+- The dedicated free-trial cancellation flow and avoided-charge message still require validation.
+
+## 11. Approval Status
 
 This document is a Sprint 3 requirements addendum submitted for team review.
 
@@ -264,6 +283,8 @@ Final approval requires confirmation of:
 
 - Functional requirement numbering.
 - Consistency of the one-click subscription fields with the agreed Product Owner scope.
+- Review and independent revalidation of PR #150.
+- Confirmation of durable database storage and scheduled email delivery in the selected deployment environment.
 - Consistency with the agreed Sprint 3 scope.
 - Consistency with the implemented API and deployed MVP.
 
