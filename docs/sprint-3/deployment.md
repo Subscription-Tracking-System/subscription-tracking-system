@@ -134,6 +134,19 @@ stored on an ephemeral filesystem.
 In the live demo, data is reset upon every deployment, server
 restart, or spin-down following 15 minutes of inactivity.
 
+### Serverless Persistence Note (Render)
+
+On the free tier, the container's local storage is ephemeral.
+Any redeployment or full container restart resets SQLite data.
+
+Persistence is verified locally and in Docker (see S3-DB-01
+in the test report), but is NOT guaranteed across Render
+redeployments.
+
+For the Sprint 3 live demo, data will be seeded immediately
+before the demonstration, and merges will be frozen after
+the final deployment to preserve state.
+
 ### Impact
 
 - Registered user accounts may be lost.
