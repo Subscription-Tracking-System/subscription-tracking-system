@@ -114,6 +114,15 @@ Run these checks immediately against the live URL (`<LIVE_URL>`):
 ```sh
 # 1. Health check must return 200 {"status":"ok"}
 curl -i <LIVE_URL>/health
+
+# 2. Sprint 1 development test tokens MUST be disabled in production (must return 401)
+curl -i <LIVE_URL>/subscriptions -H "Authorization: Bearer test-token-user-1"
+```
+
+Expected output for step 2:
+- HTTP status `401 Unauthorized` (`UNAUTHORIZED`)
+- Server logs contain: `Sign-in: accounts only (test tokens are off)`
+
 ---
 
 ## 6. Known Deployment Limitation — Data Persistence
@@ -141,10 +150,3 @@ live demonstration without upgrading to a paid instance.
 Persistent cloud storage remains a future infrastructure improvement.
 Local Docker Compose deployments support persistent storage through
 the named volume mounted at `/data`.
-# 2. Sprint 1 development test tokens MUST be disabled in production (must return 401)
-curl -i <LIVE_URL>/subscriptions -H "Authorization: Bearer test-token-user-1"
-```
-
-Expected output for step 2:
-- HTTP status `401 Unauthorized` (`UNAUTHORIZED`)
-- Server logs contain: `Sign-in: accounts only (test tokens are off)`
