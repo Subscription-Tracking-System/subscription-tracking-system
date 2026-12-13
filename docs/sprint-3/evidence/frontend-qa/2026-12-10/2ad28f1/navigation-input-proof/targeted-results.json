@@ -1,0 +1,1018 @@
+{
+  "commit": "2ad28f1",
+  "chrome": "158.0.8127.108",
+  "contexts": [
+    {
+      "locale": "en-US",
+      "size": "desktop",
+      "viewport": [
+        1366,
+        768
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Edit",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Edit</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "A",
+            "text": "Netflix (sample)",
+            "label": null,
+            "className": "sub-open",
+            "outer": "<a class=\"sub-open\" href=\"#subscription-SUB-8091\">Netflix (sample)</a>"
+          },
+          "matches_baseline": false
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Download CSV",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">Download CSV</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "A",
+            "text": "Netflix (sample)",
+            "label": null,
+            "className": "sub-open",
+            "outer": "<a class=\"sub-open\" href=\"#subscription-SUB-8091\">Netflix (sample)</a>"
+          },
+          "matches_baseline": false
+        }
+      ],
+      "navigation_stress": [
+        {
+          "input": "native-pointer",
+          "attempt": 1,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 5319.699999999953
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 5295.199999999953
+            }
+          ],
+          "screenshot": "en-US-desktop-native-pointer-navigation-actual.png"
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 2,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 6841.900000000023
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 6821.5
+            }
+          ]
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 3,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 8288.400000000023
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 8267.5
+            }
+          ]
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 4,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 9721.400000000023
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 9703
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 1,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 11126.900000000023
+            },
+            {
+              "view": "Subscriptions",
+              "ms": 11164.599999999977
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": false,
+              "ms": 11115.900000000023
+            },
+            {
+              "view": "Calendar",
+              "trusted": false,
+              "ms": 11116.099999999977
+            }
+          ],
+          "screenshot": "en-US-desktop-same-task-dom-click-navigation-actual.png"
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 2,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 12602.5
+            },
+            {
+              "view": "Subscriptions",
+              "ms": 12620
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": false,
+              "ms": 12594.699999999953
+            },
+            {
+              "view": "Calendar",
+              "trusted": false,
+              "ms": 12594.800000000047
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 3,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 14008.699999999953
+            },
+            {
+              "view": "Subscriptions",
+              "ms": 14024.300000000047
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": false,
+              "ms": 14001.400000000023
+            },
+            {
+              "view": "Calendar",
+              "trusted": false,
+              "ms": 14001.5
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 4,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 15416.300000000047
+            },
+            {
+              "view": "Subscriptions",
+              "ms": 15427.599999999977
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": false,
+              "ms": 15402.300000000047
+            },
+            {
+              "view": "Calendar",
+              "trusted": false,
+              "ms": 15402.599999999977
+            }
+          ]
+        }
+      ],
+      "all_page_errors": []
+    },
+    {
+      "locale": "en-US",
+      "size": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Edit",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Edit</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "A",
+            "text": "Netflix (sample)",
+            "label": null,
+            "className": "sub-open",
+            "outer": "<a class=\"sub-open\" href=\"#subscription-SUB-8097\">Netflix (sample)</a>"
+          },
+          "matches_baseline": false
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Download CSV",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">Download CSV</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "A",
+            "text": "Netflix (sample)",
+            "label": null,
+            "className": "sub-open",
+            "outer": "<a class=\"sub-open\" href=\"#subscription-SUB-8097\">Netflix (sample)</a>"
+          },
+          "matches_baseline": false
+        }
+      ],
+      "navigation_stress": [
+        {
+          "input": "native-pointer",
+          "attempt": 1,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 2156.5
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 2140.0999999999767
+            }
+          ],
+          "screenshot": "en-US-mobile-native-pointer-navigation-actual.png"
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 2,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 3650.4000000000233
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 3637
+            }
+          ]
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 3,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 5067.400000000023
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 5053.300000000047
+            }
+          ]
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 4,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Subscriptions",
+              "ms": 6483.599999999977
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 6468.5
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 1,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 7860.5
+            },
+            {
+              "view": "Subscriptions",
+              "ms": 7885.5
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": false,
+              "ms": 7851.599999999977
+            },
+            {
+              "view": "Calendar",
+              "trusted": false,
+              "ms": 7851.800000000047
+            }
+          ],
+          "screenshot": "en-US-mobile-same-task-dom-click-navigation-actual.png"
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 2,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 9298.900000000023
+            },
+            {
+              "view": "Subscriptions",
+              "ms": 9310.900000000023
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": false,
+              "ms": 9292.599999999977
+            },
+            {
+              "view": "Calendar",
+              "trusted": false,
+              "ms": 9292.70000000007
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 3,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 10681.300000000047
+            },
+            {
+              "view": "Subscriptions",
+              "ms": 10693.599999999977
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": false,
+              "ms": 10675.400000000023
+            },
+            {
+              "view": "Calendar",
+              "trusted": false,
+              "ms": 10675.5
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 4,
+          "expected": "Calendar",
+          "final_view": "Subscriptions",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 12063.099999999977
+            },
+            {
+              "view": "Subscriptions",
+              "ms": 12078.400000000023
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": false,
+              "ms": 12053.400000000023
+            },
+            {
+              "view": "Calendar",
+              "trusted": false,
+              "ms": 12053.5
+            }
+          ]
+        }
+      ],
+      "all_page_errors": []
+    },
+    {
+      "locale": "tr-TR",
+      "size": "desktop",
+      "viewport": [
+        1366,
+        768
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Düzenle",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Düzenle</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "A",
+            "text": "Netflix (sample)",
+            "label": null,
+            "className": "sub-open",
+            "outer": "<a class=\"sub-open\" href=\"#subscription-SUB-8103\">Netflix (sample)</a>"
+          },
+          "matches_baseline": false
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "CSV indir",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">CSV indir</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "A",
+            "text": "Netflix (sample)",
+            "label": null,
+            "className": "sub-open",
+            "outer": "<a class=\"sub-open\" href=\"#subscription-SUB-8103\">Netflix (sample)</a>"
+          },
+          "matches_baseline": false
+        }
+      ],
+      "navigation_stress": [
+        {
+          "input": "native-pointer",
+          "attempt": 1,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 2339
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 2325.5
+            }
+          ],
+          "screenshot": "tr-TR-desktop-native-pointer-navigation-actual.png"
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 2,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 3827.5
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 3814.899999999907
+            }
+          ]
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 3,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 5238.699999999953
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 5225
+            }
+          ]
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 4,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 6642.79999999993
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 6630.099999999977
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 1,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 8023.5
+            },
+            {
+              "view": "Abonelikler",
+              "ms": 8042.5
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": false,
+              "ms": 8015.399999999907
+            },
+            {
+              "view": "Takvim",
+              "trusted": false,
+              "ms": 8015.599999999977
+            }
+          ],
+          "screenshot": "tr-TR-desktop-same-task-dom-click-navigation-actual.png"
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 2,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 9498.599999999977
+            },
+            {
+              "view": "Abonelikler",
+              "ms": 9513.29999999993
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": false,
+              "ms": 9491.699999999953
+            },
+            {
+              "view": "Takvim",
+              "trusted": false,
+              "ms": 9491.79999999993
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 3,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 10873
+            },
+            {
+              "view": "Abonelikler",
+              "ms": 10885
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": false,
+              "ms": 10866.5
+            },
+            {
+              "view": "Takvim",
+              "trusted": false,
+              "ms": 10866.699999999953
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 4,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 12272.399999999907
+            },
+            {
+              "view": "Abonelikler",
+              "ms": 12292.5
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": false,
+              "ms": 12261.599999999977
+            },
+            {
+              "view": "Takvim",
+              "trusted": false,
+              "ms": 12261.899999999907
+            }
+          ]
+        }
+      ],
+      "all_page_errors": []
+    },
+    {
+      "locale": "tr-TR",
+      "size": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Düzenle",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Düzenle</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "A",
+            "text": "Netflix (sample)",
+            "label": null,
+            "className": "sub-open",
+            "outer": "<a class=\"sub-open\" href=\"#subscription-SUB-8109\">Netflix (sample)</a>"
+          },
+          "matches_baseline": false
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "CSV indir",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">CSV indir</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "A",
+            "text": "Netflix (sample)",
+            "label": null,
+            "className": "sub-open",
+            "outer": "<a class=\"sub-open\" href=\"#subscription-SUB-8109\">Netflix (sample)</a>"
+          },
+          "matches_baseline": false
+        }
+      ],
+      "navigation_stress": [
+        {
+          "input": "native-pointer",
+          "attempt": 1,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 2062.4000000000233
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 2047.9000000000233
+            }
+          ],
+          "screenshot": "tr-TR-mobile-native-pointer-navigation-actual.png"
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 2,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 3559.79999999993
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 3546.1999999999534
+            }
+          ]
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 3,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 5002.79999999993
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 4986.099999999977
+            }
+          ]
+        },
+        {
+          "input": "native-pointer",
+          "attempt": 4,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Abonelikler",
+              "ms": 6423.199999999953
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 6410
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 1,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 7813.599999999977
+            },
+            {
+              "view": "Abonelikler",
+              "ms": 7838.29999999993
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": false,
+              "ms": 7805.79999999993
+            },
+            {
+              "view": "Takvim",
+              "trusted": false,
+              "ms": 7805.900000000023
+            }
+          ],
+          "screenshot": "tr-TR-mobile-same-task-dom-click-navigation-actual.png"
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 2,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 9255.900000000023
+            },
+            {
+              "view": "Abonelikler",
+              "ms": 9279
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": false,
+              "ms": 9248.699999999953
+            },
+            {
+              "view": "Takvim",
+              "trusted": false,
+              "ms": 9248.79999999993
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 3,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 10650.400000000023
+            },
+            {
+              "view": "Abonelikler",
+              "ms": 10663.099999999977
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": false,
+              "ms": 10643.699999999953
+            },
+            {
+              "view": "Takvim",
+              "trusted": false,
+              "ms": 10643.79999999993
+            }
+          ]
+        },
+        {
+          "input": "same-task-dom-click",
+          "attempt": 4,
+          "expected": "Takvim",
+          "final_view": "Abonelikler",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 12029.699999999953
+            },
+            {
+              "view": "Abonelikler",
+              "ms": 12041.5
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": false,
+              "ms": 12023.900000000023
+            },
+            {
+              "view": "Takvim",
+              "trusted": false,
+              "ms": 12023.900000000023
+            }
+          ]
+        }
+      ],
+      "all_page_errors": []
+    }
+  ]
+}

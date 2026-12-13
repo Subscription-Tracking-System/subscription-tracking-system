@@ -1,0 +1,9 @@
+{"time": "2026-12-13T13:29:27.313779+03:00", "event": "permission", "source": "app", "permission": "default"}
+{"time": "2026-12-13T13:29:27.989914+03:00", "event": "permission", "source": "app", "permission": "default"}
+{"time": "2026-12-13T13:29:28.114245+03:00", "event": "initial", "state": {"device": null, "shown": {}, "permission": "default"}}
+{"time": "2026-12-13T13:29:28.126780+03:00", "event": "permission-change", "source": "app", "permission": "granted"}
+{"time": "2026-12-13T13:29:29.610790+03:00", "event": "ready", "key": "3e401f", "sha": "fe3e0c60eaa99c639906c40ffd0eb9405f88b84a", "subscription": "QA69-3e401f", "due": "2026-12-14", "days": [1], "smtp": false, "scheduler": false, "windowsBanner": "Not Verified", "before": {"device": null, "shown": {}, "permission": "granted"}}
+{"time": "2026-12-13T13:30:00.878738+03:00", "event": "call", "source": "app", "permission": "granted", "tag": "P|SUB-8091|2026-12-14|2026-12-13"}
+{"time": "2026-12-13T13:30:00.883288+03:00", "event": "constructed", "source": "app", "permission": "granted", "tag": "P|SUB-8091|2026-12-14|2026-12-13"}
+{"time": "2026-12-13T13:30:00.888270+03:00", "event": "show", "source": "app", "permission": "granted", "tag": "P|SUB-8091|2026-12-14|2026-12-13"}
+{"time": "2026-12-13T13:40:09.047177+03:00", "event": "manual-observation", "windowsBanner": "PASS", "answer": "Evet, geçici banner gördüm", "note": "PASS - User confirmed transient Windows banner. Event preceded explicit readiness confirmation. No automated Save signal sent.", "recording": "Recovered after test runner result read permission error", "transcription": "Turkish characters restored from the original chat confirmation. Raw log retained separately.", "rawSha256": "0eb474d9ac4f6bffd6ec9b7e1c0da1de824c21bb2650bc14ce1950e17d69de0a"}

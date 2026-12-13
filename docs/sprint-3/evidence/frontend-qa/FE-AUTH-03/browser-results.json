@@ -1,0 +1,65 @@
+{
+  "issue": 103,
+  "implementationCommit": "1b2e02a8896a7abf6e238cc3b40e5966297c0a09",
+  "chrome": "158.0.8127.108",
+  "playwright": "1.65.2",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "environment": "Loopback Express API and temporary SQLite; SMTP and scheduler off",
+  "initialRegistration": {
+    "status": 201,
+    "syntheticSubscriptionCreated": true
+  },
+  "duplicateAttempts": [
+    {
+      "variant": "exact",
+      "locale": "en-US",
+      "httpStatus": 409,
+      "problemCode": "EMAIL_TAKEN",
+      "wireEmail": "qa-duplicate@example.com",
+      "returnedSessionToken": false,
+      "registrationScreenStillVisible": true,
+      "sessionAbsent": true,
+      "visibleError": "An account with this e-mail address already exists. Sign in instead.",
+      "screenshot": "duplicate-exact.png"
+    },
+    {
+      "variant": "case",
+      "locale": "en-US",
+      "httpStatus": 409,
+      "problemCode": "EMAIL_TAKEN",
+      "wireEmail": "QA-DUPLICATE@EXAMPLE.COM",
+      "returnedSessionToken": false,
+      "registrationScreenStillVisible": true,
+      "sessionAbsent": true,
+      "visibleError": "An account with this e-mail address already exists. Sign in instead.",
+      "screenshot": "duplicate-case.png"
+    },
+    {
+      "variant": "leading-and-trailing-space",
+      "locale": "tr-TR",
+      "httpStatus": 409,
+      "problemCode": "EMAIL_TAKEN",
+      "wireEmail": "qa-duplicate@example.com",
+      "returnedSessionToken": false,
+      "registrationScreenStillVisible": true,
+      "sessionAbsent": true,
+      "visibleError": "Bu e-posta adresiyle bir hesap zaten var. Giriş yapmayı deneyin.",
+      "screenshot": "duplicate-leading-and-trailing-space.png"
+    }
+  ],
+  "literalWhitespaceApiCheck": {
+    "httpStatus": 409,
+    "problemCode": "EMAIL_TAKEN"
+  },
+  "originalAccount": {
+    "loginHttpStatus": 200,
+    "sameUserId": true,
+    "sameAccountEmail": true,
+    "sameSubscription": true,
+    "screenshot": "original-account-restored.png"
+  },
+  "result": "pass"
+}

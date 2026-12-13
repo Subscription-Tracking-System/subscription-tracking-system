@@ -1,0 +1,120 @@
+{
+  "issue": 75,
+  "implementationCommit": "9fb208f866fab868ce892f09aa7473a9c2e7e9e6",
+  "chrome": "158.0.8127.108",
+  "playwright": "1.65.2",
+  "environment": "Loopback with temporary SQLite",
+  "apiMonthKeys": [
+    "2026-12",
+    "2027-01",
+    "2027-02",
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11"
+  ],
+  "locales": [
+    {
+      "locale": "en-US",
+      "periodLabel": "Period: December 2026 – November 2027, the current month included.",
+      "hint": "Each subscription is counted from its next payment date. A monthly plan whose next payment falls next month is counted 11 times in this period; yearly plans appear in full in their renewal month. Estimates, not bank transactions.",
+      "barMonths": [
+        "December 2026",
+        "January 2027",
+        "February 2027",
+        "March 2027",
+        "April 2027",
+        "May 2027",
+        "June 2027",
+        "July 2027",
+        "August 2027",
+        "September 2027",
+        "October 2027",
+        "November 2027"
+      ],
+      "visibleBarLabels": [
+        "Dec",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "tableMonths": [
+        "December 2026",
+        "January 2027",
+        "February 2027",
+        "March 2027",
+        "April 2027",
+        "May 2027",
+        "June 2027",
+        "July 2027",
+        "August 2027",
+        "September 2027",
+        "October 2027",
+        "November 2027"
+      ],
+      "screenshot": "forecast-en.png"
+    },
+    {
+      "locale": "tr-TR",
+      "periodLabel": "Dönem: Aralık 2026 – Kasım 2027, içinde bulunulan ay dahil.",
+      "hint": "Her abonelik bir sonraki ödeme tarihinden itibaren sayılır. Bir sonraki ödemesi gelecek ayda olan aylık plan bu dönemde 11 kez sayılır; yıllık planlar yenilendikleri ayda tam tutarla görünür. Tahmindir, banka işlemi değildir.",
+      "barMonths": [
+        "Aralık 2026",
+        "Ocak 2027",
+        "Şubat 2027",
+        "Mart 2027",
+        "Nisan 2027",
+        "Mayıs 2027",
+        "Haziran 2027",
+        "Temmuz 2027",
+        "Ağustos 2027",
+        "Eylül 2027",
+        "Ekim 2027",
+        "Kasım 2027"
+      ],
+      "visibleBarLabels": [
+        "Ara",
+        "Oca",
+        "Şub",
+        "Mar",
+        "Nis",
+        "May",
+        "Haz",
+        "Tem",
+        "Ağu",
+        "Eyl",
+        "Eki",
+        "Kas"
+      ],
+      "tableMonths": [
+        "Aralık 2026",
+        "Ocak 2027",
+        "Şubat 2027",
+        "Mart 2027",
+        "Nisan 2027",
+        "Mayıs 2027",
+        "Haziran 2027",
+        "Temmuz 2027",
+        "Ağustos 2027",
+        "Eylül 2027",
+        "Ekim 2027",
+        "Kasım 2027"
+      ],
+      "screenshot": "forecast-tr.png"
+    }
+  ],
+  "result": "pass"
+}

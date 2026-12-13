@@ -1,0 +1,13 @@
+﻿{
+    "chrome":  "158.0.8127.37",
+    "playwright":  "1.65.2",
+    "platform":  "Windows-11-10.0.26200-SP0",
+    "python":  "3.12.10",
+    "node":  "v22.23.5",
+    "commit":  "653a5cdfbd26045b11bec85e45a85551fc4c6dd5",
+    "viewport":  "1366x768",
+    "locale":  "en-US",
+    "browser_mode":  "headless, fresh context",
+    "storage":  "Temporary isolated SQLite; local loopback only",
+    "smtp":  "Disabled; test email request recorded by log transport"
+}

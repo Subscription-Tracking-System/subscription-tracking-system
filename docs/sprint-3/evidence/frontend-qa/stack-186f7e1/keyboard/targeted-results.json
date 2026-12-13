@@ -1,0 +1,642 @@
+{
+  "commit": "186f7e13",
+  "chrome": "158.0.8127.108",
+  "contexts": [
+    {
+      "locale": "en-US",
+      "size": "desktop",
+      "viewport": [
+        1366,
+        768
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Edit",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Edit</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Edit",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Edit</button>"
+          },
+          "matches_baseline": true
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Download CSV",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">Download CSV</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Download CSV",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">Download CSV</button>"
+          },
+          "matches_baseline": true
+        }
+      ],
+      "navigation_stress": [
+        {
+          "input": "native-keyboard",
+          "attempt": 1,
+          "expected": "Calendar",
+          "final_view": "Calendar",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 4855.700000000186
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 4840.200000000186
+            },
+            {
+              "view": "Calendar",
+              "trusted": true,
+              "ms": 4842.300000000745
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 2,
+          "expected": "Calendar",
+          "final_view": "Calendar",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 6329.300000000745
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 6321.600000000559
+            },
+            {
+              "view": "Calendar",
+              "trusted": true,
+              "ms": 6322.300000000745
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 3,
+          "expected": "Calendar",
+          "final_view": "Calendar",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 7728.200000000186
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 7715
+            },
+            {
+              "view": "Calendar",
+              "trusted": true,
+              "ms": 7715.5
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 4,
+          "expected": "Calendar",
+          "final_view": "Calendar",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 9181.700000000186
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 9169.800000000745
+            },
+            {
+              "view": "Calendar",
+              "trusted": true,
+              "ms": 9171
+            }
+          ]
+        }
+      ],
+      "all_page_errors": []
+    },
+    {
+      "locale": "en-US",
+      "size": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Edit",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Edit</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Edit",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Edit</button>"
+          },
+          "matches_baseline": true
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Download CSV",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">Download CSV</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Show details",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Show details</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Download CSV",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">Download CSV</button>"
+          },
+          "matches_baseline": true
+        }
+      ],
+      "navigation_stress": [
+        {
+          "input": "native-keyboard",
+          "attempt": 1,
+          "expected": "Calendar",
+          "final_view": "Calendar",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 1701.6000000005588
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 1688.1000000005588
+            },
+            {
+              "view": "Calendar",
+              "trusted": true,
+              "ms": 1689.1000000005588
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 2,
+          "expected": "Calendar",
+          "final_view": "Calendar",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 3111.9000000003725
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 3101.2000000001863
+            },
+            {
+              "view": "Calendar",
+              "trusted": true,
+              "ms": 3102
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 3,
+          "expected": "Calendar",
+          "final_view": "Calendar",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 4578.799999999814
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 4567.4000000003725
+            },
+            {
+              "view": "Calendar",
+              "trusted": true,
+              "ms": 4568.299999999814
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 4,
+          "expected": "Calendar",
+          "final_view": "Calendar",
+          "sequence": [
+            {
+              "view": "Calendar",
+              "ms": 6042
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Subscriptions",
+              "trusted": true,
+              "ms": 6027.799999999814
+            },
+            {
+              "view": "Calendar",
+              "trusted": true,
+              "ms": 6029.4000000003725
+            }
+          ]
+        }
+      ],
+      "all_page_errors": []
+    },
+    {
+      "locale": "tr-TR",
+      "size": "desktop",
+      "viewport": [
+        1366,
+        768
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Düzenle",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Düzenle</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Düzenle",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Düzenle</button>"
+          },
+          "matches_baseline": true
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "CSV indir",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">CSV indir</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "CSV indir",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">CSV indir</button>"
+          },
+          "matches_baseline": true
+        }
+      ],
+      "navigation_stress": [
+        {
+          "input": "native-keyboard",
+          "attempt": 1,
+          "expected": "Takvim",
+          "final_view": "Takvim",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 2211.7999999998137
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 2195.5
+            },
+            {
+              "view": "Takvim",
+              "trusted": true,
+              "ms": 2196.5
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 2,
+          "expected": "Takvim",
+          "final_view": "Takvim",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 3663.2999999998137
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 3650.5
+            },
+            {
+              "view": "Takvim",
+              "trusted": true,
+              "ms": 3651.2999999998137
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 3,
+          "expected": "Takvim",
+          "final_view": "Takvim",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 5075.600000000559
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 5068.5
+            },
+            {
+              "view": "Takvim",
+              "trusted": true,
+              "ms": 5069
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 4,
+          "expected": "Takvim",
+          "final_view": "Takvim",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 6506
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 6498.799999999814
+            },
+            {
+              "view": "Takvim",
+              "trusted": true,
+              "ms": 6499.200000000186
+            }
+          ]
+        }
+      ],
+      "all_page_errors": []
+    },
+    {
+      "locale": "tr-TR",
+      "size": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "focus": [
+        {
+          "key": "Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "Düzenle",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Düzenle</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "Düzenle",
+            "label": null,
+            "className": "btn ghost small",
+            "outer": "<button type=\"button\" class=\"btn ghost small\">Düzenle</button>"
+          },
+          "matches_baseline": true
+        },
+        {
+          "key": "Shift+Tab",
+          "expected": {
+            "tag": "BUTTON",
+            "text": "CSV indir",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">CSV indir</button>"
+          },
+          "before": {
+            "tag": "BUTTON",
+            "text": "Ayrıntıları göster",
+            "label": null,
+            "className": "row-menu-item",
+            "outer": "<button type=\"button\" role=\"menuitem\" tabindex=\"-1\" class=\"row-menu-item\">Ayrıntıları göster</button>"
+          },
+          "actual": {
+            "tag": "BUTTON",
+            "text": "CSV indir",
+            "label": null,
+            "className": "btn ghost",
+            "outer": "<button type=\"button\" class=\"btn ghost\">CSV indir</button>"
+          },
+          "matches_baseline": true
+        }
+      ],
+      "navigation_stress": [
+        {
+          "input": "native-keyboard",
+          "attempt": 1,
+          "expected": "Takvim",
+          "final_view": "Takvim",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 1881.5
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 1868.2999999998137
+            },
+            {
+              "view": "Takvim",
+              "trusted": true,
+              "ms": 1869.199999999255
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 2,
+          "expected": "Takvim",
+          "final_view": "Takvim",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 3278.199999999255
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 3266.699999999255
+            },
+            {
+              "view": "Takvim",
+              "trusted": true,
+              "ms": 3267.699999999255
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 3,
+          "expected": "Takvim",
+          "final_view": "Takvim",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 4662.5999999996275
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 4654.0999999996275
+            },
+            {
+              "view": "Takvim",
+              "trusted": true,
+              "ms": 4654.5999999996275
+            }
+          ]
+        },
+        {
+          "input": "native-keyboard",
+          "attempt": 4,
+          "expected": "Takvim",
+          "final_view": "Takvim",
+          "sequence": [
+            {
+              "view": "Takvim",
+              "ms": 6129.399999999441
+            }
+          ],
+          "clicks": [
+            {
+              "view": "Abonelikler",
+              "trusted": true,
+              "ms": 6118.0999999996275
+            },
+            {
+              "view": "Takvim",
+              "trusted": true,
+              "ms": 6119.299999999814
+            }
+          ]
+        }
+      ],
+      "all_page_errors": []
+    }
+  ]
+}

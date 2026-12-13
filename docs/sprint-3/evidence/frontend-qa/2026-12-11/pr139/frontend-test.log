@@ -1,0 +1,120 @@
+
+> subscription-tracking-frontend@0.2.0 test
+> vitest run
+
+
+ RUN  v2.1.9 <USER_HOME>/Documents/subscription-tracking-system-sprint3/.local-qa-2026-12-11/pr139/src/frontend
+
+ ✓ src/i18n/i18n.test.ts (2 tests) 77ms
+ ✓ src/lib/catalog.test.ts (6 tests) 40ms
+ ✓ src/lib/money.test.ts (22 tests) 67ms
+ ✓ src/api/client.test.ts (7 tests) 40ms
+ ✓ src/components/final-payment.test.tsx (5 tests) 381ms
+   ✓ cancelled row > labels the date as the end of access instead of a renewal; active rows still say Renews 367ms
+ ✓ src/components/BudgetDialog.test.tsx (9 tests) 842ms
+   ✓ FE-BUD-01 (US-11): saves a comma-decimal monthly budget in EUR 369ms
+ ✓ src/components/extras.test.tsx (20 tests) 3828ms
+   ✓ list search and sort (item 7) > keeps the API order by default 517ms
+   ✓ list search and sort (item 7) > finds by name or category, ignoring case and accents, and says when nothing matches 350ms
+   ✓ list search and sort (item 7) > sorts by name or by the next renewal; there is no price sort (no conversion in the UI) 326ms
+   ✓ welcome tour (item 9) > walks through four steps with Back, Next and Get started 405ms
+   ✓ glass effect setting (item 18) > follows the system by default and can be switched off and on; the choice is kept 436ms
+   ✓ glass effect setting (item 18) > is also in the command palette 492ms
+   ✓ CSV separators follow the computer that opens the file, not the app language > an English app on a Turkish computer writes ';' and decimal commas, with English headers 406ms
+ ✓ src/i18n/coverage.test.tsx (3 tests) 4374ms
+   ✓ the whole UI follows the selected language > shows no English text after switching to TR 2563ms
+   ✓ the whole UI follows the selected language > shows no Turkish text after switching back to EN 1674ms
+ ✓ src/components/auth.test.tsx (24 tests) 6765ms
+   ✓ sign-in screen > is shown without a session and signs in to the user's own data 983ms
+   ✓ sign-in screen > creates an account 647ms
+   ✓ session > FE-AUTH-01 (S3-AUTH-01): restores a stored session and shows only B's subscription after switching accounts 987ms
+   ✓ session > FE-AUTH-02: ignores a late subscription response from the signed-out account 475ms
+   ✓ session > FE-NOT-02: loads the new account's own notification preferences 773ms
+   ✓ session > fills the reminder e-mail with the account address 410ms
+ ✓ src/components/dialogs.test.tsx (15 tests) 7256ms
+   ✓ #53 switching the language keeps the entered form data > keeps name and price when TR is chosen inside the open form 1539ms
+   ✓ #53 switching the language keeps the entered form data > translates validation messages that are already shown 795ms
+   ✓ #53 switching the language keeps the entered form data > does not throw away typed input when the backdrop is clicked 722ms
+   ✓ #53 switching the language keeps the entered form data > closes an untouched form when the backdrop is clicked 856ms
+   ✓ #54 keyboard focus stays inside the open dialog > makes the page behind the dialog inert and hidden from assistive technology 360ms
+   ✓ #54 keyboard focus stays inside the open dialog > moves Tab from the last control (Save) to the first, and Shift+Tab back 371ms
+   ✓ #54 keyboard focus stays inside the open dialog > starts with focus on the service name field 403ms
+   ✓ #55 closing a dialog returns focus to the control that opened it > Escape closes the form and focuses 'Add subscription' again 463ms
+   ✓ #55 closing a dialog returns focus to the control that opened it > Cancel also returns focus to the trigger 371ms
+ ✓ src/components/notifications.test.tsx (13 tests) 7788ms
+   ✓ reminder settings dialog (#69) > FE-NOT-02: turns off e-mail and device notifications and retains the saved preferences 1462ms
+   ✓ reminder settings dialog (#69) > FE-NOT-03: shows the load error and reloads settings when reopened 898ms
+   ✓ reminder settings dialog (#69) > saves e-mail reminders with the chosen days 718ms
+   ✓ reminder settings dialog (#69) > checks the address and the days before saving 799ms
+   ✓ reminder settings dialog (#69) > sends a test e-mail and says where it went 1179ms
+   ✓ reminder settings dialog (#69) > shows the server's message when saving fails 449ms
+   ✓ reminder settings dialog (#69) > clears aria-busy and keeps Save disabled when the settings fail to load (#95) 660ms
+   ✓ reminder settings dialog (#69) > is in Turkish when the app is 310ms
+   ✓ browser notifications (#69) > asks for permission when switched on and then notifies once a day per item 697ms
+   ✓ browser notifications (#69) > explains when the browser blocks or lacks notifications 486ms
+ ✓ src/App.test.tsx (19 tests) 9033ms
+   ✓ dashboard (US-03, US-06) > shows the API total in the selected base currency and sends Bearer + Accept-Language 554ms
+   ✓ dashboard (US-03, US-06) > requests the summary again with the new base currency and remembers it 548ms
+   ✓ dashboard (US-03, US-06) > FE-DASH-01 / FE-CUR-01 (US-03, US-06): displays EUR independently of the selected language 1252ms
+   ✓ dashboard (US-03, US-06) > FE-DASH-01 (US-03): offers to add the first subscription when the dashboard is empty 337ms
+   ✓ dashboard (US-03, US-06) > FE-DASH-02: retries the failed dashboard request and displays the recovered summary 409ms
+   ✓ language switching (US-01) > re-renders in Turkish without a reload, persists the choice and sends tr-TR 679ms
+   ✓ add subscription form (US-02) > blocks an invalid submit with localized inline errors and sends nothing 555ms
+   ✓ add subscription form (US-02) > posts numeric price + UTC date, then refetches list and summary 673ms
+   ✓ add subscription form (US-02) > shows the API's localized 409 detail under the name field and keeps the values 659ms
+   ✓ add subscription form (US-02) > FE-VAL-01 (NFR-USA-04): focuses the first invalid field without sending a write 558ms
+   ✓ add subscription form (US-02) > FE-LANG-01: translates visible price and renewal-date validation messages both ways 803ms
+   ✓ add subscription form (US-02) > FE-VAL-02: preserves form inputs and saves after correcting HTTP 400 479ms
+   ✓ add subscription form (US-02) > FE-VAL-02: preserves form inputs and saves after correcting HTTP 409 380ms
+stderr | src/components/refresh.test.tsx > yearly summary card (item 12) > shows API values, picks the biggest category and payment, and survives a browser without canvas
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (<QA_WORKTREES>\pr139\src\frontend\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (<QA_WORKTREES>\pr139\src\frontend\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (<QA_WORKTREES>\pr139\src\frontend\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at downloadPng (<QA_WORKTREES>\pr139\src\frontend\src\components\SummaryCard.tsx:44:22)
+    at onClick (<QA_WORKTREES>\pr139\src\frontend\src\components\SummaryCard.tsx:100:72)
+    at HTMLUnknownElement.callCallback (<QA_WORKTREES>\pr139\src\frontend\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (<QA_WORKTREES>\pr139\src\frontend\node_modules\jsdom\lib\jsdom\living\generated\EventListener.js:26:30)
+    at innerInvokeEventListeners (<QA_WORKTREES>\pr139\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:350:25)
+    at invokeEventListeners (<QA_WORKTREES>\pr139\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<QA_WORKTREES>\pr139\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9) undefined
+
+ ✓ src/components/features.test.tsx (40 tests) 15953ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-FOR-03 (US-10): keeps the forecast period and explanation aligned when switching from EN to TR 1772ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > shows the yearly total, the category split and the 12-month forecast 639ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-CAT-01 (US-07): displays category amounts and shares after subscription writes 3433ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-FOR-01 (US-10): displays exactly 12 forecast months and their API amounts in order 432ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-FOR-02 (US-10): displays the refreshed forecast after a subscription price change 661ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > sets, shows and removes the monthly budget 528ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-LANG-01: localizes the dynamic 'WARNING' budget message 341ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-BUD-07 (US-11): updates the dashboard budget after adding, editing and deleting a subscription 888ms
+   ✓ FE-GROUP-01 (#66): refreshes grouped membership after create, edit, move and delete 570ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > FE-CATADD-01 (US-14): submits user overrides after selecting a catalogue service 438ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > fills name, category, currency and cycle from a popular service, then posts the trial end 467ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > FE-TRIAL-01 (US-08): updates the trial badge and reminder after editing, then removes both 1022ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > FE-TRIAL-01: displays the supported trial behavior for 'today' 378ms
+ ✓ src/components/refresh.test.tsx (52 tests) 18021ms
+   ✓ theme (item 9) > toggles light and dark, remembers the choice and follows the system setting by default 2043ms
+   ✓ dashboard refresh (items 1, 2, 4, 7) > greets by first name and shows the yearly and daily view of the API total 502ms
+   ✓ dashboard refresh (items 1, 2, 4, 7) > counts this month's payments behind us, shows the API month total and the next payment 425ms
+   ✓ dashboard refresh (items 1, 2, 4, 7) > shows 30 days with heat and calls out a yearly renewal 653ms
+   ✓ dashboard refresh (items 1, 2, 4, 7) > opens the simulator from a savings suggestion with that subscription switched off 318ms
+   ✓ command palette (item 3) > opens with Ctrl+K, filters, moves with the arrows and runs with Enter 705ms
+   ✓ command palette (item 3) > finds a subscription and opens its details; Escape closes 723ms
+   ✓ command palette (item 3) > switches the language and the currency 976ms
+   ✓ detail panel, undo and badges (items 5, 6, 8) > shows the API yearly cost, the next payments and the reminder days 372ms
+   ✓ detail panel, undo and badges (items 5, 6, 8) > offers Undo after a status change and patches the previous status back 409ms
+   ✓ quick start (item 11) > retries only the unsaved service after a partial quick-start failure 553ms
+   ✓ quick start (item 11) > adds several popular services with the price and date the user enters (US-14) 562ms
+   ✓ #102 from the edit form (QA on develop) > detail panel → Edit → Cancelled on a free trial shows the avoided charge and Undo 339ms
+   ✓ PR B: bottom sheet drag and row context menu (extra ways in; buttons, names and order unchanged) > long-press on a touch screen opens the menu and the lifted finger does not open the detail panel 715ms
+   ✓ PR C: settings panel, keyboard shortcuts, year at a glance > settings panel: theme, surfaces, language and currency apply at once and the top-bar controls stay 1165ms
+   ✓ PR C: settings panel, keyboard shortcuts, year at a glance > year at a glance: one button per forecast month with the payment count only; choosing one opens it above 425ms
+   ✓ PR D: sample data, print, installable app > 'Try with sample data' adds 6 clearly named examples through the normal POST; a 409 is skipped 474ms
+   ✓ #137: a base-currency switch never removes Undo > after pause, switching the base currency keeps the message and its Undo 600ms
+   ✓ #137: a base-currency switch never removes Undo > after cancel, switching the base currency keeps the message and its Undo 473ms
+
+ Test Files  14 passed (14)
+      Tests  237 passed (237)
+   Start at  13:26:17
+   Duration  28.02s (transform 20.04s, setup 0ms, collect 50.25s, tests 74.46s, environment 42.30s, prepare 7.37s)

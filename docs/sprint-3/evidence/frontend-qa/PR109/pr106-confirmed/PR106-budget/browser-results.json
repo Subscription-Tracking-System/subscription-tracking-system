@@ -1,0 +1,199 @@
+{
+  "issues": [
+    79,
+    104
+  ],
+  "implementationCommit": "9fb208f866fab868ce892f09aa7473a9c2e7e9e6",
+  "qaCommit": "e80a1076ac2dba1e70216b7ae8744d6366d60341",
+  "chrome": "158.0.8127.108",
+  "storage": "Loopback API and temporary SQLite",
+  "prior101": {
+    "ariaValueNow": "101",
+    "ariaValueMax": "100",
+    "ariaValueText": "101%",
+    "source": "../FE-BUD-08/results.json"
+  },
+  "cases": [
+    {
+      "locale": "EN",
+      "percent": 79,
+      "apiBudget": {
+        "limit": 1000,
+        "spent": 790,
+        "remaining": 210,
+        "usedPercent": 79,
+        "status": "OK"
+      },
+      "ringText": "79%",
+      "ringStroke": "rgb(4, 120, 87)",
+      "ringFillPercent": 79.0,
+      "barColor": "rgb(4, 120, 87)",
+      "barWidth": "79%",
+      "ariaValueNow": "79",
+      "ariaValueMax": "100",
+      "ariaValueText": "79%",
+      "alert": [],
+      "screenshot": "budget-en-79.png"
+    },
+    {
+      "locale": "EN",
+      "percent": 80,
+      "apiBudget": {
+        "limit": 1000,
+        "spent": 800,
+        "remaining": 200,
+        "usedPercent": 80,
+        "status": "WARNING"
+      },
+      "ringText": "80%",
+      "ringStroke": "rgb(217, 119, 6)",
+      "ringFillPercent": 80.0,
+      "barColor": "rgb(217, 119, 6)",
+      "barWidth": "80%",
+      "ariaValueNow": "80",
+      "ariaValueMax": "100",
+      "ariaValueText": "80%",
+      "alert": [
+        "You are close to your budget (80%)."
+      ],
+      "screenshot": "budget-en-80.png"
+    },
+    {
+      "locale": "EN",
+      "percent": 100,
+      "apiBudget": {
+        "limit": 1000,
+        "spent": 1000,
+        "remaining": 0,
+        "usedPercent": 100,
+        "status": "WARNING"
+      },
+      "ringText": "100%",
+      "ringStroke": "rgb(217, 119, 6)",
+      "ringFillPercent": 100.0,
+      "barColor": "rgb(217, 119, 6)",
+      "barWidth": "100%",
+      "ariaValueNow": "100",
+      "ariaValueMax": "100",
+      "ariaValueText": "100%",
+      "alert": [
+        "You are close to your budget (100%)."
+      ],
+      "screenshot": "budget-en-100.png"
+    },
+    {
+      "locale": "EN",
+      "percent": 101,
+      "apiBudget": {
+        "limit": 1000,
+        "spent": 1010,
+        "remaining": -10,
+        "usedPercent": 101,
+        "status": "EXCEEDED"
+      },
+      "ringText": "101%",
+      "ringStroke": "rgb(220, 38, 38)",
+      "ringFillPercent": 100.0,
+      "barColor": "rgb(220, 38, 38)",
+      "barWidth": "100%",
+      "ariaValueNow": "100",
+      "ariaValueMax": "100",
+      "ariaValueText": "101%",
+      "alert": [
+        "Budget exceeded (101%)."
+      ],
+      "screenshot": "budget-en-101.png"
+    },
+    {
+      "locale": "TR",
+      "percent": 79,
+      "apiBudget": {
+        "limit": 1000,
+        "spent": 790,
+        "remaining": 210,
+        "usedPercent": 79,
+        "status": "OK"
+      },
+      "ringText": "%79",
+      "ringStroke": "rgb(4, 120, 87)",
+      "ringFillPercent": 79.0,
+      "barColor": "rgb(4, 120, 87)",
+      "barWidth": "79%",
+      "ariaValueNow": "79",
+      "ariaValueMax": "100",
+      "ariaValueText": "79%",
+      "alert": [],
+      "screenshot": "budget-tr-79.png"
+    },
+    {
+      "locale": "TR",
+      "percent": 80,
+      "apiBudget": {
+        "limit": 1000,
+        "spent": 800,
+        "remaining": 200,
+        "usedPercent": 80,
+        "status": "WARNING"
+      },
+      "ringText": "%80",
+      "ringStroke": "rgb(217, 119, 6)",
+      "ringFillPercent": 80.0,
+      "barColor": "rgb(217, 119, 6)",
+      "barWidth": "80%",
+      "ariaValueNow": "80",
+      "ariaValueMax": "100",
+      "ariaValueText": "80%",
+      "alert": [
+        "Bütçenize yaklaşıyorsunuz (%80)."
+      ],
+      "screenshot": "budget-tr-80.png"
+    },
+    {
+      "locale": "TR",
+      "percent": 100,
+      "apiBudget": {
+        "limit": 1000,
+        "spent": 1000,
+        "remaining": 0,
+        "usedPercent": 100,
+        "status": "WARNING"
+      },
+      "ringText": "%100",
+      "ringStroke": "rgb(217, 119, 6)",
+      "ringFillPercent": 100.0,
+      "barColor": "rgb(217, 119, 6)",
+      "barWidth": "100%",
+      "ariaValueNow": "100",
+      "ariaValueMax": "100",
+      "ariaValueText": "100%",
+      "alert": [
+        "Bütçenize yaklaşıyorsunuz (%100)."
+      ],
+      "screenshot": "budget-tr-100.png"
+    },
+    {
+      "locale": "TR",
+      "percent": 101,
+      "apiBudget": {
+        "limit": 1000,
+        "spent": 1010,
+        "remaining": -10,
+        "usedPercent": 101,
+        "status": "EXCEEDED"
+      },
+      "ringText": "%101",
+      "ringStroke": "rgb(220, 38, 38)",
+      "ringFillPercent": 100.0,
+      "barColor": "rgb(220, 38, 38)",
+      "barWidth": "100%",
+      "ariaValueNow": "100",
+      "ariaValueMax": "100",
+      "ariaValueText": "101%",
+      "alert": [
+        "Bütçe aşıldı (%101)."
+      ],
+      "screenshot": "budget-tr-101.png"
+    }
+  ],
+  "result": "pass"
+}

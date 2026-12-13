@@ -33,7 +33,89 @@ class ContractAcceptanceTests(unittest.TestCase):
         self.assertEqual(set(result["operations"]), {
             "GET /subscriptions", "POST /subscriptions", "GET /subscriptions/{id}",
             "PATCH /subscriptions/{id}", "DELETE /subscriptions/{id}", "GET /dashboard/summary",
+            # v0.5.0 Sprint 3 scope addition: forecast/calendar, simulator, insights, budget
+            "GET /dashboard/forecast", "POST /dashboard/simulation", "GET /dashboard/insights",
+            "GET /budget", "PUT /budget", "DELETE /budget",
+            # e-mail reminders (#69)
+            "GET /notifications/settings", "PUT /notifications/settings", "POST /notifications/test",
+            # v0.6.0 local accounts
+            "POST /auth/register", "POST /auth/login", "GET /auth/me",
+            # v0.7.0 forgot password
+            "POST /auth/forgot-password", "POST /auth/reset-password",
         })
+
+    def test_only_sign_up_sign_in_and_password_reset_work_without_a_token(self):
+        public = sorted(
+            f"{method.upper()} {path}"
+            for path, item in self.document["paths"].items()
+            for method, op in item.items()
+            if method in {"get", "post", "put", "patch", "delete"} and op.get("security") == []
+        )
+        self.assertEqual(public, ["POST /auth/forgot-password", "POST /auth/login", "POST /auth/register", "POST /auth/reset-password"])
+        self.assertEqual(self.document["security"], [{"BearerAuth": []}])
+
+    def test_credentials_need_an_email_and_a_password_of_8_to_128_characters(self):
+        self.assert_payload("Credentials", {"email": "a@example.com", "password": "12345678"}, valid=True)
+        for body in [{"email": "a@example.com", "password": "1234567"}, {"email": "a@example.com", "password": "x" * 129},
+                     {"email": "a@example.com"}, {"email": "a@example.com", "password": "12345678", "admin": True}]:
+            with self.subTest(body=body):
+                self.assert_payload("Credentials", body, valid=False)
+
+    def test_password_reset_bodies(self):
+        self.assert_payload("PasswordResetRequest", {"email": "a@example.com"}, valid=True)
+        for body in [{}, {"email": "not-an-email"}, {"email": "a@example.com", "password": "12345678"}]:
+            with self.subTest(body=body):
+                self.assert_payload("PasswordResetRequest", body, valid=False)
+        token = "A" * 43
+        self.assert_payload("PasswordReset", {"token": token, "password": "12345678"}, valid=True)
+        for body in [{"token": token}, {"token": "short", "password": "12345678"}, {"token": token + "!", "password": "12345678"},
+                     {"token": token, "password": "1234567"}, {"token": token, "password": "12345678", "email": "a@example.com"}]:
+            with self.subTest(body=body):
+                self.assert_payload("PasswordReset", body, valid=False)
+
+    def test_test_email_documents_the_mail_server_error(self):
+        op = self.document["paths"]["/notifications/test"]["post"]
+        self.assertEqual(set(op["responses"]), {"202", "400", "401", "500"})
+        self.assertIn(500, self.document["components"]["schemas"]["Problem"]["properties"]["status"]["enum"])
+        problem = {"type": "about:blank", "title": "Internal Server Error", "status": 500, "code": "INTERNAL_ERROR"}
+        self.assert_payload("Problem", problem, valid=True)
+
+    def test_reminder_settings_need_days_from_1_3_7(self):
+        self.assert_payload("NotificationSettingsUpdate", {"emailEnabled": False, "daysBefore": [1, 3, 7]}, valid=True)
+        self.assert_payload("NotificationSettingsUpdate", {"email": "a@example.com", "emailEnabled": True, "daysBefore": [3]}, valid=True)
+        for days in [[], [2], [1, 1], "1"]:
+            with self.subTest(days=days):
+                self.assert_payload("NotificationSettingsUpdate", {"emailEnabled": False, "daysBefore": days}, valid=False)
+        self.assert_payload("NotificationSettingsUpdate", {"daysBefore": [1]}, valid=False)
+
+    def test_category_and_trial_are_optional_on_create(self):
+        self.assert_payload("NewSubscription", {**self.new_subscription, "category": "MUSIC"}, valid=True)
+        self.assert_payload("NewSubscription", {**self.new_subscription, "trialEndsAt": "2026-12-15T00:00:00Z"}, valid=True)
+        self.assert_payload("NewSubscription", {**self.new_subscription, "trialEndsAt": None}, valid=True)
+
+    def test_unknown_category_is_rejected(self):
+        self.assert_payload("NewSubscription", {**self.new_subscription, "category": "FOOD"}, valid=False)
+
+    def test_trial_can_be_removed_with_null_on_update(self):
+        self.assert_payload("UpdateSubscription", {"trialEndsAt": None}, valid=True)
+        self.assert_payload("UpdateSubscription", {"trialEndsAt": "tomorrow"}, valid=False)
+
+    def test_budget_must_be_positive(self):
+        self.assert_payload("Budget", {"amount": 1500, "currency": "TRY"}, valid=True)
+        for amount in [0, -1]:
+            with self.subTest(amount=amount):
+                self.assert_payload("Budget", {"amount": amount, "currency": "TRY"}, valid=False)
+        self.assert_payload("Budget", {"amount": 10, "currency": "GBP"}, valid=False)
+
+    def test_simulation_needs_a_list_of_ids(self):
+        self.assert_payload("SimulationRequest", {"excludeIds": ["SUB-8091"]}, valid=True)
+        self.assert_payload("SimulationRequest", {"excludeIds": "SUB-8091"}, valid=False)
+        self.assert_payload("SimulationRequest", {}, valid=False)
+
+    def test_responses_always_carry_the_category(self):
+        sub = {"id": "SUB-1", **self.new_subscription, "status": "ACTIVE"}
+        self.assert_payload("Subscription", sub, valid=False)
+        self.assert_payload("Subscription", {**sub, "category": "OTHER"}, valid=True)
 
     def test_all_supported_original_currencies_are_accepted(self):
         for currency in ["TRY", "USD", "EUR"]:

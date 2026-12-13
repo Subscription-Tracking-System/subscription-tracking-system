@@ -1,0 +1,57 @@
+{
+  "issues": [
+    102
+  ],
+  "implementationCommit": "b101217f1f0b0308bebb7e010cec59f4ae823859",
+  "qaCommit": "e80a1076ac2dba1e70216b7ae8744d6366d60341",
+  "chrome": "158.0.8127.108",
+  "storage": "Loopback API and temporary SQLite",
+  "paidOnly": {
+    "saving": "TRY 100.00",
+    "avoidedMessageAbsent": true
+  },
+  "trialOnly": {
+    "nextCharge": 80,
+    "currency": "TRY",
+    "en": "QA Apple Music: You avoided a future charge of TRY 80.00 by canceling your free trial.",
+    "savingRowAbsent": true,
+    "screenshot": "simulator-en.png",
+    "tr": "QA Apple Music: Ücretsiz denemenizi iptal ederek ₺80,00 tutarındaki gelecek bir ödemeden kaçındınız.",
+    "screenshotTR": "simulator-tr.png"
+  },
+  "mixed": {
+    "displayedSavingTR": "₺100,00",
+    "paidOnlyApiSaving": 100,
+    "fullScenarioApiDifference": 180,
+    "bothRecordsStillActive": true,
+    "screenshot": "simulator-mixed.png"
+  },
+  "actualCancellation": [
+    {
+      "locale": "EN",
+      "httpStatus": 200,
+      "newStatus": "CANCELLED",
+      "actualToast": "Status changed to Cancelled.",
+      "expectedMessage": "You avoided a future charge of TRY 80.00 by canceling your free trial.",
+      "avoidedChargeMessageVisible": false,
+      "screenshot": "actual-cancellation-en.png",
+      "result": "fail"
+    },
+    {
+      "locale": "TR",
+      "httpStatus": 200,
+      "newStatus": "CANCELLED",
+      "actualToast": "Durum “İptal edildi” olarak değiştirildi.",
+      "expectedMessage": "Ücretsiz denemenizi iptal ederek ₺80,00 tutarındaki gelecek bir ödemeden kaçındınız.",
+      "avoidedChargeMessageVisible": false,
+      "screenshot": "actual-cancellation-tr.png",
+      "result": "fail"
+    }
+  ],
+  "paidCancellation": {
+    "httpStatus": 200,
+    "statusToast": "Status changed to Cancelled.",
+    "screenshot": "actual-paid-cancellation.png"
+  },
+  "result": "fail"
+}

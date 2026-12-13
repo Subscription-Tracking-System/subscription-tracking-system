@@ -1,0 +1,44 @@
+
+> subscription-tracking-frontend@0.2.0 test:coverage
+> vitest run --coverage --maxWorkers=1 --minWorkers=1 --testTimeout=15000
+
+npm.cmd : X [ERROR] Cannot read directory "../../../../../..": Access is denied.
+At line:9 char:3
++   npm.cmd run test:coverage -- --maxWorkers=1 --minWorkers=1 --testTi ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (X [ERROR] Canno...cess is denied.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+X [ERROR] Could not resolve "<USER_HOME>\\Documents\\subscription-tracking-system-sprint3\\.local-qa-2026-1
+2-11\\develop\\src\\frontend\\vite.config.ts"
+
+failed to load config from <QA_WORKTREES>\de
+velop\src\frontend\vite.config.ts
+
+⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯
+Error: Build failed with 2 errors:
+error: Cannot read directory "../../../../../..": Access is denied.
+error: Could not resolve "<USER_HOME>\\Documents\\subscription-tracking-system-sprint3\\.local-qa-2026-12-1
+1\\develop\\src\\frontend\\vite.config.ts"
+    at failureErrorWithLog (<QA_WORKTREES>\d
+evelop\src\frontend\node_modules\esbuild\lib\main.js:1472:15)
+    at <QA_WORKTREES>\develop\src\frontend\n
+ode_modules\esbuild\lib\main.js:945:25
+    at runOnEndCallbacks (<QA_WORKTREES>\dev
+elop\src\frontend\node_modules\esbuild\lib\main.js:1315:45)
+    at buildResponseToResult (<QA_WORKTREES>
+\develop\src\frontend\node_modules\esbuild\lib\main.js:943:7)
+    at <QA_WORKTREES>\develop\src\frontend\n
+ode_modules\esbuild\lib\main.js:970:16
+    at responseCallbacks.<computed> (<USER_HOME>\Documents\subscription-tracking-system-sprint3\.local-qa-202
+6-12-11\develop\src\frontend\node_modules\esbuild\lib\main.js:622:9)
+    at handleIncomingPacket (<QA_WORKTREES>\
+develop\src\frontend\node_modules\esbuild\lib\main.js:677:12)
+    at Socket.readFromStdout (<QA_WORKTREES>
+\develop\src\frontend\node_modules\esbuild\lib\main.js:600:7)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}

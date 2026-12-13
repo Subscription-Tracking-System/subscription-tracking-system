@@ -1,0 +1,13 @@
+
+> subscription-tracking-frontend@0.2.0 build
+> tsc -p tsconfig.json --noEmit && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 75 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.51 kB │ gzip:  0.70 kB
+dist/assets/index-B6lXTIkq.css   58.39 kB │ gzip: 12.74 kB
+dist/assets/index-eSNsemis.js   272.43 kB │ gzip: 83.82 kB
+✓ built in 1.19s

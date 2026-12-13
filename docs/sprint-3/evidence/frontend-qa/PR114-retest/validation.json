@@ -1,0 +1,98 @@
+{
+  "candidate": "477ef133361c8410afe3ecfb48f4986b4aa632a3",
+  "chrome": "158.0.8127.108",
+  "qaBaseline": "7f80aa4db3484385c63a0a600f82b01a97f449e5",
+  "vitest": {
+    "pass": 198,
+    "files": 13
+  },
+  "previousQaCasesRetained": 47,
+  "commands": {
+    "npm test": 0,
+    "npm run test:coverage": 0,
+    "npm run build": 0
+  },
+  "coverage": {
+    "lines": {
+      "total": 2331,
+      "covered": 2272,
+      "skipped": 0,
+      "pct": 97.46
+    },
+    "statements": {
+      "total": 2331,
+      "covered": 2272,
+      "skipped": 0,
+      "pct": 97.46
+    },
+    "branches": {
+      "total": 1298,
+      "covered": 1193,
+      "skipped": 0,
+      "pct": 91.91
+    },
+    "functions": {
+      "total": 303,
+      "covered": 273,
+      "skipped": 0,
+      "pct": 90.09
+    }
+  },
+  "testRetention": {
+    "src/frontend/src/api/client.test.ts": {
+      "retainedDeclarations": 7,
+      "added": []
+    },
+    "src/frontend/src/App.test.tsx": {
+      "retainedDeclarations": 18,
+      "added": []
+    },
+    "src/frontend/src/components/auth.test.tsx": {
+      "retainedDeclarations": 12,
+      "added": []
+    },
+    "src/frontend/src/components/BudgetDialog.test.tsx": {
+      "retainedDeclarations": 7,
+      "added": []
+    },
+    "src/frontend/src/components/dialogs.test.tsx": {
+      "retainedDeclarations": 15,
+      "added": []
+    },
+    "src/frontend/src/components/extras.test.tsx": {
+      "retainedDeclarations": 16,
+      "added": []
+    },
+    "src/frontend/src/components/features.test.tsx": {
+      "retainedDeclarations": 30,
+      "added": []
+    },
+    "src/frontend/src/components/notifications.test.tsx": {
+      "retainedDeclarations": 13,
+      "added": []
+    },
+    "src/frontend/src/components/refresh.test.tsx": {
+      "retainedDeclarations": 26,
+      "added": [
+        "a paid subscription cancelled from the edit form gets the status message and Undo, no avoided charge",
+        "detail panel \u2192 Edit \u2192 Cancelled on a free trial shows the avoided charge and Undo"
+      ]
+    },
+    "src/frontend/src/i18n/coverage.test.tsx": {
+      "retainedDeclarations": 3,
+      "added": []
+    },
+    "src/frontend/src/i18n/i18n.test.ts": {
+      "retainedDeclarations": 2,
+      "added": []
+    },
+    "src/frontend/src/lib/catalog.test.ts": {
+      "retainedDeclarations": 5,
+      "added": []
+    },
+    "src/frontend/src/lib/money.test.ts": {
+      "retainedDeclarations": 7,
+      "added": []
+    }
+  }
+}

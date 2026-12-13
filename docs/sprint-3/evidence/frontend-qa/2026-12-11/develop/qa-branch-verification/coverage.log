@@ -1,0 +1,152 @@
+
+> subscription-tracking-frontend@0.2.0 test:coverage
+> vitest run --coverage --maxWorkers=1 --minWorkers=1 --testTimeout=15000
+
+
+ RUN  v2.1.9 <QA_WORKTREE>/src/frontend
+      Coverage enabled with v8
+
+npm.cmd : stderr | src/components/refresh.test.tsx > yearly summary card (item 12) > shows API values, picks the bigges
+t category and payment, and survives a browser without canvas
+At line:11 char:1
++ npm.cmd run test:coverage -- --maxWorkers=1 --minWorkers=1 --testTime ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | src/co... without canvas:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (<QA_WORKTREE>\artifacts\qa84-final-worktr
+ee\src\frontend\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (<QA_WORKTREE>\artifacts
+\qa84-final-worktree\src\frontend\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (<QA_WORKTREE>\artifacts\qa8
+4-final-worktree\src\frontend\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at downloadPng (<QA_WORKTREE>\
+src\frontend\src\components\SummaryCard.tsx:44:22)
+    at onClick (<QA_WORKTREE>\src\
+frontend\src\components\SummaryCard.tsx:100:72)
+    at HTMLUnknownElement.callCallback (<QA_WORKTREE>\artifacts\
+qa84-final-worktree\src\frontend\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (<USER_HOME>/Documents\subscription-tracking-system-spr
+int3\artifacts\qa84-final-worktree\src\frontend\node_modules\jsdom\lib\jsdom\living\generated\EventListener.js:26:30)
+    at innerInvokeEventListeners (<QA_WORKTREE>\artifacts\qa84-f
+inal-worktree\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:350:25)
+    at invokeEventListeners (<QA_WORKTREE>\artifacts\qa84-final-
+worktree\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<QA_WORKTREE>\artifacts
+\qa84-final-worktree\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9) undefined
+
+ ✓ src/components/refresh.test.tsx (52 tests) 10369ms
+   ✓ theme (item 9) > toggles light and dark, remembers the choice and follows the system setting by default 458ms
+   ✓ command palette (item 3) > switches the language and the currency 377ms
+   ✓ quick start (item 11) > retries only the unsaved service after a partial quick-start failure 358ms
+   ✓ quick start (item 11) > adds several popular services with the price and date the user enters (US-14) 432ms
+   ✓ PR B: bottom sheet drag and row context menu (extra ways in; buttons, names and order unchanged) > long-press on a touch screen opens the menu and the lifted finger does not open the detail panel 677ms
+   ✓ PR C: settings panel, keyboard shortcuts, year at a glance > settings panel: theme, surfaces, language and currency apply at once and the top-bar controls stay 1031ms
+   ✓ #137: a base-currency switch never removes Undo > after pause, switching the base currency keeps the message and its Undo 548ms
+   ✓ #137: a base-currency switch never removes Undo > after cancel, switching the base currency keeps the message and its Undo 468ms
+ ✓ src/components/features.test.tsx (40 tests) 8320ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-FOR-03 (US-10): keeps the forecast period and explanation aligned when switching from EN to TR 466ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-CAT-01 (US-07): displays category amounts and shares after subscription writes 1140ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-BUD-07 (US-11): updates the dashboard budget after adding, editing and deleting a subscription 719ms
+   ✓ FE-GROUP-01 (#66): refreshes grouped membership after create, edit, move and delete 653ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > FE-CATADD-01 (US-14): submits user overrides after selecting a catalogue service 426ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > fills name, category, currency and cycle from a popular service, then posts the trial end 325ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > FE-TRIAL-01 (US-08): updates the trial badge and reminder after editing, then removes both 411ms
+ ✓ src/App.test.tsx (19 tests) 3409ms
+   ✓ add subscription form (US-02) > FE-LANG-01: translates visible price and renewal-date validation messages both ways 429ms
+ ✓ src/components/extras.test.tsx (20 tests) 909ms
+ ✓ src/components/notifications.test.tsx (13 tests) 3652ms
+   ✓ reminder settings dialog (#69) > FE-NOT-02: turns off e-mail and device notifications and retains the saved preferences 546ms
+   ✓ reminder settings dialog (#69) > saves e-mail reminders with the chosen days 311ms
+   ✓ reminder settings dialog (#69) > checks the address and the days before saving 313ms
+   ✓ reminder settings dialog (#69) > sends a test e-mail and says where it went 578ms
+   ✓ reminder settings dialog (#69) > clears aria-busy and keeps Save disabled when the settings fail to load (#95) 310ms
+   ✓ browser notifications (#69) > asks for permission when switched on and then notifies once a day per item 464ms
+   ✓ browser notifications (#69) > explains when the browser blocks or lacks notifications 364ms
+ ✓ src/components/auth.test.tsx (18 tests) 2067ms
+   ✓ sign-in screen > is shown without a session and signs in to the user's own data 310ms
+   ✓ session > FE-AUTH-01 (S3-AUTH-01): restores a stored session and shows only B's subscription after switching accounts 339ms
+   ✓ session > FE-NOT-02: loads the new account's own notification preferences 342ms
+ ✓ src/components/dialogs.test.tsx (15 tests) 2286ms
+   ✓ #53 switching the language keeps the entered form data > keeps name and price when TR is chosen inside the open form 515ms
+ ✓ src/i18n/coverage.test.tsx (3 tests) 1754ms
+   ✓ the whole UI follows the selected language > shows no English text after switching to TR 1031ms
+   ✓ the whole UI follows the selected language > shows no Turkish text after switching back to EN 668ms
+ ✓ src/components/BudgetDialog.test.tsx (9 tests) 409ms
+ ✓ src/components/final-payment.test.tsx (5 tests) 147ms
+ ✓ src/api/client.test.ts (7 tests) 17ms
+ ✓ src/lib/catalog.test.ts (6 tests) 17ms
+ ✓ src/lib/money.test.ts (22 tests) 28ms
+ ✓ src/i18n/i18n.test.ts (2 tests) 36ms
+
+ Test Files  14 passed (14)
+      Tests  231 passed (231)
+   Start at  13:48:25
+   Duration  56.53s (transform 881ms, setup 0ms, collect 6.02s, tests 33.42s, environment 9.89s, prepare 2.06s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   97.58 |     90.3 |   88.65 |   97.58 |
+ src               |   92.09 |    90.22 |   74.07 |   92.09 |
+  App.tsx          |   94.79 |    90.07 |   74.35 |   94.79 | ...95-297,318-319
+  hooks.ts         |     100 |    95.83 |     100 |     100 | 51
+  main.tsx         |       0 |        0 |       0 |       0 | 1-13
+ src/api           |     100 |    98.21 |   95.65 |     100 |
+  client.ts        |     100 |    98.14 |   95.23 |     100 | 59
+  problemText.ts   |     100 |      100 |     100 |     100 |
+  types.ts         |     100 |      100 |     100 |     100 |
+ src/components    |   98.21 |    90.28 |   90.09 |   98.21 |
+  AuthScreen.tsx   |   98.64 |       94 |     100 |   98.64 | 52
+  Avatar.tsx       |     100 |      100 |     100 |     100 |
+  BudgetCard.tsx   |     100 |      100 |     100 |     100 |
+  BudgetDialog.tsx |   98.03 |    97.05 |     100 |   98.03 | 31
+  CalendarView.tsx |     100 |    82.92 |    87.5 |     100 | 55,59,75-86
+  ...goryChart.tsx |     100 |      100 |   66.66 |     100 |
+  ...ndPalette.tsx |     100 |    88.46 |      75 |     100 | 35,40-41
+  Dashboard.tsx    |     100 |    97.87 |     100 |     100 | 51
+  DeleteDialog.tsx |     100 |      100 |      50 |     100 |
+  ...castChart.tsx |     100 |      100 |     100 |     100 |
+  Header.tsx       |     100 |    85.71 |     100 |     100 | 36,53-56
+  ...strations.tsx |     100 |      100 |     100 |     100 |
+  Insights.tsx     |     100 |      100 |     100 |     100 |
+  LangSwitch.tsx   |     100 |      100 |     100 |     100 |
+  Logo.tsx         |     100 |      100 |     100 |     100 |
+  MonthCard.tsx    |     100 |     87.5 |     100 |     100 | 32,56-62
+  ...onsDialog.tsx |   98.03 |    88.46 |    92.3 |   98.03 | 43-44
+  QuickStart.tsx   |     100 |    93.65 |   71.42 |     100 | 36,58-59
+  Reminders.tsx    |     100 |      100 |     100 |     100 |
+  RenewalStrip.tsx |     100 |      100 |     100 |     100 |
+  RowMenu.tsx      |     100 |    68.18 |   71.42 |     100 | 38-45,67,73-74
+  ...icePicker.tsx |     100 |      100 |     100 |     100 |
+  ...ngsDialog.tsx |     100 |      100 |      75 |     100 |
+  ...utsDialog.tsx |     100 |    57.14 |   66.66 |     100 | 6,17-18
+  ...latorView.tsx |     100 |    91.89 |     100 |     100 | 43-44,59
+  Skeleton.tsx     |     100 |      100 |     100 |     100 |
+  ...ionDetail.tsx |   99.01 |       75 |   66.66 |   99.01 | 80
+  ...ptionForm.tsx |   99.37 |    95.41 |     100 |   99.37 | 119
+  ...ptionList.tsx |    97.9 |    91.47 |   94.11 |    97.9 | 124-126,142
+  SummaryCard.tsx  |   71.08 |    58.33 |   83.33 |   71.08 | 46-69
+  Tour.tsx         |     100 |    88.88 |     100 |     100 | 9,18
+  YearMap.tsx      |     100 |    94.11 |     100 |     100 | 40
+  useDialog.ts     |      98 |    79.48 |     100 |      98 | 36
+ src/i18n          |     100 |    72.22 |     100 |     100 |
+  index.tsx        |     100 |    72.22 |     100 |     100 | 14,30,33,43
+ src/lib           |   98.82 |    90.09 |   97.46 |   98.82 |
+  browserNotify.ts |     100 |    90.24 |     100 |     100 | 16,21,44,55
+  catalog.ts       |     100 |      100 |     100 |     100 |
+  csv.ts           |   96.72 |    80.55 |     100 |   96.72 | 16-17
+  dates.ts         |     100 |      100 |     100 |     100 |
+  finalPayment.ts  |     100 |      100 |     100 |     100 |
+  money.ts         |     100 |     87.5 |     100 |     100 | 30
+  motion.ts        |     100 |      100 |     100 |     100 |
+  samples.ts       |     100 |      100 |     100 |     100 |
+  session.ts       |     100 |     92.3 |   88.88 |     100 | 23
+  theme.ts         |     100 |     91.8 |     100 |     100 | 17,42,72,90,108
+  trial.ts         |     100 |      100 |     100 |     100 |
+  useSheetDrag.ts  |   92.45 |    79.31 |    87.5 |   92.45 | 57-60
+  useThumb.ts      |     100 |    76.92 |     100 |     100 | 19-21
+  xlsx.ts          |     100 |    91.48 |     100 |     100 | 43-44,62
+-------------------|---------|----------|---------|---------|-------------------

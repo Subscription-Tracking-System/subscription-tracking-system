@@ -1,0 +1,23 @@
+%% US-01 Language switching
+flowchart TD
+    classDef start fill:#ECFDF5,stroke:#059669,color:#064E3B
+    classDef step fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+    classDef decision fill:#FFF7ED,stroke:#EA580C,color:#7C2D12
+    classDef api fill:#F5F3FF,stroke:#7C3AED,color:#2E1065
+    classDef err fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D
+
+    A(["Open app"]):::start --> B{"Saved language in<br/>localStorage?"}:::decision
+    B -->|"Yes: tr-TR or en-US"| C["Use saved language"]:::step
+    B -->|"No or invalid value"| D["Use default en-US"]:::step
+    C --> E["Render UI, set html lang attribute"]:::step
+    D --> E
+    E --> F["User clicks TR / EN switch"]:::step
+    F --> G{"Different from<br/>current language?"}:::decision
+    G -->|"No"| E
+    G -->|"Yes"| H["Save choice in localStorage"]:::step
+    H --> I["Re-render all labels, dates and money<br/>without page reload"]:::step
+    I --> J["Next API calls send<br/>Accept-Language: tr-TR or en-US"]:::api
+    J --> K{"API returns an error?"}:::decision
+    K -->|"No"| L(["Done"]):::start
+    K -->|"Yes"| M["Show localized problem title and detail<br/>from the response; code stays the same"]:::err
+    M --> L

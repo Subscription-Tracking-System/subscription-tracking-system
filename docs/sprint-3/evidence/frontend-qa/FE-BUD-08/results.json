@@ -1,0 +1,104 @@
+{
+  "scenario": "FE-BUD-08 (US-11)",
+  "playwright": "1.65.2",
+  "node": "v22.23.5",
+  "storage": "Temporary SQLite",
+  "locale": "en-US",
+  "budgetLimit": {
+    "amount": 1000,
+    "currency": "TRY"
+  },
+  "cases": [
+    {
+      "apiHttpStatus": 200,
+      "baseCurrency": "TRY",
+      "totalMonthlyExpense": 790,
+      "budget": {
+        "limit": 1000,
+        "spent": 790,
+        "remaining": 210,
+        "usedPercent": 79,
+        "status": "OK"
+      },
+      "cardClass": "card budget OK",
+      "alerts": [],
+      "percentage": "79%",
+      "ariaValueNow": "79",
+      "ariaValueMax": "100",
+      "fillWidth": "79%",
+      "fillColor": "rgb(4, 120, 87)",
+      "screenshot": "budget-79.png",
+      "result": "pass"
+    },
+    {
+      "apiHttpStatus": 200,
+      "baseCurrency": "TRY",
+      "totalMonthlyExpense": 800,
+      "budget": {
+        "limit": 1000,
+        "spent": 800,
+        "remaining": 200,
+        "usedPercent": 80,
+        "status": "WARNING"
+      },
+      "cardClass": "card budget WARNING",
+      "alerts": [
+        "You are close to your budget (80%)."
+      ],
+      "percentage": "80%",
+      "ariaValueNow": "80",
+      "ariaValueMax": "100",
+      "fillWidth": "80%",
+      "fillColor": "rgb(217, 119, 6)",
+      "screenshot": "budget-80.png",
+      "result": "pass"
+    },
+    {
+      "apiHttpStatus": 200,
+      "baseCurrency": "TRY",
+      "totalMonthlyExpense": 1000,
+      "budget": {
+        "limit": 1000,
+        "spent": 1000,
+        "remaining": 0,
+        "usedPercent": 100,
+        "status": "WARNING"
+      },
+      "cardClass": "card budget WARNING",
+      "alerts": [
+        "You are close to your budget (100%)."
+      ],
+      "percentage": "100%",
+      "ariaValueNow": "100",
+      "ariaValueMax": "100",
+      "fillWidth": "100%",
+      "fillColor": "rgb(217, 119, 6)",
+      "screenshot": "budget-100.png",
+      "result": "pass"
+    },
+    {
+      "apiHttpStatus": 200,
+      "baseCurrency": "TRY",
+      "totalMonthlyExpense": 1010,
+      "budget": {
+        "limit": 1000,
+        "spent": 1010,
+        "remaining": -10,
+        "usedPercent": 101,
+        "status": "EXCEEDED"
+      },
+      "cardClass": "card budget EXCEEDED",
+      "alerts": [
+        "Budget exceeded (101%)."
+      ],
+      "percentage": "101%",
+      "ariaValueNow": "101",
+      "ariaValueMax": "100",
+      "fillWidth": "100%",
+      "fillColor": "rgb(220, 38, 38)",
+      "screenshot": "budget-101.png",
+      "result": "pass"
+    }
+  ],
+  "chrome": "158.0.8127.108"
+}

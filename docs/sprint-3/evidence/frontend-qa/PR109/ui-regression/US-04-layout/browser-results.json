@@ -1,0 +1,1837 @@
+{
+  "issue": 4,
+  "implementationCommit": "9fb208f866fab868ce892f09aa7473a9c2e7e9e6",
+  "chrome": "158.0.8127.108",
+  "playwright": "1.65.2",
+  "environment": "Loopback with temporary SQLite",
+  "cases": [
+    {
+      "case": "mobile-en-long",
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "en",
+      "failures": [],
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 6,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Monthly · Other",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "TRY 25.00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 6,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Pause",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Mark as cancelled",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Delete",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "cardScreenshot": "mobile-en-long-card.png",
+      "form": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": true,
+        "text": [
+          {
+            "text": "Service name",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Price",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Currency",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Billing cycle",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 2,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Category",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Status",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "This is a free trial",
+            "lines": 3,
+            "overflowWrap": "normal",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Cancel",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 15
+          },
+          {
+            "text": "Save",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 67
+          }
+        ]
+      },
+      "formScreenshot": "mobile-en-long-form.png",
+      "saveReachable": true,
+      "actionsScreenshot": "mobile-en-long-form-actions.png",
+      "result": "pass"
+    },
+    {
+      "case": "mobile-tr-long",
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "tr",
+      "failures": [],
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 6,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Aylık · Diğer",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "₺25,00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 5,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Duraklat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İptal edildi olarak işaretle",
+            "lines": 2,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Sil",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "cardScreenshot": "mobile-tr-long-card.png",
+      "form": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": true,
+        "text": [
+          {
+            "text": "Hizmet adı",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Fiyat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Para birimi",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Ödeme periyodu",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 2,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Kategori",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Durum",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Bu bir ücretsiz deneme",
+            "lines": 3,
+            "overflowWrap": "normal",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Vazgeç",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 15
+          },
+          {
+            "text": "Kaydet",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 67
+          }
+        ]
+      },
+      "formScreenshot": "mobile-tr-long-form.png",
+      "saveReachable": true,
+      "actionsScreenshot": "mobile-tr-long-form-actions.png",
+      "result": "pass"
+    },
+    {
+      "case": "mobile-tr-uppercase",
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "tr",
+      "failures": [],
+      "documentLanguage": "tr",
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR",
+            "lines": 2,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Aylık · Diğer",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "₺25,00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR",
+            "lines": 3,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Duraklat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İptal edildi olarak işaretle",
+            "lines": 2,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Sil",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "transformedText": [
+        "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR",
+        "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR"
+      ],
+      "cardScreenshot": "mobile-tr-uppercase-card.png",
+      "result": "pass"
+    },
+    {
+      "case": "mobile-tr-unbroken",
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "tr",
+      "failures": [],
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "AbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemi",
+            "lines": 7,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Aylık · Diğer",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "₺25,00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "AbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemi",
+            "lines": 11,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Duraklat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İptal edildi olarak işaretle",
+            "lines": 2,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Sil",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "cardScreenshot": "mobile-tr-unbroken-card.png",
+      "result": "pass"
+    },
+    {
+      "case": "tablet-en-long",
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "en",
+      "failures": [],
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 6,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Monthly · Other",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "TRY 25.00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Pause",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Mark as cancelled",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Delete",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "cardScreenshot": "tablet-en-long-card.png",
+      "form": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Service name",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Price",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Currency",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Billing cycle",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 3,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Category",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Status",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "This is a free trial",
+            "lines": 3,
+            "overflowWrap": "normal",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Cancel",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Save",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "formScreenshot": "tablet-en-long-form.png",
+      "saveReachable": true,
+      "result": "pass"
+    },
+    {
+      "case": "tablet-tr-long",
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "tr",
+      "failures": [],
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Aylık · Diğer",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "₺25,00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Duraklat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İptal edildi olarak işaretle",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Sil",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "cardScreenshot": "tablet-tr-long-card.png",
+      "form": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Hizmet adı",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Fiyat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Para birimi",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Ödeme periyodu",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 3,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Kategori",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Durum",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Bu bir ücretsiz deneme",
+            "lines": 3,
+            "overflowWrap": "normal",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Vazgeç",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Kaydet",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "formScreenshot": "tablet-tr-long-form.png",
+      "saveReachable": true,
+      "result": "pass"
+    },
+    {
+      "case": "tablet-tr-uppercase",
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "tr",
+      "failures": [],
+      "documentLanguage": "tr",
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR",
+            "lines": 2,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Aylık · Diğer",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "₺25,00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Duraklat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İptal edildi olarak işaretle",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Sil",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "transformedText": [
+        "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR",
+        "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR"
+      ],
+      "cardScreenshot": "tablet-tr-uppercase-card.png",
+      "result": "pass"
+    },
+    {
+      "case": "tablet-tr-unbroken",
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "tr",
+      "failures": [],
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "AbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemi",
+            "lines": 5,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Aylık · Diğer",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "₺25,00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "AbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemi",
+            "lines": 3,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Duraklat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İptal edildi olarak işaretle",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Sil",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "cardScreenshot": "tablet-tr-unbroken-card.png",
+      "result": "pass"
+    },
+    {
+      "case": "desktop-en-long",
+      "viewport": [
+        1366,
+        768
+      ],
+      "language": "en",
+      "failures": [],
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Monthly · Other",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "TRY 25.00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Pause",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Mark as cancelled",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Delete",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "cardScreenshot": "desktop-en-long-card.png",
+      "form": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Service name",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Price",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Currency",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Billing cycle",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 3,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Category",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Status",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "This is a free trial",
+            "lines": 3,
+            "overflowWrap": "normal",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Cancel",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Save",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "formScreenshot": "desktop-en-long-form.png",
+      "saveReachable": true,
+      "result": "pass"
+    },
+    {
+      "case": "desktop-tr-long",
+      "viewport": [
+        1366,
+        768
+      ],
+      "language": "tr",
+      "failures": [],
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Aylık · Diğer",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "₺25,00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Duraklat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İptal edildi olarak işaretle",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Sil",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "cardScreenshot": "desktop-tr-long-card.png",
+      "form": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Hizmet adı",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Fiyat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Para birimi",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Ödeme periyodu",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 3,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Kategori",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Durum",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Bu bir ücretsiz deneme",
+            "lines": 3,
+            "overflowWrap": "normal",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Vazgeç",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Kaydet",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "formScreenshot": "desktop-tr-long-form.png",
+      "saveReachable": true,
+      "result": "pass"
+    },
+    {
+      "case": "desktop-tr-uppercase",
+      "viewport": [
+        1366,
+        768
+      ],
+      "language": "tr",
+      "failures": [],
+      "documentLanguage": "tr",
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Aylık · Diğer",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "₺25,00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Duraklat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İptal edildi olarak işaretle",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Sil",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "transformedText": [
+        "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR",
+        "İ/I, Ş/Ş, Ğ/Ğ · İSTANBUL IŞIK ŞEKER YAĞMUR"
+      ],
+      "cardScreenshot": "desktop-tr-uppercase-card.png",
+      "result": "pass"
+    },
+    {
+      "case": "desktop-tr-unbroken",
+      "viewport": [
+        1366,
+        768
+      ],
+      "language": "tr",
+      "failures": [],
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "AbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemi",
+            "lines": 5,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Aylık · Diğer",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "₺25,00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "AbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemiAbonelikTakipSistemi",
+            "lines": 2,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Duraklat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İptal edildi olarak işaretle",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Sil",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "cardScreenshot": "desktop-tr-unbroken-card.png",
+      "result": "pass"
+    },
+    {
+      "case": "zoom-200-en",
+      "language": "en",
+      "failures": [],
+      "at100": {
+        "width": 782,
+        "height": 904,
+        "dpr": 1,
+        "visualScale": 1
+      },
+      "at200": {
+        "width": 391,
+        "height": 452,
+        "dpr": 2,
+        "visualScale": 1
+      },
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 6,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Monthly · Other",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "TRY 25.00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 6,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Pause",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Mark as cancelled",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Delete",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "cardScreenshot": "zoom-200-en-card.png",
+      "form": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": true,
+        "text": [
+          {
+            "text": "Service name",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Price",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Currency",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Billing cycle",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Please review and confirm all the details before submitting your subscription request.",
+            "lines": 2,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 74.5
+          },
+          {
+            "text": "Category",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 161
+          },
+          {
+            "text": "Status",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 245.5
+          },
+          {
+            "text": "This is a free trial",
+            "lines": 3,
+            "overflowWrap": "normal",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 350
+          },
+          {
+            "text": "Cancel",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 412
+          },
+          {
+            "text": "Save",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 464
+          }
+        ]
+      },
+      "formScreenshot": "zoom-200-en-form.png",
+      "saveReachable": true,
+      "actionsScreenshot": "zoom-200-en-form-actions.png",
+      "result": "pass"
+    },
+    {
+      "case": "zoom-200-tr",
+      "language": "tr",
+      "failures": [],
+      "at100": {
+        "width": 782,
+        "height": 904,
+        "dpr": 1,
+        "visualScale": 1
+      },
+      "at200": {
+        "width": 391,
+        "height": 452,
+        "dpr": 2,
+        "visualScale": 1
+      },
+      "card": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": false,
+        "text": [
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 6,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Aylık · Diğer",
+            "lines": 4,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "₺25,00",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 5,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Duraklat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "İptal edildi olarak işaretle",
+            "lines": 2,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Sil",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          }
+        ]
+      },
+      "cardScreenshot": "zoom-200-tr-card.png",
+      "form": {
+        "horizontalOverflow": 0,
+        "containerOverflow": 0,
+        "outsideViewport": false,
+        "overlap": false,
+        "scrollsVertically": true,
+        "text": [
+          {
+            "text": "Hizmet adı",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Fiyat",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Para birimi",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Ödeme periyodu",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 0
+          },
+          {
+            "text": "Abonelik sözleşmesinin bütün koşullarını okudum, anladım ve kabul ediyorum.",
+            "lines": 2,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 74.5
+          },
+          {
+            "text": "Kategori",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 161
+          },
+          {
+            "text": "Durum",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 245.5
+          },
+          {
+            "text": "Bu bir ücretsiz deneme",
+            "lines": 3,
+            "overflowWrap": "normal",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 350
+          },
+          {
+            "text": "Vazgeç",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 412
+          },
+          {
+            "text": "Kaydet",
+            "lines": 1,
+            "overflowWrap": "anywhere",
+            "clipped": false,
+            "outsideContainer": false,
+            "containerScrollTop": 464
+          }
+        ]
+      },
+      "formScreenshot": "zoom-200-tr-form.png",
+      "saveReachable": true,
+      "actionsScreenshot": "zoom-200-tr-form-actions.png",
+      "result": "pass"
+    }
+  ],
+  "result": "pass"
+}

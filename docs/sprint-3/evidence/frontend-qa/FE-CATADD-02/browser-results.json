@@ -1,0 +1,51 @@
+{
+  "issue": 80,
+  "implementationCommit": "1b2e02a8896a7abf6e238cc3b40e5966297c0a09",
+  "chrome": "158.0.8127.108",
+  "playwright": "1.65.2",
+  "environment": "Loopback with temporary SQLite",
+  "badges": [
+    {
+      "query": "netFLIX",
+      "name": "Netflix",
+      "initials": "N",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(229, 9, 20)",
+      "contrast": 4.794,
+      "screenshot": "badge-netflix.png"
+    },
+    {
+      "query": "Microsoft",
+      "name": "Microsoft 365",
+      "initials": "M3",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(216, 59, 1)",
+      "contrast": 4.62,
+      "screenshot": "badge-microsoft.png"
+    }
+  ],
+  "afterSelection": {
+    "name": "Microsoft 365",
+    "category": "SOFTWARE",
+    "currency": "TRY",
+    "cycle": "YEARLY",
+    "price": "",
+    "date": ""
+  },
+  "postsBeforeSave": 0,
+  "prefillScreenshot": "catalog-prefill.png",
+  "saved": {
+    "httpStatus": 201,
+    "request": {
+      "name": "Microsoft 365",
+      "price": 25.5,
+      "currency": "TRY",
+      "billingCycle": "YEARLY",
+      "renewalDate": "2026-12-12T00:00:00Z",
+      "category": "SOFTWARE"
+    },
+    "visibleAfterSave": true,
+    "screenshot": "catalog-saved.png"
+  },
+  "result": "pass"
+}

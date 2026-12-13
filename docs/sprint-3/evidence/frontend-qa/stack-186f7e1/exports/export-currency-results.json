@@ -1,0 +1,260 @@
+[
+  {
+    "app": "EN",
+    "browser_locale": "en-US",
+    "timezone": "UTC",
+    "csv_separator": ",",
+    "csv_rows": [
+      [
+        "Name",
+        "Category",
+        "Price",
+        "Currency",
+        "Billing cycle",
+        "Next renewal",
+        "Status",
+        "Trial ends"
+      ],
+      [
+        "QA İçerik, \"Özel\"; Çığ",
+        "Video & TV",
+        "12.34",
+        "USD",
+        "Monthly",
+        "2027-01-29",
+        "Active",
+        ""
+      ],
+      [
+        "QA Müzik Şöleni",
+        "Video & TV",
+        "23.45",
+        "EUR",
+        "Monthly",
+        "2027-01-29",
+        "Active",
+        ""
+      ],
+      [
+        "QA Ğüneş",
+        "Video & TV",
+        "34.56",
+        "TRY",
+        "Monthly",
+        "2027-01-29",
+        "Active",
+        "2026-12-30"
+      ]
+    ],
+    "xlsx_structure": "Pass",
+    "currency": {
+      "try_display": "TRY 1,964.76",
+      "usd_api_total": 39.3,
+      "rows_unchanged": true
+    }
+  },
+  {
+    "app": "TR",
+    "browser_locale": "tr-TR",
+    "timezone": "UTC",
+    "csv_separator": ";",
+    "csv_rows": [
+      [
+        "Ad",
+        "Kategori",
+        "Fiyat",
+        "Para birimi",
+        "Ödeme dönemi",
+        "Sonraki yenileme",
+        "Durum",
+        "Deneme bitişi"
+      ],
+      [
+        "QA İçerik, \"Özel\"; Çığ",
+        "Video ve dizi",
+        "12,34",
+        "USD",
+        "Aylık",
+        "2027-01-29",
+        "Aktif",
+        ""
+      ],
+      [
+        "QA Müzik Şöleni",
+        "Video ve dizi",
+        "23,45",
+        "EUR",
+        "Aylık",
+        "2027-01-29",
+        "Aktif",
+        ""
+      ],
+      [
+        "QA Ğüneş",
+        "Video ve dizi",
+        "34,56",
+        "TRY",
+        "Aylık",
+        "2027-01-29",
+        "Aktif",
+        "2026-12-30"
+      ]
+    ],
+    "xlsx_structure": "Pass",
+    "currency": {
+      "try_display": "₺1.964,76",
+      "usd_api_total": 39.3,
+      "rows_unchanged": true
+    }
+  },
+  {
+    "app": "EN",
+    "browser_locale": "tr-TR",
+    "timezone": "UTC",
+    "csv_separator": ";",
+    "csv_rows": [
+      [
+        "Name",
+        "Category",
+        "Price",
+        "Currency",
+        "Billing cycle",
+        "Next renewal",
+        "Status",
+        "Trial ends"
+      ],
+      [
+        "QA İçerik, \"Özel\"; Çığ",
+        "Video & TV",
+        "12,34",
+        "USD",
+        "Monthly",
+        "2027-01-29",
+        "Active",
+        ""
+      ],
+      [
+        "QA Müzik Şöleni",
+        "Video & TV",
+        "23,45",
+        "EUR",
+        "Monthly",
+        "2027-01-29",
+        "Active",
+        ""
+      ],
+      [
+        "QA Ğüneş",
+        "Video & TV",
+        "34,56",
+        "TRY",
+        "Monthly",
+        "2027-01-29",
+        "Active",
+        "2026-12-30"
+      ]
+    ],
+    "xlsx_structure": "Pass",
+    "currency": null
+  },
+  {
+    "app": "TR",
+    "browser_locale": "en-US",
+    "timezone": "UTC",
+    "csv_separator": ",",
+    "csv_rows": [
+      [
+        "Ad",
+        "Kategori",
+        "Fiyat",
+        "Para birimi",
+        "Ödeme dönemi",
+        "Sonraki yenileme",
+        "Durum",
+        "Deneme bitişi"
+      ],
+      [
+        "QA İçerik, \"Özel\"; Çığ",
+        "Video ve dizi",
+        "12.34",
+        "USD",
+        "Aylık",
+        "2027-01-29",
+        "Aktif",
+        ""
+      ],
+      [
+        "QA Müzik Şöleni",
+        "Video ve dizi",
+        "23.45",
+        "EUR",
+        "Aylık",
+        "2027-01-29",
+        "Aktif",
+        ""
+      ],
+      [
+        "QA Ğüneş",
+        "Video ve dizi",
+        "34.56",
+        "TRY",
+        "Aylık",
+        "2027-01-29",
+        "Aktif",
+        "2026-12-30"
+      ]
+    ],
+    "xlsx_structure": "Pass",
+    "currency": null
+  },
+  {
+    "app": "EN",
+    "browser_locale": "en-US",
+    "timezone": "Europe/Istanbul",
+    "csv_separator": ";",
+    "csv_rows": [
+      [
+        "Name",
+        "Category",
+        "Price",
+        "Currency",
+        "Billing cycle",
+        "Next renewal",
+        "Status",
+        "Trial ends"
+      ],
+      [
+        "QA İçerik, \"Özel\"; Çığ",
+        "Video & TV",
+        "12,34",
+        "USD",
+        "Monthly",
+        "2027-01-29",
+        "Active",
+        ""
+      ],
+      [
+        "QA Müzik Şöleni",
+        "Video & TV",
+        "23,45",
+        "EUR",
+        "Monthly",
+        "2027-01-29",
+        "Active",
+        ""
+      ],
+      [
+        "QA Ğüneş",
+        "Video & TV",
+        "34,56",
+        "TRY",
+        "Monthly",
+        "2027-01-29",
+        "Active",
+        "2026-12-30"
+      ]
+    ],
+    "xlsx_structure": "Pass",
+    "currency": null
+  }
+]

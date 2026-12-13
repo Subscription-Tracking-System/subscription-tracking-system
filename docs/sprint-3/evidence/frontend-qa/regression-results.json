@@ -1,0 +1,37 @@
+{
+  "REG-53": {
+    "status": "Pass",
+    "values": {
+      "name": "QA Trial Service",
+      "price": "125,50",
+      "currency": "EUR",
+      "date": "2026-12-20"
+    },
+    "title": "Abonelik ekle"
+  },
+  "REG-54": {
+    "status": "Pass",
+    "forward_wrap": true,
+    "reverse_wrap": true,
+    "inside_count": {
+      "Tab": 20,
+      "Shift+Tab": 20
+    }
+  },
+  "REG-55": {
+    "status": "Pass",
+    "dialog_count": 0,
+    "focused_text": "Abonelik ekle",
+    "returned_to_trigger": true
+  },
+  "BUG-NOT-01": {
+    "status": "Fail",
+    "intercepted": [
+      "GET"
+    ],
+    "message": "Could not reach the server. Check your connection and try again.",
+    "aria_busy_after_error": "true",
+    "save_disabled": true,
+    "aria_busy_after_reopen": "false"
+  }
+}

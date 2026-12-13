@@ -1,0 +1,22 @@
+%% Cross-cutting error handling (all stories)
+flowchart TD
+    classDef start fill:#ECFDF5,stroke:#059669,color:#064E3B
+    classDef step fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+    classDef decision fill:#FFF7ED,stroke:#EA580C,color:#7C2D12
+    classDef err fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D
+
+    A(["API request sent with<br/>Authorization Bearer token and Accept-Language"]):::start --> B{"HTTP result"}:::decision
+    B -->|"2xx"| OK(["Update UI state"]):::start
+    B -->|"400"| C{"problem code"}:::decision
+    C -->|"INVALID_INPUT"| C1["Map to field errors where possible,<br/>otherwise form-level message"]:::err
+    C -->|"INVALID_CURRENCY"| C2["Currency field or base-currency notice"]:::err
+    B -->|"401 UNAUTHORIZED"| D["Banner: a valid token is required<br/>(dev: use test-token-user-1)"]:::err
+    B -->|"404 SUBSCRIPTION_NOT_FOUND"| E["Notice and refetch list<br/>(missing and foreign look the same)"]:::err
+    B -->|"409 DUPLICATE_SUBSCRIPTION"| F["Name-field error"]:::err
+    B -->|"Network error or 5xx"| G["Generic localized retry banner<br/>with Retry button"]:::err
+    C1 --> H["Display problem.detail from the response<br/>(already localized by the API)"]:::step
+    C2 --> H
+    D --> H
+    E --> H
+    F --> H
+    H --> I["Fallback: if detail is missing,<br/>use local i18n string for the code"]:::step

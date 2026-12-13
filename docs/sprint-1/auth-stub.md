@@ -1,5 +1,9 @@
 # Local authentication stub (Sprint 1)
 
+> **Sprint 3 update:** local accounts now issue real session tokens and the stub can be switched off
+> (`AUTH_TEST_TOKENS`, off by default with `NODE_ENV=production`). See `docs/sprint-3/authentication.md`.
+> The test tokens below still work in development and in the automated tests.
+
 This document defines the local Bearer-token stub referenced by `api/openapi.yaml`
 and `docs/sprint-1/integration-handoff.md`. It describes planned behavior; no
 server implements it yet. Real identity-provider implementation is deferred.

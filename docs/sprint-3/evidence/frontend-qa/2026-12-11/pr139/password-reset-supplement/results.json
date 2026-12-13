@@ -1,0 +1,98 @@
+{
+  "commit": "73290e8fe278a1fcdeb1a111cbdd10b0d6919264",
+  "cases": [
+    {
+      "language": "EN",
+      "viewport": "desktop",
+      "mode": "production",
+      "scenario": "request-form-keyboard",
+      "keyboardOrder": [
+        "email",
+        "submit",
+        "back"
+      ],
+      "status": "Pass",
+      "pageErrors": []
+    },
+    {
+      "language": "EN",
+      "viewport": "desktop",
+      "mode": "production",
+      "scenario": "signed-in-valid",
+      "overlongPasswordRejected": true,
+      "workspaceOpened": true,
+      "status": "Pass",
+      "pageErrors": []
+    },
+    {
+      "language": "EN",
+      "viewport": "mobile",
+      "mode": "production",
+      "scenario": "request-form-keyboard",
+      "keyboardOrder": [
+        "email",
+        "submit",
+        "back"
+      ],
+      "status": "Pass",
+      "pageErrors": []
+    },
+    {
+      "language": "EN",
+      "viewport": "mobile",
+      "mode": "production",
+      "scenario": "signed-in-valid",
+      "overlongPasswordRejected": true,
+      "workspaceOpened": true,
+      "status": "Pass",
+      "pageErrors": []
+    },
+    {
+      "language": "TR",
+      "viewport": "desktop",
+      "mode": "production",
+      "scenario": "request-form-keyboard",
+      "keyboardOrder": [
+        "email",
+        "submit",
+        "back"
+      ],
+      "status": "Pass",
+      "pageErrors": []
+    },
+    {
+      "language": "TR",
+      "viewport": "desktop",
+      "mode": "production",
+      "scenario": "signed-in-valid",
+      "overlongPasswordRejected": true,
+      "workspaceOpened": true,
+      "status": "Pass",
+      "pageErrors": []
+    },
+    {
+      "language": "TR",
+      "viewport": "mobile",
+      "mode": "production",
+      "scenario": "request-form-keyboard",
+      "keyboardOrder": [
+        "email",
+        "submit",
+        "back"
+      ],
+      "status": "Pass",
+      "pageErrors": []
+    },
+    {
+      "language": "TR",
+      "viewport": "mobile",
+      "mode": "production",
+      "scenario": "signed-in-valid",
+      "overlongPasswordRejected": true,
+      "workspaceOpened": true,
+      "status": "Pass",
+      "pageErrors": []
+    }
+  ],
+  "chrome": "158.0.8127.108"
+}

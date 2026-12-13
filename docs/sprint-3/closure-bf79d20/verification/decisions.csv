@@ -1,0 +1,737 @@
+﻿ID;Scan;Image;Target;Group;FG;BG;Size;Weight;Ratio;AA;Decision;Notes
+1;1;axe-light-glass-dashboard-en.png;.brand-name;28757e8605f7a310;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;background mismatch
+2;1;axe-light-glass-dashboard-en.png;kbd;d287c9add3c35e10;rgb(81, 80, 110);rgb(255, 255, 255);11.5;700;7.71353;4.5;Pass;
+3;1;axe-light-glass-dashboard-en.png;"button[lang=""tr""]";6ca134a4a6fa4257;rgb(81, 80, 110);rgb(243, 244, 255);15;700;;;Not Verified;alpha, background mismatch
+4;1;axe-light-glass-dashboard-en.png;"button[lang=""en""]";6e8d06adf95389dc;rgb(255, 255, 255);rgb(243, 244, 255);15;700;;;Not Verified;alpha, background mismatch
+5;1;axe-light-glass-dashboard-en.png;select;f0c7b3ffdcea0180;rgb(27, 26, 59);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+6;1;axe-light-glass-dashboard-en.png;.me;9d47e616ac9023a1;rgb(255, 255, 255);rgb(243, 244, 255);15;800;;;Not Verified;gradient/filter, background mismatch
+7;1;axe-light-glass-dashboard-en.png;.hero-top > .label;b2c55f006ba17245;rgb(255, 255, 255);rgb(243, 244, 255);14;700;;;Not Verified;effect, gradient/filter, background mismatch
+8;1;axe-light-glass-dashboard-en.png;.period-switch > button:nth-child(2);f080228b6bc5809d;rgb(76, 50, 201);rgb(243, 244, 255);12.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+9;1;axe-light-glass-dashboard-en.png;.period-switch > button:nth-child(3);b3955d728f056f49;rgb(255, 255, 255);rgb(243, 244, 255);12.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+10;1;axe-light-glass-dashboard-en.png;.amount;11022a43ec43e376;rgb(255, 255, 255);rgb(243, 244, 255);52;800;;;Not Verified;gradient/filter, background mismatch
+11;1;axe-light-glass-dashboard-en.png;.hero > .hint;aab8d6fa866b1970;rgb(255, 255, 255);rgb(243, 244, 255);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+12;1;axe-light-glass-dashboard-en.png;.strong;d39aa1b032c5d4af;rgb(255, 255, 255);rgb(243, 244, 255);15;700;;;Not Verified;gradient/filter, background mismatch
+13;1;axe-light-glass-dashboard-en.png;"p[data-testid=""daily""]";550a3211bd18804c;rgb(255, 255, 255);rgb(243, 244, 255);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+14;1;axe-light-glass-dashboard-en.png;.rates;3810fc009266535a;rgb(255, 255, 255);rgb(243, 244, 255);12.5;400;;;Not Verified;alpha, gradient/filter, background mismatch
+15;1;axe-light-glass-dashboard-en.png;#month-title;d36575ed382512e0;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+16;1;axe-light-glass-dashboard-en.png;.month-name;fbfecdc1dd1a5b3b;rgb(81, 80, 110);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+17;1;axe-light-glass-dashboard-en.png;.month-count;bbbe11e5e1b19404;rgb(27, 26, 59);rgb(243, 244, 255);22;800;;;Not Verified;gradient/filter, alpha, no ink, background mismatch
+18;1;axe-light-glass-dashboard-en.png;.month-sub;5728fbd60395a3a5;rgb(27, 26, 59);rgb(243, 244, 255);11;700;;;Not Verified;gradient/filter, alpha, no ink, background mismatch
+19;1;axe-light-glass-dashboard-en.png;.month-label;5c6348aba4c72e37;rgb(81, 80, 110);rgb(243, 244, 255);12.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+20;1;axe-light-glass-dashboard-en.png;.month-amount;96008d18b3ed35d6;rgb(27, 26, 59);rgb(243, 244, 255);24;800;;;Not Verified;gradient/filter, alpha, background mismatch
+21;1;axe-light-glass-dashboard-en.png;.month-next;b89b9978cfb513cf;rgb(51, 50, 90);rgb(243, 244, 255);14;400;;;Not Verified;gradient/filter, alpha, background mismatch
+22;1;axe-light-glass-dashboard-en.png;.month-next-label;695e768297243ab4;rgb(76, 50, 201);rgb(243, 244, 255);12;800;;;Not Verified;gradient/filter, alpha, background mismatch
+23;1;axe-light-glass-dashboard-en.png;strong;b60156d5b30c9dcc;rgb(51, 50, 90);rgb(243, 244, 255);14;700;;;Not Verified;gradient/filter, alpha, background mismatch
+24;1;axe-light-glass-dashboard-en.png;#bd-title;1637a7b39b2a1091;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+25;1;axe-light-glass-dashboard-en.png;.budget > .help;ca2e85dd3a1fa6c5;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+26;1;axe-light-glass-dashboard-en.png;.budget > .ghost.small.btn;736eed70c8ef4161;rgb(51, 50, 90);rgb(243, 244, 255);13.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+27;1;axe-light-glass-dashboard-en.png;.green > .label;fccd47b6cc681627;rgb(81, 80, 110);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+28;1;axe-light-glass-dashboard-en.png;"div[data-testid=""active-count""]";59905bc59523dec2;rgb(4, 120, 87);rgb(243, 244, 255);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+29;1;axe-light-glass-dashboard-en.png;.amber > .label;8c9342efd77dbbb7;rgb(81, 80, 110);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+30;1;axe-light-glass-dashboard-en.png;.amber > .value;8ae8502dbbb93ba3;rgb(146, 64, 14);rgb(243, 244, 255);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+31;1;axe-light-glass-dashboard-en.png;.slate > .label;410d83e9913846a8;rgb(81, 80, 110);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+32;1;axe-light-glass-dashboard-en.png;.slate > .value;2311f0625abdbb7a;rgb(55, 65, 81);rgb(243, 244, 255);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+33;1;axe-light-glass-dashboard-en.png;#strip-title;8bd56ba61473d856;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+34;1;axe-light-glass-dashboard-en.png;.strip-head > .help;c71d8598d3f4dd03;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+35;1;axe-light-glass-dashboard-en.png;".today > .strip-wd[aria-hidden=""true""]";625edc22cda1c4b4;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+36;1;axe-light-glass-dashboard-en.png;".today > .strip-num[aria-hidden=""true""]";002ab0bcc699ffb6;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+37;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 13, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";cbb89cce5881d9a3;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+38;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 13, 2026: no payments""] > .strip-num[aria-hidden=""true""]";648cba2f9fab4e30;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+39;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 14, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";67920ae452002365;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+40;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 14, 2026: no payments""] > .strip-num[aria-hidden=""true""]";7b39fa32cf8dbdcf;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+41;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-wd[aria-hidden=""true""]";b5581a9f8a3689f6;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+42;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-num[aria-hidden=""true""]";553ae060ad9c75e8;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+43;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 16, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";6bac1938397d8580;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+44;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 16, 2026: no payments""] > .strip-num[aria-hidden=""true""]";f657267f061edee8;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+45;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 17, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";efc6aae6bfa42c9f;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+46;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 17, 2026: no payments""] > .strip-num[aria-hidden=""true""]";111f5d7e3dc787a9;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+47;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 18, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";18c7ec3938459c35;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+48;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 18, 2026: no payments""] > .strip-num[aria-hidden=""true""]";a658b3ffa17298ea;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+49;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 19, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";e4a454850255965c;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+50;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 19, 2026: no payments""] > .strip-num[aria-hidden=""true""]";7f04b56a1b787e46;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+51;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 20, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";f69ee288b858a991;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+52;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 20, 2026: no payments""] > .strip-num[aria-hidden=""true""]";f39a99fc7f2a86ab;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+53;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-wd[aria-hidden=""true""]";2c366cfc6ea29790;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+54;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-num[aria-hidden=""true""]";bef6453a6fba7330;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+55;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 22, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";4ec3fd50a3789913;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+56;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 22, 2026: no payments""] > .strip-num[aria-hidden=""true""]";edc1695bf51998be;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+57;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-wd[aria-hidden=""true""]";ee1a0220b59ef524;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+58;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-num[aria-hidden=""true""]";28aea4eaebeaa721;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+59;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 24, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";3ee05470a308c9c3;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+60;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 24, 2026: no payments""] > .strip-num[aria-hidden=""true""]";80be485e8b719f4e;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+61;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 25, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";b79adab3a001cbec;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+62;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 25, 2026: no payments""] > .strip-num[aria-hidden=""true""]";e96900d04347566d;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+63;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-wd[aria-hidden=""true""]";28c24d16956d3512;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+64;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-num[aria-hidden=""true""]";f5040b59ed8cdb51;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+65;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 27, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";bdbada15c69ccab3;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+66;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 27, 2026: no payments""] > .strip-num[aria-hidden=""true""]";ea6411ca1d6a189d;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+67;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 28, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";d6b3e6e77a4a237b;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+68;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 28, 2026: no payments""] > .strip-num[aria-hidden=""true""]";7dcc709ede854ae1;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+69;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 29, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";678b118eda2aae64;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+70;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 29, 2026: no payments""] > .strip-num[aria-hidden=""true""]";6272d4dd0b619c55;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+71;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 30, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";3cb3bad30183af0c;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+72;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 30, 2026: no payments""] > .strip-num[aria-hidden=""true""]";90c05ebf49237ae1;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+73;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 31, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";e75fa066a48f3e47;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+74;1;axe-light-glass-dashboard-en.png;"li[title=""Dec 31, 2026: no payments""] > .strip-num[aria-hidden=""true""]";bd5d69f0ff434360;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+75;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 1, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";907396aa93c3c1ac;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+76;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 1, 2027: no payments""] > .strip-num[aria-hidden=""true""]";fd1783f704b25443;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+77;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 2, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";eb5d8e96626e6e1e;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+78;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 2, 2027: no payments""] > .strip-num[aria-hidden=""true""]";6e039885e9b373f9;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+79;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 3, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";08a5d43d2ff1343a;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+80;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 3, 2027: no payments""] > .strip-num[aria-hidden=""true""]";95929e05d1ac2f68;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+81;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 4, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";f1d5b914b825edb4;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+82;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 4, 2027: no payments""] > .strip-num[aria-hidden=""true""]";e6112cd9e89baaef;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+83;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 5, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";759ffa5d23ebe438;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+84;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 5, 2027: no payments""] > .strip-num[aria-hidden=""true""]";33cf99d1cb639388;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+85;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 6, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";0971aac6764337b9;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+86;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 6, 2027: no payments""] > .strip-num[aria-hidden=""true""]";bc7dd7cbe5b16b88;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+87;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 7, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";730736951c48cd43;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+88;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 7, 2027: no payments""] > .strip-num[aria-hidden=""true""]";6812d4204a7c8652;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+89;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 8, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";3f3e945265eb867c;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+90;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 8, 2027: no payments""] > .strip-num[aria-hidden=""true""]";217e51648c08ddd3;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+91;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 9, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";f67c9b36dc2336f3;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+92;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 9, 2027: no payments""] > .strip-num[aria-hidden=""true""]";77823399dff29185;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+93;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 10, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";0851a7aea6767b82;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+94;1;axe-light-glass-dashboard-en.png;"li[title=""Jan 10, 2027: no payments""] > .strip-num[aria-hidden=""true""]";2ab431872a525e9e;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+95;1;axe-light-glass-dashboard-en.png;.strip-legend > span:nth-child(1);d195d5ec93720eaf;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+96;1;axe-light-glass-dashboard-en.png;.strip-legend > span:nth-child(2);2b133a0df1c87d67;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+97;1;axe-light-glass-dashboard-en.png;#cat-title;16a215e35209c797;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+98;1;axe-light-glass-dashboard-en.png;li:nth-child(1) > .legend-name;ba9b55e825d30eb1;rgb(27, 26, 59);rgb(243, 244, 255);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+99;1;axe-light-glass-dashboard-en.png;li:nth-child(1) > .legend-val;4adf87269bd9289c;rgb(27, 26, 59);rgb(243, 244, 255);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+100;1;axe-light-glass-dashboard-en.png;li:nth-child(1) > .legend-pct;104358309464d213;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+101;1;axe-light-glass-dashboard-en.png;li:nth-child(2) > .legend-name;5800558a8fe7f0b7;rgb(27, 26, 59);rgb(243, 244, 255);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+102;1;axe-light-glass-dashboard-en.png;li:nth-child(2) > .legend-val;cd89be580396be8e;rgb(27, 26, 59);rgb(243, 244, 255);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+103;1;axe-light-glass-dashboard-en.png;li:nth-child(2) > .legend-pct;9c5c4f8b56a3bf90;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+104;1;axe-light-glass-dashboard-en.png;li:nth-child(3) > .legend-name;20bf48b3eece2d54;rgb(27, 26, 59);rgb(243, 244, 255);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+105;1;axe-light-glass-dashboard-en.png;li:nth-child(3) > .legend-val;9376df7ac971b460;rgb(27, 26, 59);rgb(243, 244, 255);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+106;1;axe-light-glass-dashboard-en.png;li:nth-child(3) > .legend-pct;b0f619872c22201d;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+107;1;axe-light-glass-dashboard-en.png;li:nth-child(4) > .legend-name;a6ce804b9e646cb2;rgb(27, 26, 59);rgb(243, 244, 255);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+108;1;axe-light-glass-dashboard-en.png;li:nth-child(4) > .legend-val;ef0d9b2fc6859d0e;rgb(27, 26, 59);rgb(243, 244, 255);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+109;1;axe-light-glass-dashboard-en.png;li:nth-child(4) > .legend-pct;b690724054a1c1e0;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+110;1;axe-light-glass-dashboard-en.png;#fc-title;0df916ed2137d1e6;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+111;1;axe-light-glass-dashboard-en.png;.fc-total;03183d423ffa35ec;rgb(27, 26, 59);rgb(243, 244, 255);15;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+112;1;axe-light-glass-dashboard-en.png;"p[data-testid=""forecast-period""]";c6af3fca415e5d91;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+113;1;axe-light-glass-dashboard-en.png;.now > .bar-track > .bar > .bar-tip;67281d17611ec0de;rgb(27, 26, 59);rgb(243, 244, 255);10.5;800;;;Not Verified;alpha, gradient/filter, outside, no ink
+114;1;axe-light-glass-dashboard-en.png;.now > .bar-label;a973637d62071587;rgb(76, 50, 201);rgb(243, 244, 255);11;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+115;1;axe-light-glass-dashboard-en.png;"div[title=""January 2027: TRY 73.00""] > .bar-label";0c8b9a0a7c2a66e8;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+116;1;axe-light-glass-dashboard-en.png;"div[title=""February 2027: TRY 73.00""] > .bar-label";31166fbf120420c8;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+117;1;axe-light-glass-dashboard-en.png;"div[title=""March 2027: TRY 73.00""] > .bar-label";b2f967e8586c8fc4;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+118;1;axe-light-glass-dashboard-en.png;"div[title=""April 2027: TRY 73.00""] > .bar-label";19bf2e2170c36aff;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+119;1;axe-light-glass-dashboard-en.png;"div[title=""May 2027: TRY 73.00""] > .bar-label";9242533a2df92294;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+120;1;axe-light-glass-dashboard-en.png;"div[title=""June 2027: TRY 73.00""] > .bar-label";4c86b355603ece0c;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+121;1;axe-light-glass-dashboard-en.png;"div[title=""July 2027: TRY 73.00""] > .bar-label";ebd6f00ee934da6c;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+122;1;axe-light-glass-dashboard-en.png;"div[title=""August 2027: TRY 73.00""] > .bar-label";004d70ddf701e5d6;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+123;1;axe-light-glass-dashboard-en.png;"div[title=""September 2027: TRY 73.00""] > .bar-label";aa03fc9744dfd731;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+124;1;axe-light-glass-dashboard-en.png;"div[title=""October 2027: TRY 73.00""] > .bar-label";ca517a6dd476216f;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+125;1;axe-light-glass-dashboard-en.png;"div[title=""November 2027: TRY 73.00""] > .bar-label";6e239848898e94ee;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+126;1;axe-light-glass-dashboard-en.png;.help:nth-child(5);d83792ff5b88ec57;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+127;1;axe-light-glass-dashboard-en.png;#rm-title;a25987e6d1210f40;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+128;1;axe-light-glass-dashboard-en.png;.when;3e7faa2bd5c2d168;rgb(76, 50, 201);rgb(243, 244, 255);12;800;;;Not Verified;alpha, gradient/filter, outside, no ink
+129;1;axe-light-glass-dashboard-en.png;.up-name;9cf95af562c15937;rgb(27, 26, 59);rgb(243, 244, 255);15;700;;;Not Verified;alpha, gradient/filter, outside, no ink
+130;1;axe-light-glass-dashboard-en.png;.up-meta;7b7631f2c8ed868b;rgb(81, 80, 110);rgb(243, 244, 255);13;400;;;Not Verified;alpha, gradient/filter, outside, no ink
+131;1;axe-light-glass-dashboard-en.png;#in-title;c410905052d8123f;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+132;1;axe-light-glass-dashboard-en.png;.insight-text;f0d97ed71d52955f;rgb(27, 26, 59);rgb(243, 244, 255);14;400;;;Not Verified;alpha, gradient/filter, outside, no ink
+133;1;axe-light-glass-dashboard-en.png;.link-btn;556055be63e00f54;rgb(91, 63, 224);rgb(243, 244, 255);13.5;700;;;Not Verified;alpha, gradient/filter, outside, no ink
+134;2;axe-light-glass-dashboard-tr.png;.brand-name;6513641afb0f5862;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;background mismatch
+135;2;axe-light-glass-dashboard-tr.png;kbd;d287c9add3c35e10;rgb(81, 80, 110);rgb(255, 255, 255);11.5;700;7.71353;4.5;Pass;
+136;2;axe-light-glass-dashboard-tr.png;"button[lang=""tr""]";e558d26719ed504b;rgb(255, 255, 255);rgb(243, 244, 255);15;700;;;Not Verified;alpha, background mismatch
+137;2;axe-light-glass-dashboard-tr.png;"button[lang=""en""]";dbd99a8d3b6cc5cd;rgb(81, 80, 110);rgb(243, 244, 255);15;700;;;Not Verified;alpha, background mismatch
+138;2;axe-light-glass-dashboard-tr.png;select;55c21a088b77d016;rgb(27, 26, 59);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+139;2;axe-light-glass-dashboard-tr.png;.me;1561dde0ed4c4a3a;rgb(255, 255, 255);rgb(243, 244, 255);15;800;;;Not Verified;gradient/filter, background mismatch
+140;2;axe-light-glass-dashboard-tr.png;.hero-top > .label;3128ceb5a90949ea;rgb(255, 255, 255);rgb(243, 244, 255);14;700;;;Not Verified;effect, gradient/filter, background mismatch
+141;2;axe-light-glass-dashboard-tr.png;.period-switch > button:nth-child(2);94652be3c49b8f3d;rgb(76, 50, 201);rgb(243, 244, 255);12.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+142;2;axe-light-glass-dashboard-tr.png;.period-switch > button:nth-child(3);da0c6f742e719fa8;rgb(255, 255, 255);rgb(243, 244, 255);12.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+143;2;axe-light-glass-dashboard-tr.png;.amount;7bc10edb195e318b;rgb(255, 255, 255);rgb(243, 244, 255);52;800;;;Not Verified;gradient/filter, background mismatch
+144;2;axe-light-glass-dashboard-tr.png;.hero > .hint;08ae49848ecb1d70;rgb(255, 255, 255);rgb(243, 244, 255);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+145;2;axe-light-glass-dashboard-tr.png;.strong;8cbb4bbf9910157d;rgb(255, 255, 255);rgb(243, 244, 255);15;700;;;Not Verified;gradient/filter, background mismatch
+146;2;axe-light-glass-dashboard-tr.png;"p[data-testid=""daily""]";85e63264597728e7;rgb(255, 255, 255);rgb(243, 244, 255);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+147;2;axe-light-glass-dashboard-tr.png;.rates;52bf7e8694a126be;rgb(255, 255, 255);rgb(243, 244, 255);12.5;400;;;Not Verified;alpha, gradient/filter, background mismatch
+148;2;axe-light-glass-dashboard-tr.png;#month-title;41a6668ec5602339;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+149;2;axe-light-glass-dashboard-tr.png;.month-name;db8344dffbcec6ff;rgb(81, 80, 110);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+150;2;axe-light-glass-dashboard-tr.png;.month-count;c23c930bbcb6e58a;rgb(27, 26, 59);rgb(243, 244, 255);22;800;;;Not Verified;gradient/filter, alpha, no ink, background mismatch
+151;2;axe-light-glass-dashboard-tr.png;.month-sub;e8d595e59d8bbf3f;rgb(27, 26, 59);rgb(243, 244, 255);11;700;;;Not Verified;gradient/filter, alpha, no ink, background mismatch
+152;2;axe-light-glass-dashboard-tr.png;.month-label;079b91ab5bab1986;rgb(81, 80, 110);rgb(243, 244, 255);12.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+153;2;axe-light-glass-dashboard-tr.png;.month-amount;22f1b65ec9ecd411;rgb(27, 26, 59);rgb(243, 244, 255);24;800;;;Not Verified;gradient/filter, alpha, background mismatch
+154;2;axe-light-glass-dashboard-tr.png;.month-next;11ee81d1fe08c4bb;rgb(51, 50, 90);rgb(243, 244, 255);14;400;;;Not Verified;gradient/filter, alpha, background mismatch
+155;2;axe-light-glass-dashboard-tr.png;.month-next-label;5f4dce0d3511bdf3;rgb(76, 50, 201);rgb(243, 244, 255);12;800;;;Not Verified;gradient/filter, alpha, background mismatch
+156;2;axe-light-glass-dashboard-tr.png;strong;89963acd07d5a4f5;rgb(51, 50, 90);rgb(243, 244, 255);14;700;;;Not Verified;gradient/filter, alpha, background mismatch
+157;2;axe-light-glass-dashboard-tr.png;#bd-title;29e749ee9b4e2820;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+158;2;axe-light-glass-dashboard-tr.png;.budget > .help;82074c1548e58c62;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+159;2;axe-light-glass-dashboard-tr.png;.budget > .ghost.small.btn;6863b8a978db36c1;rgb(51, 50, 90);rgb(243, 244, 255);13.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+160;2;axe-light-glass-dashboard-tr.png;.green > .label;3dd519b39a76829a;rgb(81, 80, 110);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+161;2;axe-light-glass-dashboard-tr.png;"div[data-testid=""active-count""]";54b4ed1128f25f37;rgb(4, 120, 87);rgb(243, 244, 255);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+162;2;axe-light-glass-dashboard-tr.png;.amber > .label;f790e9ddc8d18fda;rgb(81, 80, 110);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+163;2;axe-light-glass-dashboard-tr.png;.amber > .value;b8345b36189b788a;rgb(146, 64, 14);rgb(243, 244, 255);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+164;2;axe-light-glass-dashboard-tr.png;.slate > .label;f988a791960326e5;rgb(81, 80, 110);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+165;2;axe-light-glass-dashboard-tr.png;.slate > .value;4a00ffec136f9259;rgb(55, 65, 81);rgb(243, 244, 255);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+166;2;axe-light-glass-dashboard-tr.png;#strip-title;683e853d8ca5ac7d;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+167;2;axe-light-glass-dashboard-tr.png;.strip-head > .help;b3e16053121d7daf;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+168;2;axe-light-glass-dashboard-tr.png;".today > .strip-wd[aria-hidden=""true""]";23e12f9628f99f29;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+169;2;axe-light-glass-dashboard-tr.png;".today > .strip-num[aria-hidden=""true""]";6055d3a44fedeca1;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+170;2;axe-light-glass-dashboard-tr.png;"li[title=""13 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";3e572075bd6b407e;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+171;2;axe-light-glass-dashboard-tr.png;"li[title=""13 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";434f4082abfc0c16;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+172;2;axe-light-glass-dashboard-tr.png;"li[title=""14 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";29281f50b7de2393;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+173;2;axe-light-glass-dashboard-tr.png;"li[title=""14 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";9e08e5dee72c6700;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+174;2;axe-light-glass-dashboard-tr.png;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-wd[aria-hidden=""true""]";5c9940ac0067c4a9;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+175;2;axe-light-glass-dashboard-tr.png;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-num[aria-hidden=""true""]";4539a311ed745a69;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+176;2;axe-light-glass-dashboard-tr.png;"li[title=""16 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";c2b9f13e47fccf4a;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+177;2;axe-light-glass-dashboard-tr.png;"li[title=""16 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";5164f1a243086313;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+178;2;axe-light-glass-dashboard-tr.png;"li[title=""17 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";ebe5183737fefc49;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+179;2;axe-light-glass-dashboard-tr.png;"li[title=""17 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";499505ca176ea54b;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+180;2;axe-light-glass-dashboard-tr.png;"li[title=""18 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";a8ab726e2fb30047;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+181;2;axe-light-glass-dashboard-tr.png;"li[title=""18 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";6646dd09e61c2b9b;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+182;2;axe-light-glass-dashboard-tr.png;"li[title=""19 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";7e0d7858beb7f20a;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+183;2;axe-light-glass-dashboard-tr.png;"li[title=""19 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";069e1c178e467340;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+184;2;axe-light-glass-dashboard-tr.png;"li[title=""20 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";baabec011e1b3224;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+185;2;axe-light-glass-dashboard-tr.png;"li[title=""20 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";569e08084efa073a;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+186;2;axe-light-glass-dashboard-tr.png;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-wd[aria-hidden=""true""]";5e3bb0cf7091ddfc;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+187;2;axe-light-glass-dashboard-tr.png;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-num[aria-hidden=""true""]";076b6adc96095b5e;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+188;2;axe-light-glass-dashboard-tr.png;"li[title=""22 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";98eeec9932f98c2a;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+189;2;axe-light-glass-dashboard-tr.png;"li[title=""22 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";ea288466f378a438;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+190;2;axe-light-glass-dashboard-tr.png;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-wd[aria-hidden=""true""]";351c261b3917372a;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+191;2;axe-light-glass-dashboard-tr.png;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-num[aria-hidden=""true""]";76fbcebfa978e760;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+192;2;axe-light-glass-dashboard-tr.png;"li[title=""24 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";981c36f14f79328f;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+193;2;axe-light-glass-dashboard-tr.png;"li[title=""24 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";c59abc3044e48013;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+194;2;axe-light-glass-dashboard-tr.png;"li[title=""25 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";a7abba7d3f4a9427;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+195;2;axe-light-glass-dashboard-tr.png;"li[title=""25 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";d427ba2657d4b448;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+196;2;axe-light-glass-dashboard-tr.png;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-wd[aria-hidden=""true""]";afacb9d963e9d5c7;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+197;2;axe-light-glass-dashboard-tr.png;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-num[aria-hidden=""true""]";2c15f8bae7e6d704;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+198;2;axe-light-glass-dashboard-tr.png;"li[title=""27 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";463caf96c1d418a8;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+199;2;axe-light-glass-dashboard-tr.png;"li[title=""27 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";1518cacd89710bb2;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+200;2;axe-light-glass-dashboard-tr.png;"li[title=""28 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";f9fc77f9f3978edd;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+201;2;axe-light-glass-dashboard-tr.png;"li[title=""28 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";a84d9f3b6805737f;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+202;2;axe-light-glass-dashboard-tr.png;"li[title=""29 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";daeb689f184f9101;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+203;2;axe-light-glass-dashboard-tr.png;"li[title=""29 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";02212b7f93e423e3;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+204;2;axe-light-glass-dashboard-tr.png;"li[title=""30 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";ff5a240d0b80e61b;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+205;2;axe-light-glass-dashboard-tr.png;"li[title=""30 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";2adc0155eebccc32;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+206;2;axe-light-glass-dashboard-tr.png;"li[title=""31 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";76eddd324852febd;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+207;2;axe-light-glass-dashboard-tr.png;"li[title=""31 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";b590d30f5202ed4c;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+208;2;axe-light-glass-dashboard-tr.png;"li[title=""1 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";859f4dd5af956a9c;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+209;2;axe-light-glass-dashboard-tr.png;"li[title=""1 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";999832302db14cea;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+210;2;axe-light-glass-dashboard-tr.png;"li[title=""2 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";ba01feaf61c484f0;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+211;2;axe-light-glass-dashboard-tr.png;"li[title=""2 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";4aef9480a13da83e;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+212;2;axe-light-glass-dashboard-tr.png;"li[title=""3 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";1b7251295ccec930;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+213;2;axe-light-glass-dashboard-tr.png;"li[title=""3 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";c144e84b890d6e6c;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+214;2;axe-light-glass-dashboard-tr.png;"li[title=""4 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";29063966acaa793c;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+215;2;axe-light-glass-dashboard-tr.png;"li[title=""4 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";af5eb67838907cd6;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+216;2;axe-light-glass-dashboard-tr.png;"li[title=""5 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";2175268c3c252ae5;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+217;2;axe-light-glass-dashboard-tr.png;"li[title=""5 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";6d59b8e9799e05ce;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+218;2;axe-light-glass-dashboard-tr.png;"li[title=""6 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";b4b488d182f36265;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+219;2;axe-light-glass-dashboard-tr.png;"li[title=""6 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";03562cf344f69355;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+220;2;axe-light-glass-dashboard-tr.png;"li[title=""7 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";b886ebc382283ef0;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+221;2;axe-light-glass-dashboard-tr.png;"li[title=""7 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";513b8207d3c36cb5;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+222;2;axe-light-glass-dashboard-tr.png;"li[title=""8 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";d137e0fe9c403de7;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+223;2;axe-light-glass-dashboard-tr.png;"li[title=""8 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";8680a10b1985ef1c;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+224;2;axe-light-glass-dashboard-tr.png;"li[title=""9 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";5071c6d51be156dd;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+225;2;axe-light-glass-dashboard-tr.png;"li[title=""9 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";e341f47d75fe23a3;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+226;2;axe-light-glass-dashboard-tr.png;"li[title=""10 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";fae45b2edeaa8da8;rgb(81, 80, 110);rgb(243, 244, 255);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+227;2;axe-light-glass-dashboard-tr.png;"li[title=""10 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";3879a497b2cd1a7d;rgb(51, 50, 90);rgb(243, 244, 255);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+228;2;axe-light-glass-dashboard-tr.png;.strip-legend > span:nth-child(1);799bc2675d128c72;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+229;2;axe-light-glass-dashboard-tr.png;.strip-legend > span:nth-child(2);cd6115bfc2f09ae9;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+230;2;axe-light-glass-dashboard-tr.png;#cat-title;40851434a0d29840;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+231;2;axe-light-glass-dashboard-tr.png;li:nth-child(1) > .legend-name;e364f3d4f4065eac;rgb(27, 26, 59);rgb(243, 244, 255);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+232;2;axe-light-glass-dashboard-tr.png;li:nth-child(1) > .legend-val;8f70735253c4e49a;rgb(27, 26, 59);rgb(243, 244, 255);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+233;2;axe-light-glass-dashboard-tr.png;li:nth-child(1) > .legend-pct;af4410311f625f59;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+234;2;axe-light-glass-dashboard-tr.png;li:nth-child(2) > .legend-name;a723a9709b2236d0;rgb(27, 26, 59);rgb(243, 244, 255);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+235;2;axe-light-glass-dashboard-tr.png;li:nth-child(2) > .legend-val;077a6efa97ffccb5;rgb(27, 26, 59);rgb(243, 244, 255);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+236;2;axe-light-glass-dashboard-tr.png;li:nth-child(2) > .legend-pct;34a72ed158c673e0;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+237;2;axe-light-glass-dashboard-tr.png;li:nth-child(3) > .legend-name;d55f5c88b314c611;rgb(27, 26, 59);rgb(243, 244, 255);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+238;2;axe-light-glass-dashboard-tr.png;li:nth-child(3) > .legend-val;bb54d707d1d9294a;rgb(27, 26, 59);rgb(243, 244, 255);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+239;2;axe-light-glass-dashboard-tr.png;li:nth-child(3) > .legend-pct;a7e81d7da9b8d4af;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+240;2;axe-light-glass-dashboard-tr.png;li:nth-child(4) > .legend-name;1d3c4b93a48eda34;rgb(27, 26, 59);rgb(243, 244, 255);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+241;2;axe-light-glass-dashboard-tr.png;li:nth-child(4) > .legend-val;3e8e0cf30585330c;rgb(27, 26, 59);rgb(243, 244, 255);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+242;2;axe-light-glass-dashboard-tr.png;li:nth-child(4) > .legend-pct;761c669e5d2d3799;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+243;2;axe-light-glass-dashboard-tr.png;#fc-title;39110b83eb5fec38;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+244;2;axe-light-glass-dashboard-tr.png;.fc-total;d033df24344a320a;rgb(27, 26, 59);rgb(243, 244, 255);15;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+245;2;axe-light-glass-dashboard-tr.png;"p[data-testid=""forecast-period""]";8dc89ebfa127824a;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+246;2;axe-light-glass-dashboard-tr.png;.now > .bar-track > .bar > .bar-tip;cd1eb53cb3ecfa93;rgb(27, 26, 59);rgb(243, 244, 255);10.5;800;;;Not Verified;alpha, gradient/filter, outside, no ink
+247;2;axe-light-glass-dashboard-tr.png;.now > .bar-label;1f04b7f50e38ad1d;rgb(76, 50, 201);rgb(243, 244, 255);11;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+248;2;axe-light-glass-dashboard-tr.png;"div[title=""Ocak 2027: ₺73,00""] > .bar-label";d071411c7be20087;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+249;2;axe-light-glass-dashboard-tr.png;"div[title=""Şubat 2027: ₺73,00""] > .bar-label";82e20fed3be2a0ae;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+250;2;axe-light-glass-dashboard-tr.png;"div[title=""Mart 2027: ₺73,00""] > .bar-label";bb33c684ea6b1c51;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+251;2;axe-light-glass-dashboard-tr.png;"div[title=""Nisan 2027: ₺73,00""] > .bar-label";d03fe345f3eea6f3;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+252;2;axe-light-glass-dashboard-tr.png;"div[title=""Mayıs 2027: ₺73,00""] > .bar-label";f7e3a8be7f07625d;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+253;2;axe-light-glass-dashboard-tr.png;"div[title=""Haziran 2027: ₺73,00""] > .bar-label";7f926bc1cc2d9930;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+254;2;axe-light-glass-dashboard-tr.png;"div[title=""Temmuz 2027: ₺73,00""] > .bar-label";5d5fa871d9d93085;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+255;2;axe-light-glass-dashboard-tr.png;"div[title=""Ağustos 2027: ₺73,00""] > .bar-label";e959a5e48abcce97;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+256;2;axe-light-glass-dashboard-tr.png;"div[title=""Eylül 2027: ₺73,00""] > .bar-label";7ee4715eff27cd0f;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+257;2;axe-light-glass-dashboard-tr.png;"div[title=""Ekim 2027: ₺73,00""] > .bar-label";3874ea6a53d43d4f;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+258;2;axe-light-glass-dashboard-tr.png;"div[title=""Kasım 2027: ₺73,00""] > .bar-label";037c60f8f121cb4f;rgb(81, 80, 110);rgb(243, 244, 255);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+259;2;axe-light-glass-dashboard-tr.png;.help:nth-child(5);5ea9e75163d7596e;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+260;2;axe-light-glass-dashboard-tr.png;#rm-title;87c8e33c4abd9668;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+261;2;axe-light-glass-dashboard-tr.png;.when;10edb78926bc04ce;rgb(76, 50, 201);rgb(243, 244, 255);12;800;;;Not Verified;alpha, gradient/filter, outside, no ink
+262;2;axe-light-glass-dashboard-tr.png;.up-name;25fdb2f6c4eafb8c;rgb(27, 26, 59);rgb(243, 244, 255);15;700;;;Not Verified;alpha, gradient/filter, outside, no ink
+263;2;axe-light-glass-dashboard-tr.png;.up-meta;5215fef409b3a921;rgb(81, 80, 110);rgb(243, 244, 255);13;400;;;Not Verified;alpha, gradient/filter, outside, no ink
+264;2;axe-light-glass-dashboard-tr.png;#in-title;eb72a60848834fd1;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+265;2;axe-light-glass-dashboard-tr.png;.insight-text;ad7d1c8b3fc4953d;rgb(27, 26, 59);rgb(243, 244, 255);14;400;;;Not Verified;alpha, gradient/filter, outside, no ink
+266;2;axe-light-glass-dashboard-tr.png;.link-btn;42b0e9b1bd622ed0;rgb(91, 63, 224);rgb(243, 244, 255);13.5;700;;;Not Verified;alpha, gradient/filter, outside, no ink
+267;3;axe-light-glass-list-en.png;.brand-name;105bddd0eb84547d;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;background mismatch
+268;3;axe-light-glass-list-en.png;"button[data-label=""Subscriptions""] > .nav-txt";3295fc60df298b01;rgb(255, 255, 255);rgb(27, 26, 59);12.5;700;16.69962;4.5;Pass;
+269;3;axe-light-glass-list-en.png;kbd;d287c9add3c35e10;rgb(81, 80, 110);rgb(255, 255, 255);11.5;700;7.71353;4.5;Pass;
+270;3;axe-light-glass-list-en.png;"button[lang=""tr""]";642fbb744a467fed;rgb(81, 80, 110);rgb(243, 244, 255);15;700;;;Not Verified;alpha, background mismatch
+271;3;axe-light-glass-list-en.png;"button[lang=""en""]";0e2308478b2cdd6d;rgb(255, 255, 255);rgb(243, 244, 255);15;700;;;Not Verified;alpha, background mismatch
+272;3;axe-light-glass-list-en.png;"select[title=""Base currency""]";e5e5663970827dcd;rgb(27, 26, 59);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+273;3;axe-light-glass-list-en.png;.me;3b6958a7b816fa24;rgb(255, 255, 255);rgb(243, 244, 255);15;800;;;Not Verified;gradient/filter, background mismatch
+274;3;axe-light-glass-list-en.png;#\:r1\:;e1f4c31086931f88;rgb(27, 26, 59);rgb(243, 244, 255);15;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+275;4;axe-light-glass-detail-en.png;#detail-title;94bb8b301bf56a34;rgb(27, 26, 59);rgb(243, 244, 255);21;700;;;Not Verified;gradient/filter, alpha, background mismatch
+276;4;axe-light-glass-detail-en.png;.sheet-title > .sub-meta;d75570dc4fea668a;rgb(81, 80, 110);rgb(243, 244, 255);13;400;;;Not Verified;gradient/filter, alpha, background mismatch
+277;4;axe-light-glass-detail-en.png;.sheet-title > .sub-meta > .cat-MUSIC.cat-text;8ea0018742b16e68;rgb(6, 95, 70);rgb(243, 244, 255);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+278;4;axe-light-glass-detail-en.png;text;822b4a5e50851b75;rgb(27, 26, 59);rgb(243, 244, 255);18;800;;;Not Verified;alpha, gradient/filter, no ink, background mismatch
+279;4;axe-light-glass-detail-en.png;.cd-label;9a02225e16bdf8bb;rgb(76, 50, 201);rgb(243, 244, 255);12;800;;;Not Verified;alpha, gradient/filter, background mismatch
+280;4;axe-light-glass-detail-en.png;.cd-when;16e3331421863c2b;rgb(27, 26, 59);rgb(243, 244, 255);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+281;4;axe-light-glass-detail-en.png;div:nth-child(1) > dt;fab14c62bd26f812;rgb(81, 80, 110);rgb(243, 244, 255);12;800;;;Not Verified;alpha, gradient/filter, background mismatch
+282;4;axe-light-glass-detail-en.png;div:nth-child(1) > dd;f5f9e67b740835c0;rgb(27, 26, 59);rgb(243, 244, 255);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+283;4;axe-light-glass-detail-en.png;small;07e89651dba71396;rgb(81, 80, 110);rgb(243, 244, 255);12.5;600;;;Not Verified;alpha, gradient/filter, background mismatch
+284;4;axe-light-glass-detail-en.png;div:nth-child(2) > dt;06753dca271556b8;rgb(81, 80, 110);rgb(243, 244, 255);12;800;;;Not Verified;alpha, gradient/filter, background mismatch
+285;4;axe-light-glass-detail-en.png;div:nth-child(3) > dt;2676e3a57eacd91f;rgb(81, 80, 110);rgb(243, 244, 255);12;800;;;Not Verified;alpha, gradient/filter, background mismatch
+286;4;axe-light-glass-detail-en.png;div:nth-child(3) > dd;7de67509a0b94053;rgb(27, 26, 59);rgb(243, 244, 255);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+287;4;axe-light-glass-detail-en.png;#detail-next;77063cc1ecf270bd;rgb(27, 26, 59);rgb(243, 244, 255);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+288;4;axe-light-glass-detail-en.png;li:nth-child(1) > .tl-date;1c67d80fd8b47afe;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+289;4;axe-light-glass-detail-en.png;li:nth-child(1) > .tl-amt.num;532cd1addd20b140;rgb(27, 26, 59);rgb(243, 244, 255);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+290;4;axe-light-glass-detail-en.png;li:nth-child(2) > .tl-date;cc0fc4554015d9ce;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+291;4;axe-light-glass-detail-en.png;li:nth-child(2) > .tl-amt.num;d1fb522a75e75e9d;rgb(27, 26, 59);rgb(243, 244, 255);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+292;4;axe-light-glass-detail-en.png;li:nth-child(3) > .tl-date;376f975a76b460e6;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+293;4;axe-light-glass-detail-en.png;li:nth-child(3) > .tl-amt.num;c1891e6282b39c4c;rgb(27, 26, 59);rgb(243, 244, 255);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+294;4;axe-light-glass-detail-en.png;li:nth-child(4) > .tl-date;b387b53b51ada559;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+295;4;axe-light-glass-detail-en.png;li:nth-child(4) > .tl-amt.num;c3399219fdfe8eaf;rgb(27, 26, 59);rgb(243, 244, 255);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+296;4;axe-light-glass-detail-en.png;#detail-rem;03757e3d09d14d9f;rgb(27, 26, 59);rgb(243, 244, 255);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+297;4;axe-light-glass-detail-en.png;"section[aria-labelledby=""detail-rem""] > .help";c752a7f7fb37d5f1;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+298;4;axe-light-glass-detail-en.png;.sheet-actions > .ghost.btn:nth-child(2);c77c3560323e93b6;rgb(51, 50, 90);rgb(243, 244, 255);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+299;4;axe-light-glass-detail-en.png;.sheet-actions > .ghost.btn:nth-child(3);92e72fb0fc99dec2;rgb(51, 50, 90);rgb(243, 244, 255);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+300;4;axe-light-glass-detail-en.png;.sheet-actions > .ghost.btn:nth-child(4);ebd98b69d3384be5;rgb(51, 50, 90);rgb(243, 244, 255);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+301;5;axe-light-glass-palette-en.png;li:nth-child(1) > .palette-group;3d1cf62890f8b6a0;rgb(81, 80, 110);rgb(243, 244, 255);11.5;800;;;Not Verified;gradient/filter, alpha, background mismatch
+302;5;axe-light-glass-palette-en.png;#cmd-go-subscriptions > .palette-label;4fa72607243388e4;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+303;5;axe-light-glass-palette-en.png;#cmd-go-calendar > .palette-label;e106b0bd09284436;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+304;5;axe-light-glass-palette-en.png;#cmd-go-simulator > .palette-label;cde9d38e71e79d99;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+305;5;axe-light-glass-palette-en.png;#cmd-budget > .palette-label;c48c51005a9f4edd;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+306;5;axe-light-glass-palette-en.png;#cmd-summary > .palette-label;a9646c89e80c8fbf;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+307;5;axe-light-glass-palette-en.png;li:nth-child(9) > .palette-group;a98330264d5efff1;rgb(81, 80, 110);rgb(243, 244, 255);11.5;800;;;Not Verified;gradient/filter, alpha, background mismatch
+308;5;axe-light-glass-palette-en.png;#cmd-theme > .palette-label;ea60ae16297eee80;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+309;5;axe-light-glass-palette-en.png;#cmd-glass > .palette-label;4a660a1372d368e6;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+310;5;axe-light-glass-palette-en.png;#cmd-lang > .palette-label;17e0b94c352e969d;rgb(27, 26, 59);rgb(243, 244, 255);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+311;5;axe-light-glass-palette-en.png;span:nth-child(1) > kbd:nth-child(1);7a787953f302125b;rgb(81, 80, 110);rgb(255, 255, 255);11;700;7.71353;4.5;Pass;
+312;5;axe-light-glass-palette-en.png;kbd:nth-child(2);b6047098d9da522b;rgb(81, 80, 110);rgb(255, 255, 255);11;700;7.71353;4.5;Pass;
+313;5;axe-light-glass-palette-en.png;span:nth-child(2) > kbd;b3722e28657ef397;rgb(81, 80, 110);rgb(255, 255, 255);11;700;7.71353;4.5;Pass;
+314;6;axe-light-glass-form-en.png;#mt;a45b4078af0cac7d;rgb(27, 26, 59);rgb(243, 244, 255);21;700;;;Not Verified;gradient/filter, alpha, background mismatch
+315;6;axe-light-glass-form-en.png;".seg-compact > button[lang=""tr""][type=""button""]";6f57fa16884d45f3;rgb(81, 80, 110);rgb(243, 244, 255);13;700;;;Not Verified;alpha, gradient/filter, background mismatch
+316;6;axe-light-glass-form-en.png;legend;32328856e9877bb7;rgb(27, 26, 59);rgb(243, 244, 255);15;400;;;Not Verified;gradient/filter, alpha, background mismatch
+317;6;axe-light-glass-form-en.png;"label[for=""f-price""]";607c4789ab3bc8a2;rgb(51, 50, 90);rgb(243, 244, 255);13.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+318;6;axe-light-glass-form-en.png;"label[for=""f-currency""]";1ed3e24fdd2bff0f;rgb(51, 50, 90);rgb(243, 244, 255);13.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+319;6;axe-light-glass-form-en.png;#f-currency;6ca310c4531da0cf;rgb(27, 26, 59);rgb(243, 244, 255);15;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+320;6;axe-light-glass-form-en.png;#currency-hint;030cb585c4ec8ffe;rgb(81, 80, 110);rgb(243, 244, 255);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+321;6;axe-light-glass-form-en.png;"label[for=""f-cycle""]";94e2b5d569cb7f00;rgb(51, 50, 90);rgb(243, 244, 255);13.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+322;6;axe-light-glass-form-en.png;#f-cycle;5b58604699f33dc4;rgb(27, 26, 59);rgb(243, 244, 255);15;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+323;6;axe-light-glass-form-en.png;"label[for=""f-date""]";3557e16ff9a92ddd;rgb(51, 50, 90);rgb(243, 244, 255);13.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+324;6;axe-light-glass-form-en.png;"label[for=""f-category""]";95ff540452c6d555;rgb(51, 50, 90);rgb(243, 244, 255);13.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+325;6;axe-light-glass-form-en.png;#f-category;b1bd51753e680a5b;rgb(27, 26, 59);rgb(243, 244, 255);15;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+326;6;axe-light-glass-form-en.png;.check > span;ffb96f05a5ec7eeb;rgb(27, 26, 59);rgb(243, 244, 255);14;700;;;Not Verified;gradient/filter, alpha, background mismatch
+327;6;axe-light-glass-form-en.png;".modal-actions > .ghost.btn[type=""button""]";b178a6ae6de8a15d;rgb(51, 50, 90);rgb(243, 244, 255);15;700;;;Not Verified;alpha, gradient/filter, outside, no ink
+328;7;axe-light-glass-yearly-en.png;.wr-kicker;fd2fda97f692fe7e;rgb(255, 255, 255);rgb(243, 244, 255);15;700;;;Not Verified;effect, gradient/filter, alpha, background mismatch
+329;7;axe-light-glass-yearly-en.png;#wr-title;3949d5668e86ff6f;rgb(255, 255, 255);rgb(243, 244, 255);21;800;;;Not Verified;gradient/filter, alpha, background mismatch
+330;7;axe-light-glass-yearly-en.png;.wr-label;7390d7b0fe03274a;rgb(255, 255, 255);rgb(243, 244, 255);14;400;;;Not Verified;effect, gradient/filter, alpha, background mismatch
+331;7;axe-light-glass-yearly-en.png;div:nth-child(1) > dt;705ea812fe2a8267;rgb(255, 255, 255);rgb(243, 244, 255);12.5;600;;;Not Verified;effect, alpha, gradient/filter, background mismatch
+332;7;axe-light-glass-yearly-en.png;div:nth-child(1) > dd;4afa99c0fff73f6f;rgb(255, 255, 255);rgb(243, 244, 255);18;800;;;Not Verified;alpha, gradient/filter, background mismatch
+333;7;axe-light-glass-yearly-en.png;div:nth-child(2) > dt;9a4264d8ad0dbf6b;rgb(255, 255, 255);rgb(243, 244, 255);12.5;600;;;Not Verified;effect, alpha, gradient/filter, background mismatch
+334;7;axe-light-glass-yearly-en.png;div:nth-child(2) > dd;2cdae8a37905ef4a;rgb(255, 255, 255);rgb(243, 244, 255);18;800;;;Not Verified;alpha, gradient/filter, background mismatch
+335;7;axe-light-glass-yearly-en.png;div:nth-child(3) > dt;bf60703788331945;rgb(255, 255, 255);rgb(243, 244, 255);12.5;600;;;Not Verified;effect, alpha, gradient/filter, background mismatch
+336;7;axe-light-glass-yearly-en.png;div:nth-child(3) > dd;7663565fa46aa8c5;rgb(255, 255, 255);rgb(243, 244, 255);18;800;;;Not Verified;alpha, gradient/filter, background mismatch
+337;7;axe-light-glass-yearly-en.png;div:nth-child(4) > dt;fcac97254daf32eb;rgb(255, 255, 255);rgb(243, 244, 255);12.5;600;;;Not Verified;effect, alpha, gradient/filter, background mismatch
+338;7;axe-light-glass-yearly-en.png;div:nth-child(4) > dd;8ecd233f4bfd317f;rgb(255, 255, 255);rgb(243, 244, 255);18;800;;;Not Verified;alpha, gradient/filter, background mismatch
+339;7;axe-light-glass-yearly-en.png;div:nth-child(5) > dt;627263c05445ff70;rgb(255, 255, 255);rgb(243, 244, 255);12.5;600;;;Not Verified;effect, alpha, gradient/filter, background mismatch
+340;7;axe-light-glass-yearly-en.png;div:nth-child(5) > dd;ea5989525e862276;rgb(255, 255, 255);rgb(243, 244, 255);18;800;;;Not Verified;alpha, gradient/filter, background mismatch
+341;7;axe-light-glass-yearly-en.png;.wr-foot;e6b285be5d104ea0;rgb(255, 255, 255);rgb(243, 244, 255);12;400;;;Not Verified;effect, gradient/filter, alpha, background mismatch
+342;8;axe-light-solid-dashboard-en.png;.brand-name;e3c71c3ef58d7061;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;background mismatch
+343;8;axe-light-solid-dashboard-en.png;kbd;730b5a4ca1ab19b4;rgb(81, 80, 110);rgb(255, 255, 255);11.5;700;7.71353;4.5;Pass;
+344;8;axe-light-solid-dashboard-en.png;"button[lang=""tr""]";62944ca69d1b1af2;rgb(81, 80, 110);rgb(255, 255, 255);15;700;7.71353;4.5;Pass;
+345;8;axe-light-solid-dashboard-en.png;"button[lang=""en""]";1c8bcfea24c740a6;rgb(255, 255, 255);rgb(255, 255, 255);15;700;;;Not Verified;background mismatch
+346;8;axe-light-solid-dashboard-en.png;select;9c2e2384548e9dcd;rgb(27, 26, 59);rgb(255, 255, 255);13;700;;;Not Verified;gradient/filter, no direct text, no ink
+347;8;axe-light-solid-dashboard-en.png;.me;dfbc5d20024c9e38;rgb(255, 255, 255);rgb(243, 244, 255);15;800;;;Not Verified;gradient/filter, background mismatch
+348;8;axe-light-solid-dashboard-en.png;.hero-top > .label;7bdcd13fd7d679e2;rgb(255, 255, 255);rgb(255, 255, 255);14;700;;;Not Verified;effect, gradient/filter, background mismatch
+349;8;axe-light-solid-dashboard-en.png;.period-switch > button:nth-child(2);583f53b9fd09a47f;rgb(76, 50, 201);rgb(255, 255, 255);12.5;700;;;Not Verified;alpha, gradient/filter
+350;8;axe-light-solid-dashboard-en.png;.period-switch > button:nth-child(3);c258aaa19f16a093;rgb(255, 255, 255);rgb(255, 255, 255);12.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+351;8;axe-light-solid-dashboard-en.png;.amount;724886211bdd8e8a;rgb(255, 255, 255);rgb(255, 255, 255);52;800;;;Not Verified;gradient/filter, background mismatch
+352;8;axe-light-solid-dashboard-en.png;.hero > .hint;8430eccf5660ec8d;rgb(255, 255, 255);rgb(255, 255, 255);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+353;8;axe-light-solid-dashboard-en.png;.strong;26bdc2524d5c9a79;rgb(255, 255, 255);rgb(255, 255, 255);15;700;;;Not Verified;gradient/filter, background mismatch
+354;8;axe-light-solid-dashboard-en.png;"p[data-testid=""daily""]";9c16670f647db279;rgb(255, 255, 255);rgb(255, 255, 255);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+355;8;axe-light-solid-dashboard-en.png;.rates;f799da8251bdc9a9;rgb(255, 255, 255);rgb(255, 255, 255);12.5;400;;;Not Verified;alpha, gradient/filter, background mismatch
+356;8;axe-light-solid-dashboard-en.png;.month-count;f4c1d4cdfebca332;rgb(27, 26, 59);rgb(255, 255, 255);22;800;;;Not Verified;no ink, background mismatch
+357;8;axe-light-solid-dashboard-en.png;.month-sub;790bb823575d3729;rgb(27, 26, 59);rgb(255, 255, 255);11;700;;;Not Verified;no ink, background mismatch
+358;9;axe-light-solid-list-en.png;.brand-name;2142975ac458ce02;rgb(27, 26, 59);rgb(243, 244, 255);17;800;;;Not Verified;background mismatch
+359;9;axe-light-solid-list-en.png;"button[data-label=""Subscriptions""] > .nav-txt";b8d5668fbfec06cf;rgb(255, 255, 255);rgb(27, 26, 59);12.5;700;16.69962;4.5;Pass;
+360;9;axe-light-solid-list-en.png;kbd;730b5a4ca1ab19b4;rgb(81, 80, 110);rgb(255, 255, 255);11.5;700;7.71353;4.5;Pass;
+361;9;axe-light-solid-list-en.png;"button[lang=""tr""]";62944ca69d1b1af2;rgb(81, 80, 110);rgb(255, 255, 255);15;700;7.71353;4.5;Pass;
+362;9;axe-light-solid-list-en.png;"button[lang=""en""]";ff5f2e0688074246;rgb(255, 255, 255);rgb(255, 255, 255);15;700;;;Not Verified;background mismatch
+363;9;axe-light-solid-list-en.png;"select[title=""Base currency""]";05e1e1c332e2ad8e;rgb(27, 26, 59);rgb(255, 255, 255);13;700;;;Not Verified;gradient/filter, no direct text, no ink
+364;9;axe-light-solid-list-en.png;.me;0ff82b5737470fb0;rgb(255, 255, 255);rgb(243, 244, 255);15;800;;;Not Verified;gradient/filter, snapshot mismatch, background mismatch
+365;9;axe-light-solid-list-en.png;#\:r3\:;5e875aafe3ef3de4;rgb(27, 26, 59);rgb(255, 255, 255);15;700;;;Not Verified;gradient/filter, no direct text, no ink
+366;10;axe-light-solid-form-en.png;#f-currency;bcd43dc285422921;rgb(27, 26, 59);rgb(255, 255, 255);15;700;;;Not Verified;gradient/filter, no direct text, no ink
+367;10;axe-light-solid-form-en.png;#f-cycle;adc5471bee375cb7;rgb(27, 26, 59);rgb(255, 255, 255);15;700;;;Not Verified;gradient/filter, no direct text, no ink
+368;10;axe-light-solid-form-en.png;#f-category;2e837daf7abaf7db;rgb(27, 26, 59);rgb(255, 255, 255);15;700;;;Not Verified;gradient/filter, no direct text, no ink
+369;11;axe-dark-glass-dashboard-en.png;.brand-name;c0279a091c205384;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;background mismatch
+370;11;axe-dark-glass-dashboard-en.png;kbd;d43bea1ee9688f93;rgb(180, 178, 214);rgb(23, 22, 43);11.5;700;8.66707;4.5;Pass;
+371;11;axe-dark-glass-dashboard-en.png;"button[lang=""tr""]";8409b29829699755;rgb(180, 178, 214);rgb(23, 18, 15);15;700;;;Not Verified;alpha, background mismatch
+372;11;axe-dark-glass-dashboard-en.png;"button[lang=""en""]";4cb0d453a964b9e2;rgb(255, 255, 255);rgb(23, 18, 15);15;700;;;Not Verified;alpha, background mismatch
+373;11;axe-dark-glass-dashboard-en.png;select;6bab0781be23d796;rgb(241, 240, 255);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+374;11;axe-dark-glass-dashboard-en.png;.me;27444ad3d3fee9f6;rgb(255, 255, 255);rgb(23, 18, 15);15;800;;;Not Verified;gradient/filter, background mismatch
+375;11;axe-dark-glass-dashboard-en.png;.hero-top > .label;5539e3e7ac36d8ed;rgb(255, 255, 255);rgb(23, 18, 15);14;700;;;Not Verified;effect, gradient/filter, background mismatch
+376;11;axe-dark-glass-dashboard-en.png;.period-switch > button:nth-child(2);9016a6d89d6ec9f7;rgb(76, 50, 201);rgb(23, 18, 15);12.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+377;11;axe-dark-glass-dashboard-en.png;.period-switch > button:nth-child(3);5ea893c6bbc220b2;rgb(255, 255, 255);rgb(23, 18, 15);12.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+378;11;axe-dark-glass-dashboard-en.png;.amount;406fc6f35663b66a;rgb(255, 255, 255);rgb(23, 18, 15);52;800;;;Not Verified;gradient/filter, background mismatch
+379;11;axe-dark-glass-dashboard-en.png;.hero > .hint;dc5801396925bf21;rgb(255, 255, 255);rgb(23, 18, 15);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+380;11;axe-dark-glass-dashboard-en.png;.strong;9513fe286fcd56b2;rgb(255, 255, 255);rgb(23, 18, 15);15;700;;;Not Verified;gradient/filter, background mismatch
+381;11;axe-dark-glass-dashboard-en.png;"p[data-testid=""daily""]";49820f37d3b800db;rgb(255, 255, 255);rgb(23, 18, 15);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+382;11;axe-dark-glass-dashboard-en.png;.rates;ec6c15bb540df852;rgb(255, 255, 255);rgb(23, 18, 15);12.5;400;;;Not Verified;alpha, gradient/filter, background mismatch
+383;11;axe-dark-glass-dashboard-en.png;#month-title;40f7073634af371f;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+384;11;axe-dark-glass-dashboard-en.png;.month-name;24fdfd08b07450d3;rgb(180, 178, 214);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+385;11;axe-dark-glass-dashboard-en.png;.month-count;acfd60bb93a991ac;rgb(241, 240, 255);rgb(23, 18, 15);22;800;;;Not Verified;gradient/filter, alpha, no ink, background mismatch
+386;11;axe-dark-glass-dashboard-en.png;.month-sub;5b725dbbb8d1af6a;rgb(241, 240, 255);rgb(23, 18, 15);11;700;;;Not Verified;gradient/filter, alpha, no ink, background mismatch
+387;11;axe-dark-glass-dashboard-en.png;.month-label;a0660b1a66610942;rgb(180, 178, 214);rgb(23, 18, 15);12.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+388;11;axe-dark-glass-dashboard-en.png;.month-amount;c19c717b5372d1ab;rgb(241, 240, 255);rgb(23, 18, 15);24;800;;;Not Verified;gradient/filter, alpha, background mismatch
+389;11;axe-dark-glass-dashboard-en.png;.month-next;0b12b3166fd971ca;rgb(215, 213, 242);rgb(23, 18, 15);14;400;;;Not Verified;gradient/filter, alpha, background mismatch
+390;11;axe-dark-glass-dashboard-en.png;.month-next-label;9c50f1efe27bef00;rgb(196, 186, 255);rgb(23, 18, 15);12;800;;;Not Verified;gradient/filter, alpha, background mismatch
+391;11;axe-dark-glass-dashboard-en.png;strong;f87d805c9a16039c;rgb(215, 213, 242);rgb(23, 18, 15);14;700;;;Not Verified;gradient/filter, alpha, background mismatch
+392;11;axe-dark-glass-dashboard-en.png;#bd-title;735bae59408f864f;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+393;11;axe-dark-glass-dashboard-en.png;.budget > .help;c7017df42c4c1a29;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+394;11;axe-dark-glass-dashboard-en.png;.budget > .ghost.small.btn;01a5693c38469780;rgb(215, 213, 242);rgb(23, 18, 15);13.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+395;11;axe-dark-glass-dashboard-en.png;.green > .label;789b92a447497925;rgb(180, 178, 214);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+396;11;axe-dark-glass-dashboard-en.png;"div[data-testid=""active-count""]";8b28e398e0d17dec;rgb(110, 231, 183);rgb(23, 18, 15);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+397;11;axe-dark-glass-dashboard-en.png;.amber > .label;e726a1cee9ac0237;rgb(180, 178, 214);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+398;11;axe-dark-glass-dashboard-en.png;.amber > .value;2eae1f012e2a72b0;rgb(252, 211, 77);rgb(23, 18, 15);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+399;11;axe-dark-glass-dashboard-en.png;.slate > .label;f5b9fe2e0bc1492a;rgb(180, 178, 214);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+400;11;axe-dark-glass-dashboard-en.png;.slate > .value;c55ec2e3c8678f6f;rgb(203, 213, 225);rgb(23, 18, 15);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+401;11;axe-dark-glass-dashboard-en.png;#strip-title;9df69e1cd48f1a7d;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+402;11;axe-dark-glass-dashboard-en.png;.strip-head > .help;3296fc90f940f893;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+403;11;axe-dark-glass-dashboard-en.png;".today > .strip-wd[aria-hidden=""true""]";52788722226d5067;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+404;11;axe-dark-glass-dashboard-en.png;".today > .strip-num[aria-hidden=""true""]";e23bbbfcdd11d65e;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+405;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 13, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";4f3174deb7247132;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+406;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 13, 2026: no payments""] > .strip-num[aria-hidden=""true""]";0ae73bf77188ca5a;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+407;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 14, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";a347152855ee6c9f;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+408;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 14, 2026: no payments""] > .strip-num[aria-hidden=""true""]";a27abefd8a997e03;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+409;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-wd[aria-hidden=""true""]";76f2d74928a05d00;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+410;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-num[aria-hidden=""true""]";575bc856b39d18f6;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+411;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 16, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";c073987a9aba54f0;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+412;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 16, 2026: no payments""] > .strip-num[aria-hidden=""true""]";22825c1a0db17032;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+413;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 17, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";c068e4f18ba69078;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+414;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 17, 2026: no payments""] > .strip-num[aria-hidden=""true""]";2a56331c736dcff9;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+415;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 18, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";ed9d84926b384130;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+416;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 18, 2026: no payments""] > .strip-num[aria-hidden=""true""]";1cd592f3f43e764c;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+417;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 19, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";d256a35baf74128d;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+418;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 19, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dfdd4f1ce0e70e65;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+419;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 20, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";692a20e898264895;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+420;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 20, 2026: no payments""] > .strip-num[aria-hidden=""true""]";0b3afe6264dfd5d4;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+421;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-wd[aria-hidden=""true""]";96a76ba65df13b21;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+422;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-num[aria-hidden=""true""]";1bf1548dbc06854a;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+423;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 22, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";9620dd1b704ad062;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+424;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 22, 2026: no payments""] > .strip-num[aria-hidden=""true""]";1c29891d945a41fb;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+425;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-wd[aria-hidden=""true""]";4f0d8aa9f39c2270;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+426;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-num[aria-hidden=""true""]";375c8958a6d349a2;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+427;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 24, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";b75ee5abce2c6aa0;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+428;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 24, 2026: no payments""] > .strip-num[aria-hidden=""true""]";5809d4a2dab5d555;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+429;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 25, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";a6bd742ff3fb95c9;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+430;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 25, 2026: no payments""] > .strip-num[aria-hidden=""true""]";76129316aee237a4;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+431;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-wd[aria-hidden=""true""]";53702550c596e57d;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+432;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-num[aria-hidden=""true""]";cbeabebd09d59223;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+433;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 27, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";fd00f6c72cf04ea5;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+434;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 27, 2026: no payments""] > .strip-num[aria-hidden=""true""]";f8dcc20a8d09350a;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+435;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 28, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";252e51261bfdd97a;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+436;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 28, 2026: no payments""] > .strip-num[aria-hidden=""true""]";3b053d284f2e7295;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+437;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 29, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";379736a7e85fef3c;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+438;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 29, 2026: no payments""] > .strip-num[aria-hidden=""true""]";75f4343f9b47118b;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+439;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 30, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";bc4baba59b2f9894;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+440;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 30, 2026: no payments""] > .strip-num[aria-hidden=""true""]";d4bb37f98bd81b49;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+441;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 31, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";c27ec7f42b48f8db;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+442;11;axe-dark-glass-dashboard-en.png;"li[title=""Dec 31, 2026: no payments""] > .strip-num[aria-hidden=""true""]";d0ddaa7f7da71b60;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+443;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 1, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";da511bba0beaf1d0;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+444;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 1, 2027: no payments""] > .strip-num[aria-hidden=""true""]";08bb9e9ac3b07b2d;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+445;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 2, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";c12a85b7d690802c;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+446;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 2, 2027: no payments""] > .strip-num[aria-hidden=""true""]";5e90f8f9fc1c3097;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+447;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 3, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";61127b09c7894a6d;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+448;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 3, 2027: no payments""] > .strip-num[aria-hidden=""true""]";1fb3fa70b5090287;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+449;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 4, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";216fa7e5060fdeee;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+450;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 4, 2027: no payments""] > .strip-num[aria-hidden=""true""]";3033db2794505a0d;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+451;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 5, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";14ccac13e90df4ba;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+452;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 5, 2027: no payments""] > .strip-num[aria-hidden=""true""]";bae34c172fd6943c;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+453;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 6, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";7a45901b39f7fbf1;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+454;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 6, 2027: no payments""] > .strip-num[aria-hidden=""true""]";501f1a8c165c3f45;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+455;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 7, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";06601112b3c1bf02;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+456;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 7, 2027: no payments""] > .strip-num[aria-hidden=""true""]";cc2d0cad3b695ade;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+457;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 8, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";7874071730e1922c;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+458;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 8, 2027: no payments""] > .strip-num[aria-hidden=""true""]";447a5db913e11471;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+459;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 9, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";208fdd9c14c6be63;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+460;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 9, 2027: no payments""] > .strip-num[aria-hidden=""true""]";ed9ff1f652c98263;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+461;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 10, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";fc6b5186f0a99090;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+462;11;axe-dark-glass-dashboard-en.png;"li[title=""Jan 10, 2027: no payments""] > .strip-num[aria-hidden=""true""]";4da9cc26ef807b8f;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+463;11;axe-dark-glass-dashboard-en.png;.strip-legend > span:nth-child(1);4b3d615b02cbe647;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+464;11;axe-dark-glass-dashboard-en.png;.strip-legend > span:nth-child(2);42667032ea265338;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+465;11;axe-dark-glass-dashboard-en.png;#cat-title;4ca67155b81ae19b;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+466;11;axe-dark-glass-dashboard-en.png;li:nth-child(1) > .legend-name;cd061d30beab00dc;rgb(241, 240, 255);rgb(23, 18, 15);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+467;11;axe-dark-glass-dashboard-en.png;li:nth-child(1) > .legend-val;14a829bec3ab33d7;rgb(241, 240, 255);rgb(23, 18, 15);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+468;11;axe-dark-glass-dashboard-en.png;li:nth-child(1) > .legend-pct;90d80b223262645b;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+469;11;axe-dark-glass-dashboard-en.png;li:nth-child(2) > .legend-name;b89ce465aadb7b3c;rgb(241, 240, 255);rgb(23, 18, 15);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+470;11;axe-dark-glass-dashboard-en.png;li:nth-child(2) > .legend-val;35f2bb8d0b223bfb;rgb(241, 240, 255);rgb(23, 18, 15);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+471;11;axe-dark-glass-dashboard-en.png;li:nth-child(2) > .legend-pct;90a52b68528a41a6;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+472;11;axe-dark-glass-dashboard-en.png;li:nth-child(3) > .legend-name;21bdfe4b3013d9a9;rgb(241, 240, 255);rgb(23, 18, 15);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+473;11;axe-dark-glass-dashboard-en.png;li:nth-child(3) > .legend-val;04c528e839762e74;rgb(241, 240, 255);rgb(23, 18, 15);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+474;11;axe-dark-glass-dashboard-en.png;li:nth-child(3) > .legend-pct;e45849bbaee18cd8;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+475;11;axe-dark-glass-dashboard-en.png;li:nth-child(4) > .legend-name;f4a5c93b6f38d2b4;rgb(241, 240, 255);rgb(23, 18, 15);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+476;11;axe-dark-glass-dashboard-en.png;li:nth-child(4) > .legend-val;d44c6f2d3d80739a;rgb(241, 240, 255);rgb(23, 18, 15);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+477;11;axe-dark-glass-dashboard-en.png;li:nth-child(4) > .legend-pct;9bf51a3685050ae1;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+478;11;axe-dark-glass-dashboard-en.png;#fc-title;ed849f345961763f;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+479;11;axe-dark-glass-dashboard-en.png;.fc-total;0bc5d6583e5f2fc0;rgb(241, 240, 255);rgb(23, 18, 15);15;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+480;11;axe-dark-glass-dashboard-en.png;"p[data-testid=""forecast-period""]";61c38fa33bd671e0;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+481;11;axe-dark-glass-dashboard-en.png;.now > .bar-track > .bar > .bar-tip;57190472f412262a;rgb(241, 240, 255);rgb(23, 18, 15);10.5;800;;;Not Verified;alpha, gradient/filter, outside, no ink
+482;11;axe-dark-glass-dashboard-en.png;.now > .bar-label;fd9ee908a0b6ce10;rgb(196, 186, 255);rgb(23, 18, 15);11;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+483;11;axe-dark-glass-dashboard-en.png;"div[title=""January 2027: TRY 73.00""] > .bar-label";0950908045e2822c;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+484;11;axe-dark-glass-dashboard-en.png;"div[title=""February 2027: TRY 73.00""] > .bar-label";c50ca02cac547aa5;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+485;11;axe-dark-glass-dashboard-en.png;"div[title=""March 2027: TRY 73.00""] > .bar-label";eb0dcc3e02a46631;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+486;11;axe-dark-glass-dashboard-en.png;"div[title=""April 2027: TRY 73.00""] > .bar-label";ab13d41a50a73c96;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+487;11;axe-dark-glass-dashboard-en.png;"div[title=""May 2027: TRY 73.00""] > .bar-label";46a8c8fc19107891;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+488;11;axe-dark-glass-dashboard-en.png;"div[title=""June 2027: TRY 73.00""] > .bar-label";e533bde84432db32;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+489;11;axe-dark-glass-dashboard-en.png;"div[title=""July 2027: TRY 73.00""] > .bar-label";9a55fc534156d5d8;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+490;11;axe-dark-glass-dashboard-en.png;"div[title=""August 2027: TRY 73.00""] > .bar-label";b3fe6473b9af9b49;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+491;11;axe-dark-glass-dashboard-en.png;"div[title=""September 2027: TRY 73.00""] > .bar-label";8b894577507b222d;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+492;11;axe-dark-glass-dashboard-en.png;"div[title=""October 2027: TRY 73.00""] > .bar-label";7db1025880f8505e;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+493;11;axe-dark-glass-dashboard-en.png;"div[title=""November 2027: TRY 73.00""] > .bar-label";154ff9b221e9d71f;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+494;11;axe-dark-glass-dashboard-en.png;.help:nth-child(5);f29f7f6d2e6280fb;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+495;11;axe-dark-glass-dashboard-en.png;#rm-title;4d45462828937f8c;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+496;11;axe-dark-glass-dashboard-en.png;.when;b3d845eea387d09b;rgb(196, 186, 255);rgb(23, 18, 15);12;800;;;Not Verified;alpha, gradient/filter, outside, no ink
+497;11;axe-dark-glass-dashboard-en.png;.up-name;43525e7eb5ad1784;rgb(241, 240, 255);rgb(23, 18, 15);15;700;;;Not Verified;alpha, gradient/filter, outside, no ink
+498;11;axe-dark-glass-dashboard-en.png;.up-meta;82a5b8fd36568ef6;rgb(180, 178, 214);rgb(23, 18, 15);13;400;;;Not Verified;alpha, gradient/filter, outside, no ink
+499;11;axe-dark-glass-dashboard-en.png;#in-title;17cca70ede23cc9b;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+500;11;axe-dark-glass-dashboard-en.png;.insight-text;b9620d34f8b0e927;rgb(241, 240, 255);rgb(23, 18, 15);14;400;;;Not Verified;alpha, gradient/filter, outside, no ink
+501;11;axe-dark-glass-dashboard-en.png;.link-btn;2b6da8d5bebab37f;rgb(179, 166, 255);rgb(23, 18, 15);13.5;700;;;Not Verified;alpha, gradient/filter, outside, no ink
+502;12;axe-dark-glass-dashboard-tr.png;.brand-name;19588884a39cb718;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;background mismatch
+503;12;axe-dark-glass-dashboard-tr.png;kbd;d43bea1ee9688f93;rgb(180, 178, 214);rgb(23, 22, 43);11.5;700;8.66707;4.5;Pass;
+504;12;axe-dark-glass-dashboard-tr.png;"button[lang=""tr""]";b9aba3270d541fdb;rgb(255, 255, 255);rgb(23, 18, 15);15;700;;;Not Verified;alpha, background mismatch
+505;12;axe-dark-glass-dashboard-tr.png;"button[lang=""en""]";0f3a9ddc9465d4ae;rgb(180, 178, 214);rgb(23, 18, 15);15;700;;;Not Verified;alpha, background mismatch
+506;12;axe-dark-glass-dashboard-tr.png;select;b10248186c3b493e;rgb(241, 240, 255);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+507;12;axe-dark-glass-dashboard-tr.png;.me;54a87c7253ee547d;rgb(255, 255, 255);rgb(23, 18, 15);15;800;;;Not Verified;gradient/filter, background mismatch
+508;12;axe-dark-glass-dashboard-tr.png;.hero-top > .label;26121ad00e9ea609;rgb(255, 255, 255);rgb(23, 18, 15);14;700;;;Not Verified;effect, gradient/filter, background mismatch
+509;12;axe-dark-glass-dashboard-tr.png;.period-switch > button:nth-child(2);092b08781924e51b;rgb(76, 50, 201);rgb(23, 18, 15);12.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+510;12;axe-dark-glass-dashboard-tr.png;.period-switch > button:nth-child(3);79d156106122b55f;rgb(255, 255, 255);rgb(23, 18, 15);12.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+511;12;axe-dark-glass-dashboard-tr.png;.amount;f36e2be506f881cc;rgb(255, 255, 255);rgb(23, 18, 15);52;800;;;Not Verified;gradient/filter, background mismatch
+512;12;axe-dark-glass-dashboard-tr.png;.hero > .hint;490e758c7ee0c1e9;rgb(255, 255, 255);rgb(23, 18, 15);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+513;12;axe-dark-glass-dashboard-tr.png;.strong;33eebceac136d129;rgb(255, 255, 255);rgb(23, 18, 15);15;700;;;Not Verified;gradient/filter, background mismatch
+514;12;axe-dark-glass-dashboard-tr.png;"p[data-testid=""daily""]";bc34e5bcb862c767;rgb(255, 255, 255);rgb(23, 18, 15);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+515;12;axe-dark-glass-dashboard-tr.png;.rates;9bd75006324a59a6;rgb(255, 255, 255);rgb(23, 18, 15);12.5;400;;;Not Verified;alpha, gradient/filter, background mismatch
+516;12;axe-dark-glass-dashboard-tr.png;#month-title;133158f4c5de7295;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+517;12;axe-dark-glass-dashboard-tr.png;.month-name;fdfecfef48e6337b;rgb(180, 178, 214);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+518;12;axe-dark-glass-dashboard-tr.png;.month-count;d87b81bf5ed8d21a;rgb(241, 240, 255);rgb(23, 18, 15);22;800;;;Not Verified;gradient/filter, alpha, no ink, background mismatch
+519;12;axe-dark-glass-dashboard-tr.png;.month-sub;43f578074c1a4d1f;rgb(241, 240, 255);rgb(23, 18, 15);11;700;;;Not Verified;gradient/filter, alpha, no ink, background mismatch
+520;12;axe-dark-glass-dashboard-tr.png;.month-label;049ecc21d6cf876d;rgb(180, 178, 214);rgb(23, 18, 15);12.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+521;12;axe-dark-glass-dashboard-tr.png;.month-amount;71384e70cd5b6d82;rgb(241, 240, 255);rgb(23, 18, 15);24;800;;;Not Verified;gradient/filter, alpha, background mismatch
+522;12;axe-dark-glass-dashboard-tr.png;.month-next;90e356722fc8f134;rgb(215, 213, 242);rgb(23, 18, 15);14;400;;;Not Verified;gradient/filter, alpha, background mismatch
+523;12;axe-dark-glass-dashboard-tr.png;.month-next-label;7a18e83caeaf16cf;rgb(196, 186, 255);rgb(23, 18, 15);12;800;;;Not Verified;gradient/filter, alpha, background mismatch
+524;12;axe-dark-glass-dashboard-tr.png;strong;8a9003876c26db29;rgb(215, 213, 242);rgb(23, 18, 15);14;700;;;Not Verified;gradient/filter, alpha, background mismatch
+525;12;axe-dark-glass-dashboard-tr.png;#bd-title;90c6666239f82f72;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+526;12;axe-dark-glass-dashboard-tr.png;.budget > .help;66296ec9033de54b;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+527;12;axe-dark-glass-dashboard-tr.png;.budget > .ghost.small.btn;958d6051926a13ee;rgb(215, 213, 242);rgb(23, 18, 15);13.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+528;12;axe-dark-glass-dashboard-tr.png;.green > .label;8b2556a0aa78d614;rgb(180, 178, 214);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+529;12;axe-dark-glass-dashboard-tr.png;"div[data-testid=""active-count""]";175abd112b740647;rgb(110, 231, 183);rgb(23, 18, 15);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+530;12;axe-dark-glass-dashboard-tr.png;.amber > .label;8d73ca203b7202f0;rgb(180, 178, 214);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+531;12;axe-dark-glass-dashboard-tr.png;.amber > .value;4e8c595d04c3f3d7;rgb(252, 211, 77);rgb(23, 18, 15);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+532;12;axe-dark-glass-dashboard-tr.png;.slate > .label;53eefc8cbe9879eb;rgb(180, 178, 214);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+533;12;axe-dark-glass-dashboard-tr.png;.slate > .value;faca696a3a5f24b2;rgb(203, 213, 225);rgb(23, 18, 15);34;800;;;Not Verified;gradient/filter, alpha, background mismatch
+534;12;axe-dark-glass-dashboard-tr.png;#strip-title;83f99e40ef1d15c4;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, background mismatch
+535;12;axe-dark-glass-dashboard-tr.png;.strip-head > .help;ab053a33ac41c48e;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+536;12;axe-dark-glass-dashboard-tr.png;".today > .strip-wd[aria-hidden=""true""]";bbff0208172266ee;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+537;12;axe-dark-glass-dashboard-tr.png;".today > .strip-num[aria-hidden=""true""]";5d9a2a40dbeffd9f;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+538;12;axe-dark-glass-dashboard-tr.png;"li[title=""13 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";4c078660cb9a2d1c;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+539;12;axe-dark-glass-dashboard-tr.png;"li[title=""13 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";635c6b9291147c5a;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+540;12;axe-dark-glass-dashboard-tr.png;"li[title=""14 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";23ca9d89b734394f;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+541;12;axe-dark-glass-dashboard-tr.png;"li[title=""14 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";71621fb118317a05;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+542;12;axe-dark-glass-dashboard-tr.png;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-wd[aria-hidden=""true""]";c85be8acb2ac2814;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+543;12;axe-dark-glass-dashboard-tr.png;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-num[aria-hidden=""true""]";d926785f62560014;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+544;12;axe-dark-glass-dashboard-tr.png;"li[title=""16 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";29fab6d207e5e723;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+545;12;axe-dark-glass-dashboard-tr.png;"li[title=""16 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";44c6de2dc65a3753;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+546;12;axe-dark-glass-dashboard-tr.png;"li[title=""17 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";311b9c0029bd0ed9;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+547;12;axe-dark-glass-dashboard-tr.png;"li[title=""17 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";34a83933e35091ea;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+548;12;axe-dark-glass-dashboard-tr.png;"li[title=""18 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";386a000f12a30fcc;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+549;12;axe-dark-glass-dashboard-tr.png;"li[title=""18 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";c72dc6a413b29367;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+550;12;axe-dark-glass-dashboard-tr.png;"li[title=""19 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";1d864bb58b055628;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+551;12;axe-dark-glass-dashboard-tr.png;"li[title=""19 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";e2d1a8cc1f1d58e3;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+552;12;axe-dark-glass-dashboard-tr.png;"li[title=""20 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";0a3376c4f73a08e1;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+553;12;axe-dark-glass-dashboard-tr.png;"li[title=""20 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";d1a569aac443050f;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+554;12;axe-dark-glass-dashboard-tr.png;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-wd[aria-hidden=""true""]";70e4c00d4d197eb6;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+555;12;axe-dark-glass-dashboard-tr.png;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-num[aria-hidden=""true""]";b770de9753d2af7b;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+556;12;axe-dark-glass-dashboard-tr.png;"li[title=""22 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";85d0337ee3462363;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+557;12;axe-dark-glass-dashboard-tr.png;"li[title=""22 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";34e1540558474a97;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+558;12;axe-dark-glass-dashboard-tr.png;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-wd[aria-hidden=""true""]";4fe0b92b7d791b15;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+559;12;axe-dark-glass-dashboard-tr.png;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-num[aria-hidden=""true""]";3844400ea52e6f25;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+560;12;axe-dark-glass-dashboard-tr.png;"li[title=""24 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";bed39f752156c53a;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+561;12;axe-dark-glass-dashboard-tr.png;"li[title=""24 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";fc913a2133a29314;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+562;12;axe-dark-glass-dashboard-tr.png;"li[title=""25 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";d04280f6b8c64d96;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+563;12;axe-dark-glass-dashboard-tr.png;"li[title=""25 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";b8ea58687b49bf9d;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+564;12;axe-dark-glass-dashboard-tr.png;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-wd[aria-hidden=""true""]";b15f7813f2ce741c;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+565;12;axe-dark-glass-dashboard-tr.png;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-num[aria-hidden=""true""]";752554f9df926e91;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+566;12;axe-dark-glass-dashboard-tr.png;"li[title=""27 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";c107bebd35bd4317;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+567;12;axe-dark-glass-dashboard-tr.png;"li[title=""27 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";35282cf8dec4bf2c;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+568;12;axe-dark-glass-dashboard-tr.png;"li[title=""28 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";6c96f548ae25f1a6;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+569;12;axe-dark-glass-dashboard-tr.png;"li[title=""28 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";a30278883f725197;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+570;12;axe-dark-glass-dashboard-tr.png;"li[title=""29 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";40156fd48f87b072;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+571;12;axe-dark-glass-dashboard-tr.png;"li[title=""29 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";6f9c3863b05470b5;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+572;12;axe-dark-glass-dashboard-tr.png;"li[title=""30 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";28f6417fd3eda91b;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+573;12;axe-dark-glass-dashboard-tr.png;"li[title=""30 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";08ba18088f01d517;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+574;12;axe-dark-glass-dashboard-tr.png;"li[title=""31 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";8f652700d4be5c26;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+575;12;axe-dark-glass-dashboard-tr.png;"li[title=""31 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dac8003363cf1d12;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+576;12;axe-dark-glass-dashboard-tr.png;"li[title=""1 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";ae8093d92bbb0e40;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+577;12;axe-dark-glass-dashboard-tr.png;"li[title=""1 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";da522bca324aeae5;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+578;12;axe-dark-glass-dashboard-tr.png;"li[title=""2 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";cbab66e2de878c36;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+579;12;axe-dark-glass-dashboard-tr.png;"li[title=""2 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";7f277f7c14ce24ca;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+580;12;axe-dark-glass-dashboard-tr.png;"li[title=""3 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";7a1347611dc25267;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+581;12;axe-dark-glass-dashboard-tr.png;"li[title=""3 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";f2a1dc10d0550f28;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+582;12;axe-dark-glass-dashboard-tr.png;"li[title=""4 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";a923533277e84fde;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+583;12;axe-dark-glass-dashboard-tr.png;"li[title=""4 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";6b1926cf125d1b07;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+584;12;axe-dark-glass-dashboard-tr.png;"li[title=""5 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";58d6179858d78b32;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+585;12;axe-dark-glass-dashboard-tr.png;"li[title=""5 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";83b1e2b8db01b149;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+586;12;axe-dark-glass-dashboard-tr.png;"li[title=""6 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";099baae122bd4b83;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+587;12;axe-dark-glass-dashboard-tr.png;"li[title=""6 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";a04902919a18df79;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+588;12;axe-dark-glass-dashboard-tr.png;"li[title=""7 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";39960a012b7d9094;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+589;12;axe-dark-glass-dashboard-tr.png;"li[title=""7 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";4bd58d28ddeed7e5;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+590;12;axe-dark-glass-dashboard-tr.png;"li[title=""8 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";9747b00bb3ac4582;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+591;12;axe-dark-glass-dashboard-tr.png;"li[title=""8 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";6c3cb07837136ea6;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+592;12;axe-dark-glass-dashboard-tr.png;"li[title=""9 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";b8963b7a56f7c854;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+593;12;axe-dark-glass-dashboard-tr.png;"li[title=""9 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";6ead5abc15abab41;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+594;12;axe-dark-glass-dashboard-tr.png;"li[title=""10 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";1a6554f58cdb468f;rgb(180, 178, 214);rgb(23, 18, 15);10;700;;;Not Verified;alpha, gradient/filter, background mismatch
+595;12;axe-dark-glass-dashboard-tr.png;"li[title=""10 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";1776ffaef6966a7f;rgb(215, 213, 242);rgb(23, 18, 15);12.5;800;;;Not Verified;alpha, gradient/filter, background mismatch
+596;12;axe-dark-glass-dashboard-tr.png;.strip-legend > span:nth-child(1);43e0c8c078815a93;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+597;12;axe-dark-glass-dashboard-tr.png;.strip-legend > span:nth-child(2);fed61d56945ee8c5;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+598;12;axe-dark-glass-dashboard-tr.png;#cat-title;0ce55ffd126b28e7;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+599;12;axe-dark-glass-dashboard-tr.png;li:nth-child(1) > .legend-name;8df3dc48466c15e1;rgb(241, 240, 255);rgb(23, 18, 15);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+600;12;axe-dark-glass-dashboard-tr.png;li:nth-child(1) > .legend-val;1d24bdcd47d1cff6;rgb(241, 240, 255);rgb(23, 18, 15);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+601;12;axe-dark-glass-dashboard-tr.png;li:nth-child(1) > .legend-pct;222e5ad51ce1e9a1;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+602;12;axe-dark-glass-dashboard-tr.png;li:nth-child(2) > .legend-name;771fcb0dbedeae9c;rgb(241, 240, 255);rgb(23, 18, 15);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+603;12;axe-dark-glass-dashboard-tr.png;li:nth-child(2) > .legend-val;330163e971df6be7;rgb(241, 240, 255);rgb(23, 18, 15);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+604;12;axe-dark-glass-dashboard-tr.png;li:nth-child(2) > .legend-pct;d2c8a0e67938f692;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+605;12;axe-dark-glass-dashboard-tr.png;li:nth-child(3) > .legend-name;f33051fb6c380d21;rgb(241, 240, 255);rgb(23, 18, 15);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+606;12;axe-dark-glass-dashboard-tr.png;li:nth-child(3) > .legend-val;28ca540f7d8b310c;rgb(241, 240, 255);rgb(23, 18, 15);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+607;12;axe-dark-glass-dashboard-tr.png;li:nth-child(3) > .legend-pct;a11876d27e70e476;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+608;12;axe-dark-glass-dashboard-tr.png;li:nth-child(4) > .legend-name;d00ff9dd36a2263a;rgb(241, 240, 255);rgb(23, 18, 15);14;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+609;12;axe-dark-glass-dashboard-tr.png;li:nth-child(4) > .legend-val;0d5a74851dca3484;rgb(241, 240, 255);rgb(23, 18, 15);14;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+610;12;axe-dark-glass-dashboard-tr.png;li:nth-child(4) > .legend-pct;4e3649f316d594b5;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+611;12;axe-dark-glass-dashboard-tr.png;#fc-title;2edd038568882e3c;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+612;12;axe-dark-glass-dashboard-tr.png;.fc-total;119b84d8b2ce703b;rgb(241, 240, 255);rgb(23, 18, 15);15;700;;;Not Verified;gradient/filter, alpha, outside, no ink
+613;12;axe-dark-glass-dashboard-tr.png;"p[data-testid=""forecast-period""]";87ec902161f8af92;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+614;12;axe-dark-glass-dashboard-tr.png;.now > .bar-track > .bar > .bar-tip;6b9cdd0911739382;rgb(241, 240, 255);rgb(23, 18, 15);10.5;800;;;Not Verified;alpha, gradient/filter, outside, no ink
+615;12;axe-dark-glass-dashboard-tr.png;.now > .bar-label;95313ad328c52117;rgb(196, 186, 255);rgb(23, 18, 15);11;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+616;12;axe-dark-glass-dashboard-tr.png;"div[title=""Ocak 2027: ₺73,00""] > .bar-label";8f0603bb4362a38c;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+617;12;axe-dark-glass-dashboard-tr.png;"div[title=""Şubat 2027: ₺73,00""] > .bar-label";2b4e7e56935e30b0;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+618;12;axe-dark-glass-dashboard-tr.png;"div[title=""Mart 2027: ₺73,00""] > .bar-label";0f6d1157d4adf2be;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+619;12;axe-dark-glass-dashboard-tr.png;"div[title=""Nisan 2027: ₺73,00""] > .bar-label";0364bbe2cde2d025;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+620;12;axe-dark-glass-dashboard-tr.png;"div[title=""Mayıs 2027: ₺73,00""] > .bar-label";a89a8905bff331db;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+621;12;axe-dark-glass-dashboard-tr.png;"div[title=""Haziran 2027: ₺73,00""] > .bar-label";3520f6f1e4dfcf6e;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+622;12;axe-dark-glass-dashboard-tr.png;"div[title=""Temmuz 2027: ₺73,00""] > .bar-label";1fcf4b9b47028dc5;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+623;12;axe-dark-glass-dashboard-tr.png;"div[title=""Ağustos 2027: ₺73,00""] > .bar-label";649355c3bc15845c;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+624;12;axe-dark-glass-dashboard-tr.png;"div[title=""Eylül 2027: ₺73,00""] > .bar-label";42854951a8182d35;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+625;12;axe-dark-glass-dashboard-tr.png;"div[title=""Ekim 2027: ₺73,00""] > .bar-label";c1c05d37318b498d;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+626;12;axe-dark-glass-dashboard-tr.png;"div[title=""Kasım 2027: ₺73,00""] > .bar-label";d185a795fb948edd;rgb(180, 178, 214);rgb(23, 18, 15);11;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+627;12;axe-dark-glass-dashboard-tr.png;.help:nth-child(5);2401a08b8939b5dc;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, outside, no ink
+628;12;axe-dark-glass-dashboard-tr.png;#rm-title;d0e6bb1e75331455;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+629;12;axe-dark-glass-dashboard-tr.png;.when;9b8ae25076a12483;rgb(196, 186, 255);rgb(23, 18, 15);12;800;;;Not Verified;alpha, gradient/filter, outside, no ink
+630;12;axe-dark-glass-dashboard-tr.png;.up-name;aae029c7f78cd458;rgb(241, 240, 255);rgb(23, 18, 15);15;700;;;Not Verified;alpha, gradient/filter, outside, no ink
+631;12;axe-dark-glass-dashboard-tr.png;.up-meta;946cf29005fcc35b;rgb(180, 178, 214);rgb(23, 18, 15);13;400;;;Not Verified;alpha, gradient/filter, outside, no ink
+632;12;axe-dark-glass-dashboard-tr.png;#in-title;87595ff8e583fe9f;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;gradient/filter, alpha, outside, no ink
+633;12;axe-dark-glass-dashboard-tr.png;.insight-text;5bd4db75cb155724;rgb(241, 240, 255);rgb(23, 18, 15);14;400;;;Not Verified;alpha, gradient/filter, outside, no ink
+634;12;axe-dark-glass-dashboard-tr.png;.link-btn;1b046773157f647c;rgb(179, 166, 255);rgb(23, 18, 15);13.5;700;;;Not Verified;alpha, gradient/filter, outside, no ink
+635;13;axe-dark-glass-list-en.png;.brand-name;5e655bdd0860ae7f;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;background mismatch
+636;13;axe-dark-glass-list-en.png;"button[data-label=""Subscriptions""] > .nav-txt";f63aa5e6cd356b70;rgb(23, 22, 43);rgb(241, 240, 255);12.5;700;15.72255;4.5;Pass;
+637;13;axe-dark-glass-list-en.png;kbd;d43bea1ee9688f93;rgb(180, 178, 214);rgb(23, 22, 43);11.5;700;8.66707;4.5;Pass;
+638;13;axe-dark-glass-list-en.png;"button[lang=""tr""]";3e8f2a928fb9523a;rgb(180, 178, 214);rgb(23, 18, 15);15;700;;;Not Verified;alpha, background mismatch
+639;13;axe-dark-glass-list-en.png;"button[lang=""en""]";a31a73aa033b6b17;rgb(255, 255, 255);rgb(23, 18, 15);15;700;;;Not Verified;alpha, background mismatch
+640;13;axe-dark-glass-list-en.png;"select[title=""Base currency""]";4f6d0019f07c2d99;rgb(241, 240, 255);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+641;13;axe-dark-glass-list-en.png;.me;42e2fcccc43306bf;rgb(255, 255, 255);rgb(23, 18, 15);15;800;;;Not Verified;gradient/filter, background mismatch
+642;13;axe-dark-glass-list-en.png;#\:r5\:;605c006494e87108;rgb(241, 240, 255);rgb(23, 18, 15);15;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+643;14;axe-dark-glass-detail-en.png;#detail-title;ddac4b990b9c8be5;rgb(241, 240, 255);rgb(23, 18, 15);21;700;;;Not Verified;gradient/filter, alpha, background mismatch
+644;14;axe-dark-glass-detail-en.png;.sheet-title > .sub-meta;723622ac2dccae9e;rgb(180, 178, 214);rgb(23, 18, 15);13;400;;;Not Verified;gradient/filter, alpha, background mismatch
+645;14;axe-dark-glass-detail-en.png;.sheet-title > .sub-meta > .cat-MUSIC.cat-text;baff94618ba691ea;rgb(52, 211, 153);rgb(23, 18, 15);13;700;;;Not Verified;gradient/filter, alpha, background mismatch
+646;14;axe-dark-glass-detail-en.png;text;a49a1d0ae5425113;rgb(241, 240, 255);rgb(23, 18, 15);18;800;;;Not Verified;alpha, gradient/filter, no ink, background mismatch
+647;14;axe-dark-glass-detail-en.png;.cd-label;178e71c5b1ba265f;rgb(196, 186, 255);rgb(23, 18, 15);12;800;;;Not Verified;alpha, gradient/filter, background mismatch
+648;14;axe-dark-glass-detail-en.png;.cd-when;8bc96e37636776ea;rgb(241, 240, 255);rgb(23, 18, 15);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+649;14;axe-dark-glass-detail-en.png;div:nth-child(1) > dt;246acb48063bb3fe;rgb(180, 178, 214);rgb(23, 18, 15);12;800;;;Not Verified;alpha, gradient/filter, background mismatch
+650;14;axe-dark-glass-detail-en.png;div:nth-child(1) > dd;82505f889822ee8a;rgb(241, 240, 255);rgb(23, 18, 15);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+651;14;axe-dark-glass-detail-en.png;small;e982da17d055abb7;rgb(180, 178, 214);rgb(23, 18, 15);12.5;600;;;Not Verified;alpha, gradient/filter, background mismatch
+652;14;axe-dark-glass-detail-en.png;div:nth-child(2) > dt;e0c79b85f0ed4a23;rgb(180, 178, 214);rgb(23, 18, 15);12;800;;;Not Verified;alpha, gradient/filter, background mismatch
+653;14;axe-dark-glass-detail-en.png;div:nth-child(3) > dt;4d1426f34f74f9fa;rgb(180, 178, 214);rgb(23, 18, 15);12;800;;;Not Verified;alpha, gradient/filter, background mismatch
+654;14;axe-dark-glass-detail-en.png;div:nth-child(3) > dd;6954a0ff10d1ca62;rgb(241, 240, 255);rgb(23, 18, 15);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+655;14;axe-dark-glass-detail-en.png;#detail-next;bf773dbc25f9f24c;rgb(241, 240, 255);rgb(23, 18, 15);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+656;14;axe-dark-glass-detail-en.png;li:nth-child(1) > .tl-date;bd712edcd6161183;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+657;14;axe-dark-glass-detail-en.png;li:nth-child(1) > .tl-amt.num;08f1a8f5f780aa28;rgb(241, 240, 255);rgb(23, 18, 15);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+658;14;axe-dark-glass-detail-en.png;li:nth-child(2) > .tl-date;05ea618da04f6a1c;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+659;14;axe-dark-glass-detail-en.png;li:nth-child(2) > .tl-amt.num;3b38e665d24f03f7;rgb(241, 240, 255);rgb(23, 18, 15);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+660;14;axe-dark-glass-detail-en.png;li:nth-child(3) > .tl-date;b7d23c1c79effa8f;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+661;14;axe-dark-glass-detail-en.png;li:nth-child(3) > .tl-amt.num;cef14801d589d4b3;rgb(241, 240, 255);rgb(23, 18, 15);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+662;14;axe-dark-glass-detail-en.png;li:nth-child(4) > .tl-date;98202edd5d5ab7a3;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+663;14;axe-dark-glass-detail-en.png;li:nth-child(4) > .tl-amt.num;7b01a180d50b65f8;rgb(241, 240, 255);rgb(23, 18, 15);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+664;14;axe-dark-glass-detail-en.png;#detail-rem;2d6361d0e00b6bcf;rgb(241, 240, 255);rgb(23, 18, 15);15;800;;;Not Verified;gradient/filter, alpha, background mismatch
+665;14;axe-dark-glass-detail-en.png;"section[aria-labelledby=""detail-rem""] > .help";ed8fc823f5118296;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+666;14;axe-dark-glass-detail-en.png;.sheet-actions > .ghost.btn:nth-child(2);698d887ff4b095d5;rgb(215, 213, 242);rgb(23, 18, 15);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+667;14;axe-dark-glass-detail-en.png;.sheet-actions > .ghost.btn:nth-child(3);09801df2c271f791;rgb(215, 213, 242);rgb(23, 18, 15);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+668;14;axe-dark-glass-detail-en.png;.sheet-actions > .ghost.btn:nth-child(4);101445b0945c3365;rgb(215, 213, 242);rgb(23, 18, 15);15;700;;;Not Verified;alpha, gradient/filter, background mismatch
+669;15;axe-dark-glass-palette-en.png;li:nth-child(1) > .palette-group;ca71183b9a7828b1;rgb(180, 178, 214);rgb(23, 18, 15);11.5;800;;;Not Verified;gradient/filter, alpha, background mismatch
+670;15;axe-dark-glass-palette-en.png;#cmd-go-subscriptions > .palette-label;533f812ad70a546a;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+671;15;axe-dark-glass-palette-en.png;#cmd-go-calendar > .palette-label;e9e9cabb061f02ab;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+672;15;axe-dark-glass-palette-en.png;#cmd-go-simulator > .palette-label;e5140f8eb87617fb;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+673;15;axe-dark-glass-palette-en.png;#cmd-budget > .palette-label;3e08b4607acdaff2;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+674;15;axe-dark-glass-palette-en.png;#cmd-summary > .palette-label;b736f9ad878c82b5;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+675;15;axe-dark-glass-palette-en.png;li:nth-child(9) > .palette-group;81eb777b9e1d823a;rgb(180, 178, 214);rgb(23, 18, 15);11.5;800;;;Not Verified;gradient/filter, alpha, background mismatch
+676;15;axe-dark-glass-palette-en.png;#cmd-theme > .palette-label;583e4d74eceb4af7;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+677;15;axe-dark-glass-palette-en.png;#cmd-glass > .palette-label;4a3bbf4fcc917b88;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+678;15;axe-dark-glass-palette-en.png;#cmd-lang > .palette-label;dccc281443fc98ce;rgb(241, 240, 255);rgb(23, 18, 15);15;600;;;Not Verified;gradient/filter, alpha, background mismatch
+679;15;axe-dark-glass-palette-en.png;span:nth-child(1) > kbd:nth-child(1);4faab25fb0a71460;rgb(180, 178, 214);rgb(31, 29, 56);11;700;7.96199;4.5;Pass;
+680;15;axe-dark-glass-palette-en.png;kbd:nth-child(2);8eb13bcbee49875c;rgb(180, 178, 214);rgb(31, 29, 56);11;700;7.96199;4.5;Pass;
+681;15;axe-dark-glass-palette-en.png;span:nth-child(2) > kbd;42762f5332d70968;rgb(180, 178, 214);rgb(31, 29, 56);11;700;7.96199;4.5;Pass;
+682;16;axe-dark-glass-form-en.png;#mt;c883e2ed520c769f;rgb(241, 240, 255);rgb(23, 18, 15);21;700;;;Not Verified;gradient/filter, alpha, background mismatch
+683;16;axe-dark-glass-form-en.png;".seg-compact > button[lang=""tr""][type=""button""]";6f7f8ef2c8594633;rgb(180, 178, 214);rgb(23, 18, 15);13;700;;;Not Verified;alpha, gradient/filter, background mismatch
+684;16;axe-dark-glass-form-en.png;legend;38e288c9bd8d99fe;rgb(241, 240, 255);rgb(23, 18, 15);15;400;;;Not Verified;gradient/filter, alpha, background mismatch
+685;16;axe-dark-glass-form-en.png;"label[for=""f-price""]";0d5b83a091d10d3a;rgb(215, 213, 242);rgb(23, 18, 15);13.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+686;16;axe-dark-glass-form-en.png;"label[for=""f-currency""]";46d4c7b8bae83841;rgb(215, 213, 242);rgb(23, 18, 15);13.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+687;16;axe-dark-glass-form-en.png;#f-currency;f85130d27c0e8a0b;rgb(241, 240, 255);rgb(23, 18, 15);15;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+688;16;axe-dark-glass-form-en.png;#currency-hint;2dde1b62ad51adab;rgb(180, 178, 214);rgb(23, 18, 15);12.5;400;;;Not Verified;gradient/filter, alpha, background mismatch
+689;16;axe-dark-glass-form-en.png;"label[for=""f-cycle""]";d8ec3a5ed6237047;rgb(215, 213, 242);rgb(23, 18, 15);13.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+690;16;axe-dark-glass-form-en.png;#f-cycle;695cdc5f040032db;rgb(241, 240, 255);rgb(23, 18, 15);15;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+691;16;axe-dark-glass-form-en.png;"label[for=""f-date""]";fdcc0287fc57bc27;rgb(215, 213, 242);rgb(23, 18, 15);13.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+692;16;axe-dark-glass-form-en.png;"label[for=""f-category""]";acf84574f614af1c;rgb(215, 213, 242);rgb(23, 18, 15);13.5;700;;;Not Verified;gradient/filter, alpha, background mismatch
+693;16;axe-dark-glass-form-en.png;#f-category;a4606c0fdef76a7c;rgb(241, 240, 255);rgb(23, 18, 15);15;700;;;Not Verified;gradient/filter, alpha, no direct text, no ink
+694;16;axe-dark-glass-form-en.png;.check > span;2c193d739c2e1949;rgb(241, 240, 255);rgb(23, 18, 15);14;700;;;Not Verified;gradient/filter, alpha, background mismatch
+695;16;axe-dark-glass-form-en.png;".modal-actions > .ghost.btn[type=""button""]";8905f47fa702030a;rgb(215, 213, 242);rgb(23, 18, 15);15;700;;;Not Verified;alpha, gradient/filter, outside, no ink
+696;17;axe-dark-glass-yearly-en.png;.wr-kicker;8029ce9af9f32cc7;rgb(255, 255, 255);rgb(23, 18, 15);15;700;;;Not Verified;effect, gradient/filter, alpha, background mismatch
+697;17;axe-dark-glass-yearly-en.png;#wr-title;ba4fb792a78d67e0;rgb(255, 255, 255);rgb(23, 18, 15);21;800;;;Not Verified;gradient/filter, alpha, background mismatch
+698;17;axe-dark-glass-yearly-en.png;.wr-label;d86aa30ee285931c;rgb(255, 255, 255);rgb(23, 18, 15);14;400;;;Not Verified;effect, gradient/filter, alpha, background mismatch
+699;17;axe-dark-glass-yearly-en.png;div:nth-child(1) > dt;f4a821d7dff6283d;rgb(255, 255, 255);rgb(23, 18, 15);12.5;600;;;Not Verified;effect, alpha, gradient/filter, background mismatch
+700;17;axe-dark-glass-yearly-en.png;div:nth-child(1) > dd;190b35a83de57012;rgb(255, 255, 255);rgb(23, 18, 15);18;800;;;Not Verified;alpha, gradient/filter, background mismatch
+701;17;axe-dark-glass-yearly-en.png;div:nth-child(2) > dt;a42499d08907fba3;rgb(255, 255, 255);rgb(23, 18, 15);12.5;600;;;Not Verified;effect, alpha, gradient/filter, background mismatch
+702;17;axe-dark-glass-yearly-en.png;div:nth-child(2) > dd;a63ba7f07d307911;rgb(255, 255, 255);rgb(23, 18, 15);18;800;;;Not Verified;alpha, gradient/filter, background mismatch
+703;17;axe-dark-glass-yearly-en.png;div:nth-child(3) > dt;62076cd48783d5d7;rgb(255, 255, 255);rgb(23, 18, 15);12.5;600;;;Not Verified;effect, alpha, gradient/filter, background mismatch
+704;17;axe-dark-glass-yearly-en.png;div:nth-child(3) > dd;2851f34e7ca551a4;rgb(255, 255, 255);rgb(23, 18, 15);18;800;;;Not Verified;alpha, gradient/filter, background mismatch
+705;17;axe-dark-glass-yearly-en.png;div:nth-child(4) > dt;d65adf95c11e0f4a;rgb(255, 255, 255);rgb(23, 18, 15);12.5;600;;;Not Verified;effect, alpha, gradient/filter, background mismatch
+706;17;axe-dark-glass-yearly-en.png;div:nth-child(4) > dd;da2e0da06455d782;rgb(255, 255, 255);rgb(23, 18, 15);18;800;;;Not Verified;alpha, gradient/filter, background mismatch
+707;17;axe-dark-glass-yearly-en.png;div:nth-child(5) > dt;bf61eb41e4cefa67;rgb(255, 255, 255);rgb(23, 18, 15);12.5;600;;;Not Verified;effect, alpha, gradient/filter, background mismatch
+708;17;axe-dark-glass-yearly-en.png;div:nth-child(5) > dd;b77621a762347429;rgb(255, 255, 255);rgb(23, 18, 15);18;800;;;Not Verified;alpha, gradient/filter, background mismatch
+709;17;axe-dark-glass-yearly-en.png;.wr-foot;f42ac2cbeed5c40a;rgb(255, 255, 255);rgb(23, 18, 15);12;400;;;Not Verified;effect, gradient/filter, alpha, background mismatch
+710;18;axe-dark-solid-dashboard-en.png;.brand-name;5d316caa962d0d5d;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;background mismatch
+711;18;axe-dark-solid-dashboard-en.png;kbd;00f746a5a82825f9;rgb(180, 178, 214);rgb(23, 22, 43);11.5;700;8.66707;4.5;Pass;
+712;18;axe-dark-solid-dashboard-en.png;"button[lang=""tr""]";6c3037adb63455f5;rgb(180, 178, 214);rgb(23, 22, 43);15;700;8.66707;4.5;Pass;
+713;18;axe-dark-solid-dashboard-en.png;"button[lang=""en""]";ae47924f11641ef9;rgb(255, 255, 255);rgb(23, 22, 43);15;700;;;Not Verified;background mismatch
+714;18;axe-dark-solid-dashboard-en.png;select;2ca5e058c7058fe8;rgb(241, 240, 255);rgb(23, 22, 43);13;700;;;Not Verified;gradient/filter, no direct text, no ink
+715;18;axe-dark-solid-dashboard-en.png;.me;9e90da65f3c5759f;rgb(255, 255, 255);rgb(23, 18, 15);15;800;;;Not Verified;gradient/filter, background mismatch
+716;18;axe-dark-solid-dashboard-en.png;.hero-top > .label;60f0d54a974b846c;rgb(255, 255, 255);rgb(23, 22, 43);14;700;;;Not Verified;effect, gradient/filter, background mismatch
+717;18;axe-dark-solid-dashboard-en.png;.period-switch > button:nth-child(2);45f0313d715e95d0;rgb(76, 50, 201);rgb(23, 22, 43);12.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+718;18;axe-dark-solid-dashboard-en.png;.period-switch > button:nth-child(3);80e9147b6074e7fa;rgb(255, 255, 255);rgb(23, 22, 43);12.5;700;;;Not Verified;alpha, gradient/filter, background mismatch
+719;18;axe-dark-solid-dashboard-en.png;.amount;0210e3cd621c0188;rgb(255, 255, 255);rgb(23, 22, 43);52;800;;;Not Verified;gradient/filter, background mismatch
+720;18;axe-dark-solid-dashboard-en.png;.hero > .hint;b24142a73b4e3f08;rgb(255, 255, 255);rgb(23, 22, 43);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+721;18;axe-dark-solid-dashboard-en.png;.strong;5a566af4ade05ced;rgb(255, 255, 255);rgb(23, 22, 43);15;700;;;Not Verified;gradient/filter, background mismatch
+722;18;axe-dark-solid-dashboard-en.png;"p[data-testid=""daily""]";830b672f593dbbd6;rgb(255, 255, 255);rgb(23, 22, 43);15;400;;;Not Verified;effect, gradient/filter, background mismatch
+723;18;axe-dark-solid-dashboard-en.png;.rates;994b1c64cdbe1dc6;rgb(255, 255, 255);rgb(23, 22, 43);12.5;400;;;Not Verified;alpha, gradient/filter, background mismatch
+724;18;axe-dark-solid-dashboard-en.png;.month-count;3cd7d4b32f5b993b;rgb(241, 240, 255);rgb(23, 22, 43);22;800;;;Not Verified;no ink, background mismatch
+725;18;axe-dark-solid-dashboard-en.png;.month-sub;1c3b96ec88b9542c;rgb(241, 240, 255);rgb(23, 22, 43);11;700;;;Not Verified;no ink, background mismatch
+726;19;axe-dark-solid-list-en.png;.brand-name;10b5bb4d4e485d77;rgb(241, 240, 255);rgb(23, 18, 15);17;800;;;Not Verified;background mismatch
+727;19;axe-dark-solid-list-en.png;"button[data-label=""Subscriptions""] > .nav-txt";8f5821ac409a56d4;rgb(23, 22, 43);rgb(241, 240, 255);12.5;700;15.72255;4.5;Pass;
+728;19;axe-dark-solid-list-en.png;kbd;00f746a5a82825f9;rgb(180, 178, 214);rgb(23, 22, 43);11.5;700;8.66707;4.5;Pass;
+729;19;axe-dark-solid-list-en.png;"button[lang=""tr""]";6c3037adb63455f5;rgb(180, 178, 214);rgb(23, 22, 43);15;700;8.66707;4.5;Pass;
+730;19;axe-dark-solid-list-en.png;"button[lang=""en""]";4574ca5c2dd58f10;rgb(255, 255, 255);rgb(23, 22, 43);15;700;;;Not Verified;background mismatch
+731;19;axe-dark-solid-list-en.png;"select[title=""Base currency""]";33bee0e24296f492;rgb(241, 240, 255);rgb(23, 22, 43);13;700;;;Not Verified;gradient/filter, no direct text, no ink
+732;19;axe-dark-solid-list-en.png;.me;39b7535a54227b3b;rgb(255, 255, 255);rgb(23, 18, 15);15;800;;;Not Verified;gradient/filter, snapshot mismatch, background mismatch
+733;19;axe-dark-solid-list-en.png;#\:r7\:;3f6370160fb227a7;rgb(241, 240, 255);rgb(23, 22, 43);15;700;;;Not Verified;gradient/filter, no direct text, no ink
+734;20;axe-dark-solid-form-en.png;#f-currency;5fc1adf82a8d620b;rgb(241, 240, 255);rgb(23, 22, 43);15;700;;;Not Verified;gradient/filter, no direct text, no ink
+735;20;axe-dark-solid-form-en.png;#f-cycle;ed7d1ae3f238ba87;rgb(241, 240, 255);rgb(23, 22, 43);15;700;;;Not Verified;gradient/filter, no direct text, no ink
+736;20;axe-dark-solid-form-en.png;#f-category;69f1971df933b197;rgb(241, 240, 255);rgb(23, 22, 43);15;700;;;Not Verified;gradient/filter, no direct text, no ink

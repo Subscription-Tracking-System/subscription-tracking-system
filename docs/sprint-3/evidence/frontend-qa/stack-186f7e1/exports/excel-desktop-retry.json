@@ -1,0 +1,74 @@
+{
+    "engine":  "Microsoft Excel desktop COM",
+    "checks":  [
+                   {
+                       "rows":  4,
+                       "first_name":  "QA İçerik, \"Özel\"; Çığ",
+                       "columns":  8,
+                       "first_price":  12.34,
+                       "status":  "Pass",
+                       "file":  "EN-en-US-UTC.xlsx"
+                   },
+                   {
+                       "rows":  4,
+                       "first_name":  "QA İçerik, \"Özel\"; Çığ",
+                       "columns":  8,
+                       "first_price":  12.34,
+                       "status":  "Pass",
+                       "file":  "TR-tr-TR-UTC.xlsx"
+                   },
+                   {
+                       "rows":  4,
+                       "first_name":  "QA İçerik, \"Özel\"; Çığ",
+                       "columns":  8,
+                       "first_price":  12.34,
+                       "status":  "Pass",
+                       "file":  "TR-tr-TR-UTC.csv"
+                   },
+                   {
+                       "rows":  4,
+                       "first_name":  "QA İçerik, \"Özel\"; Çığ",
+                       "columns":  8,
+                       "first_price":  12.34,
+                       "status":  "Pass",
+                       "file":  "EN-tr-TR-UTC.xlsx"
+                   },
+                   {
+                       "rows":  4,
+                       "first_name":  "QA İçerik, \"Özel\"; Çığ",
+                       "columns":  8,
+                       "first_price":  12.34,
+                       "status":  "Pass",
+                       "file":  "EN-tr-TR-UTC.csv"
+                   },
+                   {
+                       "rows":  4,
+                       "first_name":  "QA İçerik, \"Özel\"; Çığ",
+                       "columns":  8,
+                       "first_price":  12.34,
+                       "status":  "Pass",
+                       "file":  "TR-en-US-UTC.xlsx"
+                   },
+                   {
+                       "rows":  4,
+                       "first_name":  "QA İçerik, \"Özel\"; Çığ",
+                       "columns":  8,
+                       "first_price":  12.34,
+                       "status":  "Pass",
+                       "file":  "EN-en-US-Europe-Istanbul.xlsx"
+                   },
+                   {
+                       "rows":  4,
+                       "first_name":  "QA İçerik, \"Özel\"; Çığ",
+                       "columns":  8,
+                       "first_price":  12.34,
+                       "status":  "Pass",
+                       "file":  "EN-en-US-Europe-Istanbul.csv"
+                   }
+               ],
+    "version":  "16.0",
+    "build":  20625,
+    "list_separator":  ";",
+    "decimal_separator":  ",",
+    "control":  "QA control"
+}

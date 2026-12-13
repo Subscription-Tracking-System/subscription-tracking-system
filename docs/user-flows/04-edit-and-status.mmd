@@ -1,0 +1,30 @@
+%% US-05 Edit and status change
+flowchart TD
+    classDef start fill:#ECFDF5,stroke:#059669,color:#064E3B
+    classDef step fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+    classDef decision fill:#FFF7ED,stroke:#EA580C,color:#7C2D12
+    classDef api fill:#F5F3FF,stroke:#7C3AED,color:#2E1065
+    classDef err fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D
+
+    A(["User on Subscription list"]):::start --> B{"Action"}:::decision
+    B -->|"Edit"| C["Open form prefilled from the list item"]:::step
+    B -->|"Pause / Resume / Cancel"| S["Pick new status:<br/>ACTIVE, PAUSED or CANCELLED"]:::step
+    C --> D["User changes one or more fields"]:::step
+    D --> E{"Anything changed<br/>and valid?"}:::decision
+    E -->|"Nothing changed"| C0["Disable Save<br/>(PATCH needs at least one field)"]:::err
+    C0 --> D
+    E -->|"Invalid"| C1["Inline localized field errors"]:::err
+    C1 --> D
+    E -->|"Yes"| F["PATCH /subscriptions/{id}<br/>send only changed fields"]:::api
+    S --> F
+    F --> G{"Response"}:::decision
+    G -->|"200"| H["Update row in the list"]:::step
+    H --> I["GET /dashboard/summary"]:::api
+    I --> J["Total updates: only ACTIVE counted<br/>PAUSED and CANCELLED excluded"]:::step
+    J --> Z(["Done"]):::start
+    G -->|"400"| K["Show localized detail"]:::err
+    K --> D
+    G -->|"404 SUBSCRIPTION_NOT_FOUND"| L["Show 'no longer exists' message,<br/>refetch list"]:::err
+    G -->|"409 DUPLICATE_SUBSCRIPTION"| M["Show name-field error"]:::err
+    M --> D
+    G -->|"401"| N["Show session banner"]:::err

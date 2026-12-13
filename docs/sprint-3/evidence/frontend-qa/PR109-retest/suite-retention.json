@@ -1,0 +1,71 @@
+{
+  "method": "Static test declaration comparison against 9fb208f with the preserved QA delivery overlays; parameterized executions are counted in Vitest logs.",
+  "files": [
+    {
+      "file": "src/frontend/src/App.test.tsx",
+      "previousDeclarations": 18,
+      "retainedDeclarations": 18
+    },
+    {
+      "file": "src/frontend/src/api/client.test.ts",
+      "previousDeclarations": 7,
+      "retainedDeclarations": 7
+    },
+    {
+      "file": "src/frontend/src/components/BudgetDialog.test.tsx",
+      "previousDeclarations": 7,
+      "retainedDeclarations": 7
+    },
+    {
+      "file": "src/frontend/src/components/auth.test.tsx",
+      "previousDeclarations": 12,
+      "retainedDeclarations": 12
+    },
+    {
+      "file": "src/frontend/src/components/dialogs.test.tsx",
+      "previousDeclarations": 15,
+      "retainedDeclarations": 15
+    },
+    {
+      "file": "src/frontend/src/components/extras.test.tsx",
+      "previousDeclarations": 16,
+      "retainedDeclarations": 16
+    },
+    {
+      "file": "src/frontend/src/components/features.test.tsx",
+      "previousDeclarations": 30,
+      "retainedDeclarations": 30
+    },
+    {
+      "file": "src/frontend/src/components/notifications.test.tsx",
+      "previousDeclarations": 13,
+      "retainedDeclarations": 13
+    },
+    {
+      "file": "src/frontend/src/components/refresh.test.tsx",
+      "previousDeclarations": 22,
+      "retainedDeclarations": 22
+    },
+    {
+      "file": "src/frontend/src/i18n/coverage.test.tsx",
+      "previousDeclarations": 3,
+      "retainedDeclarations": 3
+    },
+    {
+      "file": "src/frontend/src/i18n/i18n.test.ts",
+      "previousDeclarations": 2,
+      "retainedDeclarations": 2
+    },
+    {
+      "file": "src/frontend/src/lib/catalog.test.ts",
+      "previousDeclarations": 5,
+      "retainedDeclarations": 5
+    },
+    {
+      "file": "src/frontend/src/lib/money.test.ts",
+      "previousDeclarations": 7,
+      "retainedDeclarations": 7
+    }
+  ],
+  "missing": []
+}

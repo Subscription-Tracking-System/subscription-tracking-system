@@ -1,0 +1,39 @@
+{
+  "base": "a464e3a95770edc44346a3ba3c5e1f76352c516e",
+  "commands": {
+    "npm ci": 0,
+    "npm test": 0,
+    "npm run test:coverage": 0,
+    "npm run build": 0
+  },
+  "vitest": {
+    "passed": 196,
+    "files": 13
+  },
+  "coverage": {
+    "lines": {
+      "total": 2320,
+      "covered": 2261,
+      "skipped": 0,
+      "pct": 97.45
+    },
+    "statements": {
+      "total": 2320,
+      "covered": 2261,
+      "skipped": 0,
+      "pct": 97.45
+    },
+    "branches": {
+      "total": 1291,
+      "covered": 1183,
+      "skipped": 0,
+      "pct": 91.63
+    },
+    "functions": {
+      "total": 302,
+      "covered": 270,
+      "skipped": 0,
+      "pct": 89.4
+    }
+  }
+}

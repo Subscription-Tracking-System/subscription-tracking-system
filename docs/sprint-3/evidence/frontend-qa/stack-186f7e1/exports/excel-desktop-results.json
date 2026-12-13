@@ -1,0 +1,49 @@
+{
+    "engine":  "Microsoft Excel desktop COM",
+    "checks":  [
+                   {
+                       "status":  "Fail",
+                       "error":  "Workbooks sınıfının Open özelliği alınamıyor",
+                       "file":  "EN-en-US-UTC.xlsx"
+                   },
+                   {
+                       "status":  "Fail",
+                       "error":  "Workbooks sınıfının Open özelliği alınamıyor",
+                       "file":  "TR-tr-TR-UTC.xlsx"
+                   },
+                   {
+                       "status":  "Fail",
+                       "error":  "Workbooks sınıfının Open özelliği alınamıyor",
+                       "file":  "TR-tr-TR-UTC.csv"
+                   },
+                   {
+                       "status":  "Fail",
+                       "error":  "Workbooks sınıfının Open özelliği alınamıyor",
+                       "file":  "EN-tr-TR-UTC.xlsx"
+                   },
+                   {
+                       "status":  "Fail",
+                       "error":  "Workbooks sınıfının Open özelliği alınamıyor",
+                       "file":  "EN-tr-TR-UTC.csv"
+                   },
+                   {
+                       "status":  "Fail",
+                       "error":  "Workbooks sınıfının Open özelliği alınamıyor",
+                       "file":  "TR-en-US-UTC.xlsx"
+                   },
+                   {
+                       "status":  "Fail",
+                       "error":  "Workbooks sınıfının Open özelliği alınamıyor",
+                       "file":  "EN-en-US-Europe-Istanbul.xlsx"
+                   },
+                   {
+                       "status":  "Fail",
+                       "error":  "Workbooks sınıfının Open özelliği alınamıyor",
+                       "file":  "EN-en-US-Europe-Istanbul.csv"
+                   }
+               ],
+    "version":  "16.0",
+    "build":  20625,
+    "list_separator":  ";",
+    "decimal_separator":  ","
+}

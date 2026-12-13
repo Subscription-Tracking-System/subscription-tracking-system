@@ -1,0 +1,792 @@
+
+> subscription-tracking-frontend@0.2.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v2.1.9 <USER_HOME>/Documents/subscription-tracking-system-sprint3/.local-qa-2026-12-11/develop/src/frontend
+      Coverage enabled with v8
+
+ ✓ src/lib/money.test.ts (22 tests) 90ms
+ ✓ src/lib/catalog.test.ts (6 tests) 53ms
+ ✓ src/i18n/i18n.test.ts (2 tests) 107ms
+ ✓ src/api/client.test.ts (7 tests) 45ms
+ ✓ src/components/BudgetDialog.test.tsx (9 tests) 1470ms
+   ✓ FE-BUD-01 (US-11): saves a comma-decimal monthly budget in EUR 510ms
+ ✓ src/components/final-payment.test.tsx (5 tests) 635ms
+   ✓ cancelled row > labels the date as the end of access instead of a renewal; active rows still say Renews 613ms
+ ✓ src/components/extras.test.tsx (20 tests) 5325ms
+   ✓ list search and sort (item 7) > keeps the API order by default 618ms
+   ✓ list search and sort (item 7) > finds by name or category, ignoring case and accents, and says when nothing matches 576ms
+   ✓ list search and sort (item 7) > sorts by name or by the next renewal; there is no price sort (no conversion in the UI) 339ms
+   ✓ list search and sort (item 7) > works together with the status filter 423ms
+   ✓ CSV export (item 8) > downloads the rows on screen and reports how many 384ms
+   ✓ welcome tour (item 9) > walks through four steps with Back, Next and Get started 493ms
+   ✓ glass effect setting (item 18) > follows the system by default and can be switched off and on; the choice is kept 823ms
+   ✓ glass effect setting (item 18) > is also in the command palette 732ms
+   ✓ Excel export: readable whatever the language of the app or of Excel > the Excel button sits before the CSV one, downloads an .xlsx of the rows on screen and reports it 307ms
+   ✓ CSV separators follow the computer that opens the file, not the app language > an English app on a Turkish computer writes ';' and decimal commas, with English headers 336ms
+ ❯ src/i18n/coverage.test.tsx (3 tests | 2 failed) 10940ms
+   × the whole UI follows the selected language > shows no English text after switching to TR 6143ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   × the whole UI follows the selected language > shows no Turkish text after switching back to EN 3877ms
+     → Unable to find an accessible element with the role "banner"
+
+Here are the accessible roles:
+
+  dialog:
+
+  Name "Hatırlatmalar":
+  <form
+    aria-busy="false"
+    aria-describedby="ni"
+    aria-labelledby="nt"
+    aria-modal="true"
+    class="modal narrow"
+    novalidate=""
+    role="dialog"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Hatırlatmalar":
+  <h2
+    id="nt"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="help"
+    id="ni"
+  />
+
+  Name "":
+  <p
+    class="help"
+  />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "E-postayla hatırlat":
+  <input
+    type="checkbox"
+  />
+
+  Name "1 gün önce":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "3 gün önce":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "7 gün önce":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "Bu cihazda tarayıcı bildirimi göster":
+  <input
+    disabled=""
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "E-posta adresi":
+  <input
+    autocomplete="email"
+    class="input"
+    id="n-email"
+    placeholder="name@example.com"
+    type="email"
+    value=""
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "Ne zaman":
+  <fieldset
+    class="full days"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Deneme e-postası gönder":
+  <button
+    class="btn ghost small"
+    type="button"
+  />
+
+  Name "Vazgeç":
+  <button
+    class="btn ghost"
+    type="button"
+  />
+
+  Name "Kaydet":
+  <button
+    class="btn primary"
+    type="submit"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      aria-hidden="true"
+      class="topbar"
+      inert=""
+    >
+      <div
+        class="wrap"
+      >
+        <div
+          class="brand"
+        >
+          <span
+            aria-hidden="true"
+            class="logo"
+          >
+            <svg
+              fill="none"
+              focusable="false"
+              height="22"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="22"
+            >
+              <rect
+                height="16"
+                rx="3"
+                width="18"
+                x="3"
+                y="5"
+              />
+              <path
+                d="M8 3v4M16 3v4M3 10h18"
+              />
+              <path
+                d="M15.5 15.5a3.5 3.5 0 1 1-1-2.45"
+              />
+              <path
+                d="M15 11.8v1.6h-1.6"
+              />
+            </svg>
+          </span>
+          <span
+            class="brand-name"
+          >
+            Abonelik Takip Sistemi
+          </span>
+        </div>
+        <nav
+          aria-label="Ana menü"
+          class="nav"
+        >
+          <button
+            aria-current="page"
+            data-label="Panel"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="nav-ico"
+              fill="none"
+              focusable="false"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <rect
+                height="9"
+                rx="1.5"
+                width="7"
+                x="3"
+                y="3"
+              />
+              <rect
+                height="5"
+                rx="1.5"
+                width="7"
+                x="14"
+                y="3"
+              />
+              <rect
+                height="9"
+                rx="1.5"
+                width="7"
+                x="14"
+                y="12"
+              />
+              <rect
+                height="5"
+                rx="1.5"
+                width="7"
+                x="3"
+                y="16"
+              />
+            </svg>
+            <span
+              class="nav-txt"
+            >
+              Panel
+            </span>
+          </button>
+          <button
+            data-label="Abonelikler"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="nav-ico"
+              fill="none"
+              focusable="false"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <path
+                d="M8 6h13"
+              />
+              <path
+                d="M8 12h13"
+              />
+              <path
+                d="M8 18h13"
+              />
+              <circle
+                cx="4"
+                cy="6"
+                r="1"
+              />
+              <circle
+                cx="4"
+                cy="12"
+                r="1"
+              />
+              <circle
+                cx="4"
+                cy="18"
+                r="1"
+              />
+            </svg>
+            <span
+              class="nav-txt"
+            >
+              Abonelikler
+            </span>
+          </button>
+          <button
+            data-label="Takvim"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="nav-ico"
+              fill="none"
+              focusable="false"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <rect
+                height="17"
+                rx="2"
+                width...
+   ✓ the whole UI follows the selected language > an expired session leads to the sign-in screen, which follows the language 915ms
+ ✓ src/components/auth.test.tsx (18 tests) 11544ms
+   ✓ sign-in screen > is shown without a session and signs in to the user's own data 1742ms
+   ✓ sign-in screen > creates an account 1425ms
+   ✓ sign-in screen > FE-AUTH-03: rejects duplicate registration without a session ('en-US') 564ms
+   ✓ sign-in screen > FE-AUTH-03: rejects duplicate registration without a session ('tr-TR') 408ms
+   ✓ sign-in screen > checks the input before calling the server 391ms
+   ✓ sign-in screen > shows a clear message for {"status":409,"body":{"type":"about:blank","title":"x","status":409,"code":"EMAIL_TAKEN","detail":"server text"}} 323ms
+   ✓ sign-in screen > shows a clear message for {"status":400,"body":{"type":"about:blank","title":"x","status":400,"code":"INVALID_INPUT","detail":"server text"}} 316ms
+   ✓ session > FE-AUTH-01 (S3-AUTH-01): restores a stored session and shows only B's subscription after switching accounts 1659ms
+   ✓ session > FE-AUTH-02: ignores a late subscription response from the signed-out account 1071ms
+   ✓ session > FE-NOT-02: loads the new account's own notification preferences 1510ms
+   ✓ session > fills the reminder e-mail with the account address 926ms
+ ✓ src/components/dialogs.test.tsx (15 tests) 15945ms
+   ✓ #53 switching the language keeps the entered form data > keeps name and price when TR is chosen inside the open form 3568ms
+   ✓ #53 switching the language keeps the entered form data > translates validation messages that are already shown 1416ms
+   ✓ #53 switching the language keeps the entered form data > does not throw away typed input when the backdrop is clicked 2273ms
+   ✓ #53 switching the language keeps the entered form data > closes an untouched form when the backdrop is clicked 1147ms
+   ✓ #54 keyboard focus stays inside the open dialog > makes the page behind the dialog inert and hidden from assistive technology 1087ms
+   ✓ #54 keyboard focus stays inside the open dialog > moves Tab from the last control (Save) to the first, and Shift+Tab back 828ms
+   ✓ #54 keyboard focus stays inside the open dialog > pulls focus back into the dialog if it is somewhere else 1037ms
+   ✓ #54 keyboard focus stays inside the open dialog > starts with focus on the service name field 834ms
+   ✓ #54 keyboard focus stays inside the open dialog > traps focus in the delete confirmation too, starting on 'Keep subscription' 541ms
+   ✓ #55 closing a dialog returns focus to the control that opened it > Escape closes the form and focuses 'Add subscription' again 894ms
+   ✓ #55 closing a dialog returns focus to the control that opened it > Cancel also returns focus to the trigger 672ms
+   ✓ #55 closing a dialog returns focus to the control that opened it > Escape on the delete confirmation returns focus to that row's Delete button 345ms
+   ✓ #55 closing a dialog returns focus to the control that opened it > after a deletion the row is gone, so focus moves to the page heading 453ms
+   ✓ failed writes > keeps the error banner visible after the list is refreshed 453ms
+   ✓ keyboard focus after a status change in the list > stays in the same row when the pressed button is replaced (Pause -> Resume) 392ms
+stderr | src/components/refresh.test.tsx > yearly summary card (item 12) > shows API values, picks the biggest category and payment, and survives a browser without canvas
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (<QA_WORKTREES>\develop\src\frontend\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (<QA_WORKTREES>\develop\src\frontend\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (<QA_WORKTREES>\develop\src\frontend\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at downloadPng (<QA_WORKTREES>\develop\src\frontend\src\components\SummaryCard.tsx:44:22)
+    at onClick (<QA_WORKTREES>\develop\src\frontend\src\components\SummaryCard.tsx:100:72)
+    at HTMLUnknownElement.callCallback (<QA_WORKTREES>\develop\src\frontend\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (<QA_WORKTREES>\develop\src\frontend\node_modules\jsdom\lib\jsdom\living\generated\EventListener.js:26:30)
+    at innerInvokeEventListeners (<QA_WORKTREES>\develop\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:350:25)
+    at invokeEventListeners (<QA_WORKTREES>\develop\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<QA_WORKTREES>\develop\src\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9) undefined
+
+ ✓ src/App.test.tsx (19 tests) 19394ms
+   ✓ dashboard (US-03, US-06) > shows the API total in the selected base currency and sends Bearer + Accept-Language 1028ms
+   ✓ dashboard (US-03, US-06) > requests the summary again with the new base currency and remembers it 1242ms
+   ✓ dashboard (US-03, US-06) > FE-DASH-01 / FE-CUR-01 (US-03, US-06): displays EUR independently of the selected language 1769ms
+   ✓ dashboard (US-03, US-06) > FE-DASH-02: retries the failed dashboard request and displays the recovered summary 658ms
+   ✓ language switching (US-01) > re-renders in Turkish without a reload, persists the choice and sends tr-TR 804ms
+   ✓ add subscription form (US-02) > blocks an invalid submit with localized inline errors and sends nothing 952ms
+   ✓ add subscription form (US-02) > posts numeric price + UTC date, then refetches list and summary 1813ms
+   ✓ add subscription form (US-02) > shows the API's localized 409 detail under the name field and keeps the values 1633ms
+   ✓ add subscription form (US-02) > closes with Escape 787ms
+   ✓ add subscription form (US-02) > FE-VAL-01 (NFR-USA-04): focuses the first invalid field without sending a write 1247ms
+   ✓ add subscription form (US-02) > FE-LANG-01: translates visible price and renewal-date validation messages both ways 2525ms
+   ✓ add subscription form (US-02) > FE-VAL-02: preserves form inputs and saves after correcting HTTP 400 1234ms
+   ✓ add subscription form (US-02) > FE-VAL-02: preserves form inputs and saves after correcting HTTP 409 1287ms
+   ✓ edit and delete (US-05) > refuses to save an edit with nothing changed (PATCH needs at least one field) 309ms
+   ✓ edit and delete (US-05) > delete confirmation offers 'mark as cancelled' and closes with Escape 337ms
+   ✓ edit and delete (US-05) > FE-CRUD-01 (US-02, US-05): refreshes the list and dashboard after an edit and a deletion 814ms
+   ✓ edit and delete (US-05) > FE-CRUD-02: marks a subscription as cancelled and keeps it in the list 436ms
+ ✓ src/components/notifications.test.tsx (13 tests) 19883ms
+   ✓ reminder settings dialog (#69) > FE-NOT-02: turns off e-mail and device notifications and retains the saved preferences 4324ms
+   ✓ reminder settings dialog (#69) > FE-NOT-03: shows the load error and reloads settings when reopened 2420ms
+   ✓ reminder settings dialog (#69) > saves e-mail reminders with the chosen days 2176ms
+   ✓ reminder settings dialog (#69) > checks the address and the days before saving 1874ms
+   ✓ reminder settings dialog (#69) > sends a test e-mail and says where it went 3459ms
+   ✓ reminder settings dialog (#69) > shows the server's message when saving fails 899ms
+   ✓ reminder settings dialog (#69) > clears aria-busy and keeps Save disabled when the settings fail to load (#95) 1195ms
+   ✓ reminder settings dialog (#69) > is in Turkish when the app is 746ms
+   ✓ browser notifications (#69) > asks for permission when switched on and then notifies once a day per item 1482ms
+   ✓ browser notifications (#69) > explains when the browser blocks or lacks notifications 1032ms
+ ❯ src/components/features.test.tsx (40 tests | 1 failed) 32896ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-FOR-03 (US-10): keeps the forecast period and explanation aligned when switching from EN to TR 3091ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > shows the yearly total, the category split and the 12-month forecast 759ms
+   × dashboard (features 1, 3, 4, 5, 7) > FE-CAT-01 (US-07): displays category amounts and shares after subscription writes 5701ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-FOR-01 (US-10): displays exactly 12 forecast months and their API amounts in order 928ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-FOR-02 (US-10): displays the refreshed forecast after a subscription price change 1788ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > reminds about payments in the next 7 days and an ending free trial 556ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-SAV-01: displays savings suggestions without modifying subscriptions and translates them 626ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > sets, shows and removes the monthly budget 1099ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-SAV-01 (US-13): displays an empty state when the API returns no suggestions 373ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-LANG-01: localizes the dynamic 'WARNING' budget message 934ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-LANG-01: localizes the dynamic 'EXCEEDED' budget message 973ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > shows an exceeded budget as such 615ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-BUD-08 (US-11): renders 1000 TRY at 100% as 'WARNING' { spent: 1000, percent: 100, status: 'WARNING', message: 'You are close to your budget (100%).', balance: 'TRY 0.00 left' } 310ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-BUD-08 (US-11): renders 1010 TRY at 101% as 'EXCEEDED' { spent: 1010, percent: 101, status: 'EXCEEDED', message: 'Budget exceeded (101%).', balance: 'TRY 10.00 over the limit' } 318ms
+   ✓ dashboard (features 1, 3, 4, 5, 7) > FE-BUD-07 (US-11): updates the dashboard budget after adding, editing and deleting a subscription 2911ms
+   ✓ payment calendar (feature 3) > shows the month grid with payments and moves between months 666ms
+   ✓ scenario simulator (feature 6) > FE-SIM-01 (US-12): sends multiple exclusions and leaves subscriptions unchanged 488ms
+   ✓ scenario simulator (feature 6) > FE-SIM-02 (#102): localizes the avoided charge in the trial currency 395ms
+   ✓ scenario simulator (feature 6) > asks the API with the switched-off subscriptions and shows the saving 333ms
+   ✓ subscriptions grouped by category (#66, SRS v0.6 US-07) > groups the list by category in the fixed order and keeps the status filter 763ms
+   ✓ subscriptions grouped by category (#66, SRS v0.6 US-07) > is in Turkish when the app is 493ms
+   ✓ scenario simulator and free trials (#102) > shows an avoided future charge instead of a saving for a subscription still in its free trial 306ms
+   ✓ FE-BUD-09 (#79, #104): keeps the actual 101% visible in TR while capping accessible and visual fill 311ms
+   ✓ FE-GROUP-01 (#66): refreshes grouped membership after create, edit, move and delete 1561ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > FE-CATADD-02 (US-14): searches the catalog and waits for manual details and Save before posting 654ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > FE-CATADD-01 (US-14): submits user overrides after selecting a catalogue service 1141ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > fills name, category, currency and cycle from a popular service, then posts the trial end 883ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > shows no matches for an unknown service 385ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > edits the category and removes a trial with null 340ms
+   ✓ form: popular services, category and free trial (features 2 and 8) > FE-TRIAL-01 (US-08): updates the trial badge and reminder after editing, then removes both 966ms
+ ✓ src/components/refresh.test.tsx (52 tests) 33136ms
+   ✓ theme (item 9) > toggles light and dark, remembers the choice and follows the system setting by default 2847ms
+   ✓ dashboard refresh (items 1, 2, 4, 7) > greets by first name and shows the yearly and daily view of the API total 763ms
+   ✓ dashboard refresh (items 1, 2, 4, 7) > greets without a name for the test tokens 458ms
+   ✓ dashboard refresh (items 1, 2, 4, 7) > counts this month's payments behind us, shows the API month total and the next payment 527ms
+   ✓ dashboard refresh (items 1, 2, 4, 7) > shows 30 days with heat and calls out a yearly renewal 768ms
+   ✓ dashboard refresh (items 1, 2, 4, 7) > highlights the current month and labels the most expensive one 386ms
+   ✓ dashboard refresh (items 1, 2, 4, 7) > opens the simulator from a savings suggestion with that subscription switched off 834ms
+   ✓ command palette (item 3) > opens with Ctrl+K, filters, moves with the arrows and runs with Enter 1314ms
+   ✓ command palette (item 3) > finds a subscription and opens its details; Escape closes 1283ms
+   ✓ command palette (item 3) > switches the language and the currency 1455ms
+   ✓ detail panel, undo and badges (items 5, 6, 8) > shows the API yearly cost, the next payments and the reminder days 828ms
+   ✓ detail panel, undo and badges (items 5, 6, 8) > offers Undo after a status change and patches the previous status back 1096ms
+   ✓ detail panel, undo and badges (items 5, 6, 8) > gives catalog services their display colour and others their category colour 411ms
+   ✓ quick start (item 11) > retries only the unsaved service after a partial quick-start failure 1647ms
+   ✓ quick start (item 11) > adds several popular services with the price and date the user enters (US-14) 2109ms
+   ✓ quick start (item 11) > is in Turkish when the app is 492ms
+   ✓ yearly summary card (item 12) > shows API values, picks the biggest category and payment, and survives a browser without canvas 697ms
+   ✓ yearly summary card (item 12) > is in Turkish when the app is 516ms
+   ✓ motion and detail extras (items 19–25) > switches the hero between the monthly and the yearly total, both from the API 499ms
+   ✓ motion and detail extras (items 19–25) > shows the days to the next planned payment as a ring in the detail panel 342ms
+   ✓ motion and detail extras (items 19–25) > draws the undo window as a line in the toast 571ms
+   ✓ QA fixes on PR #109 > #102: cancelling a subscription still in its free trial tells the avoided charge in the status message 471ms
+   ✓ QA fixes on PR #109 > #102: a paid subscription that is cancelled gets no avoided-charge text 473ms
+   ✓ #102 from the edit form (QA on develop) > detail panel → Edit → Cancelled on a free trial shows the avoided charge and Undo 769ms
+   ✓ #102 from the edit form (QA on develop) > a paid subscription cancelled from the edit form gets the status message and Undo, no avoided charge 684ms
+   ✓ PR A: glass interactions (visual only; names, roles and values unchanged) > sliding pill: a decorative thumb behind the pressed filter; buttons and aria-pressed unchanged 406ms
+   ✓ PR A: glass interactions (visual only; names, roles and values unchanged) > detail panel offers Mark as cancelled like the row, in the same order (Edit first, Delete last) 409ms
+   ✓ PR A: glass interactions (visual only; names, roles and values unchanged) > calendar: hovering a day shows its payments with forecast amounts, aria-hidden; leaving hides it 493ms
+   ✓ PR B: bottom sheet drag and row context menu (extra ways in; buttons, names and order unchanged) > right-click on a row opens a menu with the row's actions in order; arrows move, Escape closes and returns focus 487ms
+   ✓ PR B: bottom sheet drag and row context menu (extra ways in; buttons, names and order unchanged) > menu actions go through the normal flows: Delete asks first, Pause sends the same PATCH 565ms
+   ✓ PR B: bottom sheet drag and row context menu (extra ways in; buttons, names and order unchanged) > long-press on a touch screen opens the menu and the lifted finger does not open the detail panel 805ms
+   ✓ PR B: bottom sheet drag and row context menu (extra ways in; buttons, names and order unchanged) > phone: pulling the sheet down far enough closes it, a small pull springs back; desktop is unchanged 339ms
+   ✓ PR C: settings panel, keyboard shortcuts, year at a glance > N opens the Add form, 1–4 switch pages, J/K move through the rows, '/' focuses the search 562ms
+   ✓ PR C: settings panel, keyboard shortcuts, year at a glance > settings panel: theme, surfaces, language and currency apply at once and the top-bar controls stay 1595ms
+   ✓ PR D: sample data, print, installable app > 'Try with sample data' adds 6 clearly named examples through the normal POST; a 409 is skipped 390ms
+   ✓ view transitions: no unhandled rejections (E2E smoke on develop) > an aborted or skipped transition leaves no unhandled promise rejection 317ms
+   ✓ #137: a base-currency switch never removes Undo > after pause, switching the base currency keeps the message and its Undo 811ms
+   ✓ #137: a base-currency switch never removes Undo > after cancel, switching the base currency keeps the message and its Undo 657ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/features.test.tsx > dashboard (features 1, 3, 4, 5, 7) > FE-CAT-01 (US-07): displays category amounts and shares after subscription writes
+ FAIL  src/i18n/coverage.test.tsx > the whole UI follows the selected language > shows no English text after switching to TR
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/i18n/coverage.test.tsx > the whole UI follows the selected language > shows no Turkish text after switching back to EN
+TestingLibraryElementError: Unable to find an accessible element with the role "banner"
+
+Here are the accessible roles:
+
+  dialog:
+
+  Name "Hatırlatmalar":
+  <form
+    aria-busy="false"
+    aria-describedby="ni"
+    aria-labelledby="nt"
+    aria-modal="true"
+    class="modal narrow"
+    novalidate=""
+    role="dialog"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Hatırlatmalar":
+  <h2
+    id="nt"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="help"
+    id="ni"
+  />
+
+  Name "":
+  <p
+    class="help"
+  />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "E-postayla hatırlat":
+  <input
+    type="checkbox"
+  />
+
+  Name "1 gün önce":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "3 gün önce":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "7 gün önce":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "Bu cihazda tarayıcı bildirimi göster":
+  <input
+    disabled=""
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "E-posta adresi":
+  <input
+    autocomplete="email"
+    class="input"
+    id="n-email"
+    placeholder="name@example.com"
+    type="email"
+    value=""
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "Ne zaman":
+  <fieldset
+    class="full days"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Deneme e-postası gönder":
+  <button
+    class="btn ghost small"
+    type="button"
+  />
+
+  Name "Vazgeç":
+  <button
+    class="btn ghost"
+    type="button"
+  />
+
+  Name "Kaydet":
+  <button
+    class="btn primary"
+    type="submit"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      aria-hidden="true"
+      class="topbar"
+      inert=""
+    >
+      <div
+        class="wrap"
+      >
+        <div
+          class="brand"
+        >
+          <span
+            aria-hidden="true"
+            class="logo"
+          >
+            <svg
+              fill="none"
+              focusable="false"
+              height="22"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="22"
+            >
+              <rect
+                height="16"
+                rx="3"
+                width="18"
+                x="3"
+                y="5"
+              />
+              <path
+                d="M8 3v4M16 3v4M3 10h18"
+              />
+              <path
+                d="M15.5 15.5a3.5 3.5 0 1 1-1-2.45"
+              />
+              <path
+                d="M15 11.8v1.6h-1.6"
+              />
+            </svg>
+          </span>
+          <span
+            class="brand-name"
+          >
+            Abonelik Takip Sistemi
+          </span>
+        </div>
+        <nav
+          aria-label="Ana menü"
+          class="nav"
+        >
+          <button
+            aria-current="page"
+            data-label="Panel"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="nav-ico"
+              fill="none"
+              focusable="false"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <rect
+                height="9"
+                rx="1.5"
+                width="7"
+                x="3"
+                y="3"
+              />
+              <rect
+                height="5"
+                rx="1.5"
+                width="7"
+                x="14"
+                y="3"
+              />
+              <rect
+                height="9"
+                rx="1.5"
+                width="7"
+                x="14"
+                y="12"
+              />
+              <rect
+                height="5"
+                rx="1.5"
+                width="7"
+                x="3"
+                y="16"
+              />
+            </svg>
+            <span
+              class="nav-txt"
+            >
+              Panel
+            </span>
+          </button>
+          <button
+            data-label="Abonelikler"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="nav-ico"
+              fill="none"
+              focusable="false"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <path
+                d="M8 6h13"
+              />
+              <path
+                d="M8 12h13"
+              />
+              <path
+                d="M8 18h13"
+              />
+              <circle
+                cx="4"
+                cy="6"
+                r="1"
+              />
+              <circle
+                cx="4"
+                cy="12"
+                r="1"
+              />
+              <circle
+                cx="4"
+                cy="18"
+                r="1"
+              />
+            </svg>
+            <span
+              class="nav-txt"
+            >
+              Abonelikler
+            </span>
+          </button>
+          <button
+            data-label="Takvim"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="nav-ico"
+              fill="none"
+              focusable="false"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <rect
+                height="17"
+                rx="2"
+                width...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ visitEverything src/i18n/coverage.test.tsx:52:33
+     50|   render(<I18nProvider><App /></I18nProvider>);
+     51|   await screen.findByTestId("total");
+     52|   fireEvent.click(within(screen.getByRole("banner")).getByText(langBut…
+       |                                 ^
+     53|   const seen: string[][] = [];
+     54|   const check = () => seen.push(langButton === "TR" ? leftovers(en, tr…
+ ❯ src/i18n/coverage.test.tsx:108:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ Test Files  2 failed | 12 passed (14)
+      Tests  3 failed | 228 passed (231)
+   Start at  13:26:47
+   Duration  48.21s (transform 12.79s, setup 0ms, collect 60.34s, tests 151.46s, environment 58.05s, prepare 11.57s)

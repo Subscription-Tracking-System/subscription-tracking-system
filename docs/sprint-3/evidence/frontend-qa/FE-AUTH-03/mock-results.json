@@ -1,0 +1,23 @@
+﻿{
+    "scenario":  "FE-AUTH-03",
+    "mode":  "Mock fetch, Vitest and React Testing Library",
+    "sourceCommit":  "257f18db380eb375098a43e410aac41ea9f19af0",
+    "workingTreeChanges":  "FE-AUTH-03 test added",
+    "success":  true,
+    "cases":  [
+                  {
+                      "title":  "FE-AUTH-03: rejects duplicate registration without a session (\u0027en-US\u0027)",
+                      "status":  "passed",
+                      "failureMessages":  [
+
+                                          ]
+                  },
+                  {
+                      "title":  "FE-AUTH-03: rejects duplicate registration without a session (\u0027tr-TR\u0027)",
+                      "status":  "passed",
+                      "failureMessages":  [
+
+                                          ]
+                  }
+              ]
+}

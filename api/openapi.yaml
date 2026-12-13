@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Subscription Tracking System API
-  version: 0.4.0
+  version: 0.7.0
   description: |
     Sprint 1 contract draft for the subscription-only first release.
     This document describes planned behavior; an API server is not delivered here.
@@ -25,17 +25,217 @@ info:
     Accept-Language supports tr-TR and en-US, defaulting to en-US when omitted.
     Error title and detail are localized; machine-readable code is stable.
     DELETE permanently removes a subscription. PATCH status=CANCELLED keeps it.
+
+    v0.5.0 (Sprint 3 scope addition, additive): subscription category and free
+    trial end, a monthly budget with a dashboard budget status, the dashboard
+    split by category, a 12-month payment forecast (also used for the payment
+    calendar), a what-if simulation, rule-based savings insights and e-mail
+    reminder settings (reminders 1, 3 or 7 days before a payment or the end of a
+    free trial, sent by a server-side job). Every new
+    amount uses the same fixed rates and is rounded to two decimals half up
+    after exact arithmetic. Fields added to existing requests are optional.
+
+    v0.7.0 (additive): forgot password. POST /auth/forgot-password needs no
+    token and always answers 202, with or without an account for the address;
+    an account gets an e-mail with a one-time link (APP_URL/?reset=<token>,
+    30 minutes). POST /auth/reset-password sets a new password with that token
+    and signs the user in; session tokens issued before the reset stop
+    working. New error code INVALID_RESET_TOKEN (400). No existing operation
+    changes.
+
+    v0.6.1 (additive): POST /notifications/test documents its 500 response
+    (code INTERNAL_ERROR) for a mail server that refuses the e-mail; the
+    details stay in the server log. Problem.status therefore also allows 500.
+
+    v0.6.0 (additive): local accounts. POST /auth/register and POST /auth/login
+    need no token and return a signed session token (JWT, HS256, 7 days) that
+    is sent as the Bearer token on every other operation; GET /auth/me returns
+    the signed-in user. The Sprint 1 test tokens keep working in development and
+    are switched off on a public deployment (docs/sprint-1/auth-stub.md). No
+    existing operation changes.
 servers:
   - url: http://localhost:8000
     description: Planned local API address; no running service is implied
 tags:
+  - name: Auth
+    description: Local accounts, sign-up and sign-in
   - name: Subscriptions
     description: User-owned subscription lifecycle
   - name: Dashboard
     description: Consolidated monthly equivalents using mock exchange rates
+  - name: Budget
+    description: The user's monthly spending limit
+  - name: Notifications
+    description: E-mail reminders before payments and free-trial ends
 security:
   - BearerAuth: []
 paths:
+  /auth/register:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Auth]
+      operationId: registerAccount
+      summary: Create an account and sign in
+      description: |
+        The e-mail address is unique regardless of letter case. The password
+        (8 to 128 characters) is stored only as a salted scrypt hash. The new
+        user starts with no subscriptions.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credentials'
+            examples:
+              register:
+                value:
+                  email: furkan@example.com
+                  password: correct horse 1
+      responses:
+        '201':
+          description: Account created; the user is signed in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResult'
+              examples:
+                registered:
+                  $ref: '#/components/examples/SignedIn'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/EmailTaken'
+  /auth/login:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Auth]
+      operationId: login
+      summary: Sign in with e-mail and password
+      description: |
+        A wrong password and an unknown e-mail address get the same 401. After
+        5 failed attempts for an e-mail address within 15 minutes, further
+        attempts get 429 until the 15 minutes are over.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credentials'
+            examples:
+              login:
+                value:
+                  email: furkan@example.com
+                  password: correct horse 1
+      responses:
+        '200':
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResult'
+              examples:
+                signedIn:
+                  $ref: '#/components/examples/SignedIn'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/InvalidCredentials'
+        '429':
+          $ref: '#/components/responses/TooManyAttempts'
+  /auth/forgot-password:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Auth]
+      operationId: requestPasswordReset
+      summary: E-mail a password reset link
+      description: |
+        Always 202 with no body, whether or not the address has an account, so
+        the answer does not reveal who has an account. An account gets an
+        e-mail in the request's language with a one-time link
+        (APP_URL/?reset=<token>) that is valid for 30 minutes; only the SHA-256
+        of the token is stored. At most 3 e-mails per address within 15
+        minutes; further requests are answered the same way but send nothing.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequest'
+            examples:
+              forgot:
+                value:
+                  email: furkan@example.com
+      responses:
+        '202':
+          description: Accepted; if the address has an account, a reset e-mail is on its way
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /auth/reset-password:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Auth]
+      operationId: resetPassword
+      summary: Set a new password with the token from the e-mail
+      description: |
+        The token works once and only within 30 minutes; after a successful
+        reset, the user's other open links stop working and session tokens
+        issued before the reset are rejected (401). The user is signed in with
+        the new password.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordReset'
+            examples:
+              reset:
+                value:
+                  token: Zm9yZ290LXBhc3N3b3JkLWV4YW1wbGUtdG9rZW4tMTIz
+                  password: new horse 2
+      responses:
+        '200':
+          description: Password changed; the user is signed in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResult'
+              examples:
+                signedIn:
+                  $ref: '#/components/examples/SignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidResetToken'
+  /auth/me:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    get:
+      tags: [Auth]
+      operationId: getCurrentUser
+      summary: The signed-in user
+      description: email is null for the development test users, which have no account.
+      responses:
+        '200':
+          description: The user of the Bearer token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+              examples:
+                account:
+                  value:
+                    id: usr_3f6c2a10-8b4e-4d9a-9c51-2b7d0e4f1a23
+                    email: furkan@example.com
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /subscriptions:
     parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
@@ -70,6 +270,7 @@ paths:
                       billingCycle: MONTHLY
                       renewalDate: '2026-11-01T09:00:00Z'
                       status: ACTIVE
+                      category: VIDEO
                 empty:
                   value: []
         '400':
@@ -81,7 +282,8 @@ paths:
       operationId: createSubscription
       summary: Add a subscription in its original currency
       description: |
-        Creates an ACTIVE subscription. A name already used by this user returns
+        Creates an ACTIVE subscription. category defaults to OTHER; trialEndsAt
+        is optional (null or omitted = no trial). A name already used by this user returns
         409. Names are compared after trimming leading and trailing whitespace and ignoring case, so "Netflix" and " netflix " conflict. Other users may use the same name. TRY, USD, and EUR are accepted
         regardless of the user's dashboard base currency.
       requestBody:
@@ -105,6 +307,16 @@ paths:
                   currency: TRY
                   billingCycle: YEARLY
                   renewalDate: '2027-01-15T09:00:00Z'
+              withCategoryAndTrial:
+                summary: v0.5.0 optional fields
+                value:
+                  name: Spotify
+                  price: 99.99
+                  currency: TRY
+                  billingCycle: MONTHLY
+                  renewalDate: '2026-12-15T00:00:00Z'
+                  category: MUSIC
+                  trialEndsAt: '2026-12-15T00:00:00Z'
       responses:
         '201':
           description: Subscription created with status ACTIVE
@@ -161,6 +373,7 @@ paths:
         creation and returns 409 on a conflict. Price and billingCycle
         changes affect subsequent dashboard calculations. Setting CANCELLED
         preserves the record but excludes it from the monthly equivalent.
+        Exception to the null rule: trialEndsAt null removes the trial.
       requestBody:
         required: true
         content:
@@ -175,6 +388,9 @@ paths:
                 value:
                   price: 17.99
                   currency: USD
+              endTrial:
+                value:
+                  trialEndsAt: null
       responses:
         '200':
           description: Updated subscription
@@ -192,6 +408,7 @@ paths:
                     billingCycle: MONTHLY
                     renewalDate: '2026-11-01T09:00:00Z'
                     status: PAUSED
+                    category: VIDEO
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -228,6 +445,11 @@ paths:
         month. Include only this user's ACTIVE subscriptions. A yearly price is
         divided by 12 even when its renewal occurs in another month. With no
         active subscriptions, return a zero total and zero active count.
+        totalYearlyExpense is the exact monthly equivalent x 12, rounded once.
+        byCategory splits the same total by category (each rounded on its own,
+        largest first). budget is present only when the user has set one; its
+        limit is converted to the base currency, WARNING starts at 80 percent
+        and EXCEEDED means the monthly total is above the limit.
       parameters:
         - name: baseCurrency
           in: query
@@ -250,15 +472,374 @@ paths:
                     totalMonthlyExpense: 899.5
                     baseCurrency: TRY
                     activeSubscriptionsCount: 2
+                    totalYearlyExpense: 10794
+                    byCategory:
+                      - category: VIDEO
+                        monthlyTotal: 799.5
+                        count: 1
+                      - category: CLOUD
+                        monthlyTotal: 100
+                        count: 1
+                withBudget:
+                  summary: Budget of TRY 1000 with TRY 899.50 spent
+                  value:
+                    totalMonthlyExpense: 899.5
+                    baseCurrency: TRY
+                    activeSubscriptionsCount: 2
+                    totalYearlyExpense: 10794
+                    byCategory:
+                      - category: VIDEO
+                        monthlyTotal: 799.5
+                        count: 1
+                      - category: CLOUD
+                        monthlyTotal: 100
+                        count: 1
+                    budget:
+                      limit: 1000
+                      spent: 899.5
+                      remaining: 100.5
+                      usedPercent: 90
+                      status: WARNING
                 empty:
                   value:
                     totalMonthlyExpense: 0
                     baseCurrency: TRY
                     activeSubscriptionsCount: 0
+                    totalYearlyExpense: 0
+                    byCategory: []
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+  /dashboard/forecast:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    get:
+      tags: [Dashboard]
+      operationId: getForecast
+      summary: Planned payments per calendar month (forecast and payment calendar)
+      description: |
+        Starts with the current calendar month (UTC). Only ACTIVE subscriptions.
+        A subscription pays on renewalDate and every month (MONTHLY) or every 12
+        months (YEARLY) after it, never before it; a missing day (e.g. the 31st)
+        falls on the month's last day. Payments before trialEndsAt are free and
+        not listed. Unlike the summary, a YEARLY price is placed in its renewal
+        month in full. Payment amounts are converted and rounded one by one;
+        month totals and the overall total are exact sums rounded once.
+      parameters:
+        - $ref: '#/components/parameters/BaseCurrencyQuery'
+        - name: months
+          in: query
+          required: false
+          description: Number of months, 1 to 24. Defaults to 12.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 24
+            default: 12
+      responses:
+        '200':
+          description: Months in order, each with its payments
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forecast'
+              examples:
+                twoMonths:
+                  value:
+                    baseCurrency: TRY
+                    months:
+                      - month: '2026-12'
+                        total: 799.5
+                        payments:
+                          - subscriptionId: SUB-8091
+                            name: Netflix
+                            category: VIDEO
+                            date: '2026-12-01'
+                            price: 15.99
+                            currency: USD
+                            amount: 799.5
+                      - month: '2027-01'
+                        total: 1999.5
+                        payments:
+                          - subscriptionId: SUB-8091
+                            name: Netflix
+                            category: VIDEO
+                            date: '2027-01-01'
+                            price: 15.99
+                            currency: USD
+                            amount: 799.5
+                          - subscriptionId: SUB-8092
+                            name: Annual Cloud Plan
+                            category: CLOUD
+                            date: '2027-01-15'
+                            price: 1200
+                            currency: TRY
+                            amount: 1200
+                    total: 2799
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /dashboard/simulation:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Dashboard]
+      operationId: simulateDashboard
+      summary: What-if totals without some subscriptions (nothing is stored)
+      description: |
+        Returns the monthly and yearly totals of the ACTIVE subscriptions now and
+        without the listed ones, and the saving. yearly = monthly x 12. Ids that
+        are not ACTIVE change nothing; an id that is missing or belongs to
+        another user returns 404.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationRequest'
+            examples:
+              cancelNetflix:
+                value:
+                  baseCurrency: TRY
+                  excludeIds: [SUB-8091]
+      responses:
+        '200':
+          description: Current and simulated totals
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Simulation'
+              examples:
+                cancelNetflix:
+                  value:
+                    baseCurrency: TRY
+                    current:
+                      monthly: 899.5
+                      yearly: 10794
+                      activeSubscriptionsCount: 2
+                    simulated:
+                      monthly: 100
+                      yearly: 1200
+                      activeSubscriptionsCount: 1
+                    monthlySaving: 799.5
+                    yearlySaving: 9594
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dashboard/insights:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    get:
+      tags: [Dashboard]
+      operationId: listInsights
+      summary: Rule-based savings suggestions
+      description: |
+        Only ACTIVE subscriptions. amount is always a yearly amount in the base
+        currency: TRIAL_ENDING (a trial ends within 7 days) = yearly cost after
+        the trial; BUDGET_EXCEEDED = yearly overspend; PRICE_INCREASE (last price
+        change was an increase) = extra cost per year; SAME_CATEGORY (two or more
+        in one category other than OTHER) = saving if only the cheapest is kept;
+        HIGH_SHARE (one subscription above 40 percent of the monthly total, with
+        at least two active) = its yearly cost. Sorted by amount, largest first.
+        The client words the message from type and fields.
+      parameters:
+        - $ref: '#/components/parameters/BaseCurrencyQuery'
+      responses:
+        '200':
+          description: Suggestions; an empty array when there is nothing to suggest
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Insight'
+              examples:
+                twoSuggestions:
+                  value:
+                    - type: HIGH_SHARE
+                      subscriptionIds: [SUB-8091]
+                      amount: 10794
+                      baseCurrency: TRY
+                      sharePercent: 90
+                    - type: PRICE_INCREASE
+                      subscriptionIds: [SUB-8091]
+                      amount: 1200
+                      baseCurrency: TRY
+                      oldPrice: 15.99
+                      newPrice: 17.99
+                      currency: USD
+                empty:
+                  value: []
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /budget:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    get:
+      tags: [Budget]
+      operationId: getBudget
+      summary: Get the user's monthly budget
+      responses:
+        '200':
+          description: The budget
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+              examples:
+                budget:
+                  value:
+                    amount: 1500
+                    currency: TRY
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/BudgetNotFound'
+    put:
+      tags: [Budget]
+      operationId: setBudget
+      summary: Set or replace the monthly budget
+      description: The amount must be greater than zero, in any supported currency.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Budget'
+            examples:
+              budget:
+                value:
+                  amount: 1500
+                  currency: TRY
+      responses:
+        '200':
+          description: The stored budget
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+              examples:
+                budget:
+                  value:
+                    amount: 1500
+                    currency: TRY
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    delete:
+      tags: [Budget]
+      operationId: deleteBudget
+      summary: Remove the monthly budget
+      responses:
+        '204':
+          description: Removed; no response body
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/BudgetNotFound'
+  /notifications/settings:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    get:
+      tags: [Notifications]
+      operationId: getNotificationSettings
+      summary: Get the user's reminder settings
+      description: Returns the defaults (e-mail off, days 1, 3 and 7) until the user saves settings.
+      responses:
+        '200':
+          description: The settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettings'
+              examples:
+                defaults:
+                  value:
+                    email: null
+                    emailEnabled: false
+                    daysBefore: [1, 3, 7]
+                    locale: en-US
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    put:
+      tags: [Notifications]
+      operationId: updateNotificationSettings
+      summary: Save the reminder settings
+      description: |
+        Replaces the settings. emailEnabled true needs a valid email. The
+        Accept-Language of this request becomes the language of the e-mails.
+        The server sends at most one e-mail per user and run with the reminders
+        due that day; the same reminder is never sent twice.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationSettingsUpdate'
+            examples:
+              enabled:
+                value:
+                  email: furkan@example.com
+                  emailEnabled: true
+                  daysBefore: [1, 3, 7]
+      responses:
+        '200':
+          description: The stored settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettings'
+              examples:
+                enabled:
+                  value:
+                    email: furkan@example.com
+                    emailEnabled: true
+                    daysBefore: [1, 3, 7]
+                    locale: tr-TR
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /notifications/test:
+    parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+    post:
+      tags: [Notifications]
+      operationId: sendTestNotification
+      summary: Send a test e-mail to the saved address
+      description: 400 when no e-mail address is saved. transport log means the server has no SMTP server and wrote the e-mail to its log. 500 when the mail server refuses the e-mail; the reason is written only to the server log.
+      responses:
+        '202':
+          description: The e-mail was handed to the transport
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestNotificationResult'
+              examples:
+                sent:
+                  value:
+                    to: furkan@example.com
+                    transport: smtp
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/MailServerError'
 components:
   securitySchemes:
     BearerAuth:
@@ -266,9 +847,10 @@ components:
       scheme: bearer
       bearerFormat: JWT
       description: |
-        Planned local authentication stub with a verified sub claim. Real
-        identity-provider implementation is deferred. Never accept a user ID
-        from client-supplied resource fields as authentication.
+        Session token from registerAccount or login: a JWT signed with HS256
+        whose sub claim is the user id. In development the Sprint 1 test tokens
+        (docs/sprint-1/auth-stub.md) are accepted as well. Never accept a user
+        ID from client-supplied resource fields as authentication.
   parameters:
     IdPath:
       name: id
@@ -292,6 +874,14 @@ components:
         enum: [tr-TR, en-US]
         default: en-US
       example: tr-TR
+    BaseCurrencyQuery:
+      name: baseCurrency
+      in: query
+      required: false
+      description: Defaults to TRY. Unsupported values return 400.
+      schema:
+        $ref: '#/components/schemas/BaseCurrency'
+      example: TRY
   schemas:
     Currency:
       type: string
@@ -325,6 +915,16 @@ components:
       format: date-time
       description: Renewal timestamp with an explicit UTC offset
       examples: ['2026-11-01T09:00:00Z']
+    Category:
+      type: string
+      enum: [VIDEO, MUSIC, GAMING, SOFTWARE, CLOUD, NEWS, EDUCATION, FITNESS, OTHER]
+      description: Spending category; OTHER when the client sends none
+      examples: [VIDEO]
+    TrialEndsAt:
+      type: string
+      format: date-time
+      description: End of a free trial; payments before it are free
+      examples: ['2026-12-15T00:00:00Z']
     NewSubscription:
       type: object
       additionalProperties: false
@@ -340,6 +940,13 @@ components:
           $ref: '#/components/schemas/BillingCycle'
         renewalDate:
           $ref: '#/components/schemas/RenewalDate'
+        category:
+          $ref: '#/components/schemas/Category'
+        trialEndsAt:
+          description: Omitted or null = no trial
+          oneOf:
+            - $ref: '#/components/schemas/TrialEndsAt'
+            - type: 'null'
     UpdateSubscription:
       type: object
       additionalProperties: false
@@ -357,10 +964,17 @@ components:
           $ref: '#/components/schemas/RenewalDate'
         status:
           $ref: '#/components/schemas/SubscriptionStatus'
+        category:
+          $ref: '#/components/schemas/Category'
+        trialEndsAt:
+          description: null removes the trial
+          oneOf:
+            - $ref: '#/components/schemas/TrialEndsAt'
+            - type: 'null'
     Subscription:
       type: object
       additionalProperties: false
-      required: [id, name, price, currency, billingCycle, renewalDate, status]
+      required: [id, name, price, currency, billingCycle, renewalDate, status, category]
       properties:
         id:
           type: string
@@ -377,6 +991,10 @@ components:
           $ref: '#/components/schemas/RenewalDate'
         status:
           $ref: '#/components/schemas/SubscriptionStatus'
+        category:
+          $ref: '#/components/schemas/Category'
+        trialEndsAt:
+          $ref: '#/components/schemas/TrialEndsAt'
     DashboardSummary:
       type: object
       additionalProperties: false
@@ -391,6 +1009,321 @@ components:
         activeSubscriptionsCount:
           type: integer
           minimum: 0
+        totalYearlyExpense:
+          type: number
+          minimum: 0
+          description: |
+            Exact monthly equivalent x 12, rounded once (not the rounded monthly
+            total x 12). Always sent by a v0.5.0 server.
+        byCategory:
+          type: array
+          description: Always sent by a v0.5.0 server; optional so v0.4.0 payloads stay valid
+          items:
+            $ref: '#/components/schemas/CategoryTotal'
+        budget:
+          $ref: '#/components/schemas/BudgetStatus'
+    CategoryTotal:
+      type: object
+      additionalProperties: false
+      required: [category, monthlyTotal, count]
+      properties:
+        category:
+          $ref: '#/components/schemas/Category'
+        monthlyTotal:
+          type: number
+          minimum: 0
+        count:
+          type: integer
+          minimum: 1
+    Budget:
+      type: object
+      additionalProperties: false
+      required: [amount, currency]
+      properties:
+        amount:
+          type: number
+          exclusiveMinimum: 0
+          description: Monthly limit in the given currency
+        currency:
+          $ref: '#/components/schemas/Currency'
+    BudgetStatus:
+      type: object
+      additionalProperties: false
+      required: [limit, spent, remaining, usedPercent, status]
+      description: Budget compared with the monthly total, in the base currency
+      properties:
+        limit:
+          type: number
+        spent:
+          type: number
+          minimum: 0
+        remaining:
+          type: number
+          description: Negative when the budget is exceeded
+        usedPercent:
+          type: number
+          minimum: 0
+          description: spent / limit x 100, one decimal
+        status:
+          type: string
+          enum: [OK, WARNING, EXCEEDED]
+    Payment:
+      type: object
+      additionalProperties: false
+      required: [subscriptionId, name, category, date, price, currency, amount]
+      properties:
+        subscriptionId:
+          type: string
+          minLength: 1
+        name:
+          $ref: '#/components/schemas/SubscriptionName'
+        category:
+          $ref: '#/components/schemas/Category'
+        date:
+          type: string
+          format: date
+        price:
+          $ref: '#/components/schemas/Price'
+        currency:
+          $ref: '#/components/schemas/Currency'
+        amount:
+          type: number
+          minimum: 0
+          description: price in the base currency, rounded to two decimals
+    ForecastMonth:
+      type: object
+      additionalProperties: false
+      required: [month, total, payments]
+      properties:
+        month:
+          type: string
+          pattern: '^[0-9]{4}-(0[1-9]|1[0-2])$'
+        total:
+          type: number
+          minimum: 0
+        payments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Payment'
+    Forecast:
+      type: object
+      additionalProperties: false
+      required: [baseCurrency, months, total]
+      properties:
+        baseCurrency:
+          $ref: '#/components/schemas/BaseCurrency'
+        months:
+          type: array
+          minItems: 1
+          maxItems: 24
+          items:
+            $ref: '#/components/schemas/ForecastMonth'
+        total:
+          type: number
+          minimum: 0
+    SimulationRequest:
+      type: object
+      additionalProperties: false
+      required: [excludeIds]
+      properties:
+        baseCurrency:
+          $ref: '#/components/schemas/BaseCurrency'
+        excludeIds:
+          type: array
+          items:
+            type: string
+            minLength: 1
+    SimulationTotals:
+      type: object
+      additionalProperties: false
+      required: [monthly, yearly, activeSubscriptionsCount]
+      properties:
+        monthly:
+          type: number
+          minimum: 0
+        yearly:
+          type: number
+          minimum: 0
+        activeSubscriptionsCount:
+          type: integer
+          minimum: 0
+    Simulation:
+      type: object
+      additionalProperties: false
+      required: [baseCurrency, current, simulated, monthlySaving, yearlySaving]
+      properties:
+        baseCurrency:
+          $ref: '#/components/schemas/BaseCurrency'
+        current:
+          $ref: '#/components/schemas/SimulationTotals'
+        simulated:
+          $ref: '#/components/schemas/SimulationTotals'
+        monthlySaving:
+          type: number
+          minimum: 0
+        yearlySaving:
+          type: number
+          minimum: 0
+    Insight:
+      type: object
+      additionalProperties: false
+      required: [type, subscriptionIds, amount, baseCurrency]
+      properties:
+        type:
+          type: string
+          enum: [TRIAL_ENDING, BUDGET_EXCEEDED, PRICE_INCREASE, SAME_CATEGORY, HIGH_SHARE]
+        subscriptionIds:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        amount:
+          type: number
+          minimum: 0
+          description: Yearly amount in the base currency (meaning per type in listInsights)
+        baseCurrency:
+          $ref: '#/components/schemas/BaseCurrency'
+        date:
+          type: string
+          format: date
+          description: TRIAL_ENDING only
+        category:
+          $ref: '#/components/schemas/Category'
+        oldPrice:
+          $ref: '#/components/schemas/Price'
+        newPrice:
+          $ref: '#/components/schemas/Price'
+        currency:
+          $ref: '#/components/schemas/Currency'
+        sharePercent:
+          type: number
+          description: HIGH_SHARE only
+    NotificationSettingsUpdate:
+      type: object
+      additionalProperties: false
+      required: [emailEnabled, daysBefore]
+      properties:
+        email:
+          description: Omitted or null = no address
+          oneOf:
+            - type: string
+              format: email
+              maxLength: 254
+            - type: 'null'
+        emailEnabled:
+          type: boolean
+        daysBefore:
+          type: array
+          minItems: 1
+          maxItems: 3
+          uniqueItems: true
+          items:
+            type: integer
+            enum: [1, 3, 7]
+    NotificationSettings:
+      type: object
+      additionalProperties: false
+      required: [email, emailEnabled, daysBefore, locale]
+      properties:
+        email:
+          oneOf:
+            - type: string
+              format: email
+            - type: 'null'
+        emailEnabled:
+          type: boolean
+        daysBefore:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: integer
+            enum: [1, 3, 7]
+        locale:
+          type: string
+          enum: [tr-TR, en-US]
+          description: Language of the reminder e-mails
+    TestNotificationResult:
+      type: object
+      additionalProperties: false
+      required: [to, transport]
+      properties:
+        to:
+          type: string
+          format: email
+        transport:
+          type: string
+          enum: [smtp, log]
+    Credentials:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          writeOnly: true
+    PasswordResetRequest:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+    PasswordReset:
+      type: object
+      additionalProperties: false
+      required: [token, password]
+      properties:
+        token:
+          type: string
+          description: The token from the reset link (base64url)
+          pattern: '^[A-Za-z0-9_-]{20,200}$'
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          writeOnly: true
+    CurrentUser:
+      type: object
+      additionalProperties: false
+      required: [id, email]
+      properties:
+        id:
+          type: string
+          minLength: 1
+        email:
+          type: [string, 'null']
+          format: email
+    AuthResult:
+      type: object
+      additionalProperties: false
+      required: [token, expiresAt, user]
+      properties:
+        token:
+          type: string
+          description: Bearer token for every other operation
+        expiresAt:
+          type: string
+          format: date-time
+        user:
+          type: object
+          additionalProperties: false
+          required: [id, email]
+          properties:
+            id:
+              type: string
+              minLength: 1
+            email:
+              type: string
+              format: email
     Problem:
       type: object
       description: RFC 9457 problem details with a stable application error code
@@ -405,7 +1338,7 @@ components:
           minLength: 1
         status:
           type: integer
-          enum: [400, 401, 404, 409]
+          enum: [400, 401, 404, 409, 429, 500]
         code:
           type: string
           minLength: 1
@@ -416,6 +1349,13 @@ components:
           type: string
           format: uri-reference
   examples:
+    SignedIn:
+      value:
+        token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdWJzY3JpcHRpb24tdHJhY2tpbmctc3lzdGVtIiwic3ViIjoidXNyXzEiLCJpYXQiOjE3OTYwNDAwMDAsImV4cCI6MTc5NjY0NDgwMH0.signature
+        expiresAt: '2026-12-07T12:00:00Z'
+        user:
+          id: usr_3f6c2a10-8b4e-4d9a-9c51-2b7d0e4f1a23
+          email: furkan@example.com
     ActiveSubscription:
       value:
         id: SUB-8091
@@ -425,6 +1365,7 @@ components:
         billingCycle: MONTHLY
         renewalDate: '2026-11-01T09:00:00Z'
         status: ACTIVE
+        category: VIDEO
   responses:
     BadRequest:
       description: Invalid body, filter, base currency, or locale
@@ -513,6 +1454,115 @@ components:
                 status: 409
                 code: DUPLICATE_SUBSCRIPTION
                 detail: A subscription with this name already exists for this user.
+    BudgetNotFound:
+      description: The user has not set a monthly budget
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            budgetNotFound:
+              value:
+                type: about:blank
+                title: Not Found
+                status: 404
+                code: BUDGET_NOT_FOUND
+                detail: No monthly budget has been set.
+    EmailTaken:
+      description: An account with this e-mail address already exists
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            emailTaken:
+              value:
+                type: about:blank
+                title: Conflict
+                status: 409
+                code: EMAIL_TAKEN
+                detail: An account with this e-mail address already exists.
+    MailServerError:
+      description: The mail server refused the test e-mail; details are only in the server log
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            mailServerError:
+              value:
+                type: about:blank
+                title: Internal Server Error
+                status: 500
+                code: INTERNAL_ERROR
+                detail: An unexpected error occurred.
+    InvalidCredentials:
+      description: Wrong e-mail address or password
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            invalidCredentials:
+              value:
+                type: about:blank
+                title: Unauthorized
+                status: 401
+                code: INVALID_CREDENTIALS
+                detail: The e-mail address or password is incorrect.
+    InvalidResetToken:
+      description: Invalid body (INVALID_INPUT), or a reset token that is malformed, unknown, used or expired (INVALID_RESET_TOKEN)
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            invalidResetToken:
+              value:
+                type: about:blank
+                title: Bad Request
+                status: 400
+                code: INVALID_RESET_TOKEN
+                detail: This password reset link is invalid, already used or expired. Request a new one.
+            invalidResetTokenTurkish:
+              value:
+                type: about:blank
+                title: Geçersiz İstek
+                status: 400
+                code: INVALID_RESET_TOKEN
+                detail: Bu şifre sıfırlama bağlantısı geçersiz, kullanılmış veya süresi dolmuş. Yeni bir bağlantı isteyin.
+    TooManyAttempts:
+      description: Too many failed sign-ins for this e-mail address
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/ContentLanguage'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            tooManyAttempts:
+              value:
+                type: about:blank
+                title: Too Many Requests
+                status: 429
+                code: TOO_MANY_ATTEMPTS
+                detail: Too many failed sign-in attempts. Try again in 15 minutes.
   headers:
     ContentLanguage:
       description: Language used for the localized error title and detail

@@ -1,0 +1,54 @@
+{
+  "qaParent": "e80a1076ac2dba1e70216b7ae8744d6366d60341",
+  "implementation": "b101217f1f0b0308bebb7e010cec59f4ae823859",
+  "revision": "Temporary merge without commit, with four local QA assertion sets",
+  "testFiles": 11,
+  "testsPassed": 153,
+  "testsFailed": 0,
+  "cases": [
+    {
+      "name": "FE-SIM-01 (US-12): sends multiple exclusions and leaves subscriptions unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "FE-SIM-02 (#102): localizes the avoided charge in the trial currency",
+      "status": "passed"
+    },
+    {
+      "name": "FE-BUD-09 (#79, #104): keeps the actual 101% visible in TR while capping accessible and visual fill",
+      "status": "passed"
+    },
+    {
+      "name": "FE-GROUP-01 (#66): refreshes grouped membership after create, edit, move and delete",
+      "status": "passed"
+    }
+  ],
+  "coverage": {
+    "lines": {
+      "total": 1433,
+      "covered": 1408,
+      "skipped": 0,
+      "pct": 98.25
+    },
+    "statements": {
+      "total": 1433,
+      "covered": 1408,
+      "skipped": 0,
+      "pct": 98.25
+    },
+    "branches": {
+      "total": 789,
+      "covered": 727,
+      "skipped": 0,
+      "pct": 92.14
+    },
+    "functions": {
+      "total": 178,
+      "covered": 170,
+      "skipped": 0,
+      "pct": 95.5
+    }
+  },
+  "includesFrontendEntryPoint": true,
+  "productionBuild": "passed"
+}

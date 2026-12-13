@@ -1,0 +1,130 @@
+import type { Forecast, ReminderDay, Subscription } from "../api/types";
+import { daysBetween, todayKey } from "./dates";
+
+/**
+ * Browser notifications (#69, "push" part): while the app is open, the browser shows a system
+ * notification for each payment or trial end that is exactly 1, 3 or 7 days away (as chosen in the
+ * reminder settings), once per item and day. The choice is per device, so it lives in localStorage.
+ *
+ * Desktop browsers show it with `new Notification()`, as before. Android Chrome refuses that from a page
+ * ("Illegal constructor"), so nothing appeared on phones; there the notification now goes through the
+ * service worker (`/sw.js`) instead.
+ */
+const ENABLED = "sts.notify.browser";
+const SHOWN = "sts.notify.shown";
+
+export const browserSupported = () => typeof window !== "undefined" && "Notification" in window;
+export const browserPermission = (): NotificationPermission | "unsupported" => (browserSupported() ? Notification.permission : "unsupported");
+
+export function browserEnabled(): boolean {
+  try { return localStorage.getItem(ENABLED) === "1" && browserPermission() === "granted"; } catch { return false; }
+}
+
+/** Asks for permission if needed; resolves to whether notifications are now on. */
+export async function setBrowserEnabled(on: boolean): Promise<boolean> {
+  try { localStorage.setItem(ENABLED, on ? "1" : "0"); } catch { /* ignore */ }
+  if (!on || !browserSupported()) return false;
+  const p = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+  return p === "granted";
+}
+
+const SW_WAIT_MS = 3000;
+
+/** Registers `/sw.js` once (production build only; the Vite dev server reloads too often for it). */
+export function registerNotificationWorker(): void {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator) || !import.meta.env.PROD) return;
+  navigator.serviceWorker.register("/sw.js").catch(() => { /* notifications fall back to new Notification() */ });
+}
+
+/** The active service worker registration, if this page has one within a few seconds. */
+async function workerRegistration(): Promise<ServiceWorkerRegistration | undefined> {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return undefined;
+  try {
+    if (!(await navigator.serviceWorker.getRegistration())) return undefined;
+    return await Promise.race([
+      navigator.serviceWorker.ready,
+      new Promise<undefined>((r) => setTimeout(() => r(undefined), SW_WAIT_MS)),
+    ]);
+  } catch { return undefined; }
+}
+
+/**
+ * Shows one system notification; resolves to whether the browser accepted it. `onLateError` runs if the
+ * page notification reports an error after it was created (for example, blocked by the system).
+ */
+export async function showNotification(title: string, options: NotificationOptions, onLateError?: () => void): Promise<boolean> {
+  try {
+    const n = new Notification(title, options);
+    if (onLateError) n.addEventListener?.("error", onLateError, { once: true });
+    return true;
+  } catch { /* Android Chrome: use the service worker */ }
+  const reg = await workerRegistration();
+  if (!reg) return false;
+  try { await reg.showNotification(title, options); return true; } catch { return false; }
+}
+
+export type TestResult = "sent" | "blocked" | "unsupported" | "failed";
+
+/** "Send a test notification": asks for permission if needed and shows one notification now. */
+export async function sendTestNotification(title: string, body: string): Promise<TestResult> {
+  if (!browserSupported()) return "unsupported";
+  const p = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+  if (p !== "granted") return "blocked";
+  return (await showNotification(title, { body, tag: "sts-test" })) ? "sent" : "failed";
+}
+
+export interface DueItem { key: string; name: string; date: string; trial: boolean; amount: number }
+
+/** Items exactly `daysBefore` days away from today. */
+export function dueItems(forecast: Forecast, subs: Subscription[], daysBefore: readonly ReminderDay[], today = todayKey()): DueItem[] {
+  const due = (day: string) => (daysBefore as readonly number[]).includes(daysBetween(today, day));
+  return [
+    ...forecast.months.flatMap((m) => m.payments).filter((p) => due(p.date))
+      .map((p) => ({ key: `P|${p.subscriptionId}|${p.date}`, name: p.name, date: p.date, trial: false, amount: p.amount })),
+    ...subs.filter((s) => s.status === "ACTIVE" && s.trialEndsAt && due(s.trialEndsAt.slice(0, 10)))
+      .map((s) => ({ key: `T|${s.id}|${s.trialEndsAt!.slice(0, 10)}`, name: s.name, date: s.trialEndsAt!.slice(0, 10), trial: true, amount: 0 })),
+  ];
+}
+
+/** Delivery keys being shown right now, so two runs at the same time never show one item twice. */
+const pending = new Set<string>();
+
+/** The delivered items (key → day), without entries older than 10 days. */
+function readShown(today: string): Record<string, string> {
+  let shown: Record<string, string> = {};
+  try { shown = JSON.parse(localStorage.getItem(SHOWN) ?? "{}") as Record<string, string>; } catch { /* ignore */ }
+  for (const [k, d] of Object.entries(shown)) if (daysBetween(d, today) > 10) delete shown[k];
+  return shown;
+}
+
+/** Changes the stored map; reads it again first, so parallel deliveries do not overwrite each other. */
+function updateShown(today: string, change: (shown: Record<string, string>) => void) {
+  const shown = readShown(today);
+  change(shown);
+  try { localStorage.setItem(SHOWN, JSON.stringify(shown)); } catch { /* ignore */ }
+}
+
+/**
+ * Shows the due items not delivered yet today; resolves to how many were delivered.
+ * Only a delivery the browser accepted is remembered (#154): if it is refused, or the service worker
+ * fails later, the item is not marked and the next run on the same day tries it again. An accepted
+ * item is not shown again that day. A notification that reports an error after it was accepted is
+ * forgotten too, so it is retried.
+ */
+export async function notify(items: DueItem[], title: string, body: (i: DueItem) => string, today = todayKey()): Promise<number> {
+  if (!browserEnabled()) return 0;
+  const shown = readShown(today);
+  updateShown(today, () => { /* store the map without old entries */ });
+  const due = items.map((i) => ({ i, k: `${i.key}|${today}` })).filter(({ k }) => !shown[k] && !pending.has(k));
+  for (const { k } of due) pending.add(k);
+  let n = 0;
+  // Started in order, so on desktop the notifications appear in the order of the items.
+  await Promise.all(due.map(async ({ i, k }) => {
+    let ok = false;
+    try {
+      ok = await showNotification(title, { body: body(i), tag: k }, () => updateShown(today, (m) => { delete m[k]; }));
+    } catch { ok = false; } finally { pending.delete(k); }
+    if (ok) { updateShown(today, (m) => { m[k] = today; }); n += 1; }
+  }));
+  return n;
+}

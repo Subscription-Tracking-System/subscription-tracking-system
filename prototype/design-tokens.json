@@ -1,0 +1,27 @@
+{
+  "$description": "Design tokens for the Subscription Tracking System UI (Sprint 2). Mirrors the CSS variables in index.template.html. Import as Figma Variables (Tokens Studio / Variables Import plugin) so the Figma file and the code stay identical.",
+  "color": {
+    "primary": {"50":"#F6F4FF","100":"#ECE9FF","200":"#D9D3FF","500":"#6D55F2","600":"#5B3FE0","700":"#4C32C9"},
+    "ink": {"900":"#1B1A3B","700":"#33325A","600":"#51506E","400":"#8B8AA6"},
+    "surface": {"background":"#F3F4FF","card":"#FFFFFF","line":"#E4E3F3"},
+    "status": {
+      "active": {"bg":"#D1FAE5","text":"#047857"},
+      "paused": {"bg":"#FEF3C7","text":"#92400E"},
+      "cancelled": {"bg":"#E5E7EB","text":"#374151"}
+    },
+    "feedback": {"errorBg":"#FEE2E2","errorText":"#B91C1C","errorBorder":"#DC2626"}
+  },
+  "radius": {"lg":18,"md":12,"sm":8,"pill":999},
+  "spacing": {"xs":4,"sm":8,"md":12,"lg":16,"xl":20,"2xl":28},
+  "typography": {
+    "fontFamily":"Inter, Segoe UI, system-ui, sans-serif",
+    "pageTitle":{"size":28,"weight":800,"letterSpacing":"-0.02em"},
+    "heroAmount":{"size":52,"weight":800,"letterSpacing":"-0.03em"},
+    "cardTitle":{"size":17,"weight":800},
+    "body":{"size":15,"weight":400,"lineHeight":1.45},
+    "label":{"size":13.5,"weight":700},
+    "badge":{"size":12,"weight":800,"textTransform":"uppercase"}
+  },
+  "breakpoints": {"mobile":390,"tablet":768,"desktop":1366},
+  "shadow": {"card":"0 1px 2px rgba(27,26,59,.06), 0 8px 24px rgba(76,50,201,.07)","modal":"0 24px 64px rgba(27,26,59,.28)"}
+}

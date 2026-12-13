@@ -1,0 +1,13 @@
+{
+  "issue": 103,
+  "implementationCommit": "1b2e02a8896a7abf6e238cc3b40e5966297c0a09",
+  "chrome": "158.0.8127.108",
+  "playwright": "1.65.2",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "environment": "Loopback Express API and temporary SQLite; SMTP and scheduler off",
+  "result": "fail",
+  "error": "APIRequestContext.post: Invalid URL"
+}
