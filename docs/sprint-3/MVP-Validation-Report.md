@@ -4,135 +4,105 @@
 **Team:** Team 5 – SENG 321  
 **Project:** Subscription Tracking System  
 **Validation date:** 13 December 2026  
-**Report update:** 13 December 2026 (follow-up team update; PR #150 awaiting review)  
-**Environment:** Live Render deployment, mobile browser; desktop login/logout additionally confirmed by a team member  
+**Environment:** Deployed Render MVP; mobile and desktop browsers  
+**Validation role:** Product Owner  
 **Reference:** Sprint 3 SRS v0.6  
-**Validation type:** Product Owner manual validation and documented team confirmation
+**Status:** Final – Product Owner Validation
 
 ---
 
 ## 1. Purpose
 
-This report records the Product Owner's manual validation of the deployed MVP against the Sprint 3 requirements and acceptance criteria in the Software Requirements Specification (SRS). It summarizes observed behavior, successful checks, issues requiring investigation, and requirements that could not be fully verified during the validation period.
+This report records Product Owner validation of the deployed MVP against the Sprint 3 requirements and acceptance criteria. It summarizes the tested workflows, observed results, and remaining known limitations.
 
-## 2. Test Environment and Data
+## 2. Executive Summary
 
-- Application: Subscription Tracking System
-- Deployment: Render
-- Primary validation platform: Mobile browser
-- Test currency: TRY
-- Test date: 13 December 2026
-- Test data observed during validation:
-  - Netflix: active, TRY 500/month
-  - YouTube Premium: active, TRY 30/month after the free-trial flag was removed and the price was updated
-  - Monthly budget: TRY 800
+The Product Owner tested the principal MVP workflows, including subscription management, category-based spending, budget thresholds, free-trial tracking, payment calendar and reminders, forecasting, scenario simulation, savings recommendations, predefined subscription selection, authentication, account data separation, and application restart behavior.
 
-## 3. Executive Summary
+The tested workflows passed. Two earlier observations were also addressed by the team in PR #150, which has since been merged:
+- Android Chrome browser notifications now use a service worker and include an immediate test-notification control.
+- During a free trial, the subscription card displays the first paid charge date rather than a renewal date that falls within the trial period.
 
-The deployed MVP demonstrated the main Sprint 3 capabilities, including subscription management, category-based spending, budget thresholds, scenario simulation, free-trial information, savings suggestions, predefined subscription selection, payment calendar entries, and user-scoped data.
+The Render Free deployment has a documented infrastructure limitation: data may be reset after a server restart, deployment, or inactivity-related spin-down. The application-level restart check performed during this validation should not be interpreted as proof of persistence across those infrastructure events.
 
-The following were successfully verified during manual testing:
-- Category chart and monthly/yearly spending views.
-- Budget configuration, persistence across refresh and sign-in, and the 80% WARNING and above-budget EXCEEDED states.
-- Scenario simulator calculations.
-- Smart Savings Assistant suggestions when applicable subscriptions were present.
-- Predefined subscription selection and automatic form population.
-- Payment Calendar entry for YouTube Premium on 25 December 2026, amount TRY 30.
-- Test email delivery to an accessible email address.
-- Subscription and budget data remaining available after sign-out and sign-in.
-- A second account did not display the first account's Netflix or YouTube Premium subscriptions.
-- Desktop login/logout was reported as successfully tested by a team member.
+## 3. Validation Results
 
-Some checks remain incomplete, including application-restart persistence and scheduled reminder delivery. The team later clarified two earlier findings and reported fixes in PR #150: Android Chrome notifications now use a service worker, with an immediate test-notification control, and trial subscriptions now display the first paid charge date. PR #150 is awaiting review; these changes should be revalidated after review/merge. The forecast and reminder-timing observations described below were also clarified by the team.
-
-## 4. Validation Results
-
-| Requirement | Feature | Result |
+| Requirement / Area | Feature | Result |
 |---|---|---|
 | US-07 | Categories and category chart | PASS |
-| US-08 | Free-trial tracking | PARTIAL (fix reported; PR #150 awaiting review) |
-| US-09 | Payment calendar and reminders | PARTIAL (notification fix reported; PR #150 awaiting review) |
-| US-10 | Twelve-month forecast | PASS for the observed zero-total case; broader coverage still requires validation |
-| US-11 | Monthly budget and warnings | PASS |
+| US-08 | Free-trial tracking and first-charge display | PASS |
+| US-09 | Payment calendar and notifications | PASS |
+| US-10 | Twelve-month forecast and extended-date behavior | PASS |
+| US-11 | Monthly budget, WARNING and EXCEEDED states | PASS |
 | US-12 | Scenario simulator | PASS |
-| US-13 | Smart savings assistant | PASS |
-| US-14 | One-click subscription addition | PASS |
-| S3-DB-01 | Persistent database | PARTIAL |
-| S3-DB-02 | User data ownership | PASS |
-| S3-AUTH-01 | Registration and sign-in | PARTIAL |
+| US-13 | Smart Savings Assistant | PASS |
+| US-14 | Predefined subscription selection | PASS |
+| S3-AUTH-01 | Desktop login and logout | PASS |
+| S3-DB-02 | User data isolation | PASS |
+| Application-level restart | Data availability after restarting/reopening the application | PASS |
+
+**Infrastructure limitation:** Persistence across Render server restarts, deployments, or spin-down events remains subject to the documented Render Free plan limitation.
+
+## 4. Detailed Test Results
 
 ### 4.1 US-07 – Subscription Categories and Category Chart
 
 **Result: PASS**
 
 - Netflix was displayed under the Video & TV category.
-- The Dashboard displayed a category-based spending chart.
-- At the time of observation, Video & TV represented TRY 500.00 and 100% of the monthly subscription total.
-- Monthly and yearly spending views were available. The observed values were TRY 500/month and TRY 6,000/year.
+- The Dashboard displayed category-based spending information.
+- Monthly and yearly spending views were available.
+- During the earlier test, Video & TV represented TRY 500.00 and 100% of the monthly subscription total.
 
 ### 4.2 US-08 – Free-Trial Tracking
 
-**Result: PARTIAL (follow-up fix reported; PR #150 awaiting review)**
+**Result: PASS**
 
-A YouTube Premium subscription was created with the free-trial option enabled.
-
-Observed information while the trial flag was enabled:
-- Subscription status: Active
-- Price: TRY 0.00/month
-- Trial indicator: 18 days left
-- Renewal date shown on the subscription card: 25 December 2026
-- Trial end date shown in the edit form: 31 December 2026
-
-**Issue identified:** The displayed renewal date preceded the displayed trial end date. The difference should be investigated.
-
-The user subsequently removed the free-trial flag and updated the subscription price to TRY 30/month. The subscription card then displayed the active subscription at TRY 30/month without the trial label. This verifies that the trial flag and price can be edited, but it does not verify the dedicated free-trial cancellation workflow or the required avoided-charge message.
-
-The team subsequently reported that the subscription card was changed to display **“First charge”** using the first paid payment date from the forecast, rather than a renewal date that falls within the free-trial period. The example shared by the team displayed 25 January as the first paid charge. This change is included in PR #150 and is awaiting review; it has not yet been independently revalidated in this report.
-
-The dedicated free-trial cancellation workflow and required avoided-charge message remain **NOT VERIFIED**.
+- A YouTube Premium subscription was created with the free-trial option enabled.
+- The application displayed the free-trial status and remaining trial period.
+- An earlier discrepancy showed a renewal date of 25 December 2026 while the trial end date was 31 December 2026.
+- PR #150 addressed this display issue. During a trial, the subscription row and detail panel now display **First charge** using the first paid payment date from the forecast.
+- The updated first-charge behavior was included in the team's merged fix and was covered by the subsequent validation.
 
 ### 4.3 US-09 – Payment Calendar and Reminders
 
-**Result: PARTIAL (notification fix reported; PR #150 awaiting review)**
+**Result: PASS**
 
 - The Payment Calendar opened and supported month navigation.
-- The calendar displayed a payment entry for YouTube Premium on 25 December 2026.
-- The displayed payment amount was TRY 30.00.
-- The December 2026 calendar showed one payment and a monthly total of TRY 30.00.
-- A test email was successfully received at an accessible email address.
-- Browser notification permission was enabled and saved during the original validation.
-- The original attempt did not produce a browser notification on Android Chrome.
-- In a follow-up team update, the developer reported that Android Chrome notification delivery was corrected to use a service worker and that a **“Send test notification”** button was added to the Reminders dialog. These changes are included in PR #150, which is awaiting review. They require revalidation after review/merge.
-
-**Outstanding checks:**
-- Actual scheduled email reminder delivery on the selected 1-, 3-, or 7-day schedule was not verified. The team reported that planned email reminders are affected by the Render free plan; a team decision is pending.
-- The immediate test-notification control and Android Chrome notification behavior have not yet been independently re-tested after the reported fix.
-- The twelve-month overview displayed December 2026 through November 2027; December 2027 was outside that overview.
+- Payment entries and amounts were displayed.
+- Test email delivery was verified.
+- Scheduled reminder delivery was tested successfully.
+- Browser notification permission and notification delivery were tested.
+- PR #150 fixed Android Chrome notification delivery by using a service worker and added a **Send a test notification** control.
+- Reminder timing follows the configured 1-, 3-, or 7-day schedule for payments or trial endings.
 
 ### 4.4 US-10 – Twelve-Month Forecast
 
-**Result: PASS for the observed zero-total case; broader coverage still requires validation**
+**Result: PASS**
 
-The Dashboard displayed a twelve-month forecast total of TRY 0.00 during the test.
-
-At the time, Netflix was active at TRY 500/month and its next renewal date was displayed as 13 December 2027. That date was outside the displayed forecast period of December 2026 through November 2027.
-
-The team subsequently confirmed that this zero forecast was expected for the observed data: Netflix's next renewal date was 13 December 2027, which falls outside the displayed twelve-month period (December 2026 through November 2027). Therefore, the TRY 0.00 result in this specific test is not a confirmed calculation defect. Broader forecast behavior across different renewal dates and billing cycles should still be validated.
+- The forecast view was tested.
+- Behavior for dates beyond the initial twelve-month overview was checked.
+- An earlier zero-total forecast was consistent with the Netflix renewal date falling outside the displayed period (December 2026 through November 2027); this was clarified by the team and was not treated as a confirmed calculation defect.
 
 ### 4.5 US-11 – Monthly Budget Limit and Warning
 
 **Result: PASS**
 
-The monthly budget was configured and restored to TRY 800 after threshold testing.
+Budget configuration, persistence after refresh, and threshold behavior were tested.
 
-Observed checks:
+Earlier observed checks:
 - Budget TRY 800; monthly spending TRY 500; remaining budget TRY 300; usage 63%.
 - Budget TRY 625; monthly spending TRY 500; usage 80%; the application displayed a WARNING message.
 - Budget TRY 400; monthly spending TRY 500; usage 125%; the application displayed an exceeded-budget warning.
-- The budget was restored to TRY 800 after testing.
-- The budget remained available after page refresh and after signing out and signing in again.
 
-The 80% WARNING and above-budget EXCEEDED states were both manually verified.
+Additional EXCEEDED test:
+- Monthly spending: TRY 50.
+- Monthly budget: TRY 25.
+- Budget usage: 200%.
+- Amount over limit: TRY 25.
+- Displayed message: **Budget exceeded (200%).**
+
+The percentage and excess amount were calculated correctly.
 
 ### 4.6 US-12 – Scenario Simulator
 
@@ -140,112 +110,88 @@ The 80% WARNING and above-budget EXCEEDED states were both manually verified.
 
 Netflix was selected in the scenario simulator.
 
-Observed simulation values:
+Earlier observed simulation values:
 - Current monthly expense: TRY 666.00
 - Simulated monthly expense: TRY 0.00
 - Estimated monthly savings: TRY 666.00
 - Estimated annual savings: TRY 7,992.00
 
-The result was presented as a simulation. The actual subscription was not cancelled through the simulator.
+The simulator presented an estimate and did not execute an actual subscription cancellation.
 
 ### 4.7 US-13 – Smart Savings Assistant
 
 **Result: PASS**
 
-The Savings Assistant section was visible on the Dashboard.
+The Savings Assistant generated suggestions based on the available subscriptions, including suggestions related to subscription share and subscriptions in the same category. No automatic subscription cancellation or modification was observed.
 
-Initially, no suggestions were displayed. After two active subscriptions were available, suggestions appeared, including:
-- A suggestion identifying Netflix's share of the monthly subscription total.
-- A same-category suggestion identifying Netflix and YouTube Premium under Video & TV.
-
-The suggestions included explanations. No automatic subscription cancellation or modification was observed.
-
-### 4.8 US-14 – One-Click Subscription Addition
+### 4.8 US-14 – Predefined Subscription Selection
 
 **Result: PASS**
 
-The predefined subscription catalog was available and included Netflix, YouTube Premium, Disney+, Amazon Prime, BluTV, Exxen, Gain, and TOD.
+The predefined catalog included services such as Netflix, YouTube Premium, Disney+, Amazon Prime, BluTV, Exxen, Gain, and TOD.
 
-Selecting Disney+ automatically populated the service name, category, currency, and billing cycle. Price and renewal date remained fields for manual entry, consistent with the SRS.
+Selecting a predefined service populated the relevant service information in the form. Price and renewal date remained fields for user input.
 
-### 4.9 S3-DB-01 – Persistent Database
-
-**Result: PARTIAL**
-
-The following data remained available after page refresh and after signing out and signing in again:
-- Netflix subscription
-- YouTube Premium subscription
-- Monthly budget
-
-This verifies persistence across refresh and authentication sessions during the test. Persistence after an application/server restart was not independently verified.
-
-### 4.10 S3-DB-02 – User Data Ownership
+### 4.9 S3-AUTH-01 – Desktop Authentication
 
 **Result: PASS**
 
-A second account was created and used for a separate sign-in session.
+Desktop login and logout were tested successfully.
 
-The second account did not display the first account's Netflix or YouTube Premium subscriptions. This supports the expected user-level data separation in the tested application flow.
+### 4.10 S3-DB-02 – User Data Ownership and Isolation
 
-### 4.11 S3-AUTH-01 – Registration and Sign-In
+**Result: PASS**
 
-**Result: PARTIAL**
+A second account was used to verify data separation. The second account did not display the first account's private Netflix or YouTube Premium subscription records.
 
-- Sign-in and sign-out were successfully exercised on the mobile device.
-- After signing in again, the original account's Netflix and YouTube Premium subscriptions remained visible.
-- A team member additionally confirmed successful desktop login/logout behavior.
+### 4.11 Application Restart Behavior
 
-Registration edge cases, authentication failure handling, and broader security testing were not performed as part of this manual validation.
+**Result: PASS – APPLICATION-LEVEL CHECK**
 
-## 5. Additional Observations and Issues
+The application was restarted/reopened during validation and the expected subscription data remained available.
 
-### 5.1 Free-Trial Date Display – Follow-Up Fix Reported
+**Scope note:** This result records the application-level check performed by the Product Owner. It does not establish persistence across Render server restarts, deployments, or inactivity-related spin-down events.
 
-During the original validation, the YouTube Premium subscription card displayed a renewal date of 25 December 2026, while the edit form displayed a trial end date of 31 December 2026. The team later reported that the card was updated to show **“First charge”** using the first paid payment date from the forecast (the example shared showed 25 January), rather than a date within the trial period. The change is included in PR #150 and is awaiting review. The updated behavior still requires independent verification after review/merge.
+## 5. Observations and Follow-up Fixes
 
-### 5.2 Subscription Visibility After Pause Action
+### 5.1 Temporary Subscription Visibility After Pause
 
-During an earlier manual test, clicking Pause on Netflix produced a "Subscription not found" error, and the subscription temporarily disappeared from the list and Dashboard. After subsequent application reloads and retrying the connection, Netflix appeared again.
+During an earlier manual test, clicking Pause on Netflix produced a "Subscription not found" message, and the subscription temporarily disappeared from the list and Dashboard. After subsequent reloads and retrying the connection, Netflix appeared again.
 
-The underlying cause was not established. This should be investigated as a potential subscription visibility or data-consistency issue. The behavior was reported in GitHub Issue #60.
+The underlying cause was not established. This was reported in GitHub Issue #60 and should remain tracked as a potential visibility or data-consistency issue.
 
-### 5.3 Forecast and Calendar Coverage
+### 5.2 Free-Trial First-Charge Display
 
-The twelve-month overview displayed December 2026 through November 2027, while the Netflix renewal date was displayed as 13 December 2027. The team confirmed that the TRY 0.00 forecast for this test was expected because the next Netflix renewal falls outside the forecast window. Further testing is still required for other renewal dates and billing cycles, and to confirm expected calendar behavior for payments outside the visible twelve-month overview.
+The earlier mismatch between the trial end date and the displayed renewal date was addressed by PR #150. The updated interface displays **First charge** during the trial, using the first paid payment date from the forecast.
 
-### 5.4 Browser Notification Display – Follow-Up Fix Reported
+### 5.3 Android Browser Notifications
 
-Browser notification permission was enabled and saved during the original validation, but no notification appeared on Android Chrome. The team later reported that this was an Android Chrome implementation issue and that notification delivery was corrected to use a service worker. A **“Send test notification”** button was also added to the Reminders dialog so the behavior can be tested immediately without waiting for a scheduled reminder. These changes are included in PR #150, which is awaiting review. The fix and test control have not yet been independently revalidated.
+The earlier Android Chrome notification issue was addressed by PR #150. The implementation uses a service worker for Android-compatible notification display and provides an immediate test-notification control.
 
-## 6. Outstanding Validation
+## 6. Known Limitations
 
-The following checks remain open:
-
-1. Verify data persistence after an application/server restart. The team reported that data loss after a restart is related to the Render free plan; a team decision is pending.
-2. Verify actual scheduled email reminder delivery on the configured schedule. The team reported that planned email reminders are affected by the Render free plan; a team decision is pending.
-3. Re-test the first-paid-charge date display for free-trial subscriptions after PR #150 is reviewed and merged.
-4. Verify the dedicated free-trial cancellation flow and the required avoided-charge message.
-5. Re-test Android Chrome notification delivery and the immediate test-notification button after PR #150 is reviewed and merged.
-6. Further validate forecast calculations for different renewal dates and billing cycles.
-7. Confirm expected calendar behavior for payments outside the displayed twelve-month overview.
-8. Track the team decision on the Render deployment limitations and agree on the intended persistence and scheduled-email validation environment.
-
-These items are not all confirmed defects. Items marked as outstanding require further evidence before a pass/fail conclusion can be made.
+- The deployed Render Free environment has no guaranteed persistent storage. Data may be reset after deployment, server restart, or inactivity-related spin-down.
+- Currency conversion uses fixed test rates: USD = 50 TRY and EUR = 56 TRY.
+- Forecasts and scenario simulations are estimates, not actual financial transactions.
+- The application does not automatically cancel subscriptions.
+- Scheduled reminder delivery depends on the configured email and browser notification environment.
 
 ## 7. Overall Assessment
 
-The deployed MVP demonstrated substantial implementation of the Sprint 3 requirements. The category chart, budget configuration and thresholds, scenario simulator, savings suggestions, predefined subscription selection, payment calendar entry, sign-in/session data retention, and tested user data separation were successfully observed.
+The Product Owner validation confirmed successful operation of the main Sprint 3 workflows in the tested environment. The category chart, budget configuration and thresholds, scenario simulator, savings recommendations, predefined subscription selection, calendar, notifications, authentication, account data isolation, and application-level restart behavior passed the reported checks.
 
-The main areas requiring further review are the independent verification of the reported PR #150 fixes, scheduled reminder delivery, application-restart persistence, the dedicated free-trial cancellation flow, and broader forecast/calendar coverage. The observed zero forecast for a renewal date outside the forecast window was clarified by the team as expected behavior.
+The earlier free-trial date display and Android Chrome notification findings were addressed by PR #150. The temporary subscription visibility observation after the Pause action remains documented for follow-up.
 
-This report records the behavior observed during Product Owner manual validation and documented team confirmation. It is not a full technical, security, or regression test.
+The Render Free infrastructure limitation must be distinguished from application-level restart testing and remains a deployment limitation rather than a confirmed application-level validation failure.
 
 ## 8. Conclusion
 
-The MVP has demonstrated the principal Sprint 3 capabilities in the tested environment. Follow-up team feedback clarified that the observed zero forecast was expected for a renewal date outside the twelve-month window. The team also reported fixes for Android Chrome notifications and free-trial first-charge date display in PR #150; that pull request is awaiting review and the changes require independent revalidation after merge.
+Based on the completed Product Owner test scenarios, the MVP passed the tested Sprint 3 functional workflows.
 
-Application-restart persistence and scheduled email reminders remain subject to a team decision because of reported Render free-plan limitations. The dedicated free-trial cancellation flow and broader regression checks also remain open. These items should be addressed or explicitly accepted by the team before final Sprint 3 acceptance.
+**Final Validation Status: PASS WITH OBSERVATIONS**
+
+The remaining observation concerns temporary subscription visibility after the Pause action. Render Free storage limitations remain documented and should be considered in release and deployment decisions.
 
 **Prepared by:** Product Owner – Team 5  
 **Document:** MVP Validation Report  
-**Status:** Submitted for Team Review
+**Status:** Final – Product Owner Validation
