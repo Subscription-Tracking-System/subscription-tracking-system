@@ -48,9 +48,16 @@ async function workerRegistration(): Promise<ServiceWorkerRegistration | undefin
   } catch { return undefined; }
 }
 
-/** Shows one system notification; resolves to whether the browser accepted it. */
-export async function showNotification(title: string, options: NotificationOptions): Promise<boolean> {
-  try { new Notification(title, options); return true; } catch { /* Android Chrome: use the service worker */ }
+/**
+ * Shows one system notification; resolves to whether the browser accepted it. `onLateError` runs if the
+ * page notification reports an error after it was created (for example, blocked by the system).
+ */
+export async function showNotification(title: string, options: NotificationOptions, onLateError?: () => void): Promise<boolean> {
+  try {
+    const n = new Notification(title, options);
+    if (onLateError) n.addEventListener?.("error", onLateError, { once: true });
+    return true;
+  } catch { /* Android Chrome: use the service worker */ }
   const reg = await workerRegistration();
   if (!reg) return false;
   try { await reg.showNotification(title, options); return true; } catch { return false; }
@@ -79,21 +86,45 @@ export function dueItems(forecast: Forecast, subs: Subscription[], daysBefore: r
   ];
 }
 
-/** Shows the items not shown before today; returns how many were shown. */
-export function notify(items: DueItem[], title: string, body: (i: DueItem) => string, today = todayKey()): number {
-  if (!browserEnabled()) return 0;
+/** Delivery keys being shown right now, so two runs at the same time never show one item twice. */
+const pending = new Set<string>();
+
+/** The delivered items (key → day), without entries older than 10 days. */
+function readShown(today: string): Record<string, string> {
   let shown: Record<string, string> = {};
   try { shown = JSON.parse(localStorage.getItem(SHOWN) ?? "{}") as Record<string, string>; } catch { /* ignore */ }
-  // keep the memory small: forget entries older than 10 days
   for (const [k, d] of Object.entries(shown)) if (daysBetween(d, today) > 10) delete shown[k];
-  let n = 0;
-  for (const i of items) {
-    const k = `${i.key}|${today}`;
-    if (shown[k]) continue;
-    void showNotification(title, { body: body(i), tag: k });
-    shown[k] = today;
-    n += 1;
-  }
+  return shown;
+}
+
+/** Changes the stored map; reads it again first, so parallel deliveries do not overwrite each other. */
+function updateShown(today: string, change: (shown: Record<string, string>) => void) {
+  const shown = readShown(today);
+  change(shown);
   try { localStorage.setItem(SHOWN, JSON.stringify(shown)); } catch { /* ignore */ }
+}
+
+/**
+ * Shows the due items not delivered yet today; resolves to how many were delivered.
+ * Only a delivery the browser accepted is remembered (#154): if it is refused, or the service worker
+ * fails later, the item is not marked and the next run on the same day tries it again. An accepted
+ * item is not shown again that day. A notification that reports an error after it was accepted is
+ * forgotten too, so it is retried.
+ */
+export async function notify(items: DueItem[], title: string, body: (i: DueItem) => string, today = todayKey()): Promise<number> {
+  if (!browserEnabled()) return 0;
+  const shown = readShown(today);
+  updateShown(today, () => { /* store the map without old entries */ });
+  const due = items.map((i) => ({ i, k: `${i.key}|${today}` })).filter(({ k }) => !shown[k] && !pending.has(k));
+  for (const { k } of due) pending.add(k);
+  let n = 0;
+  // Started in order, so on desktop the notifications appear in the order of the items.
+  await Promise.all(due.map(async ({ i, k }) => {
+    let ok = false;
+    try {
+      ok = await showNotification(title, { body: body(i), tag: k }, () => updateShown(today, (m) => { delete m[k]; }));
+    } catch { ok = false; } finally { pending.delete(k); }
+    if (ok) { updateShown(today, (m) => { m[k] = today; }); n += 1; }
+  }));
   return n;
 }
