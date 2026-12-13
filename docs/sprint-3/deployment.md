@@ -114,7 +114,33 @@ Run these checks immediately against the live URL (`<LIVE_URL>`):
 ```sh
 # 1. Health check must return 200 {"status":"ok"}
 curl -i <LIVE_URL>/health
+---
 
+## 6. Known Deployment Limitation — Data Persistence
+
+The live MVP is hosted on Render's Free plan, which does not
+support persistent disks. Therefore, the SQLite database is
+stored on an ephemeral filesystem.
+
+In the live demo, data is reset upon every deployment, server
+restart, or spin-down following 15 minutes of inactivity.
+
+### Impact
+
+- Registered user accounts may be lost.
+- Subscriptions, budgets, and notification preferences may be lost.
+- Users may need to register again.
+- Previously issued password-reset links may become invalid.
+- UptimeRobot monitoring does not guarantee data persistence.
+
+### Current Decision
+
+The team will continue using Render's Free plan for the Sprint 3
+live demonstration without upgrading to a paid instance.
+
+Persistent cloud storage remains a future infrastructure improvement.
+Local Docker Compose deployments support persistent storage through
+the named volume mounted at `/data`.
 # 2. Sprint 1 development test tokens MUST be disabled in production (must return 401)
 curl -i <LIVE_URL>/subscriptions -H "Authorization: Bearer test-token-user-1"
 ```
