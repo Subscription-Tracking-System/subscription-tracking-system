@@ -41,5 +41,8 @@ Sign-up and sign-in (`JWT_SECRET`, `AUTH_TEST_TOKENS`): `docs/sprint-3/authentic
 Use Python 3.12. Create and activate an isolated environment before installing
 the pinned validation dependencies.
 
+
+
+
 ```sh
 python -m venv .venv
