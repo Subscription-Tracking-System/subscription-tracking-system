@@ -1,10 +1,6 @@
----
-
 Team 5 – Sprint 1 Individual Contributions Report
 Project Name: Subscription Tracking System
 Repository: https://github.com/Subscription-Tracking-System/subscription-tracking-system
-
----
 
 1. Meriç Nehir Akdeniz
 Student ID: 240204007
