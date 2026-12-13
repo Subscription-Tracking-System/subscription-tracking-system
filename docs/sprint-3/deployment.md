@@ -141,7 +141,7 @@ restart, or spin-down following 15 minutes of inactivity.
 - Users may need to register again.
 - Previously issued password-reset links may become invalid.
 - UptimeRobot monitoring does not guarantee data persistence.
-
+   
 ### Current Decision
 
 The team will continue using Render's Free plan for the Sprint 3
