@@ -114,3 +114,17 @@ curl -i <LIVE_URL>/subscriptions -H "Authorization: Bearer test-token-user-1"
 Expected output for step 2:
 - HTTP status `401 Unauthorized` (`UNAUTHORIZED`)
 - Server logs contain: `Sign-in: accounts only (test tokens are off)`
+
+### Known Deployment Limitation — Data Persistence
+
+The live MVP is hosted on Render's Free plan, which does not support persistent disks.
+
+Although the application uses SQLite at `/data/subscription.db`, the database is stored on an ephemeral filesystem.
+
+In the live demo, data is reset upon every deployment, server restart, or spin-down following 15 minutes of inactivity.
+
+Consequently, registered accounts, subscriptions, budgets, notification preferences, and password-reset tokens may be lost.
+
+Users may need to register again following a database reset.
+
+This is a known hosting limitation of the current zero-cost deployment. Permanent data persistence requires a hosting environment with persistent storage or an external persistent database.
