@@ -66,7 +66,15 @@ docker compose up --build -d
 
 ## 4. Live Cloud Deployment (Persistent Disk Required)
 
-Because SQLite stores state in `/data/subscriptions.db`, the hosting platform **must attach a persistent disk/volume at `/data`** (otherwise data is lost on redeploy or restart). Repository configs are included for Render and Fly.io:
+
+> **Current live demo limitation:** The application is hosted on
+> Render's Free plan, which does not support persistent disks.
+> The persistent disk configuration described below represents
+> the intended deployment architecture, not the current live setup.
+
+Because SQLite stores state in `/data/subscriptions.db`,
+the hosting platform must attach a persistent disk/volume
+at `/data` (otherwise data is lost on redeploy or restart).
 
 ### Option A: Render (`render.yaml`)
 
