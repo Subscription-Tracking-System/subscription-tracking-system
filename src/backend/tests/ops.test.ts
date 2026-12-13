@@ -61,6 +61,7 @@ describe("serving the built UI from the API (one container, one URL)", () => {
   const dir = mkdtempSync(join(tmpdir(), "ui-"));
   writeFileSync(join(dir, "index.html"), "<!doctype html><title>UI</title>");
   writeFileSync(join(dir, "app.js"), "console.log(1)");
+  writeFileSync(join(dir, "sw.js"), "self.addEventListener('install', () => {})");
   const app = createApp({ staticDir: dir });
 
   it("serves index.html at / and assets without a token", async () => {
@@ -68,7 +69,15 @@ describe("serving the built UI from the API (one container, one URL)", () => {
     expect(index.status).toBe(200);
     expect(index.text).toContain("<title>UI</title>");
     expect(index.headers["cache-control"]).toBe("no-cache");
-    expect((await request(app).get("/app.js")).status).toBe(200);
+    const asset = await request(app).get("/app.js");
+    expect([asset.status, asset.headers["cache-control"]]).toEqual([200, "public, max-age=3600"]);
+  });
+
+  it("serves the notification service worker as JavaScript that is always revalidated", async () => {
+    const sw = await request(app).get("/sw.js");
+    expect(sw.status).toBe(200);
+    expect(sw.headers["content-type"]).toMatch(/javascript/);
+    expect(sw.headers["cache-control"]).toBe("no-cache");
   });
 
   it("keeps the API behind the token", async () => {

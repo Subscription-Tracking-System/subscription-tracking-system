@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiProblem, NetworkError, api } from "../api/client";
 import { REMINDER_DAYS, type NotificationSettings, type ReminderDay } from "../api/types";
 import { useI18n, type MessageKey } from "../i18n";
-import { browserEnabled, browserPermission, setBrowserEnabled } from "../lib/browserNotify";
+import { browserEnabled, browserPermission, sendTestNotification, setBrowserEnabled } from "../lib/browserNotify";
 import { useDialog } from "./useDialog";
 
 interface Props { onClose: () => void; onSaved: (s: NotificationSettings) => void; accountEmail?: string | null }
@@ -25,7 +25,7 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
   const [busy, setBusy] = useState(false);
   // #95: the initial GET has its own flag, so a failed load clears aria-busy instead of leaving it on.
   const [loading, setLoading] = useState(true);
-  const perm = browserPermission();
+  const [perm, setPerm] = useState(browserPermission());
 
   useEffect(() => {
     let live = true;
@@ -72,6 +72,16 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
     } catch (e) { fail(e); }
   }
 
+  /** Shows one notification on this device now, so the user can see that the browser and system allow it. */
+  async function testBrowser() {
+    setStatus(null);
+    setError(null);
+    const r = await sendTestNotification(t("push.testTitle"), t("push.testBody"));
+    setPerm(browserPermission());
+    if (r === "sent") setStatus({ key: "notify.browserTestSent" });
+    else setError({ key: r === "blocked" ? "notify.browserBlocked" : r === "unsupported" ? "notify.browserUnsupported" : "notify.browserTestFailed" });
+  }
+
   const text = (m: Msg) => ("key" in m ? t(m.key, m.vars) : m.text);
   const toggleDay = (d: ReminderDay) => setDays((cur) => (cur.includes(d) ? cur.filter((x) => x !== d) : [...cur, d]));
 
@@ -105,6 +115,9 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
               <span>{t("notify.browser")}</span>
             </label>
             <p className="help">{perm === "unsupported" ? t("notify.browserUnsupported") : perm === "denied" ? t("notify.browserBlocked") : t("notify.browserHint")}</p>
+            {perm !== "unsupported" && perm !== "denied" && (
+              <button type="button" className="btn ghost small" onClick={() => void testBrowser()}>{t("notify.browserTest")}</button>
+            )}
           </div>
           <div className="full">
             <button type="button" className="btn ghost small" onClick={() => void test()}>{t("notify.test")}</button>

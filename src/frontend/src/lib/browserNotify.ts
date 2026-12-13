@@ -5,6 +5,10 @@ import { daysBetween, todayKey } from "./dates";
  * Browser notifications (#69, "push" part): while the app is open, the browser shows a system
  * notification for each payment or trial end that is exactly 1, 3 or 7 days away (as chosen in the
  * reminder settings), once per item and day. The choice is per device, so it lives in localStorage.
+ *
+ * Desktop browsers show it with `new Notification()`, as before. Android Chrome refuses that from a page
+ * ("Illegal constructor"), so nothing appeared on phones; there the notification now goes through the
+ * service worker (`/sw.js`) instead.
  */
 const ENABLED = "sts.notify.browser";
 const SHOWN = "sts.notify.shown";
@@ -22,6 +26,44 @@ export async function setBrowserEnabled(on: boolean): Promise<boolean> {
   if (!on || !browserSupported()) return false;
   const p = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
   return p === "granted";
+}
+
+const SW_WAIT_MS = 3000;
+
+/** Registers `/sw.js` once (production build only; the Vite dev server reloads too often for it). */
+export function registerNotificationWorker(): void {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator) || !import.meta.env.PROD) return;
+  navigator.serviceWorker.register("/sw.js").catch(() => { /* notifications fall back to new Notification() */ });
+}
+
+/** The active service worker registration, if this page has one within a few seconds. */
+async function workerRegistration(): Promise<ServiceWorkerRegistration | undefined> {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return undefined;
+  try {
+    if (!(await navigator.serviceWorker.getRegistration())) return undefined;
+    return await Promise.race([
+      navigator.serviceWorker.ready,
+      new Promise<undefined>((r) => setTimeout(() => r(undefined), SW_WAIT_MS)),
+    ]);
+  } catch { return undefined; }
+}
+
+/** Shows one system notification; resolves to whether the browser accepted it. */
+export async function showNotification(title: string, options: NotificationOptions): Promise<boolean> {
+  try { new Notification(title, options); return true; } catch { /* Android Chrome: use the service worker */ }
+  const reg = await workerRegistration();
+  if (!reg) return false;
+  try { await reg.showNotification(title, options); return true; } catch { return false; }
+}
+
+export type TestResult = "sent" | "blocked" | "unsupported" | "failed";
+
+/** "Send a test notification": asks for permission if needed and shows one notification now. */
+export async function sendTestNotification(title: string, body: string): Promise<TestResult> {
+  if (!browserSupported()) return "unsupported";
+  const p = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+  if (p !== "granted") return "blocked";
+  return (await showNotification(title, { body, tag: "sts-test" })) ? "sent" : "failed";
 }
 
 export interface DueItem { key: string; name: string; date: string; trial: boolean; amount: number }
@@ -48,7 +90,7 @@ export function notify(items: DueItem[], title: string, body: (i: DueItem) => st
   for (const i of items) {
     const k = `${i.key}|${today}`;
     if (shown[k]) continue;
-    new Notification(title, { body: body(i), tag: k });
+    void showNotification(title, { body: body(i), tag: k });
     shown[k] = today;
     n += 1;
   }

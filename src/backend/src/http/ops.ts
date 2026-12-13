@@ -61,7 +61,10 @@ export function staticUi(dir: string): Router {
   const root = resolve(dir);
   if (!existsSync(resolve(root, "index.html"))) throw new Error(`STATIC_DIR has no index.html: ${root}`);
   const r = express.Router();
-  r.use(express.static(root, { index: "index.html", maxAge: "1h", setHeaders: (res, path) => { if (path.endsWith("index.html")) res.set("Cache-Control", "no-cache"); } }));
+  r.use(express.static(root, { index: "index.html", maxAge: "1h", setHeaders: (res, path) => {
+    // index.html and the service worker must be revalidated, so a new deploy reaches the browser at once.
+    if (path.endsWith("index.html") || path.endsWith("sw.js")) res.set("Cache-Control", "no-cache");
+  } }));
   return r;
 }
 

@@ -224,3 +224,16 @@ No amount is converted or computed in the UI. The note has a glass background so
 - **Tab / Shift+Tab in the row menu needed two presses.** Tab was cancelled and only closed the menu. Now focus goes back to the row and the key is not cancelled, so the browser moves on to the next or previous control in one press, as in the WAI-ARIA menu pattern. Before the fix, 8 of 8 attempts were wrong; after it, 0 of 8 on desktop and on phone.
 
 Both are covered by unit tests that fail without the fix. Frontend 229 tests on this branch; the QA scripts gave the same results as before.
+
+## Free trial: "First charge" (MVP validation, 13 December)
+
+The validation saw a YouTube Premium trial with **Renews 25 Dec** on the card and a trial end of **31 Dec** in the
+form. Both dates were stored as entered: payments inside a trial are free, and the forecast and calendar already skip
+them. The card simply showed the stored renewal date.
+
+- While a trial runs, the row and the detail panel now show **First charge** with the first paid payment from
+  `GET /dashboard/forecast` (25 Jan in that example). No date or amount is computed in the UI. When the forecast has
+  no payment in the next 12 months, or after the trial, the row shows **Renews** as before.
+- The hint under "Trial ends on" says that the first charge is the first renewal on or after that date.
+- Tests: `src/components/trial-first-charge.test.tsx` (EN and TR).
+

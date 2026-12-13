@@ -8,7 +8,7 @@ Contract: `api/openapi.yaml` v0.5.0, tag **Notifications** (additive; no existin
 | Channel | Where it is set | When it fires |
 |---|---|---|
 | E-mail | Bell button in the header → **Reminders** dialog: address, "Remind me by e-mail", 1 / 3 / 7 days before | The server checks every `REMINDER_INTERVAL_MINUTES` (default 60) and sends one e-mail per user with every payment or free-trial end that is exactly 1, 3 or 7 days away |
-| Browser notification | Same dialog: "Show browser notifications on this device" (asks the browser for permission) | While the app is open in that browser, once per item and day |
+| Browser notification | Same dialog: "Show browser notifications on this device" (asks the browser for permission); **"Send a test notification"** shows one at once | While the app is open in that browser, once per item and day |
 
 - Only **ACTIVE** subscriptions are reminded. While a free trial runs, the trial end is reminded instead of the payments before it.
 - The payment dates come from the same schedule as the calendar and forecast (`src/backend/src/domain/schedule.ts`): monthly repeats, yearly in its month, the 31st on the last day of shorter months.
@@ -79,9 +79,30 @@ services:
 Then: open the app → bell → enter any address, tick "Remind me by e-mail" → Save → **Send a test e-mail** → the mail shows up in Mailpit.
 For a real mailbox, use the SMTP settings of a provider (e.g. `smtps://user:app-password@smtp.gmail.com:465`) as a secret, never in the repository.
 
+## Browser notifications on phones (MVP validation, 13 December)
+
+The Product Owner's validation on a phone saw no browser notification. Two reasons:
+
+1. **Nothing was due that day.** A notification appears only for a payment or trial end exactly 1, 3 or 7 days
+   away (the days chosen in the dialog). The test data had a payment 12 days away and one in 2027.
+2. **A real defect on Android Chrome.** The app showed notifications with `new Notification()`. Android Chrome does
+   not allow that from a page ("Illegal constructor"); it only shows notifications through a service worker. So
+   nothing could ever appear on Android phones.
+
+Fix:
+- `src/frontend/public/sw.js`: a minimal service worker, registered by the production build. It only shows
+  notifications and focuses (or opens) the app when one is clicked. It caches nothing and does not handle network
+  requests, so the app always loads fresh after a deploy. The server sends it with `Cache-Control: no-cache`.
+- `src/lib/browserNotify.ts`: desktop browsers still use `new Notification()` (unchanged). When the browser refuses
+  it, the notification goes through the service worker.
+- **"Send a test notification"** in the Reminders dialog asks for permission if needed and shows one notification
+  immediately, so it can be checked on any device without waiting for a due payment. If the browser does not show
+  it, the dialog says so. iPhone: Safari shows notifications only for an app added to the Home Screen (iOS 16.4+).
+
 ## Tests
 
 - Backend `tests/reminders.test.ts` (runs on in-memory and SQLite storage): due dates for 1/3/7 days and trial ends, schedule edge cases, paused/cancelled skipped, TR/EN texts, settings API and validation, test e-mail, SMTP failure → 500 without internals, one e-mail per user, no repeats on the hourly re-run, retry after failure, nodemailer hand-off.
 - `tests/contract-responses.test.ts`: every status of the three operations matches the contract.
-- Frontend `src/components/notifications.test.tsx`: dialog save / validation / test e-mail / server error / Turkish, browser permission, once-per-day notifications, blocked and unsupported browsers.
+- Frontend `src/components/notifications.test.tsx`: dialog save / validation / test e-mail / server error / Turkish, browser permission, once-per-day notifications, blocked and unsupported browsers; Android-like browser (constructor refused) shows due reminders and the test notification through the service worker; desktop keeps `new Notification()`.
+- Backend `tests/ops.test.ts`: `/sw.js` is served as JavaScript with `Cache-Control: no-cache`.
 - `tests/test_contract.py`: the operations are in scope and the reminder days are limited to 1, 3, 7.
