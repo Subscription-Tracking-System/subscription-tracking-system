@@ -24,7 +24,7 @@ import { Header, type View } from "./components/Header";
 import type { Locale } from "./api/types";
 import { NotificationsDialog } from "./components/NotificationsDialog";
 import { SimulatorView } from "./components/SimulatorView";
-import { EmptyState, SubscriptionList } from "./components/SubscriptionList";
+import { EmptyState, SubscriptionList, firstPaidDates } from "./components/SubscriptionList";
 import { SubscriptionForm } from "./components/SubscriptionForm";
 import { FOCUS_FALLBACK_ID } from "./components/useDialog";
 import { toLoadError, useSubscriptionData } from "./hooks";
@@ -419,7 +419,7 @@ function Workspace({ session }: { session: Session }) {
           )}
           {loaded && !empty && view === "subscriptions" && (
             <SubscriptionList subs={data.subs} busyId={busyId} onAdd={add} onOpen={(sub) => setModal({ type: "detail", id: sub.id })} onEdit={(sub) => setModal({ type: "edit", sub })} onStatus={(sub, st) => void changeStatus(sub, st)} onDelete={(sub) => setModal({ type: "delete", sub })}
-              base={base} onExported={(n, kind) => setToast(t(kind === "xlsx" ? "list.exportedXlsx" : "list.exported", { n }))} />
+              base={base} firstPaid={firstPaidDates(data.forecast.months.flatMap((m) => m.payments), todayKey())} onExported={(n, kind) => setToast(t(kind === "xlsx" ? "list.exportedXlsx" : "list.exported", { n }))} />
           )}
           {loaded && !empty && view === "calendar" && <CalendarView forecast={data.forecast} />}
           {loaded && !empty && view === "simulator" && <SimulatorView key={simOff.n} initialOff={simOff.ids} subs={data.subs} base={base} onError={setError} />}

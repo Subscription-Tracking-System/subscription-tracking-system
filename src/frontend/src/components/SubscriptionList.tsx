@@ -25,13 +25,19 @@ interface Props {
   onExported?: (n: number, kind?: "csv" | "xlsx") => void;
   /** Base currency of the totals, for the note that prices stay in their own currency. */
   base?: Currency;
+  /**
+   * Date of each subscription's next paid payment, from GET /dashboard/forecast (which skips the free
+   * payments inside a trial). During a trial the row shows it as "First charge" instead of the stored
+   * renewal date, which can fall inside the trial (MVP validation: 25 Dec renewal, 31 Dec trial end).
+   */
+  firstPaid?: Readonly<Record<string, string>>;
 }
 
 type SortKey = "added" | "name" | "renewal";
 /** Case and accent insensitive, so "spo" finds "Spotify" and "muzik" finds "Müzik". */
 const fold = (s: string, locale: string) => s.toLocaleLowerCase(locale).normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
-export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus, onDelete, onOpen, onExported, base }: Props) {
+export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus, onDelete, onOpen, onExported, base, firstPaid }: Props) {
   const { t, locale } = useI18n();
   const [filter, setFilter] = useState<"ALL" | SubscriptionStatus>("ALL");
   // Sliding pill behind the pressed filter (visual only).
@@ -166,6 +172,8 @@ export function SubscriptionList({ subs, busyId = null, onAdd, onEdit, onStatus,
       {/* Cancelled: the date is when access ends, not a renewal (final payment feature). */}
       {(() => {
         const fp = finalPayment(s, today);
+        const first = inTrial(s, today) ? firstPaid?.[s.id] : undefined;
+        if (!fp && first) return <div className="sub-renew"><span className="lbl">{t("list.firstCharge")}</span>{formatDate(first, locale)}</div>;
         if (!fp) return <div className="sub-renew"><span className="lbl">{t("list.renews")}</span>{formatDate(s.renewalDate, locale)}</div>;
         return <div className="sub-renew"><span className="lbl">{t(fp.daysLeft < 0 ? "list.accessEnded" : "list.accessEnds")}</span>{formatDate(fp.endsOn, locale)}</div>;
       })()}
@@ -251,4 +259,18 @@ export function EmptyState({ onAdd, onQuick, onSample, sampleBusy = false }: { o
       {onSample && <p className="help sample-hint" id="sample-hint">{t("sample.hint")}</p>}
     </div>
   );
+}
+
+/** A free trial that has not ended yet (cancelled subscriptions show when access ends instead). */
+export const inTrial = (s: Subscription, today: string) =>
+  s.status !== "CANCELLED" && s.trialEndsAt !== undefined && s.trialEndsAt.slice(0, 10) >= today;
+
+/** First upcoming payment per subscription in the forecast; trial payments are not in it (they are free). */
+export function firstPaidDates(payments: readonly { subscriptionId: string; date: string }[], today: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const p of payments) {
+    const d = p.date.slice(0, 10);
+    if (d >= today && (out[p.subscriptionId] === undefined || d < out[p.subscriptionId]!)) out[p.subscriptionId] = d;
+  }
+  return out;
 }

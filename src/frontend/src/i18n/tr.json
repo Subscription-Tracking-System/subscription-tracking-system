@@ -102,7 +102,7 @@
   "form.category": "Kategori",
   "form.trial": "Bu bir ücretsiz deneme",
   "form.trialEndsAt": "Deneme bitiş tarihi",
-  "form.trialHint": "Bu tarihten önceki ödemeler ücretsizdir. Bitmeden 7 gün önce hatırlatılırsınız.",
+  "form.trialHint": "Bu tarihten önceki ödemeler ücretsizdir; ilk ücret, bu tarihte veya sonrasındaki ilk yenilemede alınır. Deneme bitmeden 7 gün önce hatırlatılırsınız.",
   "validation.trialRequired": "Ücretsiz denemenin biteceği tarihi seçin.",
   "catalog.title": "Popüler servisler",
   "catalog.search": "Servis ara",
@@ -186,7 +186,7 @@
   "notify.day3": "3 gün önce",
   "notify.day7": "7 gün önce",
   "notify.browser": "Bu cihazda tarayıcı bildirimi göster",
-  "notify.browserHint": "Uygulama bu tarayıcıda açıkken gösterilir.",
+  "notify.browserHint": "Uygulama bu tarayıcıda açıkken, yukarıda seçtiğiniz gibi 1, 3 veya 7 gün önce gösterilir.",
   "notify.browserBlocked": "Bildirimler bu tarayıcıda engellenmiş. Site ayarlarından izin verin.",
   "notify.browserUnsupported": "Bu tarayıcı bildirimleri desteklemiyor.",
   "notify.test": "Deneme e-postası gönder",
@@ -418,5 +418,11 @@
   "auth.resetButton": "Yeni şifreyi kaydet",
   "auth.err.mismatch": "İki şifre aynı değil.",
   "auth.err.resetToken": "Bu sıfırlama bağlantısı geçersiz, kullanılmış veya süresi dolmuş.",
-  "auth.requestNew": "Yeni bağlantı iste"
+  "auth.requestNew": "Yeni bağlantı iste",
+  "notify.browserTest": "Deneme bildirimi gönder",
+  "notify.browserTestSent": "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin.",
+  "notify.browserTestFailed": "Bu tarayıcı bildirimi göstermedi. Başka bir tarayıcı deneyin; iPhone'da önce uygulamayı ana ekrana ekleyin.",
+  "push.testTitle": "Abonelik Takip Sistemi",
+  "push.testBody": "Deneme bildirimi: hatırlatmalar böyle görünecek.",
+  "list.firstCharge": "İlk ücretli ödeme"
 }

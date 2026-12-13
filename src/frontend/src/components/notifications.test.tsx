@@ -292,3 +292,73 @@ describe("browser notifications (#69)", () => {
     expect(screen.getByText("This browser does not support notifications.")).not.toBeNull();
   });
 });
+
+// Phones: Android Chrome throws "Illegal constructor" for new Notification() and needs the service worker.
+describe("browser notifications through the service worker (MVP validation: no notification on the phone)", () => {
+  const swShown: { title: string; body?: string }[] = [];
+  const installWorker = () => {
+    const reg = { showNotification: vi.fn(async (title: string, o?: NotificationOptions) => { swShown.push({ title, body: o?.body }); }) };
+    Object.defineProperty(navigator, "serviceWorker", {
+      configurable: true,
+      value: { getRegistration: vi.fn(async () => reg), ready: Promise.resolve(reg), register: vi.fn(async () => reg) },
+    });
+    return reg;
+  };
+  class AndroidNotification extends FakeNotification {
+    constructor() { super("never"); shown.pop(); throw new TypeError("Failed to construct 'Notification': Illegal constructor."); }
+  }
+  beforeEach(() => { swShown.length = 0; });
+  afterEach(() => { Reflect.deleteProperty(navigator, "serviceWorker"); });
+
+  it("shows due reminders with the service worker, as Android Chrome requires", async () => {
+    installWorker();
+    vi.stubGlobal("Notification", AndroidNotification);
+    AndroidNotification.permission = "granted";
+    await setBrowserEnabled(true);
+    await renderApp();
+    await waitFor(() => expect(swShown.map((s) => norm(s.body))).toEqual(["Spotify: TRY 60.00 on Dec 1, 2026", "Disney+: free trial ends on Dec 7, 2026"]));
+    expect(shown).toEqual([]);
+  });
+
+  it("desktop: keeps using new Notification() even with a service worker", async () => {
+    const reg = installWorker();
+    FakeNotification.permission = "granted";
+    await setBrowserEnabled(true);
+    expect(notify([{ key: "k", name: "x", date: "2026-12-01", trial: false, amount: 1 }], "t", () => "b", "2026-11-30")).toBe(1);
+    expect(shown).toEqual([{ title: "t", body: "b" }]);
+    expect(reg.showNotification).not.toHaveBeenCalled();
+  });
+
+  it("works with new Notification() when no service worker is registered (desktop development)", async () => {
+    FakeNotification.permission = "granted";
+    await setBrowserEnabled(true);
+    expect(notify([{ key: "k", name: "x", date: "2026-12-01", trial: false, amount: 1 }], "t", () => "b", "2026-11-30")).toBe(1);
+    await waitFor(() => expect(shown).toEqual([{ title: "t", body: "b" }]));
+  });
+
+  it("'Send a test notification' asks for permission and shows one notification now (phone: via the worker)", async () => {
+    const reg = installWorker();
+    vi.stubGlobal("Notification", AndroidNotification);
+    AndroidNotification.permission = "default";
+    await renderApp();
+    const dialog = await openDialog();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Send a test notification" }));
+    expect(await within(dialog).findByRole("status")).toHaveProperty("textContent", expect.stringContaining("A test notification was sent to this device."));
+    expect(FakeNotification.requestPermission).toHaveBeenCalled();
+    expect(reg.showNotification).toHaveBeenCalledWith("Subscription Tracking System", expect.objectContaining({ body: "Test notification: reminders will look like this.", tag: "sts-test" }));
+  });
+
+  it("says so when the browser cannot show it, and hides the button when notifications are blocked", async () => {
+    vi.stubGlobal("Notification", AndroidNotification);
+    AndroidNotification.permission = "granted";
+    await renderApp();
+    let dialog = await openDialog();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Send a test notification" }));
+    expect((await within(dialog).findByRole("alert")).textContent).toContain("This browser did not show the notification.");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    AndroidNotification.permission = "denied";
+    dialog = await openDialog();
+    expect(within(dialog).queryByRole("button", { name: "Send a test notification" })).toBeNull();
+    expect(within(dialog).getByText("Notifications are blocked in this browser. Allow them in the site settings.", { exact: false })).toBeTruthy();
+  });
+});

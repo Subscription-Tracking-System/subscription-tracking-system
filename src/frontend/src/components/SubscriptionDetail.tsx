@@ -105,7 +105,9 @@ export function SubscriptionDetail({ sub, forecast, base, reminderDays, busy, on
           <div><dt>{t("detail.status")}</dt><dd><span className={`badge ${sub.status}`}>{t(`status.${sub.status}`)}</span></dd></div>
           {fp
             ? <div><dt>{t(fp.daysLeft < 0 ? "list.accessEnded" : "list.accessEnds")}</dt><dd>{formatDate(fp.endsOn, locale)}</dd></div>
-            : <div><dt>{t("list.renews")}</dt><dd>{formatDate(sub.renewalDate, locale)}</dd></div>}
+            : trialLeft >= 0 && nextDate
+              ? <div><dt>{t("list.firstCharge")}</dt><dd>{formatDate(nextDate, locale)}</dd></div>
+              : <div><dt>{t("list.renews")}</dt><dd>{formatDate(sub.renewalDate, locale)}</dd></div>}
           {trialLeft >= 0 && <div><dt>{t("detail.trial")}</dt><dd>{dayLabel(sub.trialEndsAt!.slice(0, 10), locale)}</dd></div>}
           <div className="wide">
             <dt>{t("detail.yearly", { currency: base })}</dt>
