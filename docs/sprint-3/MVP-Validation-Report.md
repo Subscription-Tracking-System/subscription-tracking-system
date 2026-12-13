@@ -4,6 +4,7 @@
 **Team:** Team 5 – SENG 321  
 **Project:** Subscription Tracking System  
 **Validation date:** 13 December 2026  
+**Report update:** 13 December 2026 (follow-up team update; PR #150 awaiting review)  
 **Environment:** Live Render deployment, mobile browser; desktop login/logout additionally confirmed by a team member  
 **Reference:** Sprint 3 SRS v0.6  
 **Validation type:** Product Owner manual validation and documented team confirmation
@@ -42,16 +43,16 @@ The following were successfully verified during manual testing:
 - A second account did not display the first account's Netflix or YouTube Premium subscriptions.
 - Desktop login/logout was reported as successfully tested by a team member.
 
-Some checks remain incomplete, including application-restart persistence, scheduled reminder delivery, and actual browser notification display. Several observed date/forecast behaviors also require review.
+Some checks remain incomplete, including application-restart persistence and scheduled reminder delivery. The team later clarified two earlier findings and reported fixes in PR #150: Android Chrome notifications now use a service worker, with an immediate test-notification control, and trial subscriptions now display the first paid charge date. PR #150 is awaiting review; these changes should be revalidated after review/merge. The forecast and reminder-timing observations described below were also clarified by the team.
 
 ## 4. Validation Results
 
 | Requirement | Feature | Result |
 |---|---|---|
 | US-07 | Categories and category chart | PASS |
-| US-08 | Free-trial tracking | PARTIAL |
-| US-09 | Payment calendar and reminders | PARTIAL |
-| US-10 | Twelve-month forecast | REVIEW REQUIRED |
+| US-08 | Free-trial tracking | PARTIAL (fix reported; PR #150 awaiting review) |
+| US-09 | Payment calendar and reminders | PARTIAL (notification fix reported; PR #150 awaiting review) |
+| US-10 | Twelve-month forecast | PASS for the observed zero-total case; broader coverage still requires validation |
 | US-11 | Monthly budget and warnings | PASS |
 | US-12 | Scenario simulator | PASS |
 | US-13 | Smart savings assistant | PASS |
@@ -71,7 +72,7 @@ Some checks remain incomplete, including application-restart persistence, schedu
 
 ### 4.2 US-08 – Free-Trial Tracking
 
-**Result: PARTIAL**
+**Result: PARTIAL (follow-up fix reported; PR #150 awaiting review)**
 
 A YouTube Premium subscription was created with the free-trial option enabled.
 
@@ -86,33 +87,37 @@ Observed information while the trial flag was enabled:
 
 The user subsequently removed the free-trial flag and updated the subscription price to TRY 30/month. The subscription card then displayed the active subscription at TRY 30/month without the trial label. This verifies that the trial flag and price can be edited, but it does not verify the dedicated free-trial cancellation workflow or the required avoided-charge message.
 
-The cancellation message and avoided-charge calculation remain **NOT VERIFIED**.
+The team subsequently reported that the subscription card was changed to display **“First charge”** using the first paid payment date from the forecast, rather than a renewal date that falls within the free-trial period. The example shared by the team displayed 25 January as the first paid charge. This change is included in PR #150 and is awaiting review; it has not yet been independently revalidated in this report.
+
+The dedicated free-trial cancellation workflow and required avoided-charge message remain **NOT VERIFIED**.
 
 ### 4.3 US-09 – Payment Calendar and Reminders
 
-**Result: PARTIAL**
+**Result: PARTIAL (notification fix reported; PR #150 awaiting review)**
 
 - The Payment Calendar opened and supported month navigation.
 - The calendar displayed a payment entry for YouTube Premium on 25 December 2026.
 - The displayed payment amount was TRY 30.00.
 - The December 2026 calendar showed one payment and a monthly total of TRY 30.00.
 - A test email was successfully received at an accessible email address.
-- Browser notification permission was enabled and saved.
+- Browser notification permission was enabled and saved during the original validation.
+- The original attempt did not produce a browser notification on Android Chrome.
+- In a follow-up team update, the developer reported that Android Chrome notification delivery was corrected to use a service worker and that a **“Send test notification”** button was added to the Reminders dialog. These changes are included in PR #150, which is awaiting review. They require revalidation after review/merge.
 
 **Outstanding checks:**
-- Actual scheduled email reminder delivery on the selected 1-, 3-, or 7-day schedule was not verified.
-- The browser notification did not appear during the attempted test while the application was open.
+- Actual scheduled email reminder delivery on the selected 1-, 3-, or 7-day schedule was not verified. The team reported that planned email reminders are affected by the Render free plan; a team decision is pending.
+- The immediate test-notification control and Android Chrome notification behavior have not yet been independently re-tested after the reported fix.
 - The twelve-month overview displayed December 2026 through November 2027; December 2027 was outside that overview.
 
 ### 4.4 US-10 – Twelve-Month Forecast
 
-**Result: REVIEW REQUIRED**
+**Result: PASS for the observed zero-total case; broader coverage still requires validation**
 
 The Dashboard displayed a twelve-month forecast total of TRY 0.00 during the test.
 
 At the time, Netflix was active at TRY 500/month and its next renewal date was displayed as 13 December 2027. That date was outside the displayed forecast period of December 2026 through November 2027.
 
-The zero forecast therefore cannot be classified as a confirmed calculation defect from this observation alone. Further testing is required to establish how the forecast handles subscriptions whose next renewal date falls outside the displayed period and how recurring billing cycles are projected.
+The team subsequently confirmed that this zero forecast was expected for the observed data: Netflix's next renewal date was 13 December 2027, which falls outside the displayed twelve-month period (December 2026 through November 2027). Therefore, the TRY 0.00 result in this specific test is not a confirmed calculation defect. Broader forecast behavior across different renewal dates and billing cycles should still be validated.
 
 ### 4.5 US-11 – Monthly Budget Limit and Warning
 
@@ -194,9 +199,9 @@ Registration edge cases, authentication failure handling, and broader security t
 
 ## 5. Additional Observations and Issues
 
-### 5.1 Free-Trial Date Inconsistency
+### 5.1 Free-Trial Date Display – Follow-Up Fix Reported
 
-While the YouTube Premium free-trial flag was enabled, the subscription card displayed a renewal date of 25 December 2026, while the edit form displayed a trial end date of 31 December 2026. The dates should be reviewed for consistency.
+During the original validation, the YouTube Premium subscription card displayed a renewal date of 25 December 2026, while the edit form displayed a trial end date of 31 December 2026. The team later reported that the card was updated to show **“First charge”** using the first paid payment date from the forecast (the example shared showed 25 January), rather than a date within the trial period. The change is included in PR #150 and is awaiting review. The updated behavior still requires independent verification after review/merge.
 
 ### 5.2 Subscription Visibility After Pause Action
 
@@ -206,23 +211,24 @@ The underlying cause was not established. This should be investigated as a poten
 
 ### 5.3 Forecast and Calendar Coverage
 
-The twelve-month overview displayed December 2026 through November 2027, while the Netflix renewal date was displayed as 13 December 2027. Further validation is required to confirm the expected behavior for renewal dates outside the visible period.
+The twelve-month overview displayed December 2026 through November 2027, while the Netflix renewal date was displayed as 13 December 2027. The team confirmed that the TRY 0.00 forecast for this test was expected because the next Netflix renewal falls outside the forecast window. Further testing is still required for other renewal dates and billing cycles, and to confirm expected calendar behavior for payments outside the visible twelve-month overview.
 
-### 5.4 Browser Notification Display
+### 5.4 Browser Notification Display – Follow-Up Fix Reported
 
-Browser notification permission was enabled and saved. However, no browser notification appeared during the attempted test while the application was open. The permission setting was therefore verified, but actual notification display was not successful in this test environment.
+Browser notification permission was enabled and saved during the original validation, but no notification appeared on Android Chrome. The team later reported that this was an Android Chrome implementation issue and that notification delivery was corrected to use a service worker. A **“Send test notification”** button was also added to the Reminders dialog so the behavior can be tested immediately without waiting for a scheduled reminder. These changes are included in PR #150, which is awaiting review. The fix and test control have not yet been independently revalidated.
 
 ## 6. Outstanding Validation
 
 The following checks remain open:
 
-1. Verify data persistence after an application/server restart.
-2. Verify actual scheduled email reminder delivery on the configured schedule.
-3. Investigate the free-trial renewal-date inconsistency.
+1. Verify data persistence after an application/server restart. The team reported that data loss after a restart is related to the Render free plan; a team decision is pending.
+2. Verify actual scheduled email reminder delivery on the configured schedule. The team reported that planned email reminders are affected by the Render free plan; a team decision is pending.
+3. Re-test the first-paid-charge date display for free-trial subscriptions after PR #150 is reviewed and merged.
 4. Verify the dedicated free-trial cancellation flow and the required avoided-charge message.
-5. Investigate browser notification display and repeat the test in a supported browser/desktop environment.
+5. Re-test Android Chrome notification delivery and the immediate test-notification button after PR #150 is reviewed and merged.
 6. Further validate forecast calculations for different renewal dates and billing cycles.
 7. Confirm expected calendar behavior for payments outside the displayed twelve-month overview.
+8. Track the team decision on the Render deployment limitations and agree on the intended persistence and scheduled-email validation environment.
 
 These items are not all confirmed defects. Items marked as outstanding require further evidence before a pass/fail conclusion can be made.
 
@@ -230,15 +236,15 @@ These items are not all confirmed defects. Items marked as outstanding require f
 
 The deployed MVP demonstrated substantial implementation of the Sprint 3 requirements. The category chart, budget configuration and thresholds, scenario simulator, savings suggestions, predefined subscription selection, payment calendar entry, sign-in/session data retention, and tested user data separation were successfully observed.
 
-The main areas requiring further review are free-trial date consistency, browser notification display, scheduled reminder delivery, application-restart persistence, and forecast/calendar coverage.
+The main areas requiring further review are the independent verification of the reported PR #150 fixes, scheduled reminder delivery, application-restart persistence, the dedicated free-trial cancellation flow, and broader forecast/calendar coverage. The observed zero forecast for a renewal date outside the forecast window was clarified by the team as expected behavior.
 
 This report records the behavior observed during Product Owner manual validation and documented team confirmation. It is not a full technical, security, or regression test.
 
 ## 8. Conclusion
 
-The MVP has demonstrated the principal Sprint 3 capabilities in the tested environment. The verified results provide a basis for continued acceptance review.
+The MVP has demonstrated the principal Sprint 3 capabilities in the tested environment. Follow-up team feedback clarified that the observed zero forecast was expected for a renewal date outside the twelve-month window. The team also reported fixes for Android Chrome notifications and free-trial first-charge date display in PR #150; that pull request is awaiting review and the changes require independent revalidation after merge.
 
-Outstanding checks and identified inconsistencies should be reviewed by the development team before final Sprint 3 acceptance.
+Application-restart persistence and scheduled email reminders remain subject to a team decision because of reported Render free-plan limitations. The dedicated free-trial cancellation flow and broader regression checks also remain open. These items should be addressed or explicitly accepted by the team before final Sprint 3 acceptance.
 
 **Prepared by:** Product Owner – Team 5  
 **Document:** MVP Validation Report  
