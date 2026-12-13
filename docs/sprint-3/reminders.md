@@ -99,10 +99,16 @@ Fix:
   immediately, so it can be checked on any device without waiting for a due payment. If the browser does not show
   it, the dialog says so. iPhone: Safari shows notifications only for an app added to the Home Screen (iOS 16.4+).
 
+**#154 (Pelin, P1): only delivered notifications are remembered.** A notification is marked as shown for the day
+(`sts.notify.shown`) only after the browser accepted it: `new Notification()` did not throw, or the service worker's
+`showNotification` resolved. A refused or later failing delivery is not marked, so the next run on the same day (for
+example after a reload) tries it again; a page notification that reports an `error` event after it was shown is
+forgotten as well. A delivered reminder is still shown only once a day, also when two runs happen at the same time.
+
 ## Tests
 
 - Backend `tests/reminders.test.ts` (runs on in-memory and SQLite storage): due dates for 1/3/7 days and trial ends, schedule edge cases, paused/cancelled skipped, TR/EN texts, settings API and validation, test e-mail, SMTP failure → 500 without internals, one e-mail per user, no repeats on the hourly re-run, retry after failure, nodemailer hand-off.
 - `tests/contract-responses.test.ts`: every status of the three operations matches the contract.
-- Frontend `src/components/notifications.test.tsx`: dialog save / validation / test e-mail / server error / Turkish, browser permission, once-per-day notifications, blocked and unsupported browsers; Android-like browser (constructor refused) shows due reminders and the test notification through the service worker; desktop keeps `new Notification()`.
+- Frontend `src/components/notifications.test.tsx`: dialog save / validation / test e-mail / server error / Turkish, browser permission, once-per-day notifications, blocked and unsupported browsers; Android-like browser (constructor refused) shows due reminders and the test notification through the service worker; desktop keeps `new Notification()`. #154: rejected delivery → retried the same day, same-day dedup after success (also two runs at once), delayed worker failure and late page `error` event.
 - Backend `tests/ops.test.ts`: `/sw.js` is served as JavaScript with `Cache-Control: no-cache`.
 - `tests/test_contract.py`: the operations are in scope and the reminder days are limited to 1, 3, 7.

@@ -269,12 +269,12 @@ describe("browser notifications (#69)", () => {
   it("stays off without permission and forgets old entries", async () => {
     FakeNotification.permission = "denied";
     expect(await setBrowserEnabled(true)).toBe(false);
-    expect(notify([{ key: "k", name: "x", date: "2026-12-01", trial: false, amount: 1 }], "t", () => "b")).toBe(0);
+    expect(await notify([{ key: "k", name: "x", date: "2026-12-01", trial: false, amount: 1 }], "t", () => "b")).toBe(0);
     expect(await setBrowserEnabled(false)).toBe(false);
     FakeNotification.permission = "granted";
     await setBrowserEnabled(true);
     localStorage.setItem("sts.notify.shown", JSON.stringify({ "old|2026-11-01": "2026-11-01" }));
-    expect(notify([{ key: "k", name: "x", date: "2026-12-01", trial: false, amount: 1 }], "t", () => "b", "2026-11-30")).toBe(1);
+    expect(await notify([{ key: "k", name: "x", date: "2026-12-01", trial: false, amount: 1 }], "t", () => "b", "2026-11-30")).toBe(1);
     expect(Object.keys(JSON.parse(localStorage.getItem("sts.notify.shown")!))).toEqual(["k|2026-11-30"]);
   });
 
@@ -324,7 +324,7 @@ describe("browser notifications through the service worker (MVP validation: no n
     const reg = installWorker();
     FakeNotification.permission = "granted";
     await setBrowserEnabled(true);
-    expect(notify([{ key: "k", name: "x", date: "2026-12-01", trial: false, amount: 1 }], "t", () => "b", "2026-11-30")).toBe(1);
+    expect(await notify([{ key: "k", name: "x", date: "2026-12-01", trial: false, amount: 1 }], "t", () => "b", "2026-11-30")).toBe(1);
     expect(shown).toEqual([{ title: "t", body: "b" }]);
     expect(reg.showNotification).not.toHaveBeenCalled();
   });
@@ -332,7 +332,7 @@ describe("browser notifications through the service worker (MVP validation: no n
   it("works with new Notification() when no service worker is registered (desktop development)", async () => {
     FakeNotification.permission = "granted";
     await setBrowserEnabled(true);
-    expect(notify([{ key: "k", name: "x", date: "2026-12-01", trial: false, amount: 1 }], "t", () => "b", "2026-11-30")).toBe(1);
+    expect(await notify([{ key: "k", name: "x", date: "2026-12-01", trial: false, amount: 1 }], "t", () => "b", "2026-11-30")).toBe(1);
     await waitFor(() => expect(shown).toEqual([{ title: "t", body: "b" }]));
   });
 
@@ -360,5 +360,76 @@ describe("browser notifications through the service worker (MVP validation: no n
     dialog = await openDialog();
     expect(within(dialog).queryByRole("button", { name: "Send a test notification" })).toBeNull();
     expect(within(dialog).getByText("Notifications are blocked in this browser. Allow them in the site settings.", { exact: false })).toBeTruthy();
+  });
+});
+
+// #154 (Pelin, P1): a failed delivery was stored as shown, so the reminder never came that day.
+describe("only delivered notifications are remembered (#154)", () => {
+  const item = { key: "P|SUB-1|2026-12-14", name: "Netflix", date: "2026-12-14", trial: false, amount: 500 };
+  const marks = () => Object.keys(JSON.parse(localStorage.getItem("sts.notify.shown") ?? "{}"));
+  /** Phone-like browser: the page constructor is refused, the worker decides delivery. */
+  const phone = (show: (title: string, o?: NotificationOptions) => Promise<void>) => {
+    class Refused extends FakeNotification { constructor() { super("x"); shown.pop(); throw new TypeError("Illegal constructor"); } }
+    vi.stubGlobal("Notification", Refused);
+    Refused.permission = "granted";
+    const reg = { showNotification: vi.fn(show) };
+    Object.defineProperty(navigator, "serviceWorker", { configurable: true, value: { getRegistration: vi.fn(async () => reg), ready: Promise.resolve(reg) } });
+    return reg;
+  };
+  beforeEach(async () => { FakeNotification.permission = "granted"; await setBrowserEnabled(true); });
+  afterEach(() => { Reflect.deleteProperty(navigator, "serviceWorker"); });
+
+  it("rejected delivery → not marked; the next run on the same day delivers it (recovery)", async () => {
+    let fail = true;
+    const reg = phone(async () => { if (fail) throw new Error("worker failed"); });
+    expect(await notify([item], "t", () => "b", "2026-12-13")).toBe(0);
+    expect(marks()).toEqual([]);
+    fail = false; // delivery works again, same day (e.g. after a reload)
+    expect(await notify([item], "t", () => "b", "2026-12-13")).toBe(1);
+    expect(reg.showNotification).toHaveBeenCalledTimes(2);
+    expect(marks()).toEqual(["P|SUB-1|2026-12-14|2026-12-13"]);
+  });
+
+  it("same-day dedup: after a successful delivery the same reminder is not shown again that day", async () => {
+    const reg = phone(async () => {});
+    expect(await notify([item], "t", () => "b", "2026-12-13")).toBe(1);
+    expect(await notify([item], "t", () => "b", "2026-12-13")).toBe(0);
+    // two runs at the same moment (e.g. a refresh while delivering) still show it only once
+    const [a, b] = await Promise.all([notify([item], "t", () => "b", "2026-12-14"), notify([item], "t", () => "b", "2026-12-14")]);
+    expect(a + b).toBe(1);
+    expect(reg.showNotification).toHaveBeenCalledTimes(2);
+    // desktop page API: the same rule
+    Reflect.deleteProperty(navigator, "serviceWorker");
+    vi.stubGlobal("Notification", FakeNotification);
+    localStorage.removeItem("sts.notify.shown");
+    expect(await notify([item], "t", () => "b", "2026-12-13")).toBe(1);
+    expect(await notify([item], "t", () => "b", "2026-12-13")).toBe(0);
+    expect(shown).toEqual([{ title: "t", body: "b" }]);
+  });
+
+  it("delayed async error: a worker that fails later, and a page notification that errors after it was shown, are retried", async () => {
+    // worker rejects only after a delay
+    const reg = phone(() => new Promise((_, reject) => setTimeout(() => reject(new Error("late failure")), 30)));
+    expect(await notify([item], "t", () => "b", "2026-12-13")).toBe(0);
+    expect(marks()).toEqual([]);
+    reg.showNotification.mockImplementation(async () => {});
+    expect(await notify([item], "t", () => "b", "2026-12-13")).toBe(1);
+    expect(marks()).toEqual(["P|SUB-1|2026-12-14|2026-12-13"]);
+    // desktop: accepted, then the system reports an error → forgotten, retried next run
+    Reflect.deleteProperty(navigator, "serviceWorker");
+    localStorage.removeItem("sts.notify.shown");
+    const created: EventTarget[] = [];
+    class Late extends EventTarget {
+      static permission: NotificationPermission = "granted";
+      static requestPermission = FakeNotification.requestPermission;
+      constructor() { super(); created.push(this); }
+    }
+    vi.stubGlobal("Notification", Late);
+    expect(await notify([item], "t", () => "b", "2026-12-13")).toBe(1);
+    expect(marks()).toEqual(["P|SUB-1|2026-12-14|2026-12-13"]);
+    created[0]!.dispatchEvent(new Event("error"));
+    expect(marks()).toEqual([]);
+    expect(await notify([item], "t", () => "b", "2026-12-13")).toBe(1);
+    expect(created).toHaveLength(2);
   });
 });

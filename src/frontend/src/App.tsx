@@ -137,7 +137,7 @@ function Workspace({ session }: { session: Session }) {
   useEffect(() => {
     if (!data || !reminderDays) return;
     const items = dueItems(data.forecast, data.subs, reminderDays);
-    notify(items, t("push.title"), (i) => (i.trial
+    void notify(items, t("push.title"), (i) => (i.trial
       ? t("push.trial", { name: i.name, date: dayLabel(i.date, locale) })
       : t("push.payment", { name: i.name, amount: formatMoney(i.amount, locale, data.forecast.baseCurrency), date: dayLabel(i.date, locale) })));
   }, [data, reminderDays, t, locale]);
