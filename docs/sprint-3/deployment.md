@@ -66,7 +66,15 @@ docker compose up --build -d
 
 ## 4. Live Cloud Deployment (Persistent Disk Required)
 
-Because SQLite stores state in `/data/subscriptions.db`, the hosting platform **must attach a persistent disk/volume at `/data`** (otherwise data is lost on redeploy or restart). Repository configs are included for Render and Fly.io:
+
+> **Current live demo limitation:** The application is hosted on
+> Render's Free plan, which does not support persistent disks.
+> The persistent disk configuration described below represents
+> the intended deployment architecture, not the current live setup.
+
+Because SQLite stores state in `/data/subscriptions.db`,
+the hosting platform must attach a persistent disk/volume
+at `/data` (otherwise data is lost on redeploy or restart).
 
 ### Option A: Render (`render.yaml`)
 
@@ -114,3 +122,44 @@ curl -i <LIVE_URL>/subscriptions -H "Authorization: Bearer test-token-user-1"
 Expected output for step 2:
 - HTTP status `401 Unauthorized` (`UNAUTHORIZED`)
 - Server logs contain: `Sign-in: accounts only (test tokens are off)`
+
+---
+
+## 6. Known Deployment Limitation — Data Persistence
+
+The live MVP is hosted on Render's Free plan, which does not
+support persistent disks. Therefore, the SQLite database is
+stored on an ephemeral filesystem.
+
+In the live demo, data is reset upon every deployment, server
+restart, or spin-down following 15 minutes of inactivity.
+
+### Serverless Persistence Note (Render)
+
+On the free tier, the container's local storage is ephemeral.
+Any redeployment or full container restart resets SQLite data.
+
+Persistence is verified locally and in Docker (see S3-DB-01
+in the test report), but is NOT guaranteed across Render
+redeployments.
+
+For the Sprint 3 live demo, data will be seeded immediately
+before the demonstration, and merges will be frozen after
+the final deployment to preserve state.
+
+### Impact
+
+- Registered user accounts may be lost.
+- Subscriptions, budgets, and notification preferences may be lost.
+- Users may need to register again.
+- Previously issued password-reset links may become invalid.
+- UptimeRobot monitoring does not guarantee data persistence.
+   
+### Current Decision
+
+The team will continue using Render's Free plan for the Sprint 3
+live demonstration without upgrading to a paid instance.
+
+Persistent cloud storage remains a future infrastructure improvement.
+Local Docker Compose deployments support persistent storage through
+the named volume mounted at `/data`.
