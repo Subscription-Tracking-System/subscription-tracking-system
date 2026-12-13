@@ -1,0 +1,246 @@
+{
+  "list": [
+    {
+      "id": "SUB-8091",
+      "name": "YouTube Premium",
+      "price": 120,
+      "currency": "TRY",
+      "billingCycle": "MONTHLY",
+      "renewalDate": "2026-12-25T00:00:00Z",
+      "status": "ACTIVE",
+      "category": "OTHER",
+      "trialEndsAt": "2026-12-31T00:00:00Z"
+    }
+  ],
+  "summary": {
+    "totalMonthlyExpense": 120,
+    "baseCurrency": "TRY",
+    "activeSubscriptionsCount": 1,
+    "totalYearlyExpense": 1440,
+    "byCategory": [
+      {
+        "category": "OTHER",
+        "monthlyTotal": 120,
+        "count": 1
+      }
+    ]
+  },
+  "forecast": {
+    "baseCurrency": "TRY",
+    "months": [
+      {
+        "month": "2026-12",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-01",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8091",
+            "name": "YouTube Premium",
+            "category": "OTHER",
+            "date": "2027-01-25",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "month": "2027-02",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8091",
+            "name": "YouTube Premium",
+            "category": "OTHER",
+            "date": "2027-02-25",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "month": "2027-03",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8091",
+            "name": "YouTube Premium",
+            "category": "OTHER",
+            "date": "2027-03-25",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "month": "2027-04",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8091",
+            "name": "YouTube Premium",
+            "category": "OTHER",
+            "date": "2027-04-25",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "month": "2027-05",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8091",
+            "name": "YouTube Premium",
+            "category": "OTHER",
+            "date": "2027-05-25",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "month": "2027-06",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8091",
+            "name": "YouTube Premium",
+            "category": "OTHER",
+            "date": "2027-06-25",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "month": "2027-07",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8091",
+            "name": "YouTube Premium",
+            "category": "OTHER",
+            "date": "2027-07-25",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "month": "2027-08",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8091",
+            "name": "YouTube Premium",
+            "category": "OTHER",
+            "date": "2027-08-25",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "month": "2027-09",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8091",
+            "name": "YouTube Premium",
+            "category": "OTHER",
+            "date": "2027-09-25",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "month": "2027-10",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8091",
+            "name": "YouTube Premium",
+            "category": "OTHER",
+            "date": "2027-10-25",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "month": "2027-11",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8091",
+            "name": "YouTube Premium",
+            "category": "OTHER",
+            "date": "2027-11-25",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      }
+    ],
+    "total": 1320
+  },
+  "unchangedAfterReload": true,
+  "create": [
+    {
+      "request": {
+        "name": "YouTube Premium",
+        "price": 120,
+        "currency": "TRY",
+        "billingCycle": "MONTHLY",
+        "renewalDate": "2026-12-25T00:00:00Z",
+        "category": "OTHER",
+        "trialEndsAt": "2026-12-31T00:00:00Z"
+      },
+      "status": 201,
+      "response": {
+        "id": "SUB-8091",
+        "name": "YouTube Premium",
+        "price": 120,
+        "currency": "TRY",
+        "billingCycle": "MONTHLY",
+        "renewalDate": "2026-12-25T00:00:00Z",
+        "status": "ACTIVE",
+        "category": "OTHER",
+        "trialEndsAt": "2026-12-31T00:00:00Z"
+      }
+    }
+  ],
+  "commit": "fe3e0c60eaa99c639906c40ffd0eb9405f88b84a",
+  "browserChecks": [
+    "2026-12-13T12:00:00.000Z",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "POST subscriptions 201",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "EDIT 2026-12-25 2026-12-31",
+    "month 0 2026-12-01 True []",
+    "month 1 2027-01-01 True [['2027-01-25', '25\\nYouTube Premium']]",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "EDIT 2026-12-25 2026-12-31",
+    "month 0 2026-12-01 True []",
+    "month 1 2027-01-01 True [['2027-01-25', '25\\nYouTube Premium']]"
+  ]
+}

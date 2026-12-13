@@ -1,5 +1,54 @@
 # Sprint 3 Frontend Requirements Traceability Matrix
 
+## Kapanış takibi · 12 Aralık 2026 · bf79d20
+
+| Alan | Güncel sonuç | Kanıt |
+|---|---|---|
+| GitHub | Kontrol sırasında develop ve #133 HEAD aynıydı. #84 ve #68 teslim edildi. #80, #66, #4 mevcut yorumları yeterli. #83, #82, #81, #75, #67 yalnız frontend kapsamında incelendi. | [#84](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/84#issuecomment-7657293972) · [#68](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/68#issuecomment-7657294411) |
+| WCAG AA kontrast | Önceki 20 eksik axe sonucunun 736 hedefi incelendi. Chrome 158 ölçümü 24 Pass, 0 Fail, 712 Not Verified. Tam uygunluk teyit edilmedi. | [Satırlar](closure-bf79d20/verification/decisions.csv) · [Gruplar](closure-bf79d20/verification/groups.csv) |
+| #69 · Windows ödeme hatırlatması | Bildirim merkezi **PASS**, abonelik adı **PASS**, banner **Not Verified**. Pelin, görünür Chrome oturumunda 13 Aralık vadeli QA69-3850b7 ödemesini Windows bildirim merkezinde doğru adla gördü. Önceki manuel FAIL tarihsel kayıt olarak korundu. | [Gözlem](closure-bf79d20/windows69/3850b7-observation.md) · [Chrome olayları](closure-bf79d20/windows69/3850b7.jsonl) · [Önceki FAIL](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7475572267) |
+| #69 · Aynı gün tekrar engeli | **PASS**. İlk oturum kapanmıştı. Ayrı headless Chrome 158.0.8127.108 oturumunda QA69-dedup-977e55 için ilk çağrı 1, yenilemeden sonra günlük kayıt okuması 1, 5 saniyede ek çağrı 0. İzin ve kayıt değişmedi. Windows görünürlüğü bu koşuda ölçülmedi. | [İzole SQLite ve yerel production build kaydı](closure-bf79d20/windows69/dedup-977e55.jsonl) |
+| Manuel takip | #69 açık. Banner, Figma sürümü ve Excel virgüllü doğrudan açma kontrolü bekliyor. | [Yöntem ve adımlar](closure-bf79d20/README.md) |
+
+### Bağımsız doğrulama · 12 Aralık 2026 · bf79d20
+
+[Furkan’ın #133 incelemesi](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/133#pullrequestreview-6315017503) aynı commit üzerinde frontend 239/239, backend 324/324 (memory ve SQLite), production smoke 57/57 ve contract kontrollerinin geçtiğini bildiriyor. Furkan, Pelin’in betikleriyle odak, gezinme ve boyut değişiminde 0 uyumsuzluk, CSV/XLSX ayraçlarında doğru sonuç ve döviz değişiminde 8/8 Undo kaydetti. Bu sonuçlar bağımsız ekip kanıtıdır. Masaüstü Excel’de CSV’nin doğrudan açılması ayrıca doğrulanmalı.
+
+[#69 yayımlanan sonuç](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7659083672) · [Pelin’in onayı](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/133#pullrequestreview-6313096908) · [Test özeti](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/133#issuecomment-7652482830)
+
+## PR #133 · 12 Aralık 2026 · Güncel frontend matrisi
+
+### DevOps doğrulamaları · 12 Aralık 2026 · bf79d20
+
+Mona’nın bildirdiği sonuçlar yerel frontend koşusundan ayrıdır. Aşağıdaki tarihsel kayıtlardaki güvenlik ve canlı reset e-postası bekleme durumlarını günceller.
+
+| İzlenen alan | DevOps sonucu | Kaynak (TSİ) |
+|---|---|---|
+| #133 güvenlik | Gitleaks 11/11 bulgu gerekçeli kapatıldı, açık bulgu yok. Production JWT sırrı yenilendi. Render yeniden dağıtımı, test token’ının reddi ve normal hesap erişimi doğrulandı. | [Mona · 16.40](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/133#issuecomment-7652590453) |
+| #139 canlı SMTP | Render üzerinde Brevo ile TR/EN reset e-postası teslimi, bağlantı, formlar, şifre değişimi, eski şifrenin reddi, yeni giriş ve aboneliklere erişim başarılı. | [Mona · 18.57](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/139#issuecomment-7654928722) |
+| #69 ödeme hatırlatması | Önceki ayrı canlı doğrulamada 1/3/7 gün otomatik teslim başarılı. Windows banner görünürlüğü açık. | [Mona · #69](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7462102150) |
+
+[Arşiv ve geçmiş](closure-bf79d20/README.md) · [CI kaydı](evidence/frontend-qa/2026-12-12/pr133-bf79d20/github-ci.json)
+
+### Nihai yerel ölçümler
+
+Node 22.22.0, Windows Chrome 158.0.8127.108, izole SQLite ve yerel API kullanıldı. Mobil sonuçlar Chrome emülasyonudur.
+
+| İzlenen gereksinim | Sonuç | Kanıt |
+|---|---|---|
+| #84 · Frontend regresyon | 14 dosya, 239/239 Vitest. Statements %97,64 · branches %90,42 · functions %88,97 · lines %97,64 | [Test](evidence/frontend-qa/2026-12-12/pr133-bf79d20/frontend-test.log) · [V8](evidence/frontend-qa/2026-12-12/pr133-bf79d20/coverage-summary.json) |
+| #139 · Parola sıfırlama | 40/40 Chrome. #140 StrictMode 4/4 + production 4/4. #141 aktif oturum 4/4 | [Temel](evidence/frontend-qa/2026-12-12/pr133-bf79d20/password-reset/results.json) · [Ek](evidence/frontend-qa/2026-12-12/pr133-bf79d20/password-reset-supplement/results.json) |
+| #133 · Production | Build başarılı, Chrome smoke 57/57 | [Build](evidence/frontend-qa/2026-12-12/pr133-bf79d20/frontend-build.log) · [Smoke](evidence/frontend-qa/2026-12-12/pr133-bf79d20/smoke/run.log) |
+| #137 · Undo | 8/8 geri yükleme ve 8/8 süre kontrolü | [Chrome](evidence/frontend-qa/2026-12-12/pr133-bf79d20/undo/results.json) |
+| #132 · Son hedef | 80/80 + 16/16 | [Ardışık](evidence/frontend-qa/2026-12-12/pr133-bf79d20/navigation/targeted-results.json) · [Yakın eşzamanlı](evidence/frontend-qa/2026-12-12/pr133-bf79d20/rapid-keyboard/targeted-results.json) |
+| #120 · Satır menüsü odağı | Tab ve Shift+Tab 8/8 | [Odak](evidence/frontend-qa/2026-12-12/pr133-bf79d20/navigation/targeted-results.json) |
+| #110 · Ad ve #111 · Kontrast | 6/6 ad grubu, 36/36 ve 16/16 kontrast ölçümü | [Chrome](evidence/frontend-qa/2026-12-12/pr133-bf79d20/a11y/browser-results.json) |
+| Erişilebilirlik | axe-core 4.11.1 ile 20 tarama, 0 ihlal, 20 eksik color-contrast sonucu | [axe](evidence/frontend-qa/2026-12-12/pr133-bf79d20/a11y/axe/axe.json) |
+
+## Önceki adaylara ait tarihsel kayıtlar
+
+Aşağıdaki bölümler bf79d20 içindeki eski sonuçları ve o tarihteki açık işleri korur. Güncel değerlendirme üstte yer alır.
+
 Baseline: [Sprint 3 SRS v0.2 draft, `a10dbf6`](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/a10dbf6/docs/sprint-3/SRS.md). Sprint 2 requirements follow the [UI–API integration map](../sprint-2/ui-api-integration-map.md). Results refer to the local QA suite on implementation commit `653a5cd` and the associated [test report](TEST_REPORT.md).
 
 ## Current verification status · 2026-12-11
@@ -144,3 +193,40 @@ Candidate `186f7e13` tree on develop `3c90f68`. PR #129 is merged. PRs #131, #13
 |---|---|---|---|
 | US-06 / #134 · Preserve the active status Undo window during a base-currency change | **Pass 4/4.** EN/TR cancel and pause with TRY → USD. At approximately 5.5 seconds, the Undo PATCH returned HTTP 200 and the API confirmed ACTIVE. | **Fail 4/4.** Undo disappeared 114.1–258.5 ms after appearing. Final API status stayed CANCELLED or PAUSED. | [Develop timing and API](evidence/frontend-qa/pr135-undo/10d32a3/results.json) · [PR timing and API](evidence/frontend-qa/pr135-undo/1e15a06/results.json) · [Request Changes draft](evidence/frontend-qa/pr135-undo/github-135-request-changes-draft.md) |
 | Status Undo control without currency switch | **Pass 4/4.** | **Pass 4/4.** EN/TR cancel and pause, Undo remained usable at approximately 5.5 seconds and restored ACTIVE. | [Targeted retest](TEST_REPORT.md#pr-135--para-birimi-değişikliğinde-undo--hedefli-chrome-retest) |
+
+
+## 2026-12-13 · #146 / #147 frontend regression
+
+| Requirement | develop fe3e0c6 | #147 1a42902 | Evidence |
+|---|---|---|---|
+| Missing account, EN/TR | Fail, PATCH 404 and session retained | Pass, 401, localized sign-in, no stale UI or session after refresh | [Develop EN](evidence/frontend-qa/2026-12-13/qa146-147/dev-en.txt) · [TR](evidence/frontend-qa/2026-12-13/qa146-147/dev-tr.txt) · [PR EN](evidence/frontend-qa/2026-12-13/qa146-147/pr-en.txt) · [TR](evidence/frontend-qa/2026-12-13/qa146-147/pr-tr.txt) |
+| Login, refresh, logout, re-login and subscription CRUD | Pass | Pass, paused row retained through refresh, active totals and calendar restored on Resume | [Develop](evidence/frontend-qa/2026-12-13/qa146-147/dev-valid.txt) · [PR](evidence/frontend-qa/2026-12-13/qa146-147/pr-valid.txt) |
+| #84 automation and build | Pass | Pass, Vitest 239/239, lines 97.64%, smoke 57/57 | [Develop](evidence/frontend-qa/2026-12-13/qa146-147/dev-smoke.txt) · [PR](evidence/frontend-qa/2026-12-13/qa146-147/pr-smoke.txt) |
+| #146 Render persistence and cause of reported loss | Unverified | Unverified | Mona to verify deployment. Backend review remains with Baran. |
+
+[QA evidence](evidence/frontend-qa/2026-12-13/qa146-147/README.md) · [147](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/147#issuecomment-7670464277) · [146](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/146#issuecomment-7670464639) · [133](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/133#issuecomment-7670465041)
+
+
+## 2026-12-13 · #69 reminder acceptance
+
+| Check | Build | Result |
+|---|---|---|
+| One-day payment reminder while app open | fe3e0c6 | PASS. One Notification call, one construction, one show, zero errors. |
+| Transient Windows banner | fe3e0c6 | Manual PASS. Delivery preceded explicit readiness. The observer later confirmed visibility. |
+| Notification Center and same-day dedup | bf79d20 | Prior PASS, zero additional calls in five seconds after reload. No rerun. Earlier failure retained. |
+| Email integration | Team evidence | Mona signed off. Ready for closure review by Meriç. |
+
+[Events](evidence/frontend-qa/2026-12-13/banner69/events.jsonl) · [Manual observation](evidence/frontend-qa/2026-12-13/banner69/observation.md) · [QA #69](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7670834586) · [DevOps](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7660917883) · [Notification Center / dedup](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7659083672) · [Prior FAIL](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7475572267)
+
+
+## 2026-12-13 · fe3e0c6 · US-08, US-09 and US-10
+
+| Requirement | Result | Evidence |
+|---|---|---|
+| US-08 / #67 trial dates and payment scheduling | PASS against v0.6. The A31 row does not meet the later v0.7 First charge rule. | [Before](evidence/frontend-qa/2026-12-13/boundaries/A24.json) · [Equal](evidence/frontend-qa/2026-12-13/boundaries/A25.json) · [After](evidence/frontend-qa/2026-12-13/boundaries/A31.json) |
+| US-10 / #75 twelve-month forecast | PASS. 30 Nov included, 1 Dec excluded. | [12 and 14 months](evidence/frontend-qa/2026-12-13/boundaries/B.json) |
+| US-09 / #68 visible payments and navigation | Visible period PASS. Forward limit REQUIREMENT CLARIFICATION NEEDED. | [Last month](evidence/frontend-qa/2026-12-13/boundaries/B-en-cal-11.png) · [Back](evidence/frontend-qa/2026-12-13/boundaries/B-en-back.png) |
+
+[Boundary evidence](evidence/frontend-qa/2026-12-13/boundaries/README.md) · [#67](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/67#issuecomment-7671244638) · [#75](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/75#issuecomment-7671244980) · [#68](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/68#issuecomment-7671245283) · [#102](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/102) · [#114 cancellation retest](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/114#issuecomment-7477027580)
+
+[Revised SRS](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/a9b27e2/docs/sprint-3/SRS.md) · [#149](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/149) · [#150](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/150) — first-charge display and Android notification changes were not tested in this evidence set. Render persistence remains unverified.

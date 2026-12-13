@@ -1,0 +1,729 @@
+﻿Group;Count;IDs;Selector;Decision
+28757e8605f7a310;1;1;.brand-name;Not Verified
+d287c9add3c35e10;3;2,135,269;kbd;Pass
+6ca134a4a6fa4257;1;3;"button[lang=""tr""]";Not Verified
+6e8d06adf95389dc;1;4;"button[lang=""en""]";Not Verified
+f0c7b3ffdcea0180;1;5;select;Not Verified
+9d47e616ac9023a1;1;6;.me;Not Verified
+b2c55f006ba17245;1;7;.hero-top > .label;Not Verified
+f080228b6bc5809d;1;8;.period-switch > button:nth-child(2);Not Verified
+b3955d728f056f49;1;9;.period-switch > button:nth-child(3);Not Verified
+11022a43ec43e376;1;10;.amount;Not Verified
+aab8d6fa866b1970;1;11;.hero > .hint;Not Verified
+d39aa1b032c5d4af;1;12;.strong;Not Verified
+550a3211bd18804c;1;13;"p[data-testid=""daily""]";Not Verified
+3810fc009266535a;1;14;.rates;Not Verified
+d36575ed382512e0;1;15;#month-title;Not Verified
+fbfecdc1dd1a5b3b;1;16;.month-name;Not Verified
+bbbe11e5e1b19404;1;17;.month-count;Not Verified
+5728fbd60395a3a5;1;18;.month-sub;Not Verified
+5c6348aba4c72e37;1;19;.month-label;Not Verified
+96008d18b3ed35d6;1;20;.month-amount;Not Verified
+b89b9978cfb513cf;1;21;.month-next;Not Verified
+695e768297243ab4;1;22;.month-next-label;Not Verified
+b60156d5b30c9dcc;1;23;strong;Not Verified
+1637a7b39b2a1091;1;24;#bd-title;Not Verified
+ca2e85dd3a1fa6c5;1;25;.budget > .help;Not Verified
+736eed70c8ef4161;1;26;.budget > .ghost.small.btn;Not Verified
+fccd47b6cc681627;1;27;.green > .label;Not Verified
+59905bc59523dec2;1;28;"div[data-testid=""active-count""]";Not Verified
+8c9342efd77dbbb7;1;29;.amber > .label;Not Verified
+8ae8502dbbb93ba3;1;30;.amber > .value;Not Verified
+410d83e9913846a8;1;31;.slate > .label;Not Verified
+2311f0625abdbb7a;1;32;.slate > .value;Not Verified
+8bd56ba61473d856;1;33;#strip-title;Not Verified
+c71d8598d3f4dd03;1;34;.strip-head > .help;Not Verified
+625edc22cda1c4b4;1;35;".today > .strip-wd[aria-hidden=""true""]";Not Verified
+002ab0bcc699ffb6;1;36;".today > .strip-num[aria-hidden=""true""]";Not Verified
+cbb89cce5881d9a3;1;37;"li[title=""Dec 13, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+648cba2f9fab4e30;1;38;"li[title=""Dec 13, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+67920ae452002365;1;39;"li[title=""Dec 14, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+7b39fa32cf8dbdcf;1;40;"li[title=""Dec 14, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+b5581a9f8a3689f6;1;41;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+553ae060ad9c75e8;1;42;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-num[aria-hidden=""true""]";Not Verified
+6bac1938397d8580;1;43;"li[title=""Dec 16, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+f657267f061edee8;1;44;"li[title=""Dec 16, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+efc6aae6bfa42c9f;1;45;"li[title=""Dec 17, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+111f5d7e3dc787a9;1;46;"li[title=""Dec 17, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+18c7ec3938459c35;1;47;"li[title=""Dec 18, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+a658b3ffa17298ea;1;48;"li[title=""Dec 18, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+e4a454850255965c;1;49;"li[title=""Dec 19, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+7f04b56a1b787e46;1;50;"li[title=""Dec 19, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+f69ee288b858a991;1;51;"li[title=""Dec 20, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+f39a99fc7f2a86ab;1;52;"li[title=""Dec 20, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+2c366cfc6ea29790;1;53;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+bef6453a6fba7330;1;54;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-num[aria-hidden=""true""]";Not Verified
+4ec3fd50a3789913;1;55;"li[title=""Dec 22, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+edc1695bf51998be;1;56;"li[title=""Dec 22, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+ee1a0220b59ef524;1;57;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+28aea4eaebeaa721;1;58;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-num[aria-hidden=""true""]";Not Verified
+3ee05470a308c9c3;1;59;"li[title=""Dec 24, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+80be485e8b719f4e;1;60;"li[title=""Dec 24, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+b79adab3a001cbec;1;61;"li[title=""Dec 25, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+e96900d04347566d;1;62;"li[title=""Dec 25, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+28c24d16956d3512;1;63;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+f5040b59ed8cdb51;1;64;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-num[aria-hidden=""true""]";Not Verified
+bdbada15c69ccab3;1;65;"li[title=""Dec 27, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+ea6411ca1d6a189d;1;66;"li[title=""Dec 27, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+d6b3e6e77a4a237b;1;67;"li[title=""Dec 28, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+7dcc709ede854ae1;1;68;"li[title=""Dec 28, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+678b118eda2aae64;1;69;"li[title=""Dec 29, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+6272d4dd0b619c55;1;70;"li[title=""Dec 29, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+3cb3bad30183af0c;1;71;"li[title=""Dec 30, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+90c05ebf49237ae1;1;72;"li[title=""Dec 30, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+e75fa066a48f3e47;1;73;"li[title=""Dec 31, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+bd5d69f0ff434360;1;74;"li[title=""Dec 31, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+907396aa93c3c1ac;1;75;"li[title=""Jan 1, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+fd1783f704b25443;1;76;"li[title=""Jan 1, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+eb5d8e96626e6e1e;1;77;"li[title=""Jan 2, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+6e039885e9b373f9;1;78;"li[title=""Jan 2, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+08a5d43d2ff1343a;1;79;"li[title=""Jan 3, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+95929e05d1ac2f68;1;80;"li[title=""Jan 3, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+f1d5b914b825edb4;1;81;"li[title=""Jan 4, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+e6112cd9e89baaef;1;82;"li[title=""Jan 4, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+759ffa5d23ebe438;1;83;"li[title=""Jan 5, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+33cf99d1cb639388;1;84;"li[title=""Jan 5, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+0971aac6764337b9;1;85;"li[title=""Jan 6, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+bc7dd7cbe5b16b88;1;86;"li[title=""Jan 6, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+730736951c48cd43;1;87;"li[title=""Jan 7, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+6812d4204a7c8652;1;88;"li[title=""Jan 7, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+3f3e945265eb867c;1;89;"li[title=""Jan 8, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+217e51648c08ddd3;1;90;"li[title=""Jan 8, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+f67c9b36dc2336f3;1;91;"li[title=""Jan 9, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+77823399dff29185;1;92;"li[title=""Jan 9, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+0851a7aea6767b82;1;93;"li[title=""Jan 10, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+2ab431872a525e9e;1;94;"li[title=""Jan 10, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+d195d5ec93720eaf;1;95;.strip-legend > span:nth-child(1);Not Verified
+2b133a0df1c87d67;1;96;.strip-legend > span:nth-child(2);Not Verified
+16a215e35209c797;1;97;#cat-title;Not Verified
+ba9b55e825d30eb1;1;98;li:nth-child(1) > .legend-name;Not Verified
+4adf87269bd9289c;1;99;li:nth-child(1) > .legend-val;Not Verified
+104358309464d213;1;100;li:nth-child(1) > .legend-pct;Not Verified
+5800558a8fe7f0b7;1;101;li:nth-child(2) > .legend-name;Not Verified
+cd89be580396be8e;1;102;li:nth-child(2) > .legend-val;Not Verified
+9c5c4f8b56a3bf90;1;103;li:nth-child(2) > .legend-pct;Not Verified
+20bf48b3eece2d54;1;104;li:nth-child(3) > .legend-name;Not Verified
+9376df7ac971b460;1;105;li:nth-child(3) > .legend-val;Not Verified
+b0f619872c22201d;1;106;li:nth-child(3) > .legend-pct;Not Verified
+a6ce804b9e646cb2;1;107;li:nth-child(4) > .legend-name;Not Verified
+ef0d9b2fc6859d0e;1;108;li:nth-child(4) > .legend-val;Not Verified
+b690724054a1c1e0;1;109;li:nth-child(4) > .legend-pct;Not Verified
+0df916ed2137d1e6;1;110;#fc-title;Not Verified
+03183d423ffa35ec;1;111;.fc-total;Not Verified
+c6af3fca415e5d91;1;112;"p[data-testid=""forecast-period""]";Not Verified
+67281d17611ec0de;1;113;.now > .bar-track > .bar > .bar-tip;Not Verified
+a973637d62071587;1;114;.now > .bar-label;Not Verified
+0c8b9a0a7c2a66e8;1;115;"div[title=""January 2027: TRY 73.00""] > .bar-label";Not Verified
+31166fbf120420c8;1;116;"div[title=""February 2027: TRY 73.00""] > .bar-label";Not Verified
+b2f967e8586c8fc4;1;117;"div[title=""March 2027: TRY 73.00""] > .bar-label";Not Verified
+19bf2e2170c36aff;1;118;"div[title=""April 2027: TRY 73.00""] > .bar-label";Not Verified
+9242533a2df92294;1;119;"div[title=""May 2027: TRY 73.00""] > .bar-label";Not Verified
+4c86b355603ece0c;1;120;"div[title=""June 2027: TRY 73.00""] > .bar-label";Not Verified
+ebd6f00ee934da6c;1;121;"div[title=""July 2027: TRY 73.00""] > .bar-label";Not Verified
+004d70ddf701e5d6;1;122;"div[title=""August 2027: TRY 73.00""] > .bar-label";Not Verified
+aa03fc9744dfd731;1;123;"div[title=""September 2027: TRY 73.00""] > .bar-label";Not Verified
+ca517a6dd476216f;1;124;"div[title=""October 2027: TRY 73.00""] > .bar-label";Not Verified
+6e239848898e94ee;1;125;"div[title=""November 2027: TRY 73.00""] > .bar-label";Not Verified
+d83792ff5b88ec57;1;126;.help:nth-child(5);Not Verified
+a25987e6d1210f40;1;127;#rm-title;Not Verified
+3e7faa2bd5c2d168;1;128;.when;Not Verified
+9cf95af562c15937;1;129;.up-name;Not Verified
+7b7631f2c8ed868b;1;130;.up-meta;Not Verified
+c410905052d8123f;1;131;#in-title;Not Verified
+f0d97ed71d52955f;1;132;.insight-text;Not Verified
+556055be63e00f54;1;133;.link-btn;Not Verified
+6513641afb0f5862;1;134;.brand-name;Not Verified
+e558d26719ed504b;1;136;"button[lang=""tr""]";Not Verified
+dbd99a8d3b6cc5cd;1;137;"button[lang=""en""]";Not Verified
+55c21a088b77d016;1;138;select;Not Verified
+1561dde0ed4c4a3a;1;139;.me;Not Verified
+3128ceb5a90949ea;1;140;.hero-top > .label;Not Verified
+94652be3c49b8f3d;1;141;.period-switch > button:nth-child(2);Not Verified
+da0c6f742e719fa8;1;142;.period-switch > button:nth-child(3);Not Verified
+7bc10edb195e318b;1;143;.amount;Not Verified
+08ae49848ecb1d70;1;144;.hero > .hint;Not Verified
+8cbb4bbf9910157d;1;145;.strong;Not Verified
+85e63264597728e7;1;146;"p[data-testid=""daily""]";Not Verified
+52bf7e8694a126be;1;147;.rates;Not Verified
+41a6668ec5602339;1;148;#month-title;Not Verified
+db8344dffbcec6ff;1;149;.month-name;Not Verified
+c23c930bbcb6e58a;1;150;.month-count;Not Verified
+e8d595e59d8bbf3f;1;151;.month-sub;Not Verified
+079b91ab5bab1986;1;152;.month-label;Not Verified
+22f1b65ec9ecd411;1;153;.month-amount;Not Verified
+11ee81d1fe08c4bb;1;154;.month-next;Not Verified
+5f4dce0d3511bdf3;1;155;.month-next-label;Not Verified
+89963acd07d5a4f5;1;156;strong;Not Verified
+29e749ee9b4e2820;1;157;#bd-title;Not Verified
+82074c1548e58c62;1;158;.budget > .help;Not Verified
+6863b8a978db36c1;1;159;.budget > .ghost.small.btn;Not Verified
+3dd519b39a76829a;1;160;.green > .label;Not Verified
+54b4ed1128f25f37;1;161;"div[data-testid=""active-count""]";Not Verified
+f790e9ddc8d18fda;1;162;.amber > .label;Not Verified
+b8345b36189b788a;1;163;.amber > .value;Not Verified
+f988a791960326e5;1;164;.slate > .label;Not Verified
+4a00ffec136f9259;1;165;.slate > .value;Not Verified
+683e853d8ca5ac7d;1;166;#strip-title;Not Verified
+b3e16053121d7daf;1;167;.strip-head > .help;Not Verified
+23e12f9628f99f29;1;168;".today > .strip-wd[aria-hidden=""true""]";Not Verified
+6055d3a44fedeca1;1;169;".today > .strip-num[aria-hidden=""true""]";Not Verified
+3e572075bd6b407e;1;170;"li[title=""13 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+434f4082abfc0c16;1;171;"li[title=""13 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+29281f50b7de2393;1;172;"li[title=""14 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+9e08e5dee72c6700;1;173;"li[title=""14 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+5c9940ac0067c4a9;1;174;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+4539a311ed745a69;1;175;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-num[aria-hidden=""true""]";Not Verified
+c2b9f13e47fccf4a;1;176;"li[title=""16 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+5164f1a243086313;1;177;"li[title=""16 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+ebe5183737fefc49;1;178;"li[title=""17 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+499505ca176ea54b;1;179;"li[title=""17 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+a8ab726e2fb30047;1;180;"li[title=""18 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+6646dd09e61c2b9b;1;181;"li[title=""18 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+7e0d7858beb7f20a;1;182;"li[title=""19 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+069e1c178e467340;1;183;"li[title=""19 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+baabec011e1b3224;1;184;"li[title=""20 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+569e08084efa073a;1;185;"li[title=""20 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+5e3bb0cf7091ddfc;1;186;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+076b6adc96095b5e;1;187;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-num[aria-hidden=""true""]";Not Verified
+98eeec9932f98c2a;1;188;"li[title=""22 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+ea288466f378a438;1;189;"li[title=""22 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+351c261b3917372a;1;190;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+76fbcebfa978e760;1;191;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-num[aria-hidden=""true""]";Not Verified
+981c36f14f79328f;1;192;"li[title=""24 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+c59abc3044e48013;1;193;"li[title=""24 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+a7abba7d3f4a9427;1;194;"li[title=""25 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+d427ba2657d4b448;1;195;"li[title=""25 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+afacb9d963e9d5c7;1;196;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+2c15f8bae7e6d704;1;197;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-num[aria-hidden=""true""]";Not Verified
+463caf96c1d418a8;1;198;"li[title=""27 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+1518cacd89710bb2;1;199;"li[title=""27 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+f9fc77f9f3978edd;1;200;"li[title=""28 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+a84d9f3b6805737f;1;201;"li[title=""28 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+daeb689f184f9101;1;202;"li[title=""29 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+02212b7f93e423e3;1;203;"li[title=""29 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+ff5a240d0b80e61b;1;204;"li[title=""30 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+2adc0155eebccc32;1;205;"li[title=""30 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+76eddd324852febd;1;206;"li[title=""31 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+b590d30f5202ed4c;1;207;"li[title=""31 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+859f4dd5af956a9c;1;208;"li[title=""1 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+999832302db14cea;1;209;"li[title=""1 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+ba01feaf61c484f0;1;210;"li[title=""2 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+4aef9480a13da83e;1;211;"li[title=""2 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+1b7251295ccec930;1;212;"li[title=""3 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+c144e84b890d6e6c;1;213;"li[title=""3 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+29063966acaa793c;1;214;"li[title=""4 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+af5eb67838907cd6;1;215;"li[title=""4 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+2175268c3c252ae5;1;216;"li[title=""5 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+6d59b8e9799e05ce;1;217;"li[title=""5 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+b4b488d182f36265;1;218;"li[title=""6 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+03562cf344f69355;1;219;"li[title=""6 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+b886ebc382283ef0;1;220;"li[title=""7 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+513b8207d3c36cb5;1;221;"li[title=""7 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+d137e0fe9c403de7;1;222;"li[title=""8 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+8680a10b1985ef1c;1;223;"li[title=""8 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+5071c6d51be156dd;1;224;"li[title=""9 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+e341f47d75fe23a3;1;225;"li[title=""9 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+fae45b2edeaa8da8;1;226;"li[title=""10 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+3879a497b2cd1a7d;1;227;"li[title=""10 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+799bc2675d128c72;1;228;.strip-legend > span:nth-child(1);Not Verified
+cd6115bfc2f09ae9;1;229;.strip-legend > span:nth-child(2);Not Verified
+40851434a0d29840;1;230;#cat-title;Not Verified
+e364f3d4f4065eac;1;231;li:nth-child(1) > .legend-name;Not Verified
+8f70735253c4e49a;1;232;li:nth-child(1) > .legend-val;Not Verified
+af4410311f625f59;1;233;li:nth-child(1) > .legend-pct;Not Verified
+a723a9709b2236d0;1;234;li:nth-child(2) > .legend-name;Not Verified
+077a6efa97ffccb5;1;235;li:nth-child(2) > .legend-val;Not Verified
+34a72ed158c673e0;1;236;li:nth-child(2) > .legend-pct;Not Verified
+d55f5c88b314c611;1;237;li:nth-child(3) > .legend-name;Not Verified
+bb54d707d1d9294a;1;238;li:nth-child(3) > .legend-val;Not Verified
+a7e81d7da9b8d4af;1;239;li:nth-child(3) > .legend-pct;Not Verified
+1d3c4b93a48eda34;1;240;li:nth-child(4) > .legend-name;Not Verified
+3e8e0cf30585330c;1;241;li:nth-child(4) > .legend-val;Not Verified
+761c669e5d2d3799;1;242;li:nth-child(4) > .legend-pct;Not Verified
+39110b83eb5fec38;1;243;#fc-title;Not Verified
+d033df24344a320a;1;244;.fc-total;Not Verified
+8dc89ebfa127824a;1;245;"p[data-testid=""forecast-period""]";Not Verified
+cd1eb53cb3ecfa93;1;246;.now > .bar-track > .bar > .bar-tip;Not Verified
+1f04b7f50e38ad1d;1;247;.now > .bar-label;Not Verified
+d071411c7be20087;1;248;"div[title=""Ocak 2027: ₺73,00""] > .bar-label";Not Verified
+82e20fed3be2a0ae;1;249;"div[title=""Şubat 2027: ₺73,00""] > .bar-label";Not Verified
+bb33c684ea6b1c51;1;250;"div[title=""Mart 2027: ₺73,00""] > .bar-label";Not Verified
+d03fe345f3eea6f3;1;251;"div[title=""Nisan 2027: ₺73,00""] > .bar-label";Not Verified
+f7e3a8be7f07625d;1;252;"div[title=""Mayıs 2027: ₺73,00""] > .bar-label";Not Verified
+7f926bc1cc2d9930;1;253;"div[title=""Haziran 2027: ₺73,00""] > .bar-label";Not Verified
+5d5fa871d9d93085;1;254;"div[title=""Temmuz 2027: ₺73,00""] > .bar-label";Not Verified
+e959a5e48abcce97;1;255;"div[title=""Ağustos 2027: ₺73,00""] > .bar-label";Not Verified
+7ee4715eff27cd0f;1;256;"div[title=""Eylül 2027: ₺73,00""] > .bar-label";Not Verified
+3874ea6a53d43d4f;1;257;"div[title=""Ekim 2027: ₺73,00""] > .bar-label";Not Verified
+037c60f8f121cb4f;1;258;"div[title=""Kasım 2027: ₺73,00""] > .bar-label";Not Verified
+5ea9e75163d7596e;1;259;.help:nth-child(5);Not Verified
+87c8e33c4abd9668;1;260;#rm-title;Not Verified
+10edb78926bc04ce;1;261;.when;Not Verified
+25fdb2f6c4eafb8c;1;262;.up-name;Not Verified
+5215fef409b3a921;1;263;.up-meta;Not Verified
+eb72a60848834fd1;1;264;#in-title;Not Verified
+ad7d1c8b3fc4953d;1;265;.insight-text;Not Verified
+42b0e9b1bd622ed0;1;266;.link-btn;Not Verified
+105bddd0eb84547d;1;267;.brand-name;Not Verified
+3295fc60df298b01;1;268;"button[data-label=""Subscriptions""] > .nav-txt";Pass
+642fbb744a467fed;1;270;"button[lang=""tr""]";Not Verified
+0e2308478b2cdd6d;1;271;"button[lang=""en""]";Not Verified
+e5e5663970827dcd;1;272;"select[title=""Base currency""]";Not Verified
+3b6958a7b816fa24;1;273;.me;Not Verified
+e1f4c31086931f88;1;274;#\:r1\:;Not Verified
+94bb8b301bf56a34;1;275;#detail-title;Not Verified
+d75570dc4fea668a;1;276;.sheet-title > .sub-meta;Not Verified
+8ea0018742b16e68;1;277;.sheet-title > .sub-meta > .cat-MUSIC.cat-text;Not Verified
+822b4a5e50851b75;1;278;text;Not Verified
+9a02225e16bdf8bb;1;279;.cd-label;Not Verified
+16e3331421863c2b;1;280;.cd-when;Not Verified
+fab14c62bd26f812;1;281;div:nth-child(1) > dt;Not Verified
+f5f9e67b740835c0;1;282;div:nth-child(1) > dd;Not Verified
+07e89651dba71396;1;283;small;Not Verified
+06753dca271556b8;1;284;div:nth-child(2) > dt;Not Verified
+2676e3a57eacd91f;1;285;div:nth-child(3) > dt;Not Verified
+7de67509a0b94053;1;286;div:nth-child(3) > dd;Not Verified
+77063cc1ecf270bd;1;287;#detail-next;Not Verified
+1c67d80fd8b47afe;1;288;li:nth-child(1) > .tl-date;Not Verified
+532cd1addd20b140;1;289;li:nth-child(1) > .tl-amt.num;Not Verified
+cc0fc4554015d9ce;1;290;li:nth-child(2) > .tl-date;Not Verified
+d1fb522a75e75e9d;1;291;li:nth-child(2) > .tl-amt.num;Not Verified
+376f975a76b460e6;1;292;li:nth-child(3) > .tl-date;Not Verified
+c1891e6282b39c4c;1;293;li:nth-child(3) > .tl-amt.num;Not Verified
+b387b53b51ada559;1;294;li:nth-child(4) > .tl-date;Not Verified
+c3399219fdfe8eaf;1;295;li:nth-child(4) > .tl-amt.num;Not Verified
+03757e3d09d14d9f;1;296;#detail-rem;Not Verified
+c752a7f7fb37d5f1;1;297;"section[aria-labelledby=""detail-rem""] > .help";Not Verified
+c77c3560323e93b6;1;298;.sheet-actions > .ghost.btn:nth-child(2);Not Verified
+92e72fb0fc99dec2;1;299;.sheet-actions > .ghost.btn:nth-child(3);Not Verified
+ebd98b69d3384be5;1;300;.sheet-actions > .ghost.btn:nth-child(4);Not Verified
+3d1cf62890f8b6a0;1;301;li:nth-child(1) > .palette-group;Not Verified
+4fa72607243388e4;1;302;#cmd-go-subscriptions > .palette-label;Not Verified
+e106b0bd09284436;1;303;#cmd-go-calendar > .palette-label;Not Verified
+cde9d38e71e79d99;1;304;#cmd-go-simulator > .palette-label;Not Verified
+c48c51005a9f4edd;1;305;#cmd-budget > .palette-label;Not Verified
+a9646c89e80c8fbf;1;306;#cmd-summary > .palette-label;Not Verified
+a98330264d5efff1;1;307;li:nth-child(9) > .palette-group;Not Verified
+ea60ae16297eee80;1;308;#cmd-theme > .palette-label;Not Verified
+4a660a1372d368e6;1;309;#cmd-glass > .palette-label;Not Verified
+17e0b94c352e969d;1;310;#cmd-lang > .palette-label;Not Verified
+7a787953f302125b;1;311;span:nth-child(1) > kbd:nth-child(1);Pass
+b6047098d9da522b;1;312;kbd:nth-child(2);Pass
+b3722e28657ef397;1;313;span:nth-child(2) > kbd;Pass
+a45b4078af0cac7d;1;314;#mt;Not Verified
+6f57fa16884d45f3;1;315;".seg-compact > button[lang=""tr""][type=""button""]";Not Verified
+32328856e9877bb7;1;316;legend;Not Verified
+607c4789ab3bc8a2;1;317;"label[for=""f-price""]";Not Verified
+1ed3e24fdd2bff0f;1;318;"label[for=""f-currency""]";Not Verified
+6ca310c4531da0cf;1;319;#f-currency;Not Verified
+030cb585c4ec8ffe;1;320;#currency-hint;Not Verified
+94e2b5d569cb7f00;1;321;"label[for=""f-cycle""]";Not Verified
+5b58604699f33dc4;1;322;#f-cycle;Not Verified
+3557e16ff9a92ddd;1;323;"label[for=""f-date""]";Not Verified
+95ff540452c6d555;1;324;"label[for=""f-category""]";Not Verified
+b1bd51753e680a5b;1;325;#f-category;Not Verified
+ffb96f05a5ec7eeb;1;326;.check > span;Not Verified
+b178a6ae6de8a15d;1;327;".modal-actions > .ghost.btn[type=""button""]";Not Verified
+fd2fda97f692fe7e;1;328;.wr-kicker;Not Verified
+3949d5668e86ff6f;1;329;#wr-title;Not Verified
+7390d7b0fe03274a;1;330;.wr-label;Not Verified
+705ea812fe2a8267;1;331;div:nth-child(1) > dt;Not Verified
+4afa99c0fff73f6f;1;332;div:nth-child(1) > dd;Not Verified
+9a4264d8ad0dbf6b;1;333;div:nth-child(2) > dt;Not Verified
+2cdae8a37905ef4a;1;334;div:nth-child(2) > dd;Not Verified
+bf60703788331945;1;335;div:nth-child(3) > dt;Not Verified
+7663565fa46aa8c5;1;336;div:nth-child(3) > dd;Not Verified
+fcac97254daf32eb;1;337;div:nth-child(4) > dt;Not Verified
+8ecd233f4bfd317f;1;338;div:nth-child(4) > dd;Not Verified
+627263c05445ff70;1;339;div:nth-child(5) > dt;Not Verified
+ea5989525e862276;1;340;div:nth-child(5) > dd;Not Verified
+e6b285be5d104ea0;1;341;.wr-foot;Not Verified
+e3c71c3ef58d7061;1;342;.brand-name;Not Verified
+730b5a4ca1ab19b4;2;343,360;kbd;Pass
+62944ca69d1b1af2;2;344,361;"button[lang=""tr""]";Pass
+1c8bcfea24c740a6;1;345;"button[lang=""en""]";Not Verified
+9c2e2384548e9dcd;1;346;select;Not Verified
+dfbc5d20024c9e38;1;347;.me;Not Verified
+7bdcd13fd7d679e2;1;348;.hero-top > .label;Not Verified
+583f53b9fd09a47f;1;349;.period-switch > button:nth-child(2);Not Verified
+c258aaa19f16a093;1;350;.period-switch > button:nth-child(3);Not Verified
+724886211bdd8e8a;1;351;.amount;Not Verified
+8430eccf5660ec8d;1;352;.hero > .hint;Not Verified
+26bdc2524d5c9a79;1;353;.strong;Not Verified
+9c16670f647db279;1;354;"p[data-testid=""daily""]";Not Verified
+f799da8251bdc9a9;1;355;.rates;Not Verified
+f4c1d4cdfebca332;1;356;.month-count;Not Verified
+790bb823575d3729;1;357;.month-sub;Not Verified
+2142975ac458ce02;1;358;.brand-name;Not Verified
+b8d5668fbfec06cf;1;359;"button[data-label=""Subscriptions""] > .nav-txt";Pass
+ff5f2e0688074246;1;362;"button[lang=""en""]";Not Verified
+05e1e1c332e2ad8e;1;363;"select[title=""Base currency""]";Not Verified
+0ff82b5737470fb0;1;364;.me;Not Verified
+5e875aafe3ef3de4;1;365;#\:r3\:;Not Verified
+bcd43dc285422921;1;366;#f-currency;Not Verified
+adc5471bee375cb7;1;367;#f-cycle;Not Verified
+2e837daf7abaf7db;1;368;#f-category;Not Verified
+c0279a091c205384;1;369;.brand-name;Not Verified
+d43bea1ee9688f93;3;370,503,637;kbd;Pass
+8409b29829699755;1;371;"button[lang=""tr""]";Not Verified
+4cb0d453a964b9e2;1;372;"button[lang=""en""]";Not Verified
+6bab0781be23d796;1;373;select;Not Verified
+27444ad3d3fee9f6;1;374;.me;Not Verified
+5539e3e7ac36d8ed;1;375;.hero-top > .label;Not Verified
+9016a6d89d6ec9f7;1;376;.period-switch > button:nth-child(2);Not Verified
+5ea893c6bbc220b2;1;377;.period-switch > button:nth-child(3);Not Verified
+406fc6f35663b66a;1;378;.amount;Not Verified
+dc5801396925bf21;1;379;.hero > .hint;Not Verified
+9513fe286fcd56b2;1;380;.strong;Not Verified
+49820f37d3b800db;1;381;"p[data-testid=""daily""]";Not Verified
+ec6c15bb540df852;1;382;.rates;Not Verified
+40f7073634af371f;1;383;#month-title;Not Verified
+24fdfd08b07450d3;1;384;.month-name;Not Verified
+acfd60bb93a991ac;1;385;.month-count;Not Verified
+5b725dbbb8d1af6a;1;386;.month-sub;Not Verified
+a0660b1a66610942;1;387;.month-label;Not Verified
+c19c717b5372d1ab;1;388;.month-amount;Not Verified
+0b12b3166fd971ca;1;389;.month-next;Not Verified
+9c50f1efe27bef00;1;390;.month-next-label;Not Verified
+f87d805c9a16039c;1;391;strong;Not Verified
+735bae59408f864f;1;392;#bd-title;Not Verified
+c7017df42c4c1a29;1;393;.budget > .help;Not Verified
+01a5693c38469780;1;394;.budget > .ghost.small.btn;Not Verified
+789b92a447497925;1;395;.green > .label;Not Verified
+8b28e398e0d17dec;1;396;"div[data-testid=""active-count""]";Not Verified
+e726a1cee9ac0237;1;397;.amber > .label;Not Verified
+2eae1f012e2a72b0;1;398;.amber > .value;Not Verified
+f5b9fe2e0bc1492a;1;399;.slate > .label;Not Verified
+c55ec2e3c8678f6f;1;400;.slate > .value;Not Verified
+9df69e1cd48f1a7d;1;401;#strip-title;Not Verified
+3296fc90f940f893;1;402;.strip-head > .help;Not Verified
+52788722226d5067;1;403;".today > .strip-wd[aria-hidden=""true""]";Not Verified
+e23bbbfcdd11d65e;1;404;".today > .strip-num[aria-hidden=""true""]";Not Verified
+4f3174deb7247132;1;405;"li[title=""Dec 13, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+0ae73bf77188ca5a;1;406;"li[title=""Dec 13, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+a347152855ee6c9f;1;407;"li[title=""Dec 14, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+a27abefd8a997e03;1;408;"li[title=""Dec 14, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+76f2d74928a05d00;1;409;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+575bc856b39d18f6;1;410;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-num[aria-hidden=""true""]";Not Verified
+c073987a9aba54f0;1;411;"li[title=""Dec 16, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+22825c1a0db17032;1;412;"li[title=""Dec 16, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+c068e4f18ba69078;1;413;"li[title=""Dec 17, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+2a56331c736dcff9;1;414;"li[title=""Dec 17, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+ed9d84926b384130;1;415;"li[title=""Dec 18, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+1cd592f3f43e764c;1;416;"li[title=""Dec 18, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+d256a35baf74128d;1;417;"li[title=""Dec 19, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+dfdd4f1ce0e70e65;1;418;"li[title=""Dec 19, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+692a20e898264895;1;419;"li[title=""Dec 20, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+0b3afe6264dfd5d4;1;420;"li[title=""Dec 20, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+96a76ba65df13b21;1;421;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+1bf1548dbc06854a;1;422;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-num[aria-hidden=""true""]";Not Verified
+9620dd1b704ad062;1;423;"li[title=""Dec 22, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+1c29891d945a41fb;1;424;"li[title=""Dec 22, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+4f0d8aa9f39c2270;1;425;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+375c8958a6d349a2;1;426;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-num[aria-hidden=""true""]";Not Verified
+b75ee5abce2c6aa0;1;427;"li[title=""Dec 24, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+5809d4a2dab5d555;1;428;"li[title=""Dec 24, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+a6bd742ff3fb95c9;1;429;"li[title=""Dec 25, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+76129316aee237a4;1;430;"li[title=""Dec 25, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+53702550c596e57d;1;431;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+cbeabebd09d59223;1;432;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-num[aria-hidden=""true""]";Not Verified
+fd00f6c72cf04ea5;1;433;"li[title=""Dec 27, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+f8dcc20a8d09350a;1;434;"li[title=""Dec 27, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+252e51261bfdd97a;1;435;"li[title=""Dec 28, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+3b053d284f2e7295;1;436;"li[title=""Dec 28, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+379736a7e85fef3c;1;437;"li[title=""Dec 29, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+75f4343f9b47118b;1;438;"li[title=""Dec 29, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+bc4baba59b2f9894;1;439;"li[title=""Dec 30, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+d4bb37f98bd81b49;1;440;"li[title=""Dec 30, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+c27ec7f42b48f8db;1;441;"li[title=""Dec 31, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+d0ddaa7f7da71b60;1;442;"li[title=""Dec 31, 2026: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+da511bba0beaf1d0;1;443;"li[title=""Jan 1, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+08bb9e9ac3b07b2d;1;444;"li[title=""Jan 1, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+c12a85b7d690802c;1;445;"li[title=""Jan 2, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+5e90f8f9fc1c3097;1;446;"li[title=""Jan 2, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+61127b09c7894a6d;1;447;"li[title=""Jan 3, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+1fb3fa70b5090287;1;448;"li[title=""Jan 3, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+216fa7e5060fdeee;1;449;"li[title=""Jan 4, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+3033db2794505a0d;1;450;"li[title=""Jan 4, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+14ccac13e90df4ba;1;451;"li[title=""Jan 5, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+bae34c172fd6943c;1;452;"li[title=""Jan 5, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+7a45901b39f7fbf1;1;453;"li[title=""Jan 6, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+501f1a8c165c3f45;1;454;"li[title=""Jan 6, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+06601112b3c1bf02;1;455;"li[title=""Jan 7, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+cc2d0cad3b695ade;1;456;"li[title=""Jan 7, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+7874071730e1922c;1;457;"li[title=""Jan 8, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+447a5db913e11471;1;458;"li[title=""Jan 8, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+208fdd9c14c6be63;1;459;"li[title=""Jan 9, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+ed9ff1f652c98263;1;460;"li[title=""Jan 9, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+fc6b5186f0a99090;1;461;"li[title=""Jan 10, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";Not Verified
+4da9cc26ef807b8f;1;462;"li[title=""Jan 10, 2027: no payments""] > .strip-num[aria-hidden=""true""]";Not Verified
+4b3d615b02cbe647;1;463;.strip-legend > span:nth-child(1);Not Verified
+42667032ea265338;1;464;.strip-legend > span:nth-child(2);Not Verified
+4ca67155b81ae19b;1;465;#cat-title;Not Verified
+cd061d30beab00dc;1;466;li:nth-child(1) > .legend-name;Not Verified
+14a829bec3ab33d7;1;467;li:nth-child(1) > .legend-val;Not Verified
+90d80b223262645b;1;468;li:nth-child(1) > .legend-pct;Not Verified
+b89ce465aadb7b3c;1;469;li:nth-child(2) > .legend-name;Not Verified
+35f2bb8d0b223bfb;1;470;li:nth-child(2) > .legend-val;Not Verified
+90a52b68528a41a6;1;471;li:nth-child(2) > .legend-pct;Not Verified
+21bdfe4b3013d9a9;1;472;li:nth-child(3) > .legend-name;Not Verified
+04c528e839762e74;1;473;li:nth-child(3) > .legend-val;Not Verified
+e45849bbaee18cd8;1;474;li:nth-child(3) > .legend-pct;Not Verified
+f4a5c93b6f38d2b4;1;475;li:nth-child(4) > .legend-name;Not Verified
+d44c6f2d3d80739a;1;476;li:nth-child(4) > .legend-val;Not Verified
+9bf51a3685050ae1;1;477;li:nth-child(4) > .legend-pct;Not Verified
+ed849f345961763f;1;478;#fc-title;Not Verified
+0bc5d6583e5f2fc0;1;479;.fc-total;Not Verified
+61c38fa33bd671e0;1;480;"p[data-testid=""forecast-period""]";Not Verified
+57190472f412262a;1;481;.now > .bar-track > .bar > .bar-tip;Not Verified
+fd9ee908a0b6ce10;1;482;.now > .bar-label;Not Verified
+0950908045e2822c;1;483;"div[title=""January 2027: TRY 73.00""] > .bar-label";Not Verified
+c50ca02cac547aa5;1;484;"div[title=""February 2027: TRY 73.00""] > .bar-label";Not Verified
+eb0dcc3e02a46631;1;485;"div[title=""March 2027: TRY 73.00""] > .bar-label";Not Verified
+ab13d41a50a73c96;1;486;"div[title=""April 2027: TRY 73.00""] > .bar-label";Not Verified
+46a8c8fc19107891;1;487;"div[title=""May 2027: TRY 73.00""] > .bar-label";Not Verified
+e533bde84432db32;1;488;"div[title=""June 2027: TRY 73.00""] > .bar-label";Not Verified
+9a55fc534156d5d8;1;489;"div[title=""July 2027: TRY 73.00""] > .bar-label";Not Verified
+b3fe6473b9af9b49;1;490;"div[title=""August 2027: TRY 73.00""] > .bar-label";Not Verified
+8b894577507b222d;1;491;"div[title=""September 2027: TRY 73.00""] > .bar-label";Not Verified
+7db1025880f8505e;1;492;"div[title=""October 2027: TRY 73.00""] > .bar-label";Not Verified
+154ff9b221e9d71f;1;493;"div[title=""November 2027: TRY 73.00""] > .bar-label";Not Verified
+f29f7f6d2e6280fb;1;494;.help:nth-child(5);Not Verified
+4d45462828937f8c;1;495;#rm-title;Not Verified
+b3d845eea387d09b;1;496;.when;Not Verified
+43525e7eb5ad1784;1;497;.up-name;Not Verified
+82a5b8fd36568ef6;1;498;.up-meta;Not Verified
+17cca70ede23cc9b;1;499;#in-title;Not Verified
+b9620d34f8b0e927;1;500;.insight-text;Not Verified
+2b6da8d5bebab37f;1;501;.link-btn;Not Verified
+19588884a39cb718;1;502;.brand-name;Not Verified
+b9aba3270d541fdb;1;504;"button[lang=""tr""]";Not Verified
+0f3a9ddc9465d4ae;1;505;"button[lang=""en""]";Not Verified
+b10248186c3b493e;1;506;select;Not Verified
+54a87c7253ee547d;1;507;.me;Not Verified
+26121ad00e9ea609;1;508;.hero-top > .label;Not Verified
+092b08781924e51b;1;509;.period-switch > button:nth-child(2);Not Verified
+79d156106122b55f;1;510;.period-switch > button:nth-child(3);Not Verified
+f36e2be506f881cc;1;511;.amount;Not Verified
+490e758c7ee0c1e9;1;512;.hero > .hint;Not Verified
+33eebceac136d129;1;513;.strong;Not Verified
+bc34e5bcb862c767;1;514;"p[data-testid=""daily""]";Not Verified
+9bd75006324a59a6;1;515;.rates;Not Verified
+133158f4c5de7295;1;516;#month-title;Not Verified
+fdfecfef48e6337b;1;517;.month-name;Not Verified
+d87b81bf5ed8d21a;1;518;.month-count;Not Verified
+43f578074c1a4d1f;1;519;.month-sub;Not Verified
+049ecc21d6cf876d;1;520;.month-label;Not Verified
+71384e70cd5b6d82;1;521;.month-amount;Not Verified
+90e356722fc8f134;1;522;.month-next;Not Verified
+7a18e83caeaf16cf;1;523;.month-next-label;Not Verified
+8a9003876c26db29;1;524;strong;Not Verified
+90c6666239f82f72;1;525;#bd-title;Not Verified
+66296ec9033de54b;1;526;.budget > .help;Not Verified
+958d6051926a13ee;1;527;.budget > .ghost.small.btn;Not Verified
+8b2556a0aa78d614;1;528;.green > .label;Not Verified
+175abd112b740647;1;529;"div[data-testid=""active-count""]";Not Verified
+8d73ca203b7202f0;1;530;.amber > .label;Not Verified
+4e8c595d04c3f3d7;1;531;.amber > .value;Not Verified
+53eefc8cbe9879eb;1;532;.slate > .label;Not Verified
+faca696a3a5f24b2;1;533;.slate > .value;Not Verified
+83f99e40ef1d15c4;1;534;#strip-title;Not Verified
+ab053a33ac41c48e;1;535;.strip-head > .help;Not Verified
+bbff0208172266ee;1;536;".today > .strip-wd[aria-hidden=""true""]";Not Verified
+5d9a2a40dbeffd9f;1;537;".today > .strip-num[aria-hidden=""true""]";Not Verified
+4c078660cb9a2d1c;1;538;"li[title=""13 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+635c6b9291147c5a;1;539;"li[title=""13 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+23ca9d89b734394f;1;540;"li[title=""14 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+71621fb118317a05;1;541;"li[title=""14 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+c85be8acb2ac2814;1;542;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+d926785f62560014;1;543;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-num[aria-hidden=""true""]";Not Verified
+29fab6d207e5e723;1;544;"li[title=""16 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+44c6de2dc65a3753;1;545;"li[title=""16 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+311b9c0029bd0ed9;1;546;"li[title=""17 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+34a83933e35091ea;1;547;"li[title=""17 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+386a000f12a30fcc;1;548;"li[title=""18 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+c72dc6a413b29367;1;549;"li[title=""18 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+1d864bb58b055628;1;550;"li[title=""19 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+e2d1a8cc1f1d58e3;1;551;"li[title=""19 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+0a3376c4f73a08e1;1;552;"li[title=""20 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+d1a569aac443050f;1;553;"li[title=""20 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+70e4c00d4d197eb6;1;554;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+b770de9753d2af7b;1;555;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-num[aria-hidden=""true""]";Not Verified
+85d0337ee3462363;1;556;"li[title=""22 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+34e1540558474a97;1;557;"li[title=""22 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+4fe0b92b7d791b15;1;558;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+3844400ea52e6f25;1;559;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-num[aria-hidden=""true""]";Not Verified
+bed39f752156c53a;1;560;"li[title=""24 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+fc913a2133a29314;1;561;"li[title=""24 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+d04280f6b8c64d96;1;562;"li[title=""25 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+b8ea58687b49bf9d;1;563;"li[title=""25 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+b15f7813f2ce741c;1;564;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-wd[aria-hidden=""true""]";Not Verified
+752554f9df926e91;1;565;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-num[aria-hidden=""true""]";Not Verified
+c107bebd35bd4317;1;566;"li[title=""27 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+35282cf8dec4bf2c;1;567;"li[title=""27 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+6c96f548ae25f1a6;1;568;"li[title=""28 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+a30278883f725197;1;569;"li[title=""28 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+40156fd48f87b072;1;570;"li[title=""29 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+6f9c3863b05470b5;1;571;"li[title=""29 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+28f6417fd3eda91b;1;572;"li[title=""30 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+08ba18088f01d517;1;573;"li[title=""30 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+8f652700d4be5c26;1;574;"li[title=""31 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+dac8003363cf1d12;1;575;"li[title=""31 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+ae8093d92bbb0e40;1;576;"li[title=""1 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+da522bca324aeae5;1;577;"li[title=""1 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+cbab66e2de878c36;1;578;"li[title=""2 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+7f277f7c14ce24ca;1;579;"li[title=""2 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+7a1347611dc25267;1;580;"li[title=""3 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+f2a1dc10d0550f28;1;581;"li[title=""3 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+a923533277e84fde;1;582;"li[title=""4 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+6b1926cf125d1b07;1;583;"li[title=""4 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+58d6179858d78b32;1;584;"li[title=""5 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+83b1e2b8db01b149;1;585;"li[title=""5 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+099baae122bd4b83;1;586;"li[title=""6 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+a04902919a18df79;1;587;"li[title=""6 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+39960a012b7d9094;1;588;"li[title=""7 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+4bd58d28ddeed7e5;1;589;"li[title=""7 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+9747b00bb3ac4582;1;590;"li[title=""8 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+6c3cb07837136ea6;1;591;"li[title=""8 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+b8963b7a56f7c854;1;592;"li[title=""9 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+6ead5abc15abab41;1;593;"li[title=""9 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+1a6554f58cdb468f;1;594;"li[title=""10 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";Not Verified
+1776ffaef6966a7f;1;595;"li[title=""10 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";Not Verified
+43e0c8c078815a93;1;596;.strip-legend > span:nth-child(1);Not Verified
+fed61d56945ee8c5;1;597;.strip-legend > span:nth-child(2);Not Verified
+0ce55ffd126b28e7;1;598;#cat-title;Not Verified
+8df3dc48466c15e1;1;599;li:nth-child(1) > .legend-name;Not Verified
+1d24bdcd47d1cff6;1;600;li:nth-child(1) > .legend-val;Not Verified
+222e5ad51ce1e9a1;1;601;li:nth-child(1) > .legend-pct;Not Verified
+771fcb0dbedeae9c;1;602;li:nth-child(2) > .legend-name;Not Verified
+330163e971df6be7;1;603;li:nth-child(2) > .legend-val;Not Verified
+d2c8a0e67938f692;1;604;li:nth-child(2) > .legend-pct;Not Verified
+f33051fb6c380d21;1;605;li:nth-child(3) > .legend-name;Not Verified
+28ca540f7d8b310c;1;606;li:nth-child(3) > .legend-val;Not Verified
+a11876d27e70e476;1;607;li:nth-child(3) > .legend-pct;Not Verified
+d00ff9dd36a2263a;1;608;li:nth-child(4) > .legend-name;Not Verified
+0d5a74851dca3484;1;609;li:nth-child(4) > .legend-val;Not Verified
+4e3649f316d594b5;1;610;li:nth-child(4) > .legend-pct;Not Verified
+2edd038568882e3c;1;611;#fc-title;Not Verified
+119b84d8b2ce703b;1;612;.fc-total;Not Verified
+87ec902161f8af92;1;613;"p[data-testid=""forecast-period""]";Not Verified
+6b9cdd0911739382;1;614;.now > .bar-track > .bar > .bar-tip;Not Verified
+95313ad328c52117;1;615;.now > .bar-label;Not Verified
+8f0603bb4362a38c;1;616;"div[title=""Ocak 2027: ₺73,00""] > .bar-label";Not Verified
+2b4e7e56935e30b0;1;617;"div[title=""Şubat 2027: ₺73,00""] > .bar-label";Not Verified
+0f6d1157d4adf2be;1;618;"div[title=""Mart 2027: ₺73,00""] > .bar-label";Not Verified
+0364bbe2cde2d025;1;619;"div[title=""Nisan 2027: ₺73,00""] > .bar-label";Not Verified
+a89a8905bff331db;1;620;"div[title=""Mayıs 2027: ₺73,00""] > .bar-label";Not Verified
+3520f6f1e4dfcf6e;1;621;"div[title=""Haziran 2027: ₺73,00""] > .bar-label";Not Verified
+1fcf4b9b47028dc5;1;622;"div[title=""Temmuz 2027: ₺73,00""] > .bar-label";Not Verified
+649355c3bc15845c;1;623;"div[title=""Ağustos 2027: ₺73,00""] > .bar-label";Not Verified
+42854951a8182d35;1;624;"div[title=""Eylül 2027: ₺73,00""] > .bar-label";Not Verified
+c1c05d37318b498d;1;625;"div[title=""Ekim 2027: ₺73,00""] > .bar-label";Not Verified
+d185a795fb948edd;1;626;"div[title=""Kasım 2027: ₺73,00""] > .bar-label";Not Verified
+2401a08b8939b5dc;1;627;.help:nth-child(5);Not Verified
+d0e6bb1e75331455;1;628;#rm-title;Not Verified
+9b8ae25076a12483;1;629;.when;Not Verified
+aae029c7f78cd458;1;630;.up-name;Not Verified
+946cf29005fcc35b;1;631;.up-meta;Not Verified
+87595ff8e583fe9f;1;632;#in-title;Not Verified
+5bd4db75cb155724;1;633;.insight-text;Not Verified
+1b046773157f647c;1;634;.link-btn;Not Verified
+5e655bdd0860ae7f;1;635;.brand-name;Not Verified
+f63aa5e6cd356b70;1;636;"button[data-label=""Subscriptions""] > .nav-txt";Pass
+3e8f2a928fb9523a;1;638;"button[lang=""tr""]";Not Verified
+a31a73aa033b6b17;1;639;"button[lang=""en""]";Not Verified
+4f6d0019f07c2d99;1;640;"select[title=""Base currency""]";Not Verified
+42e2fcccc43306bf;1;641;.me;Not Verified
+605c006494e87108;1;642;#\:r5\:;Not Verified
+ddac4b990b9c8be5;1;643;#detail-title;Not Verified
+723622ac2dccae9e;1;644;.sheet-title > .sub-meta;Not Verified
+baff94618ba691ea;1;645;.sheet-title > .sub-meta > .cat-MUSIC.cat-text;Not Verified
+a49a1d0ae5425113;1;646;text;Not Verified
+178e71c5b1ba265f;1;647;.cd-label;Not Verified
+8bc96e37636776ea;1;648;.cd-when;Not Verified
+246acb48063bb3fe;1;649;div:nth-child(1) > dt;Not Verified
+82505f889822ee8a;1;650;div:nth-child(1) > dd;Not Verified
+e982da17d055abb7;1;651;small;Not Verified
+e0c79b85f0ed4a23;1;652;div:nth-child(2) > dt;Not Verified
+4d1426f34f74f9fa;1;653;div:nth-child(3) > dt;Not Verified
+6954a0ff10d1ca62;1;654;div:nth-child(3) > dd;Not Verified
+bf773dbc25f9f24c;1;655;#detail-next;Not Verified
+bd712edcd6161183;1;656;li:nth-child(1) > .tl-date;Not Verified
+08f1a8f5f780aa28;1;657;li:nth-child(1) > .tl-amt.num;Not Verified
+05ea618da04f6a1c;1;658;li:nth-child(2) > .tl-date;Not Verified
+3b38e665d24f03f7;1;659;li:nth-child(2) > .tl-amt.num;Not Verified
+b7d23c1c79effa8f;1;660;li:nth-child(3) > .tl-date;Not Verified
+cef14801d589d4b3;1;661;li:nth-child(3) > .tl-amt.num;Not Verified
+98202edd5d5ab7a3;1;662;li:nth-child(4) > .tl-date;Not Verified
+7b01a180d50b65f8;1;663;li:nth-child(4) > .tl-amt.num;Not Verified
+2d6361d0e00b6bcf;1;664;#detail-rem;Not Verified
+ed8fc823f5118296;1;665;"section[aria-labelledby=""detail-rem""] > .help";Not Verified
+698d887ff4b095d5;1;666;.sheet-actions > .ghost.btn:nth-child(2);Not Verified
+09801df2c271f791;1;667;.sheet-actions > .ghost.btn:nth-child(3);Not Verified
+101445b0945c3365;1;668;.sheet-actions > .ghost.btn:nth-child(4);Not Verified
+ca71183b9a7828b1;1;669;li:nth-child(1) > .palette-group;Not Verified
+533f812ad70a546a;1;670;#cmd-go-subscriptions > .palette-label;Not Verified
+e9e9cabb061f02ab;1;671;#cmd-go-calendar > .palette-label;Not Verified
+e5140f8eb87617fb;1;672;#cmd-go-simulator > .palette-label;Not Verified
+3e08b4607acdaff2;1;673;#cmd-budget > .palette-label;Not Verified
+b736f9ad878c82b5;1;674;#cmd-summary > .palette-label;Not Verified
+81eb777b9e1d823a;1;675;li:nth-child(9) > .palette-group;Not Verified
+583e4d74eceb4af7;1;676;#cmd-theme > .palette-label;Not Verified
+4a3bbf4fcc917b88;1;677;#cmd-glass > .palette-label;Not Verified
+dccc281443fc98ce;1;678;#cmd-lang > .palette-label;Not Verified
+4faab25fb0a71460;1;679;span:nth-child(1) > kbd:nth-child(1);Pass
+8eb13bcbee49875c;1;680;kbd:nth-child(2);Pass
+42762f5332d70968;1;681;span:nth-child(2) > kbd;Pass
+c883e2ed520c769f;1;682;#mt;Not Verified
+6f7f8ef2c8594633;1;683;".seg-compact > button[lang=""tr""][type=""button""]";Not Verified
+38e288c9bd8d99fe;1;684;legend;Not Verified
+0d5b83a091d10d3a;1;685;"label[for=""f-price""]";Not Verified
+46d4c7b8bae83841;1;686;"label[for=""f-currency""]";Not Verified
+f85130d27c0e8a0b;1;687;#f-currency;Not Verified
+2dde1b62ad51adab;1;688;#currency-hint;Not Verified
+d8ec3a5ed6237047;1;689;"label[for=""f-cycle""]";Not Verified
+695cdc5f040032db;1;690;#f-cycle;Not Verified
+fdcc0287fc57bc27;1;691;"label[for=""f-date""]";Not Verified
+acf84574f614af1c;1;692;"label[for=""f-category""]";Not Verified
+a4606c0fdef76a7c;1;693;#f-category;Not Verified
+2c193d739c2e1949;1;694;.check > span;Not Verified
+8905f47fa702030a;1;695;".modal-actions > .ghost.btn[type=""button""]";Not Verified
+8029ce9af9f32cc7;1;696;.wr-kicker;Not Verified
+ba4fb792a78d67e0;1;697;#wr-title;Not Verified
+d86aa30ee285931c;1;698;.wr-label;Not Verified
+f4a821d7dff6283d;1;699;div:nth-child(1) > dt;Not Verified
+190b35a83de57012;1;700;div:nth-child(1) > dd;Not Verified
+a42499d08907fba3;1;701;div:nth-child(2) > dt;Not Verified
+a63ba7f07d307911;1;702;div:nth-child(2) > dd;Not Verified
+62076cd48783d5d7;1;703;div:nth-child(3) > dt;Not Verified
+2851f34e7ca551a4;1;704;div:nth-child(3) > dd;Not Verified
+d65adf95c11e0f4a;1;705;div:nth-child(4) > dt;Not Verified
+da2e0da06455d782;1;706;div:nth-child(4) > dd;Not Verified
+bf61eb41e4cefa67;1;707;div:nth-child(5) > dt;Not Verified
+b77621a762347429;1;708;div:nth-child(5) > dd;Not Verified
+f42ac2cbeed5c40a;1;709;.wr-foot;Not Verified
+5d316caa962d0d5d;1;710;.brand-name;Not Verified
+00f746a5a82825f9;2;711,728;kbd;Pass
+6c3037adb63455f5;2;712,729;"button[lang=""tr""]";Pass
+ae47924f11641ef9;1;713;"button[lang=""en""]";Not Verified
+2ca5e058c7058fe8;1;714;select;Not Verified
+9e90da65f3c5759f;1;715;.me;Not Verified
+60f0d54a974b846c;1;716;.hero-top > .label;Not Verified
+45f0313d715e95d0;1;717;.period-switch > button:nth-child(2);Not Verified
+80e9147b6074e7fa;1;718;.period-switch > button:nth-child(3);Not Verified
+0210e3cd621c0188;1;719;.amount;Not Verified
+b24142a73b4e3f08;1;720;.hero > .hint;Not Verified
+5a566af4ade05ced;1;721;.strong;Not Verified
+830b672f593dbbd6;1;722;"p[data-testid=""daily""]";Not Verified
+994b1c64cdbe1dc6;1;723;.rates;Not Verified
+3cd7d4b32f5b993b;1;724;.month-count;Not Verified
+1c3b96ec88b9542c;1;725;.month-sub;Not Verified
+10b5bb4d4e485d77;1;726;.brand-name;Not Verified
+8f5821ac409a56d4;1;727;"button[data-label=""Subscriptions""] > .nav-txt";Pass
+4574ca5c2dd58f10;1;730;"button[lang=""en""]";Not Verified
+33bee0e24296f492;1;731;"select[title=""Base currency""]";Not Verified
+39b7535a54227b3b;1;732;.me;Not Verified
+3f6370160fb227a7;1;733;#\:r7\:;Not Verified
+5fc1adf82a8d620b;1;734;#f-currency;Not Verified
+ed7d1ae3f238ba87;1;735;#f-cycle;Not Verified
+69f1971df933b197;1;736;#f-category;Not Verified

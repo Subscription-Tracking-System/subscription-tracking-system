@@ -1,0 +1,55 @@
+fe3e0c60eaa99c639906c40ffd0eb9405f88b84a
+initial (0,)
+POST /auth/register 201
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+01-register session True Subscription Tracking System
+POST /auth/login 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+02-refresh session True Subscription Tracking System
+03-logout session False TR
+POST /auth/login 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+04-login session True Subscription Tracking System
+POST /subscriptions 201
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+05-added session True Subscription Tracking System
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+06-before session True Abonelik Takip Sistemi
+empty (0,)
+PATCH /subscriptions/SUB-8091 404
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+07-after session True Abonelik Takip Sistemi
+İstenen abonelik bulunamadı.
+login field False
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /notifications/settings 200
+GET /dashboard/insights 200
+08-reload session True Abonelik Takip Sistemi

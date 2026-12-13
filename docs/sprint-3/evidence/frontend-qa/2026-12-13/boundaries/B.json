@@ -1,0 +1,375 @@
+{
+  "list": [
+    {
+      "id": "SUB-8092",
+      "name": "Nov30",
+      "price": 120,
+      "currency": "TRY",
+      "billingCycle": "YEARLY",
+      "renewalDate": "2027-11-30T00:00:00Z",
+      "status": "ACTIVE",
+      "category": "OTHER"
+    },
+    {
+      "id": "SUB-8093",
+      "name": "Dec01",
+      "price": 240,
+      "currency": "TRY",
+      "billingCycle": "YEARLY",
+      "renewalDate": "2027-12-01T00:00:00Z",
+      "status": "ACTIVE",
+      "category": "OTHER"
+    },
+    {
+      "id": "SUB-8094",
+      "name": "Dec13",
+      "price": 360,
+      "currency": "TRY",
+      "billingCycle": "YEARLY",
+      "renewalDate": "2027-12-13T00:00:00Z",
+      "status": "ACTIVE",
+      "category": "OTHER"
+    },
+    {
+      "id": "SUB-8095",
+      "name": "Jan01",
+      "price": 480,
+      "currency": "TRY",
+      "billingCycle": "YEARLY",
+      "renewalDate": "2028-01-01T00:00:00Z",
+      "status": "ACTIVE",
+      "category": "OTHER"
+    }
+  ],
+  "summary": {
+    "totalMonthlyExpense": 100,
+    "baseCurrency": "TRY",
+    "activeSubscriptionsCount": 4,
+    "totalYearlyExpense": 1200,
+    "byCategory": [
+      {
+        "category": "OTHER",
+        "monthlyTotal": 100,
+        "count": 4
+      }
+    ]
+  },
+  "forecast": {
+    "baseCurrency": "TRY",
+    "months": [
+      {
+        "month": "2026-12",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-01",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-02",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-03",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-04",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-05",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-06",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-07",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-08",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-09",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-10",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-11",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8092",
+            "name": "Nov30",
+            "category": "OTHER",
+            "date": "2027-11-30",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      }
+    ],
+    "total": 120
+  },
+  "extended": {
+    "baseCurrency": "TRY",
+    "months": [
+      {
+        "month": "2026-12",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-01",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-02",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-03",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-04",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-05",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-06",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-07",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-08",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-09",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-10",
+        "total": 0,
+        "payments": []
+      },
+      {
+        "month": "2027-11",
+        "total": 120,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8092",
+            "name": "Nov30",
+            "category": "OTHER",
+            "date": "2027-11-30",
+            "price": 120,
+            "currency": "TRY",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "month": "2027-12",
+        "total": 600,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8093",
+            "name": "Dec01",
+            "category": "OTHER",
+            "date": "2027-12-01",
+            "price": 240,
+            "currency": "TRY",
+            "amount": 240
+          },
+          {
+            "subscriptionId": "SUB-8094",
+            "name": "Dec13",
+            "category": "OTHER",
+            "date": "2027-12-13",
+            "price": 360,
+            "currency": "TRY",
+            "amount": 360
+          }
+        ]
+      },
+      {
+        "month": "2028-01",
+        "total": 480,
+        "payments": [
+          {
+            "subscriptionId": "SUB-8095",
+            "name": "Jan01",
+            "category": "OTHER",
+            "date": "2028-01-01",
+            "price": 480,
+            "currency": "TRY",
+            "amount": 480
+          }
+        ]
+      }
+    ],
+    "total": 1200
+  },
+  "unchangedAfterReload": true,
+  "create": [
+    {
+      "request": {
+        "name": "Dec01",
+        "price": 240,
+        "currency": "TRY",
+        "billingCycle": "YEARLY",
+        "renewalDate": "2027-12-01T00:00:00Z",
+        "category": "OTHER"
+      },
+      "status": 201,
+      "response": {
+        "id": "SUB-8093",
+        "name": "Dec01",
+        "price": 240,
+        "currency": "TRY",
+        "billingCycle": "YEARLY",
+        "renewalDate": "2027-12-01T00:00:00Z",
+        "status": "ACTIVE",
+        "category": "OTHER"
+      }
+    },
+    {
+      "request": {
+        "name": "Dec13",
+        "price": 360,
+        "currency": "TRY",
+        "billingCycle": "YEARLY",
+        "renewalDate": "2027-12-13T00:00:00Z",
+        "category": "OTHER"
+      },
+      "status": 201,
+      "response": {
+        "id": "SUB-8094",
+        "name": "Dec13",
+        "price": 360,
+        "currency": "TRY",
+        "billingCycle": "YEARLY",
+        "renewalDate": "2027-12-13T00:00:00Z",
+        "status": "ACTIVE",
+        "category": "OTHER"
+      }
+    },
+    {
+      "request": {
+        "name": "Jan01",
+        "price": 480,
+        "currency": "TRY",
+        "billingCycle": "YEARLY",
+        "renewalDate": "2028-01-01T00:00:00Z",
+        "category": "OTHER"
+      },
+      "status": 201,
+      "response": {
+        "id": "SUB-8095",
+        "name": "Jan01",
+        "price": 480,
+        "currency": "TRY",
+        "billingCycle": "YEARLY",
+        "renewalDate": "2028-01-01T00:00:00Z",
+        "status": "ACTIVE",
+        "category": "OTHER"
+      }
+    },
+    {
+      "request": {
+        "name": "Nov30",
+        "price": 120,
+        "currency": "TRY",
+        "billingCycle": "YEARLY",
+        "renewalDate": "2027-11-30T00:00:00Z",
+        "category": "OTHER"
+      },
+      "status": 201,
+      "response": {
+        "id": "SUB-8092",
+        "name": "Nov30",
+        "price": 120,
+        "currency": "TRY",
+        "billingCycle": "YEARLY",
+        "renewalDate": "2027-11-30T00:00:00Z",
+        "status": "ACTIVE",
+        "category": "OTHER"
+      }
+    }
+  ],
+  "commit": "fe3e0c60eaa99c639906c40ffd0eb9405f88b84a",
+  "browserChecks": [
+    "2026-12-13T12:00:00.000Z",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "POST subscriptions 201",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "POST subscriptions 201",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "POST subscriptions 201",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "POST subscriptions 201",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "month 0 2026-12-01 True []",
+    "month 1 2027-01-01 True []",
+    "month 2 2027-02-01 True []",
+    "month 3 2027-03-01 True []",
+    "month 4 2027-04-01 True []",
+    "month 5 2027-05-01 True []",
+    "month 6 2027-06-01 True []",
+    "month 7 2027-07-01 True []",
+    "month 8 2027-08-01 True []",
+    "month 9 2027-09-01 True []",
+    "month 10 2027-10-01 True []",
+    "month 11 2027-11-01 False [['2027-11-30', '30\\nNov30']]",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "GET dashboard/forecast?baseCurrency=TRY&months=12 200",
+    "month 0 2026-12-01 True []",
+    "month 1 2027-01-01 True []",
+    "month 2 2027-02-01 True []",
+    "month 3 2027-03-01 True []",
+    "month 4 2027-04-01 True []",
+    "month 5 2027-05-01 True []",
+    "month 6 2027-06-01 True []",
+    "month 7 2027-07-01 True []",
+    "month 8 2027-08-01 True []",
+    "month 9 2027-09-01 True []",
+    "month 10 2027-10-01 True []",
+    "month 11 2027-11-01 False [['2027-11-30', '30\\nNov30']]"
+  ]
+}

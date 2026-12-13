@@ -1,0 +1,10 @@
+{"time": "2026-12-12T23:13:44.412556+03:00", "event": "permission", "source": "app", "permission": "granted"}
+{"time": "2026-12-12T23:13:45.930195+03:00", "event": "permission", "source": "app", "permission": "granted"}
+{"time": "2026-12-12T23:13:46.036741+03:00", "event": "fixture", "sha": "bf79d20eb64cd41c34104e2fa209a3d26eb6b578", "chrome": "158.0.8127.108", "headless": true, "name": "QA69-dedup-977e55", "settings": {"email": null, "emailEnabled": false, "daysBefore": [1]}, "initial": {"device": null, "shown": {}, "permission": "granted"}, "smtp": false, "scheduler": false}
+{"time": "2026-12-12T23:13:46.720625+03:00", "event": "call", "source": "app", "permission": "granted", "tag": "P|SUB-8091|2026-12-13|2026-12-12"}
+{"time": "2026-12-12T23:13:46.725629+03:00", "event": "constructed", "source": "app", "permission": "granted", "tag": "P|SUB-8091|2026-12-13|2026-12-12"}
+{"time": "2026-12-12T23:13:46.731627+03:00", "event": "show", "source": "app", "permission": "granted", "tag": "P|SUB-8091|2026-12-13|2026-12-12"}
+{"time": "2026-12-12T23:13:48.247891+03:00", "event": "before-reload", "snapshot": {"device": "1", "shown": {"P|SUB-8091|2026-12-13|2026-12-12": "2026-12-12"}, "permission": "granted"}, "calls": ["P|SUB-8091|2026-12-13|2026-12-12"]}
+{"time": "2026-12-12T23:13:48.286709+03:00", "event": "permission", "source": "app", "permission": "granted"}
+{"time": "2026-12-12T23:13:53.430299+03:00", "event": "after-reload", "snapshot": {"device": "1", "shown": {"P|SUB-8091|2026-12-13|2026-12-12": "2026-12-12"}, "permission": "granted"}, "extraCalls": 0, "appDedupReads": 1, "waitSeconds": 5}
+{"time": "2026-12-12T23:13:53.433319+03:00", "event": "dedup", "result": "PASS", "windowsVisibility": "Not tested in this run"}

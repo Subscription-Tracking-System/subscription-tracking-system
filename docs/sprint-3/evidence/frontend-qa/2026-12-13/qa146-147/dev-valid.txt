@@ -1,0 +1,91 @@
+fe3e0c60eaa99c639906c40ffd0eb9405f88b84a
+initial (0,)
+POST /auth/register 201
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+01-register session True Subscription Tracking System
+POST /auth/login 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+02-refresh session True Subscription Tracking System
+03-logout session False TR
+POST /auth/login 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+04-login session True Subscription Tracking System
+POST /subscriptions 201
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+05-added session True Subscription Tracking System
+PATCH /subscriptions/SUB-8091 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+Edit-now session True Subscription Tracking System
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+Edit-list session True Subscription Tracking System
+Edit-dash session True Subscription Tracking System
+Edit-calendar session True Subscription Tracking System
+PATCH /subscriptions/SUB-8091 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+Pause-now session True Subscription Tracking System
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+Pause-list session True Subscription Tracking System
+Pause-dash session True Subscription Tracking System
+Pause-calendar session True Subscription Tracking System
+PATCH /subscriptions/SUB-8091 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+Resume-now session True Subscription Tracking System
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+Resume-list session True Subscription Tracking System
+Resume-dash session True Subscription Tracking System
+Resume-calendar session True Subscription Tracking System
+DELETE /subscriptions/SUB-8091 204
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+Delete-now session True Subscription Tracking System
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+Delete-list session True Subscription Tracking System
+Delete-dash session True Subscription Tracking System
+Delete-calendar session True Subscription Tracking System
