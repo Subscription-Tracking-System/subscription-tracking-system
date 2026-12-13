@@ -1,0 +1,46 @@
+1a42902829b808c1f646751bbfaffd6df9441279
+initial (0,)
+POST /auth/register 201
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+01-register session True Subscription Tracking System
+POST /auth/login 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+02-refresh session True Subscription Tracking System
+03-logout session False TR
+POST /auth/login 200
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+GET /notifications/settings 200
+04-login session True Subscription Tracking System
+POST /subscriptions 201
+GET /dashboard/summary 200
+GET /subscriptions 200
+GET /dashboard/forecast 200
+GET /dashboard/insights 200
+05-added session True Subscription Tracking System
+06-before session True Subscription Tracking System
+empty (0,)
+PATCH /subscriptions/SUB-8091 401
+GET /dashboard/summary 401
+GET /subscriptions 401
+GET /dashboard/forecast 401
+GET /dashboard/insights 401
+07-after session False TR
+Your session has ended. Please sign in again.
+login field True
+08-reload session False TR

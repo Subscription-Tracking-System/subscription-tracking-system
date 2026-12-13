@@ -1,5 +1,53 @@
 # Sprint 3 Frontend Test Report
 
+## Kapanış takibi · 12 Aralık 2026 · bf79d20
+
+| Alan | Güncel sonuç | Kanıt |
+|---|---|---|
+| GitHub | Kontrol sırasında develop ve #133 HEAD aynıydı. #84 ve #68 teslim edildi. #80, #66, #4 mevcut yorumları yeterli. #83, #82, #81, #75, #67 yalnız frontend kapsamında incelendi. | [#84](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/84#issuecomment-7657293972) · [#68](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/68#issuecomment-7657294411) |
+| WCAG AA kontrast | Önceki 20 eksik axe sonucunun 736 hedefi incelendi. Chrome 158 ölçümü 24 Pass, 0 Fail, 712 Not Verified. Tam uygunluk teyit edilmedi. | [Satırlar](closure-bf79d20/verification/decisions.csv) · [Gruplar](closure-bf79d20/verification/groups.csv) |
+| #69 · Windows ödeme hatırlatması | Bildirim merkezi **PASS**, abonelik adı **PASS**, banner **Not Verified**. Pelin, görünür Chrome oturumunda 13 Aralık vadeli QA69-3850b7 ödemesini Windows bildirim merkezinde doğru adla gördü. Önceki manuel FAIL tarihsel kayıt olarak korundu. | [Gözlem](closure-bf79d20/windows69/3850b7-observation.md) · [Chrome olayları](closure-bf79d20/windows69/3850b7.jsonl) · [Önceki FAIL](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7475572267) |
+| #69 · Aynı gün tekrar engeli | **PASS**. İlk oturum kapanmıştı. Ayrı headless Chrome 158.0.8127.108 oturumunda QA69-dedup-977e55 için ilk çağrı 1, yenilemeden sonra günlük kayıt okuması 1, 5 saniyede ek çağrı 0. İzin ve kayıt değişmedi. Windows görünürlüğü bu koşuda ölçülmedi. | [İzole SQLite ve yerel production build kaydı](closure-bf79d20/windows69/dedup-977e55.jsonl) |
+| Manuel takip | #69 açık. Banner, Figma sürümü ve Excel virgüllü doğrudan açma kontrolü bekliyor. | [Yöntem ve adımlar](closure-bf79d20/README.md) |
+
+### Bağımsız doğrulama · 12 Aralık 2026 · bf79d20
+
+[Furkan’ın #133 incelemesi](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/133#pullrequestreview-6315017503) aynı commit üzerinde frontend 239/239, backend 324/324 (memory ve SQLite), production smoke 57/57 ve contract kontrollerinin geçtiğini bildiriyor. Furkan, Pelin’in betikleriyle odak, gezinme ve boyut değişiminde 0 uyumsuzluk, CSV/XLSX ayraçlarında doğru sonuç ve döviz değişiminde 8/8 Undo kaydetti. Bu sonuçlar bağımsız ekip kanıtıdır. Masaüstü Excel’de CSV’nin doğrudan açılması ayrıca doğrulanmalı.
+
+[#69 yayımlanan sonuç](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7659083672) · [Pelin’in onayı](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/133#pullrequestreview-6313096908) · [Test özeti](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/133#issuecomment-7652482830)
+
+## PR #133 · 12 Aralık 2026 · Frontend release doğrulaması
+
+### DevOps doğrulamaları · 12 Aralık 2026 · bf79d20
+
+Mona’nın bildirdiği sonuçlar yerel frontend koşusundan ayrıdır. Aşağıdaki tarihsel kayıtlardaki güvenlik ve canlı reset e-postası bekleme durumlarını günceller.
+
+| İzlenen alan | DevOps sonucu | Kaynak (TSİ) |
+|---|---|---|
+| #133 güvenlik | Gitleaks 11/11 bulgu gerekçeli kapatıldı, açık bulgu yok. Production JWT sırrı yenilendi. Render yeniden dağıtımı, test token’ının reddi ve normal hesap erişimi doğrulandı. | [Mona · 16.40](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/133#issuecomment-7652590453) |
+| #139 canlı SMTP | Render üzerinde Brevo ile TR/EN reset e-postası teslimi, bağlantı, formlar, şifre değişimi, eski şifrenin reddi, yeni giriş ve aboneliklere erişim başarılı. | [Mona · 18.57](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/139#issuecomment-7654928722) |
+| #69 ödeme hatırlatması | Önceki ayrı canlı doğrulamada 1/3/7 gün otomatik teslim başarılı. Windows banner görünürlüğü açık. | [Mona · #69](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7462102150) |
+
+[Arşiv ve geçmiş](closure-bf79d20/README.md) · [CI kaydı](evidence/frontend-qa/2026-12-12/pr133-bf79d20/github-ci.json)
+
+### Nihai yerel ölçümler
+
+Node 22.22.0, Windows Chrome 158.0.8127.108, izole SQLite ve yerel API kullanıldı. Mobil sonuçlar Chrome emülasyonudur.
+
+| Kapsam | Sonuç ve kanıt |
+|---|---|
+| [Vitest](evidence/frontend-qa/2026-12-12/pr133-bf79d20/frontend-test.log) ve [V8](evidence/frontend-qa/2026-12-12/pr133-bf79d20/frontend-coverage.log) | İki koşuda da 14/14 dosya, 239/239 test. [Coverage](evidence/frontend-qa/2026-12-12/pr133-bf79d20/coverage-summary.json) statements %97,64 · branches %90,42 · functions %88,97 · lines %97,64. |
+| [Production build](evidence/frontend-qa/2026-12-12/pr133-bf79d20/frontend-build.log) ve [Chrome smoke](evidence/frontend-qa/2026-12-12/pr133-bf79d20/smoke/run.log) | TypeScript ve Vite başarılı. 57/57 kontrol geçti. |
+| #139 · [32 temel](evidence/frontend-qa/2026-12-12/pr133-bf79d20/password-reset/results.json) ve [8 ek](evidence/frontend-qa/2026-12-12/pr133-bf79d20/password-reset-supplement/results.json) | 40/40 EN/TR masaüstü ve mobil. #140 bağlantı StrictMode 4/4 ve production 4/4. #141 aktif oturumda yeni bağlantı isteme 4/4. |
+| [axe-core 4.11.1](evidence/frontend-qa/2026-12-12/pr133-bf79d20/a11y/axe/axe.json) | Önceki 20 taramanın tamamı, 0 otomatik ihlal. 20 taramanın her birinde bir adet eksik `color-contrast` sonucu var. |
+| [#110 ve #111](evidence/frontend-qa/2026-12-12/pr133-bf79d20/a11y/browser-results.json) | 6/6 Chrome erişilebilir ad grubu doğru. 36/36 kategori kontrast örneği AA eşiğini geçti (en düşük 5,2576:1). Karşılaştırma seti 16/16. |
+| [#137 Undo](evidence/frontend-qa/2026-12-12/pr133-bf79d20/undo/results.json) | İptal ve duraklatma sonrası para birimi değişimli/değişimsiz 8/8 geri yükleme, 8/8 doğal zaman aşımı. 5,5 sn’de Undo görünür, PATCH 200 ve durum ACTIVE. |
+| [#132 hızlı gezinme](evidence/frontend-qa/2026-12-12/pr133-bf79d20/navigation/targeted-results.json) ve [klavye](evidence/frontend-qa/2026-12-12/pr133-bf79d20/rapid-keyboard/targeted-results.json) | 80/80 ayrı ve 16/16 yakın eşzamanlı girdide son hedef korundu. #120 satır menüsünde Tab ve Shift+Tab 8/8 doğru. |
+
+## Önceki adaylara ait tarihsel kayıtlar
+
+Aşağıdaki bölümler bf79d20 içindeki eski sonuçları ve o tarihteki açık işleri korur. Güncel değerlendirme üstte yer alır.
+
 **Owner** · Pelin Yüksel (`pelinyuksel2016-gif`)
 
 **Work items** · [#84 Frontend automated tests and coverage](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/84) · [#58 Shared unit test, coverage and regression task](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/58) · [#103 Duplicate registration](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/103) · [#95 Reminders dialog](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/95)
@@ -489,3 +537,43 @@ Temiz ve ayrık worktree'de `develop` ile sıralı PR zincirinin ucu `186f7e13`,
 **Beklenen.** Undo, para birimi değiştirilse de kendi yedi saniyelik süresi içinde kullanılabilir. **Gerçekleşen.** #135'te para birimi bildirimi mevcut mesajın ve Undo düğmesinin yerini aldı. Tablodaki süreler Undo'nun DOM'da görünmesinden kaybolmasına kadar ölçüldü. Düğme, para birimi değişim olayından **2,5–5,1 ms** sonra kaldırıldı. İlk durum PATCH'i HTTP 200 döndü. Dört başarısız senaryoda geri alma PATCH'i gönderilmedi ve son API GET'i yeni durumu korudu. Başarılı 12 senaryoda Undo yaklaşık **5,5 saniyede** görünür ve tıklanabilirdi. Undo PATCH'i HTTP 200 döndü ve API `ACTIVE` durumunu doğruladı. Aboneliğin 12,34 EUR tutarı her senaryoda korundu. [Undo süresi](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/1e15a065413d377ca8220ee9b48bf16bf7b8e156/docs/sprint-3/ui-refresh.md#L29) · [Develop zamanlama/API](evidence/frontend-qa/pr135-undo/10d32a3/results.json) · [PR zamanlama/API](evidence/frontend-qa/pr135-undo/1e15a06/results.json)
 
 GitHub açık ve kapalı kayıtlarında aynı belirti bulunmadı. #113, deneme aboneliğini düzenleme formundan iptal ederken Undo'nun hiç sunulmamasını, #102 ise deneme iptal metnini kapsıyor. Bu regresyonda satır eyleminden sonra Undo önce görünüyor ve para birimi değişince kayboluyor. [#113](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/113) · [#102](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/102) · [EN Undo görünürken](evidence/frontend-qa/pr135-undo/1e15a06/en-US-cancelled-switch-before.png) · [EN USD sonrası](evidence/frontend-qa/pr135-undo/1e15a06/en-US-cancelled-switch-after-switch.png) · [TR USD sonrası](evidence/frontend-qa/pr135-undo/1e15a06/tr-TR-paused-switch-after-switch.png) · [İngilizce bug taslağı](evidence/frontend-qa/pr135-undo/github-bug-draft.md) · [Request Changes taslağı](evidence/frontend-qa/pr135-undo/github-135-request-changes-draft.md)
+
+
+## 13 Aralık 2026 · #146 ve #147 bağımsız frontend regresyonu
+
+Chrome 158 ile ayrı production derlemelerinde geçici SQLite ve sentetik hesap kullandım. SMTP ve scheduler kapalıydı. Oturum ve imzalama anahtarı korunarak hesap sayısı sıfır olan veritabanına geçildi.
+
+| Beklenti | develop fe3e0c6 | PR #147 1a42902 |
+|---|---|---|
+| Hesapsız oturumda Pause, EN/TR | **Başarısız** · PATCH 404, boş liste, yenilemede oturum açık | **Başarılı** · PATCH 401, oturum temizlendi, yerelleştirilmiş mesaj ve giriş ekranı gösterildi. Eski hesap verisi görünmedi. Yenilemede oturum kapalı kaldı. |
+| Geçerli oturum ve CRUD | Başarılı | Başarılı |
+
+Her iki sürümde giriş, yenileme, çıkış ve yeniden giriş başarılı. Ekleme 201, 100 TRY’den 125 TRY’ye düzenleme 200, Pause ve Resume 200, silme 204. Yenileme sonrası PAUSED satırı korundu. Aktif sayı 0, aylık 0 TRY ve takvimde ödeme yoktu. Resume ile 1 aktif, 125 TRY ve takvim ödemesi geri geldi. Silme sonrası üç ekran boştu.
+
+İki sürümde de Vitest 239/239, satır kapsamı %97,64, production build ve mevcut E2E smoke 57/57 başarılı. İlk turda boş takvim seçicisi düzeltildi ve geçerli oturum turu tekrarlandı.
+
+#147 frontend açısından onaylanabilir. Backend incelemesi Baran’da. #146 için genel geçiş kararı verilmedi. Render disk kalıcılığı ve gerçek veri kaybının nedeni doğrulanmadı. Mona’nın ortam kontrolü ve nihai sürüm testi bekleniyor.
+
+[QA evidence](evidence/frontend-qa/2026-12-13/qa146-147/README.md) · [147](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/147#issuecomment-7670464277) · [146](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/146#issuecomment-7670464639) · [133](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/133#issuecomment-7670465041)
+
+
+## 13 Aralık 2026 · #69 Windows banner kapanış kontrolü
+
+**Manuel PASS.** Develop fe3e0c6, yerel production build, ayrı görünür Chrome profili, geçici SQLite, SMTP ve scheduler kapalı. QA69-3e401f aboneliğinin 14 Aralık ödemesi için bir gün önce hatırlatma ayarlandı. İzin granted, 13.30.00 TSİ’de tek Notification çağrısı, tek oluşturma ve tek show olayı kaydedildi. Error olayı yoktu.
+
+Bildirim açık hazır onayından önce oluştu. Gözlemci geçici Windows banner’ını gördüğünü sonradan doğruladı. Önceki bf79d20 Bildirim Merkezi ve aynı gün tekrar engeli kontrolleri PASS olarak korundu. Bu koşuda tekrarlanmadı. Önceki FAIL kaydı geçerliliğini tarihsel sonuç olarak koruyor. Mona’nın DevOps doğrulamasıyla birlikte belgelenmiş kapsam kapanış incelemesine hazır. Meriç bilgilendirildi.
+
+[Events](evidence/frontend-qa/2026-12-13/banner69/events.jsonl) · [Manual observation](evidence/frontend-qa/2026-12-13/banner69/observation.md) · [QA #69](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7670834586) · [DevOps](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7660917883) · [Notification Center / dedup](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7659083672) · [Prior FAIL](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/69#issuecomment-7475572267)
+
+
+## 13 Aralık 2026 · #67, #75 ve #68 dönem sınırları
+
+Chrome 158 ve geçici SQLite ile fe3e0c6 üzerinde 13 Aralık sabit tarihli EN/TR kontrolleri yapıldı. Yaklaşan ödemeler için ayrıca 23 Aralık kullanıldı.
+
+- **#67 PASS** · SRS v0.6 kapsamında aylık 120 TRY, 25 Aralık yenileme ve 24/25/31 Aralık deneme sonu kabul edildi. İki tarih yenileme sonrası korundu. İlk ücretli ödeme sırasıyla 25 Aralık, 25 Aralık ve 25 Ocak. Son örnekte kart hâlâ 25 Aralık yenilemesini gösteriyor. SRS v0.7 ilk ücret gösterimi ayrı bir gereksinim ve bu sürümde karşılanmıyor.
+- **#75 PASS** · Aralık 2026–Kasım 2027 dönemi için ilk 11 ay sıfır, son ay 120 TRY. 14 aylık API toplamı 1.200 TRY. Dönem dışı kayıtlar korundu.
+- **#68 Görüntülenen dönem PASS** · Kasım sonunda ileri düğmesi pasif. **REQUIREMENT CLARIFICATION NEEDED**. İleri gezinme sınırı için Şule’ye soruldu.
+
+[Boundary evidence](evidence/frontend-qa/2026-12-13/boundaries/README.md) · [#67](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/67#issuecomment-7671244638) · [#75](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/75#issuecomment-7671244980) · [#68](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/68#issuecomment-7671245283) · [#102](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/102) · [#114 cancellation retest](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/114#issuecomment-7477027580)
+
+[Revised SRS](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/a9b27e2/docs/sprint-3/SRS.md) · [#149](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/149) · [#150](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/150) — first-charge display and Android notification changes were not tested in this evidence set. Render persistence remains unverified.

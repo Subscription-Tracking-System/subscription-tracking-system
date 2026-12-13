@@ -1,0 +1,579 @@
+﻿CSS pattern;Count;IDs;Selector;Theme;Surface;Reason
+13730e124fc067e3;3;1,134,267;.brand-name;light;glass;background mismatch
+4a0d88cd8ccf41a4;2;3,270;"button[lang=""tr""]";light;glass;alpha,background mismatch
+6532439a90ed6ae0;2;4,271;"button[lang=""en""]";light;glass;alpha,background mismatch
+b5ec794689e8f9b4;2;5,138;select;light;glass;gradient/filter,alpha,no direct text,no ink
+c533583ef62f8133;3;6,139,273;.me;light;glass;gradient/filter,background mismatch
+250a260968444aa0;2;7,140;.hero-top > .label;light;glass;effect,gradient/filter,background mismatch
+bf5ebd3a8accfa46;2;8,141;.period-switch > button:nth-child(2);light;glass;alpha,gradient/filter,background mismatch
+dabf1dfbb1f9fb38;2;9,142;.period-switch > button:nth-child(3);light;glass;alpha,gradient/filter,background mismatch
+2effd323962a7663;2;10,143;.amount;light;glass;gradient/filter,background mismatch
+dd090c17784fabf9;2;11,144;.hero > .hint;light;glass;effect,gradient/filter,background mismatch
+befc26c5ba29f380;2;12,145;.strong;light;glass;gradient/filter,background mismatch
+ae0467c049b73cb9;2;13,146;"p[data-testid=""daily""]";light;glass;effect,gradient/filter,background mismatch
+1ebaa0c316ad5030;2;14,147;.rates;light;glass;alpha,gradient/filter,background mismatch
+5206ece429f4fe4f;2;15,148;#month-title;light;glass;gradient/filter,alpha,background mismatch
+00a0c9981c457ef3;2;16,149;.month-name;light;glass;gradient/filter,alpha,background mismatch
+3c4992303eef8164;2;17,150;.month-count;light;glass;gradient/filter,alpha,no ink,background mismatch
+e83b7e7c339de7a1;2;18,151;.month-sub;light;glass;gradient/filter,alpha,no ink,background mismatch
+585d66256d00f3f1;2;19,152;.month-label;light;glass;gradient/filter,alpha,background mismatch
+a6c3898751ee7496;2;20,153;.month-amount;light;glass;gradient/filter,alpha,background mismatch
+0afbe9b2c341275f;2;21,154;.month-next;light;glass;gradient/filter,alpha,background mismatch
+9b6955bdb48ac6b8;2;22,155;.month-next-label;light;glass;gradient/filter,alpha,background mismatch
+1e5dd11bc385a686;2;23,156;strong;light;glass;gradient/filter,alpha,background mismatch
+1637d557c771b70b;2;24,157;#bd-title;light;glass;gradient/filter,alpha,background mismatch
+fe09794f417bb15a;2;25,158;.budget > .help;light;glass;gradient/filter,alpha,background mismatch
+be3bddd6683fdd8f;2;26,159;.budget > .ghost.small.btn;light;glass;alpha,gradient/filter,background mismatch
+cb41cff352025d0c;2;27,160;.green > .label;light;glass;gradient/filter,alpha,background mismatch
+2b01100c77e39403;2;28,161;"div[data-testid=""active-count""]";light;glass;gradient/filter,alpha,background mismatch
+1ae05956a831f1e5;2;29,162;.amber > .label;light;glass;gradient/filter,alpha,background mismatch
+3b08db95f5f5f913;2;30,163;.amber > .value;light;glass;gradient/filter,alpha,background mismatch
+79d0685b8dee3286;2;31,164;.slate > .label;light;glass;gradient/filter,alpha,background mismatch
+54b7ba89b762291e;2;32,165;.slate > .value;light;glass;gradient/filter,alpha,background mismatch
+31b087366d295d90;2;33,166;#strip-title;light;glass;gradient/filter,alpha,background mismatch
+d394b95b037bd3ee;2;34,167;.strip-head > .help;light;glass;gradient/filter,alpha,background mismatch
+7c38bea75fe4c895;2;35,168;".today > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+e4b04a809d65c21e;2;36,169;".today > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+e827a543dcf0829c;1;37;"li[title=""Dec 13, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+c6dae14c043c3864;1;38;"li[title=""Dec 13, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+6044a1beaabb518c;1;39;"li[title=""Dec 14, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+6cafe2c8efd40e9a;1;40;"li[title=""Dec 14, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+dbfa82f091e65569;1;41;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+8ad49cddafb08013;1;42;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+35562dffd3eb0faa;1;43;"li[title=""Dec 16, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+1398ce1f64460752;1;44;"li[title=""Dec 16, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+08a169b14c151d62;1;45;"li[title=""Dec 17, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+71652699c99f9f47;1;46;"li[title=""Dec 17, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+660be5beebcd1b92;1;47;"li[title=""Dec 18, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+abe5784b970cb1ea;1;48;"li[title=""Dec 18, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+31644bd99a8a6241;1;49;"li[title=""Dec 19, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+dfda2a629f68b1d3;1;50;"li[title=""Dec 19, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+4c3d4b298db9c57a;1;51;"li[title=""Dec 20, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+231c457b68b75acd;1;52;"li[title=""Dec 20, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+06e09efc5e36d2ad;1;53;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+ec55fa238ed036de;1;54;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+68c8ab14a3292ceb;1;55;"li[title=""Dec 22, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+2dfc79835606bcfc;1;56;"li[title=""Dec 22, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+e4144a299bcb7347;1;57;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+3a679e9019f2ea43;1;58;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+d40ae9edc559e1d1;1;59;"li[title=""Dec 24, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+9855b5edc52f5d6c;1;60;"li[title=""Dec 24, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+0f4614bdb12c7d6e;1;61;"li[title=""Dec 25, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+da20d77ac5436031;1;62;"li[title=""Dec 25, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+61fa73f62230b9ef;1;63;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+2b8059d978387579;1;64;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+d605608f865dbd49;1;65;"li[title=""Dec 27, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+187f9b107eea94c0;1;66;"li[title=""Dec 27, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+935bb96ec51a0a6e;1;67;"li[title=""Dec 28, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+1d9cace5db2b96bc;1;68;"li[title=""Dec 28, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+072919c85007067e;1;69;"li[title=""Dec 29, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+46610dac06a81867;1;70;"li[title=""Dec 29, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+25ec5ca93ccdb138;1;71;"li[title=""Dec 30, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+6ffd2a07a95cb996;1;72;"li[title=""Dec 30, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+e411e7f9fe5f3c2c;1;73;"li[title=""Dec 31, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+fd4fd15a7af7491e;1;74;"li[title=""Dec 31, 2026: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+12e143befe873a84;1;75;"li[title=""Jan 1, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+da82905ab3840084;1;76;"li[title=""Jan 1, 2027: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+f1147a1bb67cd5d0;1;77;"li[title=""Jan 2, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+3b8bc8072e5834ce;1;78;"li[title=""Jan 2, 2027: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+8a9ca1e05ab01878;1;79;"li[title=""Jan 3, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+f0163d3489345e6a;1;80;"li[title=""Jan 3, 2027: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+68fb9804eab13821;1;81;"li[title=""Jan 4, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+d452d5704fec68af;1;82;"li[title=""Jan 4, 2027: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+f3ab479c3356d224;1;83;"li[title=""Jan 5, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+1cbcfa66f4fcfee1;1;84;"li[title=""Jan 5, 2027: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+d34a7645c07cc0a1;1;85;"li[title=""Jan 6, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+1d47db70c666bdce;1;86;"li[title=""Jan 6, 2027: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+11551a99824aa880;1;87;"li[title=""Jan 7, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+8f27f540c32f59c1;1;88;"li[title=""Jan 7, 2027: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+01e02ee3f1233ecb;1;89;"li[title=""Jan 8, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+b68b1e1cab87db6e;1;90;"li[title=""Jan 8, 2027: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+a962953d8b92f9db;1;91;"li[title=""Jan 9, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+c5212f7f4cc2cc34;1;92;"li[title=""Jan 9, 2027: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+afbeaa0fa31c3978;1;93;"li[title=""Jan 10, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+683e0a13d2ad9ebd;1;94;"li[title=""Jan 10, 2027: no payments""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+13ceaa54fea1a183;2;95,228;.strip-legend > span:nth-child(1);light;glass;gradient/filter,alpha,background mismatch
+dc9f265cd611be67;2;96,229;.strip-legend > span:nth-child(2);light;glass;gradient/filter,alpha,background mismatch
+457773bff3451899;2;97,230;#cat-title;light;glass;gradient/filter,alpha,outside,no ink
+e3bd17b41394f4ba;2;98,231;li:nth-child(1) > .legend-name;light;glass;gradient/filter,alpha,outside,no ink
+834bfbcf89c9a2c1;2;99,232;li:nth-child(1) > .legend-val;light;glass;gradient/filter,alpha,outside,no ink
+6f75490980709044;2;100,233;li:nth-child(1) > .legend-pct;light;glass;gradient/filter,alpha,outside,no ink
+99217ffa50f87d69;2;101,234;li:nth-child(2) > .legend-name;light;glass;gradient/filter,alpha,outside,no ink
+91ffe3596ac1bb05;2;102,235;li:nth-child(2) > .legend-val;light;glass;gradient/filter,alpha,outside,no ink
+d5f3ce676bd1fe52;2;103,236;li:nth-child(2) > .legend-pct;light;glass;gradient/filter,alpha,outside,no ink
+bc9b382545ced5f7;2;104,237;li:nth-child(3) > .legend-name;light;glass;gradient/filter,alpha,outside,no ink
+ae8a13f9136ba415;2;105,238;li:nth-child(3) > .legend-val;light;glass;gradient/filter,alpha,outside,no ink
+1e20a544a2dcff01;2;106,239;li:nth-child(3) > .legend-pct;light;glass;gradient/filter,alpha,outside,no ink
+1e6e257672e17685;2;107,240;li:nth-child(4) > .legend-name;light;glass;gradient/filter,alpha,outside,no ink
+3fbdee92a0581184;2;108,241;li:nth-child(4) > .legend-val;light;glass;gradient/filter,alpha,outside,no ink
+35929e38e9d2c717;2;109,242;li:nth-child(4) > .legend-pct;light;glass;gradient/filter,alpha,outside,no ink
+facfe463461a190a;2;110,243;#fc-title;light;glass;gradient/filter,alpha,outside,no ink
+c53e1dae9c1018a2;2;111,244;.fc-total;light;glass;gradient/filter,alpha,outside,no ink
+a22d23e3c48f5a08;2;112,245;"p[data-testid=""forecast-period""]";light;glass;gradient/filter,alpha,outside,no ink
+4c482b89d7ada265;2;113,246;.now > .bar-track > .bar > .bar-tip;light;glass;alpha,gradient/filter,outside,no ink
+58bd9a5157e8d67b;2;114,247;.now > .bar-label;light;glass;gradient/filter,alpha,outside,no ink
+1f892b93f0277402;1;115;"div[title=""January 2027: TRY 73.00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+df097242ae024cfe;1;116;"div[title=""February 2027: TRY 73.00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+6abee6162d31263d;1;117;"div[title=""March 2027: TRY 73.00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+e49c79f9fe9fac03;1;118;"div[title=""April 2027: TRY 73.00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+f2aade7b7aa9eb6b;1;119;"div[title=""May 2027: TRY 73.00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+3594b0c79b430846;1;120;"div[title=""June 2027: TRY 73.00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+1e9bb9324e8fe002;1;121;"div[title=""July 2027: TRY 73.00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+5e6074e2a868e7e1;1;122;"div[title=""August 2027: TRY 73.00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+c19e255951f9ba27;1;123;"div[title=""September 2027: TRY 73.00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+84169c45a31ad480;1;124;"div[title=""October 2027: TRY 73.00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+4a79fe99aa7334ca;1;125;"div[title=""November 2027: TRY 73.00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+60067cdcdca22b64;2;126,259;.help:nth-child(5);light;glass;gradient/filter,alpha,outside,no ink
+70a5a3ccec4db8ae;2;127,260;#rm-title;light;glass;gradient/filter,alpha,outside,no ink
+0bf26540c79ecd4e;2;128,261;.when;light;glass;alpha,gradient/filter,outside,no ink
+76712fdefe8cfafe;2;129,262;.up-name;light;glass;alpha,gradient/filter,outside,no ink
+aa3e9bb82661378c;2;130,263;.up-meta;light;glass;alpha,gradient/filter,outside,no ink
+1af6eaecf8f60a1d;2;131,264;#in-title;light;glass;gradient/filter,alpha,outside,no ink
+d07e77dbe5499aaa;2;132,265;.insight-text;light;glass;alpha,gradient/filter,outside,no ink
+7dd467498fef23ee;2;133,266;.link-btn;light;glass;alpha,gradient/filter,outside,no ink
+2935d83d5a984de5;1;136;"button[lang=""tr""]";light;glass;alpha,background mismatch
+af01fca97e69db95;1;137;"button[lang=""en""]";light;glass;alpha,background mismatch
+05c4aa63f8e3fdd4;1;170;"li[title=""13 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+ae3e55013fbaa11b;1;171;"li[title=""13 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+ae2e2a45d3d4d7ae;1;172;"li[title=""14 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+061a697537fd4e2e;1;173;"li[title=""14 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+ed72b02af2ef0e80;1;174;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+8d465bcbddd062d0;1;175;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+0a3f30545c7fc7db;1;176;"li[title=""16 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+3089d022e4c743c2;1;177;"li[title=""16 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+30f9c319e1e76eba;1;178;"li[title=""17 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+8669afb568f02c20;1;179;"li[title=""17 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+643bb748e3a67e5f;1;180;"li[title=""18 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+2b328b8e3ffa33d2;1;181;"li[title=""18 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+315480b4d4c4fcfd;1;182;"li[title=""19 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+ba9918a5bd274b0d;1;183;"li[title=""19 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+57a9c2aa8143350a;1;184;"li[title=""20 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+173939381124e0db;1;185;"li[title=""20 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+4cfaf9a0abdcd1fc;1;186;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+a5f7e5147fd41286;1;187;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+d9357b84c5054c56;1;188;"li[title=""22 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+382bd6c0331e89ce;1;189;"li[title=""22 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+fca1464346f6fc23;1;190;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+3a6b1857266a6106;1;191;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+4341f7a397b0ddd8;1;192;"li[title=""24 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+a075e581822dfab8;1;193;"li[title=""24 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+02d51db92da91e62;1;194;"li[title=""25 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+1595980a9cc24125;1;195;"li[title=""25 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+c1b028bbf53ab6de;1;196;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+9116622319778d1a;1;197;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+69aef226dc9bb08d;1;198;"li[title=""27 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+a5a85a3bb8df9310;1;199;"li[title=""27 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+3bfac1a1588daf58;1;200;"li[title=""28 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+c328e789c66ec6d4;1;201;"li[title=""28 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+31cc8d9cbde465c6;1;202;"li[title=""29 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+aa37cc1fe8aecc11;1;203;"li[title=""29 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+b5555022d8f08173;1;204;"li[title=""30 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+4261c1b8566c7aa8;1;205;"li[title=""30 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+db78df567173f5b7;1;206;"li[title=""31 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+cc0f4c6187a68b56;1;207;"li[title=""31 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+81b555d2a94ef46e;1;208;"li[title=""1 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+48d0f3156b6935d3;1;209;"li[title=""1 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+ca0dfc9b6e3fb35a;1;210;"li[title=""2 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+14bb844fcb945af6;1;211;"li[title=""2 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+970c759dc677db17;1;212;"li[title=""3 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+cbacb71b6565066e;1;213;"li[title=""3 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+b9effe3a55d837bb;1;214;"li[title=""4 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+7abe878dcedee9f0;1;215;"li[title=""4 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+96b21cab0b67b725;1;216;"li[title=""5 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+6b9239d1cd305107;1;217;"li[title=""5 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+69e0296fc3d94cf0;1;218;"li[title=""6 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+8e789545acaa022b;1;219;"li[title=""6 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+792f64a6fdf92d4a;1;220;"li[title=""7 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+2e5eb708469fbce1;1;221;"li[title=""7 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+e79729f37a833b00;1;222;"li[title=""8 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+2fccd33bff75100e;1;223;"li[title=""8 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+1be92814fd1f53ac;1;224;"li[title=""9 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+6e7f52ccdcbd54ba;1;225;"li[title=""9 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+7c31eeb68fe38a05;1;226;"li[title=""10 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+400c60212b03e3e2;1;227;"li[title=""10 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";light;glass;alpha,gradient/filter,background mismatch
+4241a9897f6044eb;1;248;"div[title=""Ocak 2027: ₺73,00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+bd2aeecdb2c76ad1;1;249;"div[title=""Şubat 2027: ₺73,00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+d5ee5d9cdf6a1ef0;1;250;"div[title=""Mart 2027: ₺73,00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+38461d0ee5b3882c;1;251;"div[title=""Nisan 2027: ₺73,00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+ec877c1d68021cbe;1;252;"div[title=""Mayıs 2027: ₺73,00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+83132c0f8d8d4b6a;1;253;"div[title=""Haziran 2027: ₺73,00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+bf39cac96311ffa3;1;254;"div[title=""Temmuz 2027: ₺73,00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+5c0a9359849e6128;1;255;"div[title=""Ağustos 2027: ₺73,00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+02d5e4fd0562f885;1;256;"div[title=""Eylül 2027: ₺73,00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+3979cbd68c2d5406;1;257;"div[title=""Ekim 2027: ₺73,00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+7ebd7f8d16dff4ee;1;258;"div[title=""Kasım 2027: ₺73,00""] > .bar-label";light;glass;gradient/filter,alpha,outside,no ink
+20d811feec6d15e3;1;272;"select[title=""Base currency""]";light;glass;gradient/filter,alpha,no direct text,no ink
+114745b70250ea79;1;274;#\:r1\:;light;glass;gradient/filter,alpha,no direct text,no ink
+a8411564a38261c2;1;275;#detail-title;light;glass;gradient/filter,alpha,background mismatch
+3ffffe30b7e2d5d8;1;276;.sheet-title > .sub-meta;light;glass;gradient/filter,alpha,background mismatch
+1ba965b20fdb51c4;1;277;.sheet-title > .sub-meta > .cat-MUSIC.cat-text;light;glass;gradient/filter,alpha,background mismatch
+ec305554d1b5a157;1;278;text;light;glass;alpha,gradient/filter,no ink,background mismatch
+bb3dc3e349874b2d;1;279;.cd-label;light;glass;alpha,gradient/filter,background mismatch
+64ee9857805708fd;1;280;.cd-when;light;glass;alpha,gradient/filter,background mismatch
+9712fe5a1d6b8b28;1;281;div:nth-child(1) > dt;light;glass;alpha,gradient/filter,background mismatch
+a78d54e030b90385;1;282;div:nth-child(1) > dd;light;glass;alpha,gradient/filter,background mismatch
+79748eca331895fd;1;283;small;light;glass;alpha,gradient/filter,background mismatch
+239958b6e6c44494;1;284;div:nth-child(2) > dt;light;glass;alpha,gradient/filter,background mismatch
+79fed8dedf86c17b;1;285;div:nth-child(3) > dt;light;glass;alpha,gradient/filter,background mismatch
+1c25043d71a631c1;1;286;div:nth-child(3) > dd;light;glass;alpha,gradient/filter,background mismatch
+94c4a00b1ce6ba2e;1;287;#detail-next;light;glass;gradient/filter,alpha,background mismatch
+0b330d6294d45024;1;288;li:nth-child(1) > .tl-date;light;glass;gradient/filter,alpha,background mismatch
+7a48c2c00640476d;1;289;li:nth-child(1) > .tl-amt.num;light;glass;gradient/filter,alpha,background mismatch
+4a272719be66da6b;1;290;li:nth-child(2) > .tl-date;light;glass;gradient/filter,alpha,background mismatch
+7335711cc8ebd88b;1;291;li:nth-child(2) > .tl-amt.num;light;glass;gradient/filter,alpha,background mismatch
+e30d7b4b4435f534;1;292;li:nth-child(3) > .tl-date;light;glass;gradient/filter,alpha,background mismatch
+edd6a54874f8ad78;1;293;li:nth-child(3) > .tl-amt.num;light;glass;gradient/filter,alpha,background mismatch
+f84bd6163f5d1da1;1;294;li:nth-child(4) > .tl-date;light;glass;gradient/filter,alpha,background mismatch
+5a14fd057c87fb5e;1;295;li:nth-child(4) > .tl-amt.num;light;glass;gradient/filter,alpha,background mismatch
+c33516a073fed6f0;1;296;#detail-rem;light;glass;gradient/filter,alpha,background mismatch
+a8da3717a8693174;1;297;"section[aria-labelledby=""detail-rem""] > .help";light;glass;gradient/filter,alpha,background mismatch
+03713d6eee83d760;1;298;.sheet-actions > .ghost.btn:nth-child(2);light;glass;alpha,gradient/filter,background mismatch
+677c9ceab6c57746;1;299;.sheet-actions > .ghost.btn:nth-child(3);light;glass;alpha,gradient/filter,background mismatch
+68d231ae594325ce;1;300;.sheet-actions > .ghost.btn:nth-child(4);light;glass;alpha,gradient/filter,background mismatch
+b76836da789f9d2d;1;301;li:nth-child(1) > .palette-group;light;glass;gradient/filter,alpha,background mismatch
+1920cc7ba644b5f6;1;302;#cmd-go-subscriptions > .palette-label;light;glass;gradient/filter,alpha,background mismatch
+e86fe5e832749572;1;303;#cmd-go-calendar > .palette-label;light;glass;gradient/filter,alpha,background mismatch
+d9efba46cc497d50;1;304;#cmd-go-simulator > .palette-label;light;glass;gradient/filter,alpha,background mismatch
+f7d927f5efab10e4;1;305;#cmd-budget > .palette-label;light;glass;gradient/filter,alpha,background mismatch
+85868c98859944e4;1;306;#cmd-summary > .palette-label;light;glass;gradient/filter,alpha,background mismatch
+e87ce154aa7a63b1;1;307;li:nth-child(9) > .palette-group;light;glass;gradient/filter,alpha,background mismatch
+53a5b1d9451e2c5f;1;308;#cmd-theme > .palette-label;light;glass;gradient/filter,alpha,background mismatch
+7ee3a542d42da5d7;1;309;#cmd-glass > .palette-label;light;glass;gradient/filter,alpha,background mismatch
+ed7644f75be1e842;1;310;#cmd-lang > .palette-label;light;glass;gradient/filter,alpha,background mismatch
+779ca60d62070195;1;314;#mt;light;glass;gradient/filter,alpha,background mismatch
+c95b3aedb9ed1a69;1;315;".seg-compact > button[lang=""tr""][type=""button""]";light;glass;alpha,gradient/filter,background mismatch
+c64b4ce2ae314665;1;316;legend;light;glass;gradient/filter,alpha,background mismatch
+4e33d22cf18d261d;1;317;"label[for=""f-price""]";light;glass;gradient/filter,alpha,background mismatch
+3fd730117e24f0a7;1;318;"label[for=""f-currency""]";light;glass;gradient/filter,alpha,background mismatch
+7fd3c1a1e17a7f19;1;319;#f-currency;light;glass;gradient/filter,alpha,no direct text,no ink
+dda858a39d2881f8;1;320;#currency-hint;light;glass;gradient/filter,alpha,background mismatch
+dba9ead3ff8b8bcb;1;321;"label[for=""f-cycle""]";light;glass;gradient/filter,alpha,background mismatch
+3b9babed8d8c8d6c;1;322;#f-cycle;light;glass;gradient/filter,alpha,no direct text,no ink
+78167161f00aa88c;1;323;"label[for=""f-date""]";light;glass;gradient/filter,alpha,background mismatch
+4e31f06ced4e87ae;1;324;"label[for=""f-category""]";light;glass;gradient/filter,alpha,background mismatch
+6ed98c7670e20450;1;325;#f-category;light;glass;gradient/filter,alpha,no direct text,no ink
+cb17325b4f0351d1;1;326;.check > span;light;glass;gradient/filter,alpha,background mismatch
+65d9eaff80178ea7;1;327;".modal-actions > .ghost.btn[type=""button""]";light;glass;alpha,gradient/filter,outside,no ink
+d87411299aa282a6;1;328;.wr-kicker;light;glass;effect,gradient/filter,alpha,background mismatch
+0466a7dbfa9ba5a0;1;329;#wr-title;light;glass;gradient/filter,alpha,background mismatch
+d5978516cce992ae;1;330;.wr-label;light;glass;effect,gradient/filter,alpha,background mismatch
+297cc23cf99680e3;1;331;div:nth-child(1) > dt;light;glass;effect,alpha,gradient/filter,background mismatch
+caeafa4f05e6d94c;1;332;div:nth-child(1) > dd;light;glass;alpha,gradient/filter,background mismatch
+d90d0303771d29f8;1;333;div:nth-child(2) > dt;light;glass;effect,alpha,gradient/filter,background mismatch
+a04aa8c39f2df0ef;1;334;div:nth-child(2) > dd;light;glass;alpha,gradient/filter,background mismatch
+9f3246da4ce39f11;1;335;div:nth-child(3) > dt;light;glass;effect,alpha,gradient/filter,background mismatch
+a4e5cd16c19ac5db;1;336;div:nth-child(3) > dd;light;glass;alpha,gradient/filter,background mismatch
+aee8d13a512eb215;1;337;div:nth-child(4) > dt;light;glass;effect,alpha,gradient/filter,background mismatch
+b3391191db784727;1;338;div:nth-child(4) > dd;light;glass;alpha,gradient/filter,background mismatch
+83ca58e2ea9e2aaf;1;339;div:nth-child(5) > dt;light;glass;effect,alpha,gradient/filter,background mismatch
+6bdb1127bf923c8d;1;340;div:nth-child(5) > dd;light;glass;alpha,gradient/filter,background mismatch
+c795b36bab2bd113;1;341;.wr-foot;light;glass;effect,gradient/filter,alpha,background mismatch
+37c6c2728852c6a0;2;342,358;.brand-name;light;solid;background mismatch
+f00756813cbdf300;2;345,362;"button[lang=""en""]";light;solid;background mismatch
+92f8075531b24b64;1;346;select;light;solid;gradient/filter,no direct text,no ink
+18f4d524d74ef52c;1;347;.me;light;solid;gradient/filter,background mismatch
+80df43798fa6b1d0;1;348;.hero-top > .label;light;solid;effect,gradient/filter,background mismatch
+12c66c1b8863f0fe;1;349;.period-switch > button:nth-child(2);light;solid;alpha,gradient/filter
+384f4437614ff84d;1;350;.period-switch > button:nth-child(3);light;solid;alpha,gradient/filter,background mismatch
+ee7f1a6a85a3d002;1;351;.amount;light;solid;gradient/filter,background mismatch
+b0b0c811dc7ecc94;1;352;.hero > .hint;light;solid;effect,gradient/filter,background mismatch
+9237c137876380c8;1;353;.strong;light;solid;gradient/filter,background mismatch
+441343001d912bd9;1;354;"p[data-testid=""daily""]";light;solid;effect,gradient/filter,background mismatch
+6e0c01e2914e9f0b;1;355;.rates;light;solid;alpha,gradient/filter,background mismatch
+9d2220bcb84bf784;1;356;.month-count;light;solid;no ink,background mismatch
+25185dbcf6ff71e8;1;357;.month-sub;light;solid;no ink,background mismatch
+fbad67f5854afad8;1;363;"select[title=""Base currency""]";light;solid;gradient/filter,no direct text,no ink
+eb3784db462eb8b3;1;364;.me;light;solid;gradient/filter,snapshot mismatch,background mismatch
+08e23def360e8f13;1;365;#\:r3\:;light;solid;gradient/filter,no direct text,no ink
+02b8d9e20be98b5c;1;366;#f-currency;light;solid;gradient/filter,no direct text,no ink
+d00fadc7369c02d6;1;367;#f-cycle;light;solid;gradient/filter,no direct text,no ink
+9060b162b0d4a023;1;368;#f-category;light;solid;gradient/filter,no direct text,no ink
+bdda50c71348f067;3;369,502,635;.brand-name;dark;glass;background mismatch
+bdbbb7fd8c730a2b;2;371,638;"button[lang=""tr""]";dark;glass;alpha,background mismatch
+1a08b3bc78cb4175;2;372,639;"button[lang=""en""]";dark;glass;alpha,background mismatch
+e503c67ab2757f39;2;373,506;select;dark;glass;gradient/filter,alpha,no direct text,no ink
+7cd36dc23f2ab076;3;374,507,641;.me;dark;glass;gradient/filter,background mismatch
+431acf8cb339f944;2;375,508;.hero-top > .label;dark;glass;effect,gradient/filter,background mismatch
+5f64a9af86e4f11b;2;376,509;.period-switch > button:nth-child(2);dark;glass;alpha,gradient/filter,background mismatch
+f4bd3a1b11339b40;2;377,510;.period-switch > button:nth-child(3);dark;glass;alpha,gradient/filter,background mismatch
+56c770d8b37f2944;2;378,511;.amount;dark;glass;gradient/filter,background mismatch
+ba6cbb19f29eb68f;2;379,512;.hero > .hint;dark;glass;effect,gradient/filter,background mismatch
+6109f6e9aea6817f;2;380,513;.strong;dark;glass;gradient/filter,background mismatch
+13b317d8bef4db8d;2;381,514;"p[data-testid=""daily""]";dark;glass;effect,gradient/filter,background mismatch
+4dfc914182075f83;2;382,515;.rates;dark;glass;alpha,gradient/filter,background mismatch
+cf27f3b2f87faa23;2;383,516;#month-title;dark;glass;gradient/filter,alpha,background mismatch
+e4f30e12951223a8;2;384,517;.month-name;dark;glass;gradient/filter,alpha,background mismatch
+55b7d821246800b5;2;385,518;.month-count;dark;glass;gradient/filter,alpha,no ink,background mismatch
+c586a509d042ec9f;2;386,519;.month-sub;dark;glass;gradient/filter,alpha,no ink,background mismatch
+b7e223924813f5b8;2;387,520;.month-label;dark;glass;gradient/filter,alpha,background mismatch
+6d38ff42428c5309;2;388,521;.month-amount;dark;glass;gradient/filter,alpha,background mismatch
+fbc017c8de56a37a;2;389,522;.month-next;dark;glass;gradient/filter,alpha,background mismatch
+4eb03ef4ae0a0cbe;2;390,523;.month-next-label;dark;glass;gradient/filter,alpha,background mismatch
+f6d22a27eaa19ea5;2;391,524;strong;dark;glass;gradient/filter,alpha,background mismatch
+b2b237fc6f35a755;2;392,525;#bd-title;dark;glass;gradient/filter,alpha,background mismatch
+62b62c33598f1327;2;393,526;.budget > .help;dark;glass;gradient/filter,alpha,background mismatch
+7c703e2fa24df9af;2;394,527;.budget > .ghost.small.btn;dark;glass;alpha,gradient/filter,background mismatch
+4fcc21752de76828;2;395,528;.green > .label;dark;glass;gradient/filter,alpha,background mismatch
+84b9b5e80cfafc33;2;396,529;"div[data-testid=""active-count""]";dark;glass;gradient/filter,alpha,background mismatch
+79a7d14b1e8bd1a9;2;397,530;.amber > .label;dark;glass;gradient/filter,alpha,background mismatch
+5d775b006b357dba;2;398,531;.amber > .value;dark;glass;gradient/filter,alpha,background mismatch
+acc9d2800fd75ce2;2;399,532;.slate > .label;dark;glass;gradient/filter,alpha,background mismatch
+ac81a40f86295740;2;400,533;.slate > .value;dark;glass;gradient/filter,alpha,background mismatch
+49215fe8421cb269;2;401,534;#strip-title;dark;glass;gradient/filter,alpha,background mismatch
+fbabe24b1866685c;2;402,535;.strip-head > .help;dark;glass;gradient/filter,alpha,background mismatch
+dca1e0a275464127;2;403,536;".today > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+990b56450aaaa4e1;2;404,537;".today > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+7d4500e0fe778d2a;1;405;"li[title=""Dec 13, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+03fd995f061d06ae;1;406;"li[title=""Dec 13, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+8919ef886b93a678;1;407;"li[title=""Dec 14, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+e46dae7098787867;1;408;"li[title=""Dec 14, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+3159a13285f4d505;1;409;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+77ed49c3933c1bf0;1;410;"li[title=""Dec 15, 2026: Alpha TRY 20.00""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+e4848031d6daee00;1;411;"li[title=""Dec 16, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+ea225900cb11b8cc;1;412;"li[title=""Dec 16, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+811348baecdc364b;1;413;"li[title=""Dec 17, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+ab1cb1275f2badde;1;414;"li[title=""Dec 17, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+34e3361017b78991;1;415;"li[title=""Dec 18, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+ca288a85c63438e1;1;416;"li[title=""Dec 18, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+072cedaf02ec3d9b;1;417;"li[title=""Dec 19, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+3ced91f3d8ce602a;1;418;"li[title=""Dec 19, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+a151d36adea79c80;1;419;"li[title=""Dec 20, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+eb9d5371087b96d5;1;420;"li[title=""Dec 20, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+60729822b9111e62;1;421;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+0fa588224957b6d5;1;422;"li[title=""Dec 21, 2026: Zulu TRY 30.00""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+5e7764bb5202a33f;1;423;"li[title=""Dec 22, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+e01c7a9bd8b8bbfc;1;424;"li[title=""Dec 22, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+ff2c6f21fb170ace;1;425;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+cd38ce726460c270;1;426;"li[title=""Dec 23, 2026: Nimbus TRY 12.00""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+e32ff6228dee528b;1;427;"li[title=""Dec 24, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+fe6fa76726acc52d;1;428;"li[title=""Dec 24, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+6700ac7f0d47c72f;1;429;"li[title=""Dec 25, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+de86ba101982da65;1;430;"li[title=""Dec 25, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+70e847ca368b45f2;1;431;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+81b206bb91935efe;1;432;"li[title=""Dec 26, 2026: Daily TRY 11.00""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+b19de00d08a536e5;1;433;"li[title=""Dec 27, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+158b1fd29c4a1434;1;434;"li[title=""Dec 27, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+13457d7360e0f07c;1;435;"li[title=""Dec 28, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+a239309f20687a70;1;436;"li[title=""Dec 28, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+780112b2dba128dd;1;437;"li[title=""Dec 29, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+34d0505fa599baac;1;438;"li[title=""Dec 29, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+83d1254b41fcce5f;1;439;"li[title=""Dec 30, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+76a6615455686de7;1;440;"li[title=""Dec 30, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+36100126eff64084;1;441;"li[title=""Dec 31, 2026: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+009bc1a0180ab8de;1;442;"li[title=""Dec 31, 2026: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+809677981dbcd267;1;443;"li[title=""Jan 1, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+7a9341470136c2e6;1;444;"li[title=""Jan 1, 2027: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+62320ce1dfb7025a;1;445;"li[title=""Jan 2, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+287e2f0c7ba60d4f;1;446;"li[title=""Jan 2, 2027: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+a56aa81926188486;1;447;"li[title=""Jan 3, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+0eccbd385a6327b4;1;448;"li[title=""Jan 3, 2027: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+a75953a5e44101c1;1;449;"li[title=""Jan 4, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+060e0a6032eb2d3d;1;450;"li[title=""Jan 4, 2027: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+2f7238a74e380624;1;451;"li[title=""Jan 5, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+15af1e54afe7aeae;1;452;"li[title=""Jan 5, 2027: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+d013cd522eabe4d8;1;453;"li[title=""Jan 6, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+aaa685221dc3caf7;1;454;"li[title=""Jan 6, 2027: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+048daa714d53ab13;1;455;"li[title=""Jan 7, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+052630a377e69587;1;456;"li[title=""Jan 7, 2027: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+5f946a8519a52e85;1;457;"li[title=""Jan 8, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+df853dfb2f14145a;1;458;"li[title=""Jan 8, 2027: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+2904bc09d792f1b9;1;459;"li[title=""Jan 9, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+c24f7c2defccdc9a;1;460;"li[title=""Jan 9, 2027: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+5f4b7d0d0eb51c45;1;461;"li[title=""Jan 10, 2027: no payments""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+19e69b2f8844df9b;1;462;"li[title=""Jan 10, 2027: no payments""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+d8032590d7f51171;2;463,596;.strip-legend > span:nth-child(1);dark;glass;gradient/filter,alpha,background mismatch
+886bc26237d146e1;2;464,597;.strip-legend > span:nth-child(2);dark;glass;gradient/filter,alpha,background mismatch
+043798a6d6e8ddbd;2;465,598;#cat-title;dark;glass;gradient/filter,alpha,outside,no ink
+5005bf9658463537;2;466,599;li:nth-child(1) > .legend-name;dark;glass;gradient/filter,alpha,outside,no ink
+9c66760be9b4a03d;2;467,600;li:nth-child(1) > .legend-val;dark;glass;gradient/filter,alpha,outside,no ink
+19b218259d6897a6;2;468,601;li:nth-child(1) > .legend-pct;dark;glass;gradient/filter,alpha,outside,no ink
+8f4fe975924f02b8;2;469,602;li:nth-child(2) > .legend-name;dark;glass;gradient/filter,alpha,outside,no ink
+b9d4bff368b1ad4c;2;470,603;li:nth-child(2) > .legend-val;dark;glass;gradient/filter,alpha,outside,no ink
+35d4a7f2d45d81dc;2;471,604;li:nth-child(2) > .legend-pct;dark;glass;gradient/filter,alpha,outside,no ink
+6096d629d13e2cfe;2;472,605;li:nth-child(3) > .legend-name;dark;glass;gradient/filter,alpha,outside,no ink
+cafc334aa16673fd;2;473,606;li:nth-child(3) > .legend-val;dark;glass;gradient/filter,alpha,outside,no ink
+092d5839be282d24;2;474,607;li:nth-child(3) > .legend-pct;dark;glass;gradient/filter,alpha,outside,no ink
+beea2e4c0c1d11ed;2;475,608;li:nth-child(4) > .legend-name;dark;glass;gradient/filter,alpha,outside,no ink
+e3a0e12f00208341;2;476,609;li:nth-child(4) > .legend-val;dark;glass;gradient/filter,alpha,outside,no ink
+b3a250748cf0e79c;2;477,610;li:nth-child(4) > .legend-pct;dark;glass;gradient/filter,alpha,outside,no ink
+7d79f9efd20f47c6;2;478,611;#fc-title;dark;glass;gradient/filter,alpha,outside,no ink
+1f81b014002342a8;2;479,612;.fc-total;dark;glass;gradient/filter,alpha,outside,no ink
+c10233c34ef66707;2;480,613;"p[data-testid=""forecast-period""]";dark;glass;gradient/filter,alpha,outside,no ink
+f76f43a78fed7ab9;2;481,614;.now > .bar-track > .bar > .bar-tip;dark;glass;alpha,gradient/filter,outside,no ink
+a99a3be84c8584a9;2;482,615;.now > .bar-label;dark;glass;gradient/filter,alpha,outside,no ink
+24e933a7a3301fb9;1;483;"div[title=""January 2027: TRY 73.00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+8210d032b3ef9f92;1;484;"div[title=""February 2027: TRY 73.00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+717a090c9b5dc879;1;485;"div[title=""March 2027: TRY 73.00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+624765074d66ca8b;1;486;"div[title=""April 2027: TRY 73.00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+e9e003b02d62dbc6;1;487;"div[title=""May 2027: TRY 73.00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+71b4615ba82cd7aa;1;488;"div[title=""June 2027: TRY 73.00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+6f59c14e9d83dbdd;1;489;"div[title=""July 2027: TRY 73.00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+60714e2f86b7a8e5;1;490;"div[title=""August 2027: TRY 73.00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+894910f5f6162549;1;491;"div[title=""September 2027: TRY 73.00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+245323c61fe2553b;1;492;"div[title=""October 2027: TRY 73.00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+9ea1b3adb065b500;1;493;"div[title=""November 2027: TRY 73.00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+c6dc93e6dc56bf5d;2;494,627;.help:nth-child(5);dark;glass;gradient/filter,alpha,outside,no ink
+bc4c0803e8dc94ee;2;495,628;#rm-title;dark;glass;gradient/filter,alpha,outside,no ink
+573b4640ecb227a0;2;496,629;.when;dark;glass;alpha,gradient/filter,outside,no ink
+fb837a012e8f3f51;2;497,630;.up-name;dark;glass;alpha,gradient/filter,outside,no ink
+2cd8edf8d7f82dce;2;498,631;.up-meta;dark;glass;alpha,gradient/filter,outside,no ink
+16e0bdd027bddba9;2;499,632;#in-title;dark;glass;gradient/filter,alpha,outside,no ink
+bd77827042f24634;2;500,633;.insight-text;dark;glass;alpha,gradient/filter,outside,no ink
+5b53e39ee6da943d;2;501,634;.link-btn;dark;glass;alpha,gradient/filter,outside,no ink
+b360259ab2375e31;1;504;"button[lang=""tr""]";dark;glass;alpha,background mismatch
+49892e5eb04a099d;1;505;"button[lang=""en""]";dark;glass;alpha,background mismatch
+b2aaf09dfc35bc1f;1;538;"li[title=""13 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+b55c06183f51c13b;1;539;"li[title=""13 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+a5bf5d25b7a472e0;1;540;"li[title=""14 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+b1e1c4b45b6aafc0;1;541;"li[title=""14 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+a2ea95fd9f4a9420;1;542;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+80b7b7495cd4c961;1;543;"li[title=""15 Ara 2026: Alpha ₺20,00""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+24f9dd5eb42c06b1;1;544;"li[title=""16 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+c17fa50c9a18960f;1;545;"li[title=""16 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+58e8fd1f95aa4318;1;546;"li[title=""17 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+69c1cb598c3f510c;1;547;"li[title=""17 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+1246f834b17d869a;1;548;"li[title=""18 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+9975a2bfb79dfdad;1;549;"li[title=""18 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+2c87bb8e6baa1c70;1;550;"li[title=""19 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+5c4877272b81a6f1;1;551;"li[title=""19 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+cb5d6b9991500b7a;1;552;"li[title=""20 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+b2d212075e8d2e40;1;553;"li[title=""20 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+b5d01a88ed526da2;1;554;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+95019ebbe35992b2;1;555;"li[title=""21 Ara 2026: Zulu ₺30,00""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+ab8b9c1cbe60ef35;1;556;"li[title=""22 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+5988e978acc0c5aa;1;557;"li[title=""22 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+3e5cb6b45aa7927f;1;558;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+0a5dc74d0098f80e;1;559;"li[title=""23 Ara 2026: Nimbus ₺12,00""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+a4773c9a434359a7;1;560;"li[title=""24 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+4dd225ad59ecbaf5;1;561;"li[title=""24 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+d407f8ee79716251;1;562;"li[title=""25 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+650c882fb9409824;1;563;"li[title=""25 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+1bdee999663088e1;1;564;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+40deedc985f4b19d;1;565;"li[title=""26 Ara 2026: Daily ₺11,00""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+db082f75ae5126ce;1;566;"li[title=""27 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+4454af53f01f1685;1;567;"li[title=""27 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+bc3fc3e049178313;1;568;"li[title=""28 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+0ff260f386470288;1;569;"li[title=""28 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+3ce8c3a52df01794;1;570;"li[title=""29 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+0119db8b05f173c1;1;571;"li[title=""29 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+8597dfd67c2a0f02;1;572;"li[title=""30 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+9dd289c7e37d3f5d;1;573;"li[title=""30 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+233a51b62d60021f;1;574;"li[title=""31 Ara 2026: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+de1c0360d38e08e8;1;575;"li[title=""31 Ara 2026: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+86b1dceb25040dcd;1;576;"li[title=""1 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+87a5e1b9d0757a7e;1;577;"li[title=""1 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+5b24b4d5664c59ef;1;578;"li[title=""2 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+3ff6f1f124f18996;1;579;"li[title=""2 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+61027eec6c11c963;1;580;"li[title=""3 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+d83b26c7c12ef339;1;581;"li[title=""3 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+72b5867d983181a3;1;582;"li[title=""4 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+bc1166dfcf1c5b48;1;583;"li[title=""4 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+9f8ad4ddcd0c6a76;1;584;"li[title=""5 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+25a0e4d4d395933d;1;585;"li[title=""5 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+db2ca1fa9679ad08;1;586;"li[title=""6 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+28a56ff4836fb9a2;1;587;"li[title=""6 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+c186a6e324a7c288;1;588;"li[title=""7 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+acb03b8b786b1964;1;589;"li[title=""7 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+9d877616ce308a7a;1;590;"li[title=""8 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+1d4da99f083db3e5;1;591;"li[title=""8 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+22f4024fba4470b9;1;592;"li[title=""9 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+7abffaf6b96eb4b3;1;593;"li[title=""9 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+28d6f7548f742de1;1;594;"li[title=""10 Oca 2027: ödeme yok""] > .strip-wd[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+8b178391b229f3a1;1;595;"li[title=""10 Oca 2027: ödeme yok""] > .strip-num[aria-hidden=""true""]";dark;glass;alpha,gradient/filter,background mismatch
+a1d7ba9388ee897e;1;616;"div[title=""Ocak 2027: ₺73,00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+890de0e468b5d8c4;1;617;"div[title=""Şubat 2027: ₺73,00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+a4d671d2954d9c0f;1;618;"div[title=""Mart 2027: ₺73,00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+bb4019803cfdd973;1;619;"div[title=""Nisan 2027: ₺73,00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+9f5e5b59407ab43d;1;620;"div[title=""Mayıs 2027: ₺73,00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+de2472ef20b00fb1;1;621;"div[title=""Haziran 2027: ₺73,00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+00711c35902257cb;1;622;"div[title=""Temmuz 2027: ₺73,00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+4356965e4d5c79b0;1;623;"div[title=""Ağustos 2027: ₺73,00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+b5425b1b66d39c29;1;624;"div[title=""Eylül 2027: ₺73,00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+dd41bf7635a7dcb4;1;625;"div[title=""Ekim 2027: ₺73,00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+91db50bcc3741666;1;626;"div[title=""Kasım 2027: ₺73,00""] > .bar-label";dark;glass;gradient/filter,alpha,outside,no ink
+2d1ed1a199fd5932;1;640;"select[title=""Base currency""]";dark;glass;gradient/filter,alpha,no direct text,no ink
+fbceba9c8b1892b0;1;642;#\:r5\:;dark;glass;gradient/filter,alpha,no direct text,no ink
+135de27b50c309b2;1;643;#detail-title;dark;glass;gradient/filter,alpha,background mismatch
+f32e0dbdfab90146;1;644;.sheet-title > .sub-meta;dark;glass;gradient/filter,alpha,background mismatch
+45547fca10328baf;1;645;.sheet-title > .sub-meta > .cat-MUSIC.cat-text;dark;glass;gradient/filter,alpha,background mismatch
+8c699d86d0d5bce5;1;646;text;dark;glass;alpha,gradient/filter,no ink,background mismatch
+5d3016101d0c29c2;1;647;.cd-label;dark;glass;alpha,gradient/filter,background mismatch
+c4fb27c30a6aaca3;1;648;.cd-when;dark;glass;alpha,gradient/filter,background mismatch
+2d2d00159f4234ec;1;649;div:nth-child(1) > dt;dark;glass;alpha,gradient/filter,background mismatch
+680168e126791e1a;1;650;div:nth-child(1) > dd;dark;glass;alpha,gradient/filter,background mismatch
+7480c985eb414017;1;651;small;dark;glass;alpha,gradient/filter,background mismatch
+e7c0eab71812fb22;1;652;div:nth-child(2) > dt;dark;glass;alpha,gradient/filter,background mismatch
+554bf08fbb0d96d0;1;653;div:nth-child(3) > dt;dark;glass;alpha,gradient/filter,background mismatch
+9200ffc687e174ba;1;654;div:nth-child(3) > dd;dark;glass;alpha,gradient/filter,background mismatch
+fade5437bdd9fffa;1;655;#detail-next;dark;glass;gradient/filter,alpha,background mismatch
+f5b3aa17a807ba0e;1;656;li:nth-child(1) > .tl-date;dark;glass;gradient/filter,alpha,background mismatch
+93f3fccafb0b50e5;1;657;li:nth-child(1) > .tl-amt.num;dark;glass;gradient/filter,alpha,background mismatch
+ca02fcc9a23ea0ae;1;658;li:nth-child(2) > .tl-date;dark;glass;gradient/filter,alpha,background mismatch
+af3e369eaa296ed9;1;659;li:nth-child(2) > .tl-amt.num;dark;glass;gradient/filter,alpha,background mismatch
+859fec5c80134005;1;660;li:nth-child(3) > .tl-date;dark;glass;gradient/filter,alpha,background mismatch
+2a4704eab0b906b9;1;661;li:nth-child(3) > .tl-amt.num;dark;glass;gradient/filter,alpha,background mismatch
+61eae84666660d62;1;662;li:nth-child(4) > .tl-date;dark;glass;gradient/filter,alpha,background mismatch
+5ba4fadaa927c46f;1;663;li:nth-child(4) > .tl-amt.num;dark;glass;gradient/filter,alpha,background mismatch
+485124f1a8072d67;1;664;#detail-rem;dark;glass;gradient/filter,alpha,background mismatch
+0088bf6f7a820058;1;665;"section[aria-labelledby=""detail-rem""] > .help";dark;glass;gradient/filter,alpha,background mismatch
+a4b22212801a31bb;1;666;.sheet-actions > .ghost.btn:nth-child(2);dark;glass;alpha,gradient/filter,background mismatch
+a6fc9d41571e7ca9;1;667;.sheet-actions > .ghost.btn:nth-child(3);dark;glass;alpha,gradient/filter,background mismatch
+32efed260be50099;1;668;.sheet-actions > .ghost.btn:nth-child(4);dark;glass;alpha,gradient/filter,background mismatch
+f1983a6903e62bf3;1;669;li:nth-child(1) > .palette-group;dark;glass;gradient/filter,alpha,background mismatch
+74a79e56faae107a;1;670;#cmd-go-subscriptions > .palette-label;dark;glass;gradient/filter,alpha,background mismatch
+d42d21da99365e67;1;671;#cmd-go-calendar > .palette-label;dark;glass;gradient/filter,alpha,background mismatch
+8c2655bcad891551;1;672;#cmd-go-simulator > .palette-label;dark;glass;gradient/filter,alpha,background mismatch
+de9bc09a3fd3b7fa;1;673;#cmd-budget > .palette-label;dark;glass;gradient/filter,alpha,background mismatch
+a883200c20dfa3ca;1;674;#cmd-summary > .palette-label;dark;glass;gradient/filter,alpha,background mismatch
+88a5f38ba3bd5dc1;1;675;li:nth-child(9) > .palette-group;dark;glass;gradient/filter,alpha,background mismatch
+085e659a1d6a1e92;1;676;#cmd-theme > .palette-label;dark;glass;gradient/filter,alpha,background mismatch
+c139f370e775ff08;1;677;#cmd-glass > .palette-label;dark;glass;gradient/filter,alpha,background mismatch
+541fb7562fd55a4a;1;678;#cmd-lang > .palette-label;dark;glass;gradient/filter,alpha,background mismatch
+f1296497cbc11f7a;1;682;#mt;dark;glass;gradient/filter,alpha,background mismatch
+c46a719825904922;1;683;".seg-compact > button[lang=""tr""][type=""button""]";dark;glass;alpha,gradient/filter,background mismatch
+403531bd66971e92;1;684;legend;dark;glass;gradient/filter,alpha,background mismatch
+f0ef4b58a4be2d8c;1;685;"label[for=""f-price""]";dark;glass;gradient/filter,alpha,background mismatch
+f2585cebc7596979;1;686;"label[for=""f-currency""]";dark;glass;gradient/filter,alpha,background mismatch
+32ae80bb90739cc0;1;687;#f-currency;dark;glass;gradient/filter,alpha,no direct text,no ink
+926505288b7188d7;1;688;#currency-hint;dark;glass;gradient/filter,alpha,background mismatch
+9a4fb9e0017a1565;1;689;"label[for=""f-cycle""]";dark;glass;gradient/filter,alpha,background mismatch
+776ea33ac01c88fd;1;690;#f-cycle;dark;glass;gradient/filter,alpha,no direct text,no ink
+bcee4232217050b8;1;691;"label[for=""f-date""]";dark;glass;gradient/filter,alpha,background mismatch
+d77be9f138cee853;1;692;"label[for=""f-category""]";dark;glass;gradient/filter,alpha,background mismatch
+9a7f0c7341cb1cd3;1;693;#f-category;dark;glass;gradient/filter,alpha,no direct text,no ink
+cf2f991412b54bac;1;694;.check > span;dark;glass;gradient/filter,alpha,background mismatch
+4844dd167b005c9f;1;695;".modal-actions > .ghost.btn[type=""button""]";dark;glass;alpha,gradient/filter,outside,no ink
+0a5fd96444216687;1;696;.wr-kicker;dark;glass;effect,gradient/filter,alpha,background mismatch
+1df57d12025118df;1;697;#wr-title;dark;glass;gradient/filter,alpha,background mismatch
+5be999e784733b58;1;698;.wr-label;dark;glass;effect,gradient/filter,alpha,background mismatch
+619cdfb1fdeb4054;1;699;div:nth-child(1) > dt;dark;glass;effect,alpha,gradient/filter,background mismatch
+57031d6484ea6090;1;700;div:nth-child(1) > dd;dark;glass;alpha,gradient/filter,background mismatch
+f5e738a894f8a5e1;1;701;div:nth-child(2) > dt;dark;glass;effect,alpha,gradient/filter,background mismatch
+c7f2be934e7b276a;1;702;div:nth-child(2) > dd;dark;glass;alpha,gradient/filter,background mismatch
+4b59835f326de575;1;703;div:nth-child(3) > dt;dark;glass;effect,alpha,gradient/filter,background mismatch
+f949c75d60ad5d2d;1;704;div:nth-child(3) > dd;dark;glass;alpha,gradient/filter,background mismatch
+8c86bc7142df3e5e;1;705;div:nth-child(4) > dt;dark;glass;effect,alpha,gradient/filter,background mismatch
+34df7301743c9047;1;706;div:nth-child(4) > dd;dark;glass;alpha,gradient/filter,background mismatch
+1e6ab38819863b2c;1;707;div:nth-child(5) > dt;dark;glass;effect,alpha,gradient/filter,background mismatch
+f61254ec60659038;1;708;div:nth-child(5) > dd;dark;glass;alpha,gradient/filter,background mismatch
+ae80b2eb0eefc05b;1;709;.wr-foot;dark;glass;effect,gradient/filter,alpha,background mismatch
+42713d1b7cbb430d;2;710,726;.brand-name;dark;solid;background mismatch
+21c6575505ee7c99;2;713,730;"button[lang=""en""]";dark;solid;background mismatch
+5f7e05e32ef489ca;1;714;select;dark;solid;gradient/filter,no direct text,no ink
+0141edd5332df152;1;715;.me;dark;solid;gradient/filter,background mismatch
+b3a4c96e79057da2;1;716;.hero-top > .label;dark;solid;effect,gradient/filter,background mismatch
+092a3ac62e774b3e;1;717;.period-switch > button:nth-child(2);dark;solid;alpha,gradient/filter,background mismatch
+3186c727c8dfac42;1;718;.period-switch > button:nth-child(3);dark;solid;alpha,gradient/filter,background mismatch
+5fb02428b0d6eee2;1;719;.amount;dark;solid;gradient/filter,background mismatch
+fb3d1fa83664b6d0;1;720;.hero > .hint;dark;solid;effect,gradient/filter,background mismatch
+1d01384251d6d4f7;1;721;.strong;dark;solid;gradient/filter,background mismatch
+64ffe85747f316d6;1;722;"p[data-testid=""daily""]";dark;solid;effect,gradient/filter,background mismatch
+583b3dcc3d119076;1;723;.rates;dark;solid;alpha,gradient/filter,background mismatch
+01993df19fa53972;1;724;.month-count;dark;solid;no ink,background mismatch
+bf46907e729a2f89;1;725;.month-sub;dark;solid;no ink,background mismatch
+ea6b724a3dbad61e;1;731;"select[title=""Base currency""]";dark;solid;gradient/filter,no direct text,no ink
+cab0116d0df892d6;1;732;.me;dark;solid;gradient/filter,snapshot mismatch,background mismatch
+a723e63138720350;1;733;#\:r7\:;dark;solid;gradient/filter,no direct text,no ink
+9954597d61e4721d;1;734;#f-currency;dark;solid;gradient/filter,no direct text,no ink
+de517c72f89412de;1;735;#f-cycle;dark;solid;gradient/filter,no direct text,no ink
+cfbcf875fe1e20da;1;736;#f-category;dark;solid;gradient/filter,no direct text,no ink

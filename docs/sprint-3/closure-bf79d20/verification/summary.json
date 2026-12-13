@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "Not Verified": 712,
+    "Pass": 24
+  },
+  "groups": 728,
+  "repeated": 6,
+  "duplicateRows": 8,
+  "reasons": {
+    "background mismatch": 535,
+    "alpha": 642,
+    "gradient/filter": 682,
+    "no direct text": 26,
+    "no ink": 190,
+    "effect": 34,
+    "outside": 150,
+    "snapshot mismatch": 2
+  }
+}

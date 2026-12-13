@@ -1,0 +1,766 @@
+{
+  "commit": "bf79d20eb64cd41c34104e2fa209a3d26eb6b578",
+  "chrome": "158.0.8127.108",
+  "cases": [
+    {
+      "natural_expiry_ms": 7005.0,
+      "natural_expiry_events": [
+        {
+          "kind": "toast",
+          "ms": 6489.5999999996275,
+          "undo": true,
+          "text": "Status changed to Cancelled."
+        },
+        {
+          "kind": "currency-change",
+          "ms": 8995.299999998882,
+          "base": "TRY"
+        },
+        {
+          "kind": "toast",
+          "ms": 8997.400000000373,
+          "undo": true,
+          "text": "Status changed to Cancelled."
+        },
+        {
+          "kind": "toast",
+          "ms": 13494.599999999627,
+          "undo": false,
+          "text": ""
+        }
+      ],
+      "locale": "en-US",
+      "action": "CANCELLED",
+      "changed_base": true,
+      "file_prefix": "en-US-cancelled-switch",
+      "initial_state": {
+        "id": "SUB-8091",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "state_after_status_action": {
+        "id": "SUB-8091",
+        "status": "CANCELLED",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "final_state": {
+        "id": "SUB-8091",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "initial_patch_http": 200,
+      "undo_patch_http": 200,
+      "patch_bodies": [
+        {
+          "status": "CANCELLED"
+        },
+        {
+          "status": "ACTIVE"
+        },
+        {
+          "status": "CANCELLED"
+        }
+      ],
+      "sample_ms_after_undo_appeared": 259.6,
+      "undo_visible_at_sample": true,
+      "undo_visible_at_5500ms": true,
+      "switch_ms_after_undo_appeared": 172.7,
+      "undo_disappeared_ms_after_appearing": 5538.4,
+      "toast_events": [
+        {
+          "kind": "toast",
+          "ms": 316.2999999988824,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 720,
+          "undo": true,
+          "text": "Status changed to Cancelled."
+        },
+        {
+          "kind": "currency-change",
+          "ms": 892.6999999992549,
+          "base": "USD"
+        },
+        {
+          "kind": "toast",
+          "ms": 895.5,
+          "undo": true,
+          "text": "Status changed to Cancelled."
+        },
+        {
+          "kind": "toast",
+          "ms": 6258.4000000003725,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 6278.699999999255,
+          "undo": false,
+          "text": "Status changed to Active."
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "natural_expiry_ms": 7002.5,
+      "natural_expiry_events": [
+        {
+          "kind": "toast",
+          "ms": 6453.9000000003725,
+          "undo": true,
+          "text": "Status changed to Cancelled."
+        },
+        {
+          "kind": "toast",
+          "ms": 13456.400000000373,
+          "undo": false,
+          "text": ""
+        }
+      ],
+      "locale": "en-US",
+      "action": "CANCELLED",
+      "changed_base": false,
+      "file_prefix": "en-US-cancelled-control",
+      "initial_state": {
+        "id": "SUB-8092",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "state_after_status_action": {
+        "id": "SUB-8092",
+        "status": "CANCELLED",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "final_state": {
+        "id": "SUB-8092",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "initial_patch_http": 200,
+      "undo_patch_http": 200,
+      "patch_bodies": [
+        {
+          "status": "CANCELLED"
+        },
+        {
+          "status": "ACTIVE"
+        },
+        {
+          "status": "CANCELLED"
+        }
+      ],
+      "sample_ms_after_undo_appeared": 138.2,
+      "undo_visible_at_sample": true,
+      "undo_visible_at_5500ms": true,
+      "switch_ms_after_undo_appeared": null,
+      "undo_disappeared_ms_after_appearing": 5529.2,
+      "toast_events": [
+        {
+          "kind": "toast",
+          "ms": 263,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 738.7999999988824,
+          "undo": true,
+          "text": "Status changed to Cancelled."
+        },
+        {
+          "kind": "toast",
+          "ms": 6268,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 6288.5999999996275,
+          "undo": false,
+          "text": "Status changed to Active."
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "natural_expiry_ms": 7003.9,
+      "natural_expiry_events": [
+        {
+          "kind": "toast",
+          "ms": 6211.0999999996275,
+          "undo": true,
+          "text": "Status changed to Paused."
+        },
+        {
+          "kind": "currency-change",
+          "ms": 8722.200000001118,
+          "base": "TRY"
+        },
+        {
+          "kind": "toast",
+          "ms": 8724.300000000745,
+          "undo": true,
+          "text": "Status changed to Paused."
+        },
+        {
+          "kind": "toast",
+          "ms": 13215,
+          "undo": false,
+          "text": ""
+        }
+      ],
+      "locale": "en-US",
+      "action": "PAUSED",
+      "changed_base": true,
+      "file_prefix": "en-US-paused-switch",
+      "initial_state": {
+        "id": "SUB-8093",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "state_after_status_action": {
+        "id": "SUB-8093",
+        "status": "PAUSED",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "final_state": {
+        "id": "SUB-8093",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "initial_patch_http": 200,
+      "undo_patch_http": 200,
+      "patch_bodies": [
+        {
+          "status": "PAUSED"
+        },
+        {
+          "status": "ACTIVE"
+        },
+        {
+          "status": "PAUSED"
+        }
+      ],
+      "sample_ms_after_undo_appeared": 190.4,
+      "undo_visible_at_sample": true,
+      "undo_visible_at_5500ms": true,
+      "switch_ms_after_undo_appeared": 107.3,
+      "undo_disappeared_ms_after_appearing": 5529.2,
+      "toast_events": [
+        {
+          "kind": "toast",
+          "ms": 206.40000000037253,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 513.7000000011176,
+          "undo": true,
+          "text": "Status changed to Paused."
+        },
+        {
+          "kind": "currency-change",
+          "ms": 621,
+          "base": "USD"
+        },
+        {
+          "kind": "toast",
+          "ms": 623.5,
+          "undo": true,
+          "text": "Status changed to Paused."
+        },
+        {
+          "kind": "toast",
+          "ms": 6042.9000000003725,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 6063.5999999996275,
+          "undo": false,
+          "text": "Status changed to Active."
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "natural_expiry_ms": 7002.4,
+      "natural_expiry_events": [
+        {
+          "kind": "toast",
+          "ms": 6369,
+          "undo": true,
+          "text": "Status changed to Paused."
+        },
+        {
+          "kind": "toast",
+          "ms": 13371.400000000373,
+          "undo": false,
+          "text": ""
+        }
+      ],
+      "locale": "en-US",
+      "action": "PAUSED",
+      "changed_base": false,
+      "file_prefix": "en-US-paused-control",
+      "initial_state": {
+        "id": "SUB-8094",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "state_after_status_action": {
+        "id": "SUB-8094",
+        "status": "PAUSED",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "final_state": {
+        "id": "SUB-8094",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "initial_patch_http": 200,
+      "undo_patch_http": 200,
+      "patch_bodies": [
+        {
+          "status": "PAUSED"
+        },
+        {
+          "status": "ACTIVE"
+        },
+        {
+          "status": "PAUSED"
+        }
+      ],
+      "sample_ms_after_undo_appeared": 139.1,
+      "undo_visible_at_sample": true,
+      "undo_visible_at_5500ms": true,
+      "switch_ms_after_undo_appeared": null,
+      "undo_disappeared_ms_after_appearing": 5530.2,
+      "toast_events": [
+        {
+          "kind": "toast",
+          "ms": 284.7999999988824,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 677.5,
+          "undo": true,
+          "text": "Status changed to Paused."
+        },
+        {
+          "kind": "toast",
+          "ms": 6207.699999999255,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 6223.299999998882,
+          "undo": false,
+          "text": "Status changed to Active."
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "natural_expiry_ms": 7001.3,
+      "natural_expiry_events": [
+        {
+          "kind": "toast",
+          "ms": 6410.199999999255,
+          "undo": true,
+          "text": "Durum “İptal edildi” olarak değiştirildi."
+        },
+        {
+          "kind": "currency-change",
+          "ms": 8918,
+          "base": "TRY"
+        },
+        {
+          "kind": "toast",
+          "ms": 8919.599999999627,
+          "undo": true,
+          "text": "Durum “İptal edildi” olarak değiştirildi."
+        },
+        {
+          "kind": "toast",
+          "ms": 13411.5,
+          "undo": false,
+          "text": ""
+        }
+      ],
+      "locale": "tr-TR",
+      "action": "CANCELLED",
+      "changed_base": true,
+      "file_prefix": "tr-TR-cancelled-switch",
+      "initial_state": {
+        "id": "SUB-8095",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "state_after_status_action": {
+        "id": "SUB-8095",
+        "status": "CANCELLED",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "final_state": {
+        "id": "SUB-8095",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "initial_patch_http": 200,
+      "undo_patch_http": 200,
+      "patch_bodies": [
+        {
+          "status": "CANCELLED"
+        },
+        {
+          "status": "ACTIVE"
+        },
+        {
+          "status": "CANCELLED"
+        }
+      ],
+      "sample_ms_after_undo_appeared": 170.0,
+      "undo_visible_at_sample": true,
+      "undo_visible_at_5500ms": true,
+      "switch_ms_after_undo_appeared": 86.4,
+      "undo_disappeared_ms_after_appearing": 5525.1,
+      "toast_events": [
+        {
+          "kind": "toast",
+          "ms": 342.7999999988824,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 730.1999999992549,
+          "undo": true,
+          "text": "Durum “İptal edildi” olarak değiştirildi."
+        },
+        {
+          "kind": "currency-change",
+          "ms": 816.5999999996275,
+          "base": "USD"
+        },
+        {
+          "kind": "toast",
+          "ms": 819.1999999992549,
+          "undo": true,
+          "text": "Durum “İptal edildi” olarak değiştirildi."
+        },
+        {
+          "kind": "toast",
+          "ms": 6255.299999998882,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 6274.699999999255,
+          "undo": false,
+          "text": "Durum “Aktif” olarak değiştirildi."
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "natural_expiry_ms": 7006.5,
+      "natural_expiry_events": [
+        {
+          "kind": "toast",
+          "ms": 6394.200000001118,
+          "undo": true,
+          "text": "Durum “İptal edildi” olarak değiştirildi."
+        },
+        {
+          "kind": "toast",
+          "ms": 13400.700000001118,
+          "undo": false,
+          "text": ""
+        }
+      ],
+      "locale": "tr-TR",
+      "action": "CANCELLED",
+      "changed_base": false,
+      "file_prefix": "tr-TR-cancelled-control",
+      "initial_state": {
+        "id": "SUB-8096",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "state_after_status_action": {
+        "id": "SUB-8096",
+        "status": "CANCELLED",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "final_state": {
+        "id": "SUB-8096",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "initial_patch_http": 200,
+      "undo_patch_http": 200,
+      "patch_bodies": [
+        {
+          "status": "CANCELLED"
+        },
+        {
+          "status": "ACTIVE"
+        },
+        {
+          "status": "CANCELLED"
+        }
+      ],
+      "sample_ms_after_undo_appeared": 84.3,
+      "undo_visible_at_sample": true,
+      "undo_visible_at_5500ms": true,
+      "switch_ms_after_undo_appeared": null,
+      "undo_disappeared_ms_after_appearing": 5529.2,
+      "toast_events": [
+        {
+          "kind": "toast",
+          "ms": 325.90000000037253,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 690.1000000014901,
+          "undo": true,
+          "text": "Durum “İptal edildi” olarak değiştirildi."
+        },
+        {
+          "kind": "toast",
+          "ms": 6219.300000000745,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 6234.800000000745,
+          "undo": false,
+          "text": "Durum “Aktif” olarak değiştirildi."
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "natural_expiry_ms": 7003.7,
+      "natural_expiry_events": [
+        {
+          "kind": "toast",
+          "ms": 6380.39999999851,
+          "undo": true,
+          "text": "Durum “Duraklatıldı” olarak değiştirildi."
+        },
+        {
+          "kind": "currency-change",
+          "ms": 8894,
+          "base": "TRY"
+        },
+        {
+          "kind": "toast",
+          "ms": 8895.599999999627,
+          "undo": true,
+          "text": "Durum “Duraklatıldı” olarak değiştirildi."
+        },
+        {
+          "kind": "toast",
+          "ms": 13384.099999999627,
+          "undo": false,
+          "text": ""
+        }
+      ],
+      "locale": "tr-TR",
+      "action": "PAUSED",
+      "changed_base": true,
+      "file_prefix": "tr-TR-paused-switch",
+      "initial_state": {
+        "id": "SUB-8097",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "state_after_status_action": {
+        "id": "SUB-8097",
+        "status": "PAUSED",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "final_state": {
+        "id": "SUB-8097",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "initial_patch_http": 200,
+      "undo_patch_http": 200,
+      "patch_bodies": [
+        {
+          "status": "PAUSED"
+        },
+        {
+          "status": "ACTIVE"
+        },
+        {
+          "status": "PAUSED"
+        }
+      ],
+      "sample_ms_after_undo_appeared": 185.1,
+      "undo_visible_at_sample": true,
+      "undo_visible_at_5500ms": true,
+      "switch_ms_after_undo_appeared": 87.8,
+      "undo_disappeared_ms_after_appearing": 5530.8,
+      "toast_events": [
+        {
+          "kind": "toast",
+          "ms": 309.3999999985099,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 691.3999999985099,
+          "undo": true,
+          "text": "Durum “Duraklatıldı” olarak değiştirildi."
+        },
+        {
+          "kind": "currency-change",
+          "ms": 779.1999999992549,
+          "base": "USD"
+        },
+        {
+          "kind": "toast",
+          "ms": 782.1999999992549,
+          "undo": true,
+          "text": "Durum “Duraklatıldı” olarak değiştirildi."
+        },
+        {
+          "kind": "toast",
+          "ms": 6222.199999999255,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 6238.5,
+          "undo": false,
+          "text": "Durum “Aktif” olarak değiştirildi."
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "natural_expiry_ms": 7003.4,
+      "natural_expiry_events": [
+        {
+          "kind": "toast",
+          "ms": 6366.799999998882,
+          "undo": true,
+          "text": "Durum “Duraklatıldı” olarak değiştirildi."
+        },
+        {
+          "kind": "toast",
+          "ms": 13370.199999999255,
+          "undo": false,
+          "text": ""
+        }
+      ],
+      "locale": "tr-TR",
+      "action": "PAUSED",
+      "changed_base": false,
+      "file_prefix": "tr-TR-paused-control",
+      "initial_state": {
+        "id": "SUB-8098",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "state_after_status_action": {
+        "id": "SUB-8098",
+        "status": "PAUSED",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "final_state": {
+        "id": "SUB-8098",
+        "status": "ACTIVE",
+        "price": 12.34,
+        "currency": "EUR"
+      },
+      "initial_patch_http": 200,
+      "undo_patch_http": 200,
+      "patch_bodies": [
+        {
+          "status": "PAUSED"
+        },
+        {
+          "status": "ACTIVE"
+        },
+        {
+          "status": "PAUSED"
+        }
+      ],
+      "sample_ms_after_undo_appeared": 78.3,
+      "undo_visible_at_sample": true,
+      "undo_visible_at_5500ms": true,
+      "switch_ms_after_undo_appeared": null,
+      "undo_disappeared_ms_after_appearing": 5531.2,
+      "toast_events": [
+        {
+          "kind": "toast",
+          "ms": 340.59999999962747,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 693.1999999992549,
+          "undo": true,
+          "text": "Durum “Duraklatıldı” olarak değiştirildi."
+        },
+        {
+          "kind": "toast",
+          "ms": 6224.4000000003725,
+          "undo": false,
+          "text": ""
+        },
+        {
+          "kind": "toast",
+          "ms": 6242.5,
+          "undo": false,
+          "text": "Durum “Aktif” olarak değiştirildi."
+        }
+      ],
+      "page_errors": []
+    }
+  ]
+}
