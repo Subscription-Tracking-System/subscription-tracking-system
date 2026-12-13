@@ -164,6 +164,26 @@ describe("sign-up and sign-in API", () => {
     expect((await request(a).get("/auth/me").set(bearer(t))).status).toBe(401);
   });
 
+  it("rejects a valid token whose account no longer exists (e.g. the server restarted with an empty database)", async () => {
+    const before = app();
+    const token = (await register(before)).body.token;
+    const sub = await request(before).post("/subscriptions").set(bearer(token)).set("Accept-Language", "en-US")
+      .send({ name: "Netflix", price: 199.99, currency: "TRY", billingCycle: "MONTHLY", renewalDate: "2026-12-20T00:00:00.000Z" });
+    expect(sub.status).toBe(201);
+    // Same secret, empty store: the signature still checks out, but the account is gone.
+    const after = app();
+    for (const r of [
+      await request(after).get("/auth/me").set(bearer(token)),
+      await request(after).get("/subscriptions").set(bearer(token)),
+      await request(after).patch(`/subscriptions/${sub.body.id}`).set(bearer(token)).send({ status: "PAUSED" }),
+    ]) expect([r.status, r.body.code]).toEqual([401, "UNAUTHORIZED"]);
+    // The frontend answers this 401 with the sign-in screen; a new account works as usual.
+    const fresh = (await register(after)).body.token;
+    expect((await request(after).get("/subscriptions").set(bearer(fresh))).status).toBe(200);
+    // The test tokens stay accepted while they are enabled (they have no account row).
+    expect((await request(after).get("/subscriptions").set(bearer("test-token-user-1"))).status).toBe(200);
+  });
+
   it("works without a configured secret (random per start)", async () => {
     const a = createApp();
     const r = await request(a).post("/auth/register").send({ email: "a@example.com", password: "12345678" });

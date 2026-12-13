@@ -145,6 +145,12 @@ export class AuthService {
     return this.result(userId, account.email);
   }
 
+  /** The account behind a session token (for the Auth Filter); undefined when it does not exist. */
+  sessionAccount(userId: string): { passwordChangedAt?: string } | undefined {
+    const account = this.accounts.findByUserId(userId);
+    return account && { passwordChangedAt: account.passwordChangedAt };
+  }
+
   /** When the user's password was last reset (for the Auth Filter), if ever. */
   passwordChangedAt(userId: string): string | undefined {
     return this.accounts.findByUserId(userId)?.passwordChangedAt;

@@ -152,3 +152,20 @@ Migration **v4** adds `accounts.password_changed_at` and the table
 - Backend QA of d27d61b (Baran): a second reset in the same second ends the first reset's session (A); a link
   requested during hashing does not outlive the reset (C); a sign-in with the old password overlapping a reset
   never leaves a working session (E, 12 runs in both orders).
+
+## 9. Sessions whose account no longer exists
+
+A session token is signed with `JWT_SECRET` and is not stored. If the server loses its database (for example a
+restart on a host without a persistent disk at `/data`) but keeps the same `JWT_SECRET`, the browser still holds a
+token with a valid signature for an account that is gone. Until this fix such a token was accepted: the user stayed
+signed in, every list was empty and an action on a row still shown in the browser (for example Pause) answered
+404 "Subscription not found".
+
+The Auth Filter now also checks that the token's account exists. If it does not, the request gets **401
+`UNAUTHORIZED`** and the frontend signs the user out with "Your session has ended. Please sign in again." The Sprint 1
+test tokens are not affected (they have no account and are accepted only while `AUTH_TEST_TOKENS` is on).
+
+This makes the situation clear to the user; it does not bring the data back. Keeping the data needs the persistent
+disk described in `deployment.md` section 4.
+
+Test: `tests/auth.test.ts`, "rejects a valid token whose account no longer exists" (memory and SQLite).
