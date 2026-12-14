@@ -160,6 +160,8 @@ During an earlier manual test, clicking Pause on Netflix produced a "Subscriptio
 
 The underlying cause was not established. This was reported in GitHub Issue #60 and should remain tracked as a potential visibility or data-consistency issue.
 
+**Root Cause Identified & Fixed:** The issue was caused by Render Free Tier deleting the database while the client retained a valid JWT session. This auth vulnerability was tracked in #146, fixed in PR #147, and verified by QA to properly sign out the user.
+
 ### 5.2 Free-Trial First-Charge Display
 
 The earlier mismatch between the trial end date and the displayed renewal date was addressed by PR #150. The updated interface displays **First charge** during the trial, using the first paid payment date from the forecast.
