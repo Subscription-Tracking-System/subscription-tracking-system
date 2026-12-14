@@ -223,7 +223,8 @@ PR #19 (Supplementary QA Plan)
 
 ### 1. Meriç Nehir Akdeniz (Scrum Master)
 - **Sprint 3 Tasks:** Project board management, PR reviews, coordination of merge sequencing, and final release packaging. Took over the final deployment verification, live URL identification, and submission evidence collection due to DevOps unavailability during the final hours.
-- **Related PRs/Issues:** Release PR #133 (merged into main), PR #158, #159 (Docs restoration), Tag: `sprint-3`, and complete submission evidence package.
+- **Managed QA Bugs:** Supervised the resolution of P1 (#154 -> fixed in #157), auth session bug (#146 -> fixed in #147), and safely deferred P2/P3 bugs (#160, #161, #155, #156) to Sprint 4 to protect the release deadline.
+- **Related PRs/Issues:** Release PR #133 (merged into main), PR #145, PR #158, #159 (Docs restoration), Tag: `sprint-3`, and complete submission evidence package.
 
 ### 2. Ece Koçak (Lead Architect)
 - **Sprint 3 Tasks:** Architecture updates for ERD and state machine diagrams (#99), alignment with contract v0.6.1 (#105) and v0.7.0 (#143). Reviewed 14 PRs including architecture, frontend, and backend implementations.
@@ -239,6 +240,7 @@ PR #19 (Supplementary QA Plan)
 - **Additional Implementations:** Bottom sheet/context menus (#120), Settings/shortcuts (#122), Installable PWA/PDF (#124), Cancelled sub final payment (#116), Glass interactions (#118), Excel export (#130), Currency note (#134), E2E smoke CI (#126).
 - **Bug Fixes:** #53, #54, #55 (Sprint 2 carryover), #102, #113, #140, #141, and QA bugs (#95, #104, #110, #111, #132, #137, #103).
 - **Reviews:** PR #133 and PR #143.
+- **Related:** #139, #147, #150, #157, #144, #158, #159, #152.
 
 ### 5. Pelin Yüksel (QA)
 - **Sprint 3 Tasks:** Frontend unit, component, and integration testing using Vitest and React Testing Library. Verified EN/TR localization, currency handling, responsive design, accessibility, and cross-device testing. 
