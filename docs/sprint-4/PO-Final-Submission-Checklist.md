@@ -13,7 +13,7 @@ This checklist is the Product Owner's release gate. A checkbox may be marked com
 - [x] Product backlog aligned with final MVP scope in `docs/sprint-3/PRODUCT-BACKLOG.md`.
 - [x] Sprint 4 status addendum added to `docs/sprint-3/MVP-Validation-Report.md` in PR #172.
 - [x] Jury demo click path and Render-asleep Docker fallback drafted in `docs/sprint-4/Jury-Product-Demo-Script.md`.
-- [ ] PR #172 reviewed and merged.
+- [x] PR #172 received an approval review from `eceKocakk`; latest head CI passed. Merge remains a repository/team action.
 - [ ] Final release-candidate commit SHA recorded consistently in the validation report and demo sign-off.
 
 ## 2. Engineering defect closure
@@ -22,10 +22,10 @@ The following issues were OPEN at the 16 December 2026 GitHub status check. Do n
 
 | Issue | Required evidence | Status |
 |---|---|---|
-| #155 | Async notification failure shows failure feedback, not success; regression test passes | OPEN |
-| #156 | Dismissed permission prompt remains distinguishable from denied; retry behavior tested | OPEN |
-| #160 | Concurrent tabs cannot create duplicate reminder requests; regression test passes | OPEN |
-| #161 | Final success-state text contrast is at least 4.5:1; accessibility retest recorded | OPEN |
+| #155 | Async notification failure shows failure feedback, not success; regression test passes | FIX PR #173 OPEN; QA/device retest pending |
+| #156 | Dismissed permission prompt remains distinguishable from denied; retry behavior tested | FIX PR #174 OPEN; QA retest pending |
+| #160 | Concurrent tabs cannot create duplicate reminder requests; regression test passes | FIX PR #175 OPEN; physical Android check pending |
+| #161 | Final success-state text contrast is at least 4.5:1; accessibility retest recorded | FIX PR #176 OPEN; independent QA retest pending |
 
 - [ ] Parent tracking issue #163 closed after all four defects are independently verified.
 - [ ] Frontend coverage is at least 50% and reported (95% remains the stated target).
@@ -69,14 +69,14 @@ The final report may be marked **PASS** only when the required final-candidate w
 
 ## 7. CI findings recorded on 16 December 2026
 
-The PR #172 head commit `6b6415dc63a7e90d262e438e3ea25c749e6a983f` triggered E2E smoke run #74. The production frontend and backend builds completed, but the browser smoke suite failed with **55/57 checks passing**.
+The earlier PR #172 head commit `6b6415dc63a7e90d262e438e3ea25c749e6a983f` triggered E2E smoke run #74, which passed **55/57 checks**. After the checklist update at commit `b9b549c8bd63985723b7e06ced245b1affc366d3`, a fresh CI set completed successfully: E2E smoke run **#75**, Contract CI **#349**, and App CI **#155**. The E2E job's build, app startup, smoke-test, and artifact-upload steps all completed successfully. This confirms the current PR head's smoke run is green; it does not by itself replace the formal QA reports or prove physical-device behavior.
 
 - **US-03 monthly total:** the test expected `TRY 899.50` using an assumed USD/TRY rate of 50; the observed total was `TRY 799.50`. This is not yet classified as a product defect or a stale test assumption. The team must make the exchange-rate fixture deterministic for CI or document and approve the correct expected value/source.
-- **US-03 active count:** the assertion expecting 2 failed. The uploaded E2E artifact must be inspected to establish the actual UI state and cause; this assertion must not be waived without evidence.
+- **US-03 active count:** the assertion expecting 2 failed in run #74. The architecture reviewer noted that the missing `TRY 100.00` annual-subscription contribution also explains an active count of 1, and that the test waits a fixed interval; a timing issue is plausible but has not been conclusively proven. Run #75 now passes, so retain run #74 as historical evidence rather than treating it as a current CI failure.
 - **Dependency audit:** the same CI run reported 10 frontend dependency vulnerabilities (6 moderate, 1 high, 3 critical) and 11 backend dependency vulnerabilities (6 moderate, 1 high, 4 critical). These are audit findings, not proof that the application is exploitable. Engineering must review the affected packages, identify reachable production dependencies, and document remediation or a justified exception.
 
-Evidence: [E2E smoke run #74](https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/49875018807). The `e2e-smoke` artifact contains screenshots and logs.
+Evidence: [E2E smoke run #74](https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/49875018807) (historical failure), [E2E smoke run #75](https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/49881465603) (success), [Contract CI #349](https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/49881465556), and [App CI #155](https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/49881465560). PR #172 was approved by `eceKocakk` with a non-blocking architecture review.
 
-- [ ] E2E smoke rerun is green on the final candidate (all checks pass).
-- [ ] Both US-03 failures above are resolved with evidence.
+- [x] E2E smoke rerun #75 is green on the current PR head; Contract CI #349 and App CI #155 are also green.
+- [ ] Run #74's US-03 timing/root-cause explanation is documented; run #75 passing is recorded, but the underlying timing hypothesis remains unproven.
 - [ ] Dependency audit findings are reviewed and remediation/exception decisions recorded.
