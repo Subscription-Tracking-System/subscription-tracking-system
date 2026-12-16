@@ -26,6 +26,7 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
   // #95: the initial GET has its own flag, so a failed load clears aria-busy instead of leaving it on.
   const [loading, setLoading] = useState(true);
   const [perm, setPerm] = useState(browserPermission());
+  const testRun = useRef(0); // #155: only the latest test attempt may change the message
 
   useEffect(() => {
     let live = true;
@@ -76,8 +77,16 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
   async function testBrowser() {
     setStatus(null);
     setError(null);
-    const r = await sendTestNotification(t("push.testTitle"), t("push.testBody"));
+    const attempt = ++testRun.current;
+    // #155: an error reported after the notification was created replaces the success message.
+    const lateError = () => {
+      if (testRun.current !== attempt) return;
+      setStatus(null);
+      setError({ key: "notify.browserTestFailed" });
+    };
+    const r = await sendTestNotification(t("push.testTitle"), t("push.testBody"), lateError);
     setPerm(browserPermission());
+    if (testRun.current !== attempt) return;
     if (r === "sent") setStatus({ key: "notify.browserTestSent" });
     else setError({ key: r === "blocked" ? "notify.browserBlocked" : r === "unsupported" ? "notify.browserUnsupported" : "notify.browserTestFailed" });
   }

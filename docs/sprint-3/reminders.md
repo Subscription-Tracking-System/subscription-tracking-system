@@ -98,6 +98,10 @@ Fix:
 - **"Send a test notification"** in the Reminders dialog asks for permission if needed and shows one notification
   immediately, so it can be checked on any device without waiting for a due payment. If the browser does not show
   it, the dialog says so. iPhone: Safari shows notifications only for an app added to the Home Screen (iOS 16.4+).
+- **#155 (Sprint 4): late error after the test notification.** A browser can create the notification and report an
+  `error` event afterwards (for example when the system blocks it). The dialog then replaces "A test notification was
+  sent" with "This browser did not show the notification." Only the latest test attempt can change the message. Tests:
+  `src/components/test-notification-late-error.test.tsx`.
 
 **#154 (Pelin, P1): only delivered notifications are remembered.** A notification is marked as shown for the day
 (`sts.notify.shown`) only after the browser accepted it: `new Notification()` did not throw, or the service worker's
