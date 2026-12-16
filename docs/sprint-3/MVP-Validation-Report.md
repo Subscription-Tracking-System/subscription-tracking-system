@@ -197,3 +197,67 @@ The remaining observation concerns temporary subscription visibility after the P
 **Prepared by:** Product Owner – Team 5  
 **Document:** MVP Validation Report  
 **Status:** Final – Product Owner Validation
+
+---
+
+## 9. Sprint 4 Finalization Status – Product Owner Update (16 December 2026)
+
+**Purpose:** This section supplements the Sprint 3 validation record. It does not retroactively change the test results recorded above and does not declare the final release accepted.
+
+### 9.1 Status interpretation
+
+The PASS results in Sections 3–8 are the historical Product Owner observations from the Sprint 3 validation environment. They must not be reused as evidence that the Sprint 4 fixes or the final release candidate have been validated. Final acceptance requires retesting the exact release-candidate commit and recording the environment and evidence.
+
+### 9.2 Outstanding QA defects
+
+GitHub was checked on 16 December 2026. The following issues remained **OPEN** at the time of this update:
+
+| Issue | Priority | Finding | Final acceptance evidence required | State on 16 Dec 2026 |
+|---|---:|---|---|---|
+| #155 | P2 | An asynchronous notification error can still leave a success message visible. | Reproduce delayed notification failure; verify failure feedback replaces success and add/preserve regression coverage. | OPEN |
+| #156 | P3 | Dismissing the browser permission prompt is reported as blocked although permission remains `default`. | Verify `default` (dismissed/retryable) separately from `denied` (site settings guidance). | OPEN |
+| #160 | P2 | Concurrent tabs can submit duplicate reminder notification requests. | Reproduce with two tabs in one browser profile; verify one effective submission and retry after a failed attempt. | OPEN |
+| #161 | P2 | Mobile notification success text has a measured contrast ratio of 4.24:1, below the WCAG AA 4.5:1 minimum. | Re-run contrast and axe checks on the affected mobile state; require at least 4.5:1 and zero relevant violations. | OPEN |
+
+The four defects are grouped under GitHub issue [#163](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163), which also remained **OPEN**. No issue is described as fixed until its GitHub state is closed, a linked fix is present in the release candidate, and independent QA evidence is recorded.
+
+### 9.3 Other final-release validation gates
+
+| Area | Evidence available as of 16 Dec 2026 | Final status |
+|---|---|---|
+| Password reset | PR #139 documents the end-to-end implementation and automated verification, including single-use, time-limited tokens and invalidation of older sessions. | Implementation reported; final-candidate live/demo rehearsal pending. |
+| Stale session after account/database loss | PR #147 documents a change to reject a session whose account no longer exists and return 401. | Fix merged; production storage durability is not established by this behavior. |
+| Android browser notifications and first-charge display | PR #150 documents service-worker fallback for Android Chrome and the First charge display during a free trial. | Sprint 3 fix merged; Sprint 4 notification defects #155/#156/#160/#161 remain separate and open. |
+| Application / integration / E2E final reports | GitHub issues #166 and #167 track formal integration and E2E reports. | Pending QA evidence and report completion. |
+| Live Render validation | The Sprint 3 release notes document that the Render Free deployment has no guaranteed persistent storage and may reset data after restart, deployment, or spin-down. | Must be checked on the exact final deployment; do not promise durable cloud persistence. |
+| Docker fallback | Jury demo script requires a clean-checkout Docker rehearsal on the same release-candidate commit. | Pending engineering/PO rehearsal. |
+| Jury demo | Draft script is stored at `docs/sprint-4/Jury-Product-Demo-Script.md`. | Draft exists; exact UI path and all demo steps remain to be rehearsed. |
+
+### 9.4 Documentation and CI checkpoint
+
+The following documentation commits were present in the repository history on 16 December 2026:
+
+- `0fff748` – Sprint 4 final MVP requirements added to the SRS.
+- `9f2783b` – Product backlog aligned with the final MVP scope.
+- `07731e7` – Jury product demo script draft added.
+
+For commit `07731e7dc3da897cd78c37debb20dca5df5262f8`, the GitHub Actions runs reported **Contract CI: success, App CI: success, and E2E smoke: success**. This is a documentation commit and these CI results do not constitute a fresh manual validation of the final UI, the four open notification defects, Render persistence, or the Docker demo.
+
+### 9.5 Final acceptance checklist
+
+- [ ] #155, #156, #160, and #161 are fixed, independently retested, and closed in GitHub.
+- [ ] Regression tests for the four notification defects pass on the final candidate.
+- [ ] WCAG AA contrast is at least 4.5:1 for the affected success message; axe reports zero relevant violations.
+- [ ] Formal integration test report (#166) is completed and linked.
+- [ ] Formal E2E test report (#167) is completed and linked.
+- [ ] Password-reset request, link, token expiry/reuse, new-password login, and old-password rejection are rehearsed on the final candidate.
+- [ ] Live Render behavior and storage limitations are checked and accurately disclosed.
+- [ ] Docker Compose fallback starts from a clean checkout of the same release-candidate commit.
+- [ ] The jury demo script is rehearsed end-to-end using a synthetic account and non-sensitive sample data.
+- [ ] The final validation report, SRS, backlog, demo script, and submission package all identify the same release-candidate commit.
+
+**Overall Sprint 4 Final Validation Status: NOT YET ACCEPTED – OPEN DEFECTS AND FINAL-CANDIDATE REHEARSAL PENDING.**
+
+**Prepared by:** Berrin Şule Güneş – Product Owner, Team 5  
+**Update date:** 16 December 2026  
+**Status:** Product Owner status update – pending engineering fixes, independent QA, and final rehearsal
