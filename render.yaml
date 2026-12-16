@@ -25,3 +25,9 @@ services:
         value: "60"
       - key: APP_URL
         value: https://subscription-tracking-system.onrender.com
+      # E-mails (password reset, reminders). Render's free plan blocks SMTP ports, so SMTP_URL cannot deliver
+      # there; set these two in the Render dashboard (Environment). See docs/sprint-3/authentication.md, section 10.
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false

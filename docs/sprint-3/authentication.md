@@ -137,6 +137,7 @@ Migration **v4** adds `accounts.password_changed_at` and the table
 |---|---|
 | `APP_URL` | the public address, e.g. `https://subscription-tracking-system.onrender.com` (set in `render.yaml`); default `http://localhost:<PORT>` |
 | `SMTP_URL`, `MAIL_FROM` | as for reminders. Without `SMTP_URL` the e-mail, with its link, is written to the server log. With `docker compose up` it appears in Mailpit at http://localhost:8025. |
+| `BREVO_API_KEY` | the live site: e-mails go through the Brevo API over HTTPS, because Render's free plan blocks SMTP ports (section 10). |
 
 ### Tests
 
@@ -169,3 +170,49 @@ This makes the situation clear to the user; it does not bring the data back. Kee
 disk described in `deployment.md` section 4.
 
 Test: `tests/auth.test.ts`, "rejects a valid token whose account no longer exists" (memory and SQLite).
+
+## 10. Reset e-mails on the live site (Render free plan)
+
+**Why no e-mail arrived on the live site.** Render's free web services block outbound SMTP: ports 25, 465 and 587,
+since September 2025 ([Render changelog](https://render.com/changelog/free-web-services-will-no-longer-allow-outbound-traffic-to-smtp-ports)).
+The live service had no `SMTP_URL`, so reset e-mails went to the server log. Setting one would not have helped,
+because the connection is blocked. Locally the flow works: `docker compose up --build` delivers the e-mail to
+Mailpit, and the Compose smoke workflow checks it on every pull request.
+
+**Fix.** `BrevoMailer` (`src/backend/src/mail/mailer.ts`) sends the same e-mail through the Brevo transactional
+e-mail API, `POST https://api.brevo.com/v3/smtp/email`, over HTTPS (port 443). Render does not block HTTPS.
+`createMailer` picks the transport:
+1. `BREVO_API_KEY` set → Brevo.
+2. Otherwise `SMTP_URL` set → SMTP.
+3. Otherwise → server log.
+
+The API contract is unchanged: `transport` is `"smtp"` for any real delivery. A refused e-mail never changes the
+`202` answer of `/auth/forgot-password`. Only the reason (status and Brevo's message, never the key) is written to
+the log. Reminder e-mails use the same transport.
+
+**Set-up for the live site (once, about 5 minutes; Brevo's free plan sends 300 e-mails a day, no card needed):**
+1. Create a free account at brevo.com. Under **Senders, Domains & Dedicated IPs → Senders**, add the team's
+   sender address (for example a team Gmail) and confirm it from the e-mail Brevo sends.
+2. Under **SMTP & API → API Keys**, create a key (it starts with `xkeysib-`).
+3. Render dashboard → the service → **Environment**:
+   - `BREVO_API_KEY` = the key;
+   - `MAIL_FROM` = `Abonelik Takip <the confirmed address>`.
+
+   Save. Render redeploys, and the log shows `E-mails: Brevo e-mail API`.
+4. Check: **Forgot password** with a registered address → the e-mail arrives with a
+   `https://subscription-tracking-system.onrender.com/?reset=…` link.
+
+Without a confirmed sender, Brevo refuses the e-mail (`Brevo e-mail API answered 400: …` in the Render log). Keep the
+key only in Render's environment, never in the repository.
+
+Tests: `tests/brevo-mailer.test.ts` covers:
+- the request sent to Brevo (URL, `api-key` header, sender, recipient, subject, text, timeout);
+- the error message, without the key;
+- network failure;
+- `MAIL_FROM` parsing;
+- the transport order;
+- the start-up line without secrets;
+- forgot password end to end through Brevo with the `APP_URL` link;
+- a refused e-mail still answers `202`.
+
+`tests/ops.test.ts` covers reading `BREVO_API_KEY`.

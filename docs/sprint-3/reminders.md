@@ -59,6 +59,7 @@ erDiagram
 | Variable | Example | Note |
 |---|---|---|
 | `SMTP_URL` | `smtp://mailpit:1025` | Unset → e-mails are written to the server log (`transport: "log"`), so the app works without a mail server |
+| `BREVO_API_KEY` | (secret) | Brevo e-mail API over HTTPS; used instead of `SMTP_URL` when set. Needed on Render's free plan, which blocks SMTP ports. `transport` is `"smtp"` (real delivery). See `authentication.md` section 10 |
 | `MAIL_FROM` | `Team 5 <no-reply@example.com>` | Optional |
 | `REMINDER_INTERVAL_MINUTES` | `60` | `0` turns the background run off |
 
@@ -77,7 +78,7 @@ services:
 ```
 
 Then: open the app → bell → enter any address, tick "Remind me by e-mail" → Save → **Send a test e-mail** → the mail shows up in Mailpit.
-For a real mailbox, use the SMTP settings of a provider (e.g. `smtps://user:app-password@smtp.gmail.com:465`) as a secret, never in the repository.
+For a real mailbox, use the SMTP settings of a provider (e.g. `smtps://user:app-password@smtp.gmail.com:465`) as a secret, never in the repository. This does **not** work on Render's free plan, which blocks SMTP ports 25, 465 and 587; use `BREVO_API_KEY` there.
 
 ## Browser notifications on phones (MVP validation, 13 December)
 

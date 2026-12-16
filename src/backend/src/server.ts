@@ -2,7 +2,7 @@ import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { openDatabase, type Database } from "./db/database.js";
 import { SqliteAccountRepository, SqliteBudgetRepository, SqliteNotificationRepository, SqlitePasswordResetRepository, SqliteSubscriptionRepository } from "./db/sqlite-repositories.js";
-import { LogMailer, SmtpMailer } from "./mail/mailer.js";
+import { createMailer, describeMailer } from "./mail/mailer.js";
 
 const config = loadConfig();
 
@@ -10,8 +10,9 @@ const config = loadConfig();
 let db: Database | undefined;
 if (config.dbPath) db = openDatabase(config.dbPath);
 
-// Reminder e-mails (#69): SMTP when SMTP_URL is set, otherwise written to the log.
-const mailer = config.smtpUrl ? new SmtpMailer(config.smtpUrl, config.mailFrom) : new LogMailer();
+// E-mails (#69 reminders, #138 password reset): the Brevo API when BREVO_API_KEY is set (works where SMTP
+// ports are blocked, e.g. Render's free plan), SMTP when SMTP_URL is set, otherwise written to the log.
+const mailer = createMailer(config);
 
 const { app, notifications } = buildApp({
   corsOrigins: config.corsOrigins,
@@ -33,7 +34,7 @@ const { app, notifications } = buildApp({
 const server = app.listen(config.port, config.host, () => {
   console.log(`Subscription Tracking API listening on http://${config.host}:${config.port}`);
   console.log(db ? `Storage: SQLite database ${config.dbPath}` : "Storage: in memory (set DB_PATH to keep data)");
-  console.log(`Reminder e-mails: ${mailer.transport === "smtp" ? "SMTP" : "written to this log (set SMTP_URL to deliver)"}, ${
+  console.log(`E-mails: ${describeMailer(mailer)}; reminders ${
     config.reminderIntervalMinutes ? `checked every ${config.reminderIntervalMinutes} min` : "scheduler off"}`);
   if (config.staticDir) console.log(`Serving the web UI from ${config.staticDir}`);
   if (config.corsOrigins.length) console.log(`CORS origins: ${config.corsOrigins.join(", ")}`);

@@ -16,6 +16,11 @@ export interface Config {
   smtpUrl: string | undefined;
   /** Sender of reminder e-mails. MAIL_FROM. */
   mailFrom: string;
+  /**
+   * Brevo e-mail API key. BREVO_API_KEY, unset = not used. Takes precedence over SMTP_URL: hosts such as
+   * Render's free plan block SMTP ports, and this sends over HTTPS instead. MAIL_FROM must be verified in Brevo.
+   */
+  brevoApiKey: string | undefined;
   /** Minutes between reminder runs. REMINDER_INTERVAL_MINUTES, default 60; 0 switches the scheduler off. */
   reminderIntervalMinutes: number;
   /** Secret for session tokens. JWT_SECRET, at least 32 characters; unset = random per start (sign-ins end on restart). */
@@ -50,6 +55,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     dbPath: env.DB_PATH?.trim() || undefined,
     smtpUrl: env.SMTP_URL?.trim() || undefined,
     mailFrom: env.MAIL_FROM?.trim() || DEFAULT_FROM,
+    brevoApiKey: env.BREVO_API_KEY?.trim() || undefined,
     reminderIntervalMinutes: interval,
     jwtSecret,
     testTokens,
