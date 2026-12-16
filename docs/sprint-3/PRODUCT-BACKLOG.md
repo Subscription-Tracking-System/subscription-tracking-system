@@ -70,3 +70,47 @@ Sprint 3 should not be described as fully validated until the team has:
 
 **Prepared by:** Product Owner – Team 5  
 **Document status:** Working backlog – Pending Team Review
+ 
+
+---
+
+## 7. Sprint 4 Final MVP Backlog – Product Owner Update (16 December 2026)
+
+This section adds the final-release and jury-demo work to the Sprint 3 feature backlog. GitHub issue state was checked on 16 December 2026. The four QA issues below were returned as **OPEN** at the time of this update; do not label them closed until GitHub confirms closure.
+
+| Priority | Item | Tracking issue | State checked 16 Dec 2026 | PO action / acceptance |
+|---|---|---|---|---|
+| High | Asynchronous notification errors must show failure, not success | #155 | OPEN | Verify merged fix and retest asynchronous error plus denied permission. |
+| High | Dismissed permission prompt must remain retryable, not be reported as blocked | #156 | OPEN | Verify `default` permission state and actual `denied` state separately. |
+| High | Prevent duplicate reminder submissions across concurrent tabs | #160 | OPEN | Retest two tabs for the same reminder/day; verify one effective submission and retry after failure. |
+| High | Notification success message must meet WCAG AA contrast | #161 | OPEN | Re-run contrast audit; require at least 4.5:1 for normal text. |
+| High | Password-reset end-to-end validation | Release acceptance | Validation pending | Test request, reset link, token validation, new password, old-password rejection, invalid/expired token. |
+| High | Final Docker/live URL validation | Release acceptance | Pending environment/engineering handoff | Test exact final commit and record environment, browser, results, and evidence. |
+| High | Final MVP Validation Report | Release deliverable | Draft/update pending final retest | Include tested workflows, issue states, resolved defects, limitations, evidence and commit SHA. |
+| High | Jury product demo script | Release deliverable | Draft prepared separately | Follow the exact click path and include Docker fallback if Render is asleep. |
+| Medium | SRS final-scope alignment | `docs/sprint-3/SRS.md` | PO draft addendum | Resolve the prior password-reset exclusion and map final scope to merged implementation. |
+| Medium | Product backlog final-scope alignment | `docs/sprint-3/PRODUCT-BACKLOG.md` | PO update | Keep open defects visible; reconcile states only after GitHub confirms closure. |
+
+### 7.1 Final Demo Workflow Traceability
+
+| Demo step | SRS / backlog coverage | Expected evidence |
+|---|---|---|
+| Register / login | S3-AUTH-01 | Successful registration or sign-in and authenticated dashboard. |
+| Add subscription | US-14, subscription management | Saved subscription appears in list/dashboard. |
+| Dashboard / forecast | US-07, US-10 | Totals, category chart and forecast render consistently. |
+| Budget | US-11 | Budget amount, usage, remaining amount and threshold status. |
+| Calendar | US-09 | Upcoming payment and associated subscription/date. |
+| Notifications | US-09, #155, #156, #160, #161 | Permission handling, test notification feedback, scheduled reminder behavior where configured, cross-tab and contrast checks. |
+| Password reset | Final MVP Authentication | Request reset, use valid link, set new password, sign in with new password. |
+
+### 7.2 Release Readiness Rules
+
+- GitHub issue state is the source of truth for whether a defect is open or closed.
+- A closed issue still requires evidence that the fix is present in the exact release-candidate commit.
+- A test result from a prior Sprint 3 build cannot be reused as a Sprint 4 retest result.
+- Render Free sleep/ephemeral-storage behavior must be documented; do not promise durable persistence without verified durable storage.
+- Physical Android notification testing is optional and must be labelled not tested if only browser emulation was used.
+- If any of #155, #156, #160, or #161 remains open, list it as an unresolved defect or explicitly accepted limitation with owner and impact.
+
+**Prepared by:** Berrin Şule Güneş – Product Owner  
+**Status:** Working update – pending engineering confirmation and final validation
