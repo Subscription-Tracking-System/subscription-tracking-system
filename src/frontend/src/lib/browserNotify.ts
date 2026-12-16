@@ -63,12 +63,14 @@ export async function showNotification(title: string, options: NotificationOptio
   try { await reg.showNotification(title, options); return true; } catch { return false; }
 }
 
-export type TestResult = "sent" | "blocked" | "unsupported" | "failed";
+/** `dismissed` (#156): the prompt was closed without a choice; permission is still "default", so it can be asked again. */
+export type TestResult = "sent" | "blocked" | "dismissed" | "unsupported" | "failed";
 
 /** "Send a test notification": asks for permission if needed and shows one notification now. */
 export async function sendTestNotification(title: string, body: string): Promise<TestResult> {
   if (!browserSupported()) return "unsupported";
   const p = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+  if (p === "default") return "dismissed"; // #156: not a block; only "denied" is
   if (p !== "granted") return "blocked";
   return (await showNotification(title, { body, tag: "sts-test" })) ? "sent" : "failed";
 }

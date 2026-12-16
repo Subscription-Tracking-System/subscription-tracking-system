@@ -2,13 +2,20 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiProblem, NetworkError, api } from "../api/client";
 import { REMINDER_DAYS, type NotificationSettings, type ReminderDay } from "../api/types";
 import { useI18n, type MessageKey } from "../i18n";
-import { browserEnabled, browserPermission, sendTestNotification, setBrowserEnabled } from "../lib/browserNotify";
+import { browserEnabled, browserPermission, sendTestNotification, setBrowserEnabled, type TestResult } from "../lib/browserNotify";
 import { useDialog } from "./useDialog";
 
 interface Props { onClose: () => void; onSaved: (s: NotificationSettings) => void; accountEmail?: string | null }
 
 type Msg = { key: MessageKey; vars?: Record<string, string> } | { text: string };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** Message for each failed test notification; a closed prompt (#156) is not a block, only "denied" is. */
+const TEST_ERROR: Record<Exclude<TestResult, "sent">, MessageKey> = {
+  blocked: "notify.browserBlocked",
+  dismissed: "notify.browserDismissed",
+  unsupported: "notify.browserUnsupported",
+  failed: "notify.browserTestFailed",
+};
 
 /** #69: e-mail reminders (server) and browser notifications (this device), 1, 3 or 7 days before. */
 export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: Props) {
@@ -79,7 +86,7 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
     const r = await sendTestNotification(t("push.testTitle"), t("push.testBody"));
     setPerm(browserPermission());
     if (r === "sent") setStatus({ key: "notify.browserTestSent" });
-    else setError({ key: r === "blocked" ? "notify.browserBlocked" : r === "unsupported" ? "notify.browserUnsupported" : "notify.browserTestFailed" });
+    else setError({ key: TEST_ERROR[r] });
   }
 
   const text = (m: Msg) => ("key" in m ? t(m.key, m.vars) : m.text);

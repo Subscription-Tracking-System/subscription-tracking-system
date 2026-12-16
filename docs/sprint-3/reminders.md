@@ -14,6 +14,7 @@ Contract: `api/openapi.yaml` v0.5.0, tag **Notifications** (additive; no existin
 - The payment dates come from the same schedule as the calendar and forecast (`src/backend/src/domain/schedule.ts`): monthly repeats, yearly in its month, the 31st on the last day of shorter months.
 - E-mails are in the language the settings were saved in (TR or EN), with amounts and dates formatted for that language.
 - A reminder is never sent twice: each sent one is stored in `sent_reminders` (user, subscription, kind, due date, days before). If the mail server fails, nothing is marked sent and the next run tries again; other users are not affected.
+- **#156 (Sprint 4): closed permission prompt.** If the browser's prompt is closed without a choice, permission stays `default`. "Send a test notification" then says "Notifications were not allowed yet. Try again and choose Allow when the browser asks." (TR: "Bildirimlere henüz izin verilmedi…") and keeps the button. The blocked / site-settings text is only for a `denied` permission. Tests: `src/components/dismissed-permission-prompt.test.tsx`.
 
 ## API
 
