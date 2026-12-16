@@ -289,3 +289,79 @@ Final approval requires confirmation of:
 - Consistency with the implemented API and deployed MVP.
 
 **Document Status:** Draft – Pending Team Review
+
+
+---
+
+## 12. Sprint 4 Finalization Addendum – Product Owner Draft (16 December 2026)
+
+This addendum records the intended final-release scope and the acceptance criteria required for final validation. It does not replace the detailed Sprint 3 requirements above. Items are marked as requirements or validation gates; an issue is not considered resolved solely because a fix is planned.
+
+### 12.1 Final Release Scope
+
+The final MVP demonstration includes:
+- Account registration and sign-in.
+- Subscription creation and management.
+- Dashboard totals, category breakdown, and expense forecast.
+- Monthly budget and budget status.
+- Payment calendar.
+- Browser/email reminder settings and an immediate test-notification flow.
+- Password reset.
+- Existing free-trial, savings-assistant, and simulation capabilities where relevant to the final product walkthrough.
+
+**Password-reset scope correction:** The earlier statement in Section 7 that password reset is not included in Release 1 is superseded for the final MVP scope if the merged implementation is present in the release candidate. The password-reset workflow must be validated end-to-end before the final report is marked PASS. Email verification remains outside the demonstrated scope unless separately approved.
+
+### 12.2 Authentication – Password Reset (Final MVP)
+
+**User Story:** As a registered user, I want to reset my password through the password-reset flow so that I can regain access when I forget my credentials.
+
+**Acceptance Criteria:**
+- A user can request a password-reset link using the account email address.
+- The application provides safe, understandable feedback for the request without exposing whether an account exists.
+- A valid, unexpired reset link opens the password-reset form.
+- The user can submit a new password that satisfies the application's password rules.
+- A successful reset updates the credential and allows sign-in with the new password.
+- The old password must no longer authenticate after a successful reset.
+- Invalid, expired, already-used, or otherwise unusable reset tokens are rejected with clear feedback.
+- Concurrent or overlapping reset operations must not leave a partially updated credential or permit an obsolete reset token to overwrite a newer password.
+- Password-reset tokens and credentials must not be exposed in UI messages or logs.
+- Final validation must include request, link, successful reset, new-password sign-in, old-password rejection, and invalid/expired-token behavior.
+
+### 12.3 Sprint 4 Notification and Accessibility Defect Acceptance
+
+The following QA findings require fix verification and retest evidence before they can be marked resolved:
+
+| Issue | Defect / acceptance requirement | Required verification |
+|---|---|---|
+| #155 | An asynchronous browser-notification error must not leave a success message visible. | Force an asynchronous notification error and verify failure feedback replaces/avoids success feedback; verify ordinary denied-permission behavior. |
+| #156 | Dismissing the browser permission prompt (permission remains `default`) must not be reported as a permanent block. | Dismiss the prompt; verify the UI explains permission was not granted yet and allows retry; verify actual `denied` state gives site-settings guidance. |
+| #160 | Concurrent tabs must not submit duplicate reminder notification requests for the same reminder/day. | Run the same due reminder in two tabs; verify a single effective submission across tabs and that failed attempts remain retryable. |
+| #161 | Notification success feedback must meet WCAG AA contrast. | Re-run axe/accessibility contrast check on the final visible success state and record a contrast ratio of at least 4.5:1 for normal text. |
+
+**Status rule:** The table defines acceptance criteria only. The GitHub issue state and merged fix must be checked at final validation time. Do not mark an item resolved until its issue is closed and the relevant fix is present in the release candidate with retest evidence.
+
+### 12.4 Final Validation Environments
+
+The Product Owner shall validate the release candidate using the live deployment when available and a local Docker deployment as the fallback/reproducible environment. Record the exact commit SHA, environment, browser/device profile, test account type (synthetic only), result, and evidence for each check.
+
+Physical Android notification delivery is optional for the jury demonstration unless a physical-device test is explicitly required. Browser notification behavior tested in desktop/mobile emulation must not be described as proof of physical Android delivery.
+
+### 12.5 Deployment and Known Limitations
+
+- Render Free may sleep after inactivity and may have ephemeral storage behavior. A sleeping service may require wake-up time; ephemeral database storage may reset data after deploy/restart. Do not claim durable production persistence unless a persistent disk/database is configured and verified.
+- The demo must use a synthetic account and non-sensitive sample subscription data.
+- If the live Render service is asleep or unavailable, use the local Docker deployment with the same release-candidate commit and pre-seeded/demo data.
+- Browser notification support depends on browser permission, service-worker support, and operating-system settings. Physical Android delivery remains an optional separately recorded check.
+- Forecast and simulator values are estimates, not actual bank transactions.
+- Any remaining open Sprint 4 issue must be explicitly listed as an unresolved defect or accepted limitation; it must not silently disappear from the release report.
+
+### 12.6 Final Approval Gate
+
+The final SRS is ready for approval when:
+1. Password-reset behavior is confirmed against the release candidate.
+2. Issues #155, #156, #160, and #161 are verified against their acceptance criteria and their actual GitHub states are recorded.
+3. All final demo workflows pass in Docker or live deployment.
+4. Render and optional physical-device limitations are disclosed.
+5. The Final MVP Validation Report and jury demo script refer to the same release-candidate commit and delivered scope.
+
+**Addendum status:** Product Owner draft – pending engineering verification and team review.
