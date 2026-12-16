@@ -1,0 +1,79 @@
+
+name: SonarCloud Analysis
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - ci/sprint-4-sonarcloud
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+jobs:
+  sonarqube:
+    name: SonarQube Analysis
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install backend dependencies
+        working-directory: src/backend
+        run: npm ci
+
+      - name: Backend tests and coverage
+        working-directory: src/backend
+        run: npm run test:coverage -- --coverage.reporter=text --coverage.reporter=lcov
+
+      - name: Install frontend dependencies
+        working-directory: src/frontend
+        run: npm ci
+
+      - name: Frontend tests and coverage
+        working-directory: src/frontend
+        run: npm run test:coverage -- --coverage.reporter=text --coverage.reporter=lcov
+
+      - name: Normalize coverage paths
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for component in ("backend", "frontend"):
+              base = Path("src") / component
+              report = base / "coverage/lcov.info"
+              lines = report.read_text().splitlines()
+              for i, line in enumerate(lines):
+                  if line.startswith("SF:"):
+                      path = Path(line[3:])
+                      if not path.is_absolute() and not path.as_posix().startswith(base.as_posix() + "/"):
+                          lines[i] = "SF:" + (base / path).as_posix()
+              report.write_text("\n".join(lines) + "\n")
+          PY
+
+      - name: Cache SonarQube packages
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+
+      - uses: SonarSource/sonarqube-auth-action@v1.2
+        id: auth
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
+        with:
+          args: >
+            -Dsonar.organization=${{ steps.auth.outputs.organization }}
+            -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
