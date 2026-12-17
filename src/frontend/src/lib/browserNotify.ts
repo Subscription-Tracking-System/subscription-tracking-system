@@ -126,9 +126,48 @@ export async function notify(items: DueItem[], title: string, body: (i: DueItem)
   await Promise.all(due.map(async ({ i, k }) => {
     let ok = false;
     try {
-      ok = await showNotification(title, { body: body(i), tag: k }, () => updateShown(today, (m) => { delete m[k]; }));
+      ok = await acrossTabs(k, () => deliverOnce(k, today, title, { body: body(i), tag: k }));
     } catch { ok = false; } finally { pending.delete(k); }
-    if (ok) { updateShown(today, (m) => { m[k] = today; }); n += 1; }
+    if (ok) n += 1;
   }));
   return n;
+}
+
+/** Shows one due item unless another tab delivered it already (#160); marks it while still holding the lock. */
+async function deliverOnce(k: string, today: string, title: string, options: NotificationOptions): Promise<boolean> {
+  if (readShown(today)[k]) return false;
+  const accepted = await showNotification(title, options, () => forget(k, today));
+  if (accepted) updateShown(today, (m) => { m[k] = today; }); // before the lock is released, so the next tab sees it
+  return accepted;
+}
+
+/** A notification that failed after it was accepted is forgotten, so it is retried. */
+function forget(k: string, today: string) {
+  updateShown(today, (m) => { delete m[k]; });
+}
+
+interface TabLocks {
+  request(name: string, options: { ifAvailable: boolean }, callback: (lock: unknown) => Promise<boolean>): Promise<boolean>;
+}
+
+/**
+ * #160: `pending` only covers this page, so two tabs of one browser could both show the same reminder.
+ * With the Web Locks API (Chrome, Edge, Firefox, Safari) one tab at a time delivers an item; a tab that
+ * finds it locked skips it. If the delivering tab fails, the item stays unmarked and the next run, in
+ * any tab, tries it again. Without the API the page-local rule above still applies.
+ */
+async function acrossTabs(key: string, deliver: () => Promise<boolean>): Promise<boolean> {
+  const locks = typeof navigator === "undefined" ? undefined : (navigator as Navigator & { locks?: TabLocks }).locks;
+  if (!locks) return deliver();
+  let started = false;
+  try {
+    return await locks.request(`sts-notify:${key}`, { ifAvailable: true }, async (lock) => {
+      if (!lock) return false; // another tab is delivering it right now
+      started = true;
+      return deliver();
+    });
+  } catch {
+    // The lock manager failed (not the delivery): deliver as before, but never twice from this tab.
+    return started ? false : deliver();
+  }
 }

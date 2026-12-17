@@ -110,6 +110,13 @@ Fix:
 example after a reload) tries it again; a page notification that reports an `error` event after it was shown is
 forgotten as well. A delivered reminder is still shown only once a day, also when two runs happen at the same time.
 
+**#160 (Sprint 4): two tabs of the same browser.** The guard above only covered one page, so two open tabs could
+both submit the same reminder to the service worker. Each delivery now runs under a Web Locks API lock named after
+the reminder and day (`sts-notify:<key>`, `ifAvailable`). A tab that finds the lock taken skips the item; the
+delivering tab marks it before it releases the lock, and the next tab re-reads the marks first. A failed delivery
+stays unmarked, so the next run in any tab retries it. Without the API (older browsers) the page-local rule still
+applies. Tests: `src/lib/notify-across-tabs.test.ts` (two copies of the module share one storage and lock manager).
+
 ## Tests
 
 - Backend `tests/reminders.test.ts` (runs on in-memory and SQLite storage): due dates for 1/3/7 days and trial ends, schedule edge cases, paused/cancelled skipped, TR/EN texts, settings API and validation, test e-mail, SMTP failure → 500 without internals, one e-mail per user, no repeats on the hourly re-run, retry after failure, nodemailer hand-off.
