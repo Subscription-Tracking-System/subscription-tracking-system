@@ -66,11 +66,13 @@ export async function showNotification(title: string, options: NotificationOptio
 export type TestResult = "sent" | "blocked" | "unsupported" | "failed";
 
 /** "Send a test notification": asks for permission if needed and shows one notification now. */
-export async function sendTestNotification(title: string, body: string): Promise<TestResult> {
+export async function sendTestNotification(title: string, body: string, onLateError?: () => void): Promise<TestResult> {
   if (!browserSupported()) return "unsupported";
   const p = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
   if (p !== "granted") return "blocked";
-  return (await showNotification(title, { body, tag: "sts-test" })) ? "sent" : "failed";
+  // #155: the browser can report an error after the notification was created; `onLateError` lets the
+  // dialog replace its success message then.
+  return (await showNotification(title, { body, tag: "sts-test" }, onLateError)) ? "sent" : "failed";
 }
 
 export interface DueItem { key: string; name: string; date: string; trial: boolean; amount: number }
