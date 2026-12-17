@@ -32,7 +32,7 @@ This document lists what the refresh adds, where every value comes from, how the
 | 8 | Initials badges: catalog display colour (US-14), otherwise the category colour; text colour chosen for AA contrast | Catalog and category |
 | 9 | Dark theme: follows the system setting, manual switch in the top bar and the palette, saved as `sts.theme` | Local |
 | 10 | Glass look: a blurred "room with windows" behind the page, drawn with CSS gradients (no image file, no extra request), frosted cards, a left icon rail on desktop and, on phones, a floating bottom tab bar | Local |
-| 11 | Quick start for an empty account: pick several popular services, enter price and date, save | Catalog + `POST /subscriptions` |
+| 11 | Quick start for an empty account: pick several popular services, enter price and date, save. After a partial save the saved rows keep a green edge, disabled fields and "✓ Saved" at full contrast (not faded with opacity, #182), and only the failed rows are sent again | Catalog + `POST /subscriptions` |
 | 12 | Yearly card ("your year in subscriptions") with PNG download made in the browser; no data leaves the device | Summary totals, category totals, forecast payments (largest picked, items counted) |
 | 13 | Reduce transparency: when the system asks for less transparency or more contrast (`prefers-reduced-transparency`, `prefers-contrast: more`), the glass and the backdrop become solid surfaces with visible borders | Local |
 | 14 | Loading skeleton: a grey outline of the dashboard while the first data loads (for example while the free server wakes up); decorative, the "Loading…" status stays the accessible message | Local |
