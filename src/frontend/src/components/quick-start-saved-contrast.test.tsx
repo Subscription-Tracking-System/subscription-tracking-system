@@ -65,7 +65,7 @@ describe("#182: Quick Start saved row", () => {
     for (const date of dialog.getAllByLabelText("Next renewal date")) fireEvent.change(date, { target: { value: "2026-12-30" } });
     fireEvent.click(dialog.getByRole("button", { name: "Save 2 subscriptions" }));
 
-    const retry = await dialog.findByRole("button", { name: "Save 1 subscriptions" });
+    const retry = await dialog.findByRole("button", { name: /^Save 1 subscriptions?$/ }); // either wording (#187 makes it singular)
     const [saved, failed] = screen.getAllByRole("listitem");
     expect(saved!.className).toBe("qs-row done");
     expect(within(saved!).getByText(/Saved/).className).toBe("ok-text");
