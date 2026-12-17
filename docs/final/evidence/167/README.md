@@ -65,3 +65,22 @@ The draft exits nonzero on unresolved accessibility results. Run in a dedicated 
 2. Create one and three subscriptions due tomorrow. Enable device notifications. Force the constructor to throw, delay worker delivery by 2.5 seconds and load two or three tabs in one context. Count tags, reject once, restore the real worker, reload twice and inspect daily markers. Close the lock holder before completion and reopen. Repeat with another synthetic account.
 3. For first charge, set a monthly renewal within an active trial and compare the list date with the first forecast payment after the end date. The historical fixture used 25 and 31 December 2026. Move both dates forward together when necessary.
 4. With Chrome 159 Pixel 5 emulation, three subscriptions and a successful worker test, run axe-core 4.11.1 on the 393 px notification text. For the matrix use Chromium 160, both languages, light/dark and glass/solid at 393×851, 768×1024 and 1366×768. Repeat with two Quick Start rows and abort only the second POST. Scan the document, retain incomplete results and compare screenshots before and after making the target text transparent. For each changed pixel compute (lighter relative luminance + 0.05) / (darker + 0.05), including parent opacity. Use the minimum against 4.5. Keep pixel and axe decisions separate.
+
+## S4-D160B follow-up on 17 December 2026
+
+[Per-trial counts](open-tabs.csv) use develop, PR #175 and the local combined build (all). The base and input columns identify source revisions. The QA fixtures came from 1eeb570. Run twice per build with a temporary SQLite database, real Express backend and fresh Chromium context at 393 x 851 with Web Locks. Use synthetic accounts and seed the same-origin session through the draft page fixture.
+
+1. In tab 1 (EN), start two due reminders for A. Hold the first worker call and accept the second. Delay all successful calls by 1250 ms.
+2. Open B in tab 2 (TR) with a matching subscription name and distinct ID. Wait for its marker. Reject A's held call once and wait for lock release. Only two markers should exist.
+3. Keep both tabs open. Restore A in tab 3 (EN). Wait for three markers and another 1600 ms. Open tab 4 as A and observe for two seconds.
+4. Sum accepted calls by tag across all four histories. Expect one per item, one rejection and zero extra calls in tab 4. acceptedByTab lists cumulative counts in opening order. Marker counts alone can hide duplicates.
+
+These are controlled worker calls, without OS delivery or interactive login. Six trials of one scenario add no cases to the headline totals.
+
+## Six-PR candidate update
+
+Use [the input manifest](six-inputs.json) to apply the six frontend diffs in numeric order to the stated base in an isolated checkout. Use the same build and smoke instructions above, with a fresh SQLite database per build. The earlier commands and original draft output refer to four PRs. For the original script use QA revision 1eeb570. The updated draft requires #186. [Suite excerpts](six-suites.txt), [full smoke labels](six-smoke.txt), [coverage](six-coverage.json), [notification observations](six-notifications.json) and [draft output](six-draft.txt) describe separate runs. The draft exited 1 on inconclusive contrast.
+
+[Matrix](six-matrix.csv) uses six for the local candidate. 182 and 183matrix are targeted checks. The 161-page and 182-page rows are full document scans. Do not add targeted checks to the 48 scans. For the [partial save](six-quick.png), submit two rows, abort the second POST, then retry. Expect A, B, B. The standalone #185 minimum was 5.484:1. The combined minimum includes #176. For #186 verify the [dialog flows](six-dialogs.json), reject malformed email without a PUT and verify a single successful PUT survives reload.
+
+[Incomplete observations](six-incomplete.csv) contain one row per view and selector. Quick Start accounts for 80 and Reminders for 72. Repeat on Chromium 160 with EN/TR, light/dark, glass/solid at 393×851, 768×1024 and 1366×768 CSS px. Scroll the target into view. Compare stable element screenshots before and after setting only -webkit-text-fill-color to transparent. Compare computed foreground to the lowest-contrast background among pixels with a channel change above 30. Require opaque ancestors and more than ten changed pixels. MEETS describes only the sampled contrast. Preserve axe INCOMPLETE for overlaps, image backgrounds and potential occlusion. Inspect clipping and native control states on the release device separately.

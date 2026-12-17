@@ -17,6 +17,10 @@ Use the [production server setup](../evidence/167/README.md) and [browser_cases.
 
 [Trial output](../evidence/167/draft-results.txt) records EN/TR passes for S4-D155 and S4-D156, and a pass for S4-D160. S4-D182 retried only the failed row in both languages. Contrast failed in EN at 3.76:1 and remained incomplete in TR. S4-D161 remained incomplete in both languages. S4-D183 failed in both. The script exits nonzero when a finding or inconclusive target remains.
 
-The first account-switch experiment timed out with the old tabs still listening for session changes. The passing draft isolates the retry by closing them first. A switch back with all tabs still open remains **NOT VERIFIED**. Add explicit per-tab event tracing for that case before promotion.
+The first account-switch experiment timed out with the old tabs still listening for session changes. The passing draft isolates the retry by closing them first. A separate [S4-D160B investigation](../evidence/167/open-tabs.csv) kept the tabs open, rejected only the first attempt and traced each tab. Both trials passed on #175 and the combined candidate. This opt-in investigation is separate from browser_cases.py and CI.
 
 After the PRs land, rerun against the actual merged SHA and compare the upstream tests for overlap. Keep existing failures and incomplete results visible.
+
+## Six-PR rerun
+
+Use the current draft only with all six fixes. The historical trial above used revision 1eeb570. S4-D182 now asserts the saved row has four disabled controls and the failed date remains editable. S4-D183 checks the wrapper, role and name results, invalid input focus, PUT count and persistence after reload. [Latest output](../evidence/167/six-draft.txt) includes unresolved contrast. These experiments remain outside CI and the 277 Vitest and 57 smoke totals.

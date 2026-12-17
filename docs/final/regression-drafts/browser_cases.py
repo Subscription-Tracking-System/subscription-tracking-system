@@ -1,4 +1,4 @@
-"""Opt-in QA drafts for #173–176. Use an isolated local production server."""
+"""Opt-in QA drafts for #173–176 and #185–186. Use an isolated local production server."""
 import argparse
 import json
 import secrets
@@ -125,13 +125,19 @@ def audit(p, case):
     p.locator(".modal .ok-text").scroll_into_view_if_needed()
     p.evaluate("document.fonts.ready.then(() => true)")
     results = p.evaluate("""async () => {
-      const r = await axe.run(document, {runOnly:['color-contrast','aria-allowed-role']})
+      const r = await axe.run(document, {runOnly:['color-contrast','aria-allowed-role','aria-dialog-name']})
       return ['violations','incomplete','passes'].flatMap(group => r[group].flatMap(rule =>
         rule.nodes.filter(n => document.querySelector(n.target[0])?.matches(
-          rule.id === 'color-contrast' ? '.ok-text' : 'form[role=dialog]'))
+          rule.id === 'color-contrast' ? '.ok-text' : '[role=dialog]'))
           .map(n => [rule.id, group, n.failureSummary || ''])))
     }""")
     print(case, results)
+    if "183" in case:
+        for rule in ("aria-allowed-role", "aria-dialog-name"):
+            states = [r[1] for r in results if r[0] == rule]
+            print("S4-D183", rule, states or ["INCOMPLETE"])
+            if not states:
+                results.append([rule, "incomplete", "No result for the dialog"])
     if any(row[1] == "violations" for row in results):
         return "FAIL"
     if not any(row[0] == "color-contrast" for row in results):
@@ -139,6 +145,29 @@ def audit(p, case):
     if any(row[1] == "incomplete" for row in results):
         return "INCOMPLETE"
     return "PASS"
+
+
+def notification_form(p, lang):
+    modal = p.get_by_role("dialog")
+    expect(modal).to_have_attribute("aria-modal", "true")
+    expect(modal.locator("form")).to_have_count(1)
+    field = modal.locator("#n-email")
+    sent = []
+    p.on("request", lambda r: sent.append(r.method) if r.method == "PUT" else None)
+    field.fill("invalid")
+    modal.locator("button[type=submit]").click()
+    expect(modal.get_by_role("alert")).to_be_visible()
+    expect(field).to_be_focused()
+    assert not sent
+    field.fill("qa@example.com")
+    with p.expect_response(lambda r: r.request.method == "PUT") as response:
+        modal.locator("button[type=submit]").click()
+    assert response.value.ok and sent == ["PUT"]
+    expect(modal).to_be_hidden()
+    p.reload()
+    dialog(p, lang == "tr-TR")
+    expect(field).to_have_value("qa@example.com")
+    print("S4-D183", lang, "validation and persistence PASS")
 
 
 def quick(ctx, api, lang):
@@ -163,6 +192,11 @@ def quick(ctx, api, lang):
     save = p.locator(".modal-actions .primary")
     save.click()
     expect(p.locator(".qs-row .err-text")).to_be_visible()
+    saved = p.locator(".qs-row.done")
+    expect(saved).to_have_count(1)
+    expect(saved.locator("input:disabled,select:disabled")).to_have_count(4)
+    expect(saved.locator(".ok-text")).to_be_visible()
+    expect(p.locator(".qs-row:not(.done) input[type=date]")).to_be_enabled()
     result = audit(p, "S4-D182 " + lang)
     save.click()
     expect(p.locator(".qs-rows")).to_have_count(0)
@@ -183,6 +217,7 @@ if __name__ == "__main__":
                 dialog(page, locale == "tr-TR").click()
                 expect(page.locator(".modal .ok-text")).to_be_visible()
                 outcomes.append(audit(page, "S4-D161/183 " + locale))
+                notification_form(page, locale)
                 outcomes.append(quick(ctx, api, locale))
         with browser.new_context() as ctx:
             mixed_delivery(ctx, api)

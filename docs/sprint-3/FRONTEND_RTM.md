@@ -257,3 +257,18 @@ These entries supplement the historical Sprint 3 runs. [Candidate report](../fin
 | WCAG 1.4.3 · Quick Start | S4-A182 | Saved text at least 4.5:1 | FAIL · 3.76:1 in light solid EN | [#182](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/182) | [axe.json](../final/evidence/167/axe.json) |
 | Dialog semantics | S4-A183 | Valid ARIA role | FAIL · Invalid form role in 24 of 24 scans | [#183](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/183) | [accessibility.csv](../final/evidence/167/accessibility.csv) |
 | US-09 · Physical Android | S4-M01 | Confirm visible notification on hardware | NOT VERIFIED · No hardware run | [#167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) | [README.md](../final/evidence/167/README.md) |
+
+### Sprint 4 follow-up · six-PR local candidate
+
+Earlier rows preserve the four-PR baseline. IDs below reference reruns of the same requirements. Release verification is pending.
+
+| Requirement | Test ID | Latest observation | Issue / PR | Evidence |
+|---|---|---|---|---|
+| Frontend regression and production build | S4-U01, S4-B01 | 277/277 PASS, build PASS | #163, #167 | [Suites](../final/evidence/167/six-suites.txt) |
+| Core journeys | S4-E01–57 | 57/57 PASS | #167 | [Smoke](../final/evidence/167/six-smoke.txt) |
+| Coverage | S4-C01 | 97.53% statements and lines, 90.34% branches, 89.10% functions | #167 | [V8](../final/evidence/167/six-coverage.json) |
+| Delivery, recovery and trial dates | S4-R155, S4-R156, S4-R160, S4-R154, S4-R150 | PASS in tested contexts | #155, #156, #160, #154, #150 | [Trace](../final/evidence/167/six-notifications.json) |
+| Notification text | S4-R161 | 4.768:1 minimum, 14 axe incomplete | #161 / #176 | [Matrix](../final/evidence/167/six-matrix.csv) |
+| Saved row and retry | S4-A182, S4-D182 | 7.684:1 minimum, retry PASS, four axe incomplete | #182 / #185 | [Samples](../final/evidence/167/six-incomplete.csv) |
+| Dialog role and keyboard | S4-A183, S4-D183 | Both rules PASS in 24 views, settings persisted | #183 / #186 | [Dialogs](../final/evidence/167/six-dialogs.json) |
+| Physical Android | S4-M01 | NOT VERIFIED | #167 | [Limitations](../final/e2e-test-report.md) |

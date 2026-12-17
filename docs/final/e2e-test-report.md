@@ -6,7 +6,9 @@ Independent QA · 17 December 2026 · [Report task #167](https://github.com/Subs
 
 ## 1. Executive Summary
 
-The local combined candidate passed **57/57 Chromium smoke checks**, **269/269 Vitest cases** and the production build. The original mobile notification message met the contrast threshold in pixel measurements. **Release acceptance is pending.** Quick Start still has insufficient contrast in a partially saved row, and the Reminders form uses an invalid dialog role. All four implementation PRs remain open. The verified candidate has no release SHA.
+**Latest local candidate, six PRs.** All 277 Vitest cases and 57 Chromium checks passed. The production build passed. The two success messages cleared 4.5:1 in all sampled views. No violations were detected in 48 targeted axe scans. Accessibility acceptance remains **INCOMPLETE**. Physical Android is **NOT VERIFIED**. There is no release SHA.
+
+**Historical baseline, four PRs.** The local combined candidate passed **57/57 Chromium smoke checks**, **269/269 Vitest cases** and the production build. The original mobile notification message met the contrast threshold in pixel measurements. **Release acceptance is pending.** That build had insufficient contrast in a partially saved row, and the Reminders form used an invalid dialog role. The later candidate adds #185 and #186. The verified candidate has no release SHA.
 
 ## 2. Test Objectives and Scope
 
@@ -36,12 +38,16 @@ QA checked visible documents with axe and evaluated individual success messages 
 | [#173](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/173#pullrequestreview-6388942567) | cc50b59 | Open, independent approval |
 | [#174](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/174#pullrequestreview-6388943474) | e2dd2d3 | Open, independent approval |
 | [#175](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/175#pullrequestreview-6388944347) | aa35231 | Open, independent approval |
-| [#176](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/176#pullrequestreview-6388972573) | 9996ca9 | Open, review comment only, scope decision pending |
+| [#176](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/176#pullrequestreview-6388972573) | 9996ca9 | Initially commented, subsequently approved for #161 |
 | Local combined candidate | ee80a47 plus the four frontend diffs | Nine frontend files, no merge commit |
 
-[Full object IDs](evidence/167/commits.txt) matched the refreshed GitHub heads. No outstanding review request or new scope decision was visible. The approvals apply to the respective revisions. All results below refer to the combined candidate unless a different build is named. CI on this documentation branch does not reconstruct the four PRs.
+[Latest source revisions and file hashes](evidence/167/six-inputs.json) identify the six-PR candidate. It adds #185 (7015748) and #186 (2ef1bf7) to the four revisions above. The test origin for combined smoke was port 9412. All six fixes received independent QA approval. The documentation branch contains only QA artifacts.
+
+[Full object IDs](evidence/167/commits.txt) matched the refreshed GitHub heads. The approvals apply to the respective revisions. The original tables below describe the historical four-PR build. Latest results are labeled separately. CI on this documentation branch does not reconstruct the four PRs.
 
 ## 6. Functional E2E Test Cases and Results
+
+**Latest.** [57/57 Chromium checks](evidence/167/six-smoke.txt) passed in the same assertion order. Targeted checks are separate.
 
 The [57 individual checks](evidence/167/smoke.csv) follow the order in [smoke_test.py](../../src/frontend/e2e/smoke_test.py). Each ID represents an assertion within a shared journey.
 
@@ -60,15 +66,20 @@ The [57 individual checks](evidence/167/smoke.csv) follow the order in [smoke_te
 
 ## 7. Frontend Unit and Component Test Results
 
+**Latest.** [277/277 across 21 suites](evidence/167/six-suites.txt), including five Quick Start and three dialog tests. The jsdom canvas warning did not fail the run. The production build passed.
+
 **19/19 files, 269/269 cases passed** in 77.40 seconds with coverage enabled and file parallelism disabled. [Counts by suite](evidence/167/vitest.txt) include 17 tests added by the four PRs, 21 existing notification tests and five first-charge cases. Targeted runs overlap the full suite. The [opt-in QA drafts](regression-drafts/README.md) contribute no cases to either headline count. Their trial exited with code 1 because of failed and incomplete accessibility checks. The drafts run outside CI.
 
 ## 8. Sprint 4 Bug Regression Matrix
+
+**Latest.** [Notification checks](evidence/167/six-notifications.json) covered delayed failure, stale events, dismissal, retries, tab closure, recovery, same-day suppression and the first paid date. [S4-D182 and S4-D183](evidence/167/six-draft.txt) verified retry isolation and settings persistence. Both prior failures below are historical.
 
 | ID | Requirement and expected result | Observed result |
 |---|---|---|
 | S4-R155 | A late native error must replace success. An older attempt must leave newer feedback intact. | PASS. Chromium emitted a trusted error after construction. The candidate replaced stale success. Controlled EN/TR attempts preserved the latest result. |
 | S4-R156 | A dismissed prompt must allow retry. Only denied permission should display blocking instructions. | PASS. Controlled dismissal sent nothing, the second request succeeded and actual denied permission disabled the checkbox and hid the button. |
 | S4-R160 | Submit once per reminder/day across tabs with Web Locks. Keep different items and accounts independent. | PASS. Two and three tabs made one call per item. Three items across three Chrome tabs fell from nine accepted calls on develop to three. A reopened tab could retry after the lock holder closed. |
+| [S4-D160B](evidence/167/open-tabs.csv) | Switch A → B → A with all tabs open. Retry only the rejected item. | In both trials develop accepted six calls for three items (FAIL). PR #175 and the combined candidate each accepted three (PASS in both trials). A fourth tab added zero calls on every build. This controlled worker experiment is outside the suite totals. |
 | S4-R154 | Rejected worker deliveries must remain retryable the same day. Successful ones must be suppressed on reload. | PASS. Three rejections left zero markers, recovery created three and the next run submitted zero calls. |
 | S4-R161 | Notification success text must reach 4.5:1 on mobile. | Pixel threshold met. Minimum 4.768:1. Fourteen target checks remain incomplete in axe. |
 | S4-R150 | Show the first paid renewal after a trial in EN/TR. | PASS. The 25 December renewal fell within the trial ending 31 December. Both languages displayed 25 January 2027. |
@@ -90,6 +101,12 @@ The [57 individual checks](evidence/167/smoke.csv) follow the order in [smoke_te
 
 ## 10. Accessibility and WCAG AA Results
 
+**Latest.** [48 targeted scans](evidence/167/six-matrix.csv) detected zero violations. Quick Start measured at least 7.684:1 (20 axe passes, four incomplete). Reminders measured at least 4.768:1 (10 passes, 14 incomplete). Both dialog rules passed in 24/24 configurations. [Focus and keyboard results](evidence/167/six-dialogs.json) cover four dialog flows in both languages.
+
+[All 152 incomplete node observations](evidence/167/six-incomplete.csv) retain their original axe classification. Separate rendered text samples met 4.5:1, with a minimum of 4.6385:1 across all sampled labels and controls. Sampling cannot rule out clipping, occlusion or platform-specific rendering. Accessibility remains INCOMPLETE.
+
+**Historical four-PR results**
+
 The target was **4.5:1** for 13.5 px bold text under WCAG AA 1.4.3. Chrome reproduced **4.24:1** on develop with three subscriptions at 393 px. On the combined candidate that same axe check was incomplete. The Chrome background pixel minimum was 4.9296:1 in that case. The separate Chromium notification matrix minimum was **4.768:1** in light glass mode.
 
 | Success message · 24 configurations each | Axe pass | Axe fail | Axe incomplete |
@@ -103,6 +120,8 @@ Across the 48 whole-document scans, 31 had a violation and all 48 had at least o
 
 ## 11. Frontend Code Coverage
 
+**Latest [V8 summary](evidence/167/six-coverage.json).** Statements and lines 3,091/3,169 (97.53%), branches 1,610/1,782 (90.34%), functions 368/413 (89.10%). Branches and functions remain below the 95% target.
+
 | V8 metric | Covered / total | Candidate | 95% target |
 |---|---:|---:|---|
 | Statements | 3,085 / 3,163 | 97.53% | Met |
@@ -114,13 +133,13 @@ All four candidate metrics exceed the 50% floor in #167. [V8 totals](evidence/16
 
 ## 12. Defect Summary and GitHub Traceability
 
-The independent retests are recorded on [#155](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/155#issuecomment-7802299029), [#156](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/156#issuecomment-7802299758), [#160](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/160#issuecomment-7802300494) and [#161](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/161#issuecomment-7802301418). All four issues remain open. [P2 #182](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/182) and [P3 #183](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/183) both predate the PRs and remain open. The scope owner has yet to decide whether #182 blocks #176 or should be resolved separately before delivery. The final disposition of both accessibility findings remains pending.
+The independent retests are recorded on [#155](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/155#issuecomment-7802299029), [#156](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/156#issuecomment-7802299758), [#160](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/160#issuecomment-7802300494) and [#161](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/161#issuecomment-7802301418). All four issues remain open. [P2 #182](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/182) and [P3 #183](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/183) both predate the PRs and remain open. The author clarified that #176 covers the notification message. Independent QA verified [#185](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/185) and [#186](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/186) separately. Merged release verification is pending.
 
 [QA status on #163](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7802302157) · [QA status on #167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167#issuecomment-7802302828) · [Frontend RTM](../sprint-3/FRONTEND_RTM.md#sprint-4-independent-frontend-qa)
 
 ## 13. Evidence and Reproduction Instructions
 
-Follow the [reproduction guide](evidence/167/README.md) to reconstruct the candidate, run the suites and verify the [SHA-256 manifest](evidence/167/SHA256SUMS). The selected files contain aggregate counts, extracted observations and two original screenshots. QA retained the full local archive separately.
+Follow the [reproduction guide](evidence/167/README.md) to reconstruct the candidate, run the suites and verify the [SHA-256 manifest](evidence/167/SHA256SUMS). The selected files contain aggregate counts, extracted observations and selected screenshots. QA retained the full local archive separately.
 
 ## 14. Known Limitations
 
@@ -131,9 +150,9 @@ Prompt dismissal and worker rejection were controlled. The cross-tab guarantee r
 | Gate | Current evidence | Remaining action |
 |---|---|---|
 | Final E2E and build | Local candidate passed | Identify the final SHA and rerun smoke, build, unit tests and regressions |
-| #163 defect verification | Four local fixes evaluated | Confirm merged versions, linked issues and release decisions |
+| #163 defect verification | Six local fixes evaluated | Confirm merged versions, linked issues and release decisions |
 | Coverage ≥50%, target ≥95% | Floor met on candidate | Record all four final metrics |
-| Zero axe violations on affected screens | **Unmet** | Resolve #182 and #183, rerun both matrices and document incomplete results |
+| Zero axe violations on affected screens | 0 detected in 48 candidate scans | Recheck the final build and resolve outstanding accessibility questions |
 | Browser and device evidence | Emulation documented | Record a physical Android result or retain NOT VERIFIED |
 | #167 report and traceability | Draft and selected evidence prepared | Update with final results, review, merge and link the report in the submission |
 

@@ -214,3 +214,11 @@ PR #19 (Supplementary QA Plan)
 - **Related Artifacts:** 
   - Issue #34 (Update CI/CD Pipeline)
   - PR Merges (#46, #48, #50, #51, #52)
+
+## Sprint 4
+
+### Pelin Yüksel (QA)
+
+- Independently reproduced and reviewed the notification and accessibility fixes in #173–176, #185 and #186 for #163. Reported #182 and #183.
+- Prepared [the draft E2E report](docs/final/e2e-test-report.md), Sprint 4 traceability, opt-in regression checks and [selected evidence](docs/final/evidence/167/README.md) for #167 in #184. Verified 277 Vitest cases and 57 Chromium checks on the six-PR local candidate.
+- Investigated cross-tab recovery, classified inconclusive axe results and prepared physical Android test steps. Device verification and release acceptance remain pending.
