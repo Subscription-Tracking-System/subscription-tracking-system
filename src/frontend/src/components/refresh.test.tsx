@@ -285,7 +285,7 @@ describe("quick start (item 11)", () => {
     }
 
     fireEvent.click(dialog.getByRole("button", { name: "Save 2 subscriptions" }));
-    const retry = await dialog.findByRole("button", { name: "Save 1 subscriptions" });
+    const retry = await dialog.findByRole("button", { name: "Save 1 subscription" }); // singular since #187
     expect(onDone).not.toHaveBeenCalled();
     expect(dialog.getAllByLabelText("Price")[0]).toHaveProperty("disabled", true);
     expect(dialog.getAllByLabelText("Price")[1]).toHaveProperty("value", "25");
