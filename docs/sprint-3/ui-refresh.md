@@ -237,3 +237,20 @@ them. The card simply showed the stored renewal date.
 - The hint under "Trial ends on" says that the first charge is the first renewal on or after that date.
 - Tests: `src/components/trial-first-charge.test.tsx` (EN and TR).
 
+
+## Success message contrast (#161, Sprint 4)
+
+Pelin's axe-core check on a phone (Pixel 5 emulation, 393 CSS px) found the green success message `.ok-text` (for
+example "A test notification was sent to this device.") at 4.24:1: `#047857` on the dialog surface `#E2E2E7`. WCAG 2.2
+AA 1.4.3 needs 4.5:1 for this 13.5 px bold text. The light theme now uses `#065F46` for `.ok-text`: 7.68:1 on white,
+7.02:1 on the page background `#F3F4FF` and 5.95:1 on `#E2E2E7`. The dark theme keeps its own green (`--green-700`,
+`#6EE7B7`), which is above 4.5:1 on the dark surfaces. Only the message text changes. Badges, meters and charts keep
+`--green-700`.
+
+Measured on rendered pixels as well (Chromium, Pixel 5 emulation, production build): the text was made transparent
+and every pixel behind the message was compared with the text colour. The darkest glass pixel is `#CBCAD3`. Before:
+3.38:1 (light). After: 4.73:1 (light) and 9.71:1 (dark). axe-core reports this element as "incomplete" (it cannot
+work out a colour behind the glass), so the pixel check is the one that decides.
+
+Test: `src/success-message-contrast.test.ts` reads the colours from `styles.css` and checks the ratios, including
+`#CBCAD3`.
