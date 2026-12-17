@@ -57,6 +57,7 @@ All three are fixed in the React app **and** in the HTML prototype (`prototype/i
 | #53 Language switching clears form data | The prototype rebuilt the form from saved values that were only updated on submit. | Values are kept in state on every keystroke (prototype) / in component state that survives re-renders (React). A TR/EN switch is now inside the form, because the page behind the dialog is no longer reachable (#54). Shown validation messages are stored as keys, so they are translated too. Clicking the backdrop no longer discards typed input. |
 | #54 Keyboard focus escapes the modal | No focus trap; the page behind stayed focusable. | The page behind an open dialog is `inert` and `aria-hidden`; Tab and Shift+Tab cycle inside the dialog (WAI-ARIA dialog pattern). |
 | #55 Escape does not restore focus | Focus was not returned when the dialog closed. | Escape, Cancel and the backdrop close the dialog and return focus to the button that opened it. If that button no longer exists (e.g. the row was deleted), focus goes to the page heading. |
+| #183 (Sprint 4) `form[role="dialog"]` | Reminders, Monthly budget and Add / Edit subscription put `role="dialog"` on the `<form>`; axe-core: "ARIA role dialog is not allowed for given element". | The dialog role, `aria-modal`, name, description and `aria-busy` are on a `<div>`; the `<form>` (submit, `noValidate`) is inside it. Focus trap, Escape and focus return use the same element as before. Test: `src/components/dialog-semantics.test.tsx`. |
 
 ### Regression steps (for Baran's regression plan)
 

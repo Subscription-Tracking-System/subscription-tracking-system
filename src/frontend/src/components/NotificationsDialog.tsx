@@ -20,7 +20,7 @@ const TEST_ERROR: Record<Exclude<TestResult, "sent">, MessageKey> = {
 /** #69: e-mail reminders (server) and browser notifications (this device), 1, 3 or 7 days before. */
 export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: Props) {
   const { t, locale } = useI18n();
-  const ref = useRef<HTMLFormElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useDialog(ref, onClose);
   const [saved, setSaved] = useState<NotificationSettings | null>(null);
   const [email, setEmail] = useState("");
@@ -103,7 +103,9 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
 
   return (
     <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
-      <form ref={ref} className="modal narrow" role="dialog" aria-modal="true" aria-labelledby="nt" aria-describedby="ni" aria-busy={loading || busy} onSubmit={submit} noValidate>
+      <div ref={ref} className="modal narrow" role="dialog" aria-modal="true" aria-labelledby="nt" aria-describedby="ni" aria-busy={loading || busy}>
+        {/* #183: role="dialog" is not allowed on <form>; the form sits inside the dialog. */}
+        <form onSubmit={submit} noValidate>
         <h2 id="nt">{t("notify.title")}</h2>
         <p className="help" id="ni">{t("notify.intro")}</p>
         {loading && <p className="help" role="status">{t("notify.loading")}</p>}
@@ -145,7 +147,8 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
           <button type="button" className="btn ghost" onClick={onClose}>{t("action.cancel")}</button>
           <button type="submit" className="btn primary" disabled={busy || !saved}>{t("action.save")}</button>
         </div>
-      </form>
+        </form>
+      </div>
     </div>
   );
 }
