@@ -5,9 +5,9 @@ on:
   push:
     branches:
       - main
-      - develop
-      - ci/sprint-4-sonarcloud
   pull_request:
+    branches:
+      - main
     types: [opened, synchronize, reopened]
   workflow_dispatch:
 
