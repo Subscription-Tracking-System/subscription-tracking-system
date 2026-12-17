@@ -62,6 +62,8 @@ docker compose up --build -d
 3. Open `http://localhost:8025` to confirm the e-mail arrived in Mailpit.
 4. Restart the container (`docker compose restart app`) or recreate it (`docker compose down && docker compose up -d`) and verify the account and subscription are still present.
 
+The **Compose smoke** workflow (`.github/workflows/compose-smoke.yml`) runs these checks automatically on every pull request and push to `develop` / `main`, starting from a clean checkout without `.env`: `docker compose up --build`, UI and JavaScript bundle served, sign-up, a subscription stored in SQLite, the password reset e-mail in Mailpit with an `APP_URL` link, and the data still there after `docker compose restart app` and after `docker compose down` / `up`. To run the same checks by hand after `docker compose up --build -d`: `python3 scripts/compose_smoke.py setup`, then `docker compose restart app`, then `python3 scripts/compose_smoke.py verify`.
+
 ---
 
 ## 4. Live Cloud Deployment (Persistent Disk Required)
