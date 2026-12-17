@@ -1,0 +1,103 @@
+{
+  "develop/worker-3": {
+    "violations": [
+      {
+        "fgColor": "#047857",
+        "bgColor": "#e2e2e7",
+        "contrastRatio": 4.24,
+        "fontSize": "10.1pt (13.5px)",
+        "fontWeight": "bold",
+        "messageKey": null,
+        "expectedContrastRatio": "4.5:1",
+        "shadowColor": null,
+        "colorParse": null
+      }
+    ],
+    "passes": [],
+    "incomplete": [],
+    "separatePixelMeasurement": {
+      "textRGB": "(4, 120, 87)",
+      "backgroundRGB": "(206, 201, 234)",
+      "ratio": 3.4385
+    }
+  },
+  "all/worker-3": {
+    "violations": [],
+    "passes": [],
+    "incomplete": [
+      {
+        "fgColor": null,
+        "bgColor": null,
+        "contrastRatio": 0,
+        "fontSize": "10.1pt (13.5px)",
+        "fontWeight": "bold",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1",
+        "shadowColor": null,
+        "colorParse": null
+      }
+    ],
+    "separatePixelMeasurement": {
+      "textRGB": "(6, 95, 70)",
+      "backgroundRGB": "(208, 204, 231)",
+      "ratio": 4.9296
+    }
+  },
+  "develop/quick-en-393-light-solid": {
+    "axe": "4.11.1",
+    "violations": [
+      [
+        "color-contrast",
+        [
+          [
+            [
+              ".ok-text"
+            ],
+            "Fix any of the following:\n  Element has insufficient color contrast of 3.09 (foreground color: #4fa189, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+          ]
+        ]
+      ]
+    ],
+    "incomplete rules": [
+      "color-contrast"
+    ]
+  },
+  "all/quick-en-393-light-solid": {
+    "axe": "4.11.1",
+    "violations": [
+      [
+        "color-contrast",
+        [
+          [
+            [
+              ".ok-text"
+            ],
+            "Fix any of the following:\n  Element has insufficient color contrast of 3.76 (foreground color: #518f7e, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+          ]
+        ]
+      ]
+    ],
+    "incomplete rules": [
+      "color-contrast"
+    ]
+  },
+  "all/en-393-light-solid": {
+    "axe": "4.11.1",
+    "violations": [
+      [
+        "aria-allowed-role",
+        [
+          [
+            [
+              "form"
+            ],
+            "Fix any of the following:\n  ARIA role dialog is not allowed for given element"
+          ]
+        ]
+      ]
+    ],
+    "incomplete rules": [
+      "color-contrast"
+    ]
+  }
+}

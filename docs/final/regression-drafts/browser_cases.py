@@ -1,0 +1,192 @@
+"""Opt-in QA drafts for #173–176. Use an isolated local production server."""
+import argparse
+import json
+import secrets
+from datetime import date, timedelta
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--port", type=int, required=True)
+parser.add_argument("--axe", type=Path, required=True)
+args = parser.parse_args()
+origin = f"http://127.0.0.1:{args.port}"
+tomorrow = (date.today() + timedelta(days=1)).isoformat()
+
+# Only the notification boundary is controlled. Chrome provides Web Locks.
+boundary = """
+window.seen = []
+window.answers = []
+window.permissionState = 'granted'
+window.deliver = async () => {}
+window.Notification = class {
+  static get permission() { return permissionState }
+  static async requestPermission() { return window.permissionState = answers.shift() }
+  constructor() { throw Error('force worker') }
+}
+ServiceWorkerRegistration.prototype.showNotification = async (_, options) => {
+  seen.push(options.tag)
+  await window.deliver(options.tag)
+}
+"""
+
+
+def account(api, count=0):
+    email = secrets.token_hex(8) + "@example.com"
+    response = api.post("/auth/register", data=dict(email=email, password=secrets.token_hex(16)))
+    assert response.ok, response.status
+    session = dict(email=email, token=response.json()["token"])
+    for idx in range(count):
+        sub = api.post("/subscriptions", headers={"Authorization": "Bearer " + session["token"]},
+                       data=dict(name=f"Plan {idx}", price=10, currency="USD", billingCycle="MONTHLY",
+                                 renewalDate=tomorrow + "T00:00:00Z"))
+        assert sub.ok, sub.status
+    return session
+
+
+def page_for(ctx, session, lang, setup=""):
+    p = ctx.new_page()
+    p.set_default_timeout(8000)
+    p.add_init_script(boundary + """
+      localStorage.setItem('sts.lang', %s)
+      localStorage.setItem('sts.session', JSON.stringify(%s))
+    """ % (json.dumps(lang), json.dumps(session)) + setup)
+    p.goto(origin)
+    p.wait_for_function("async () => !!(await navigator.serviceWorker.getRegistration())?.active")
+    p.evaluate("Object.assign(document.documentElement.dataset, {theme:'light', glass:'solid'})")
+    return p
+
+
+def dialog(p, tr):
+    p.get_by_role("button", name="Bildirimler" if tr else "Notifications", exact=True).first.click()
+    expect(p.get_by_role("dialog")).to_have_attribute("aria-busy", "false")
+    return p.get_by_role("button", name="Deneme bildirimi gönder" if tr else "Send a test notification")
+
+
+def permission_and_order(ctx, api, lang):
+    tr = lang == "tr-TR"
+    p = page_for(ctx, account(api), lang)
+    p.evaluate("window.permissionState='default'; window.answers=['default','default','granted']")
+    send = dialog(p, tr)
+    alert = p.locator('.modal [role=alert]')
+    status = p.locator('.modal [role=status]')
+    for remaining in [2, 1]:
+        send.click()
+        p.wait_for_function(f"answers.length === {remaining}")
+        expect(alert).to_contain_text("henüz izin verilmedi" if tr else "not allowed yet")
+        assert p.evaluate("seen.length === 0 && Notification.permission === 'default'")
+    # Older worker succeeds after a newer rejection. Its success must stay invisible.
+    p.evaluate("() => { window.deliver = () => new Promise(resolve => window.finish = resolve) }")
+    send.click()
+    p.wait_for_function("typeof window.finish === 'function'")
+    expect(alert).to_have_count(0)
+    print("S4-D156", lang, "PASS")
+    p.evaluate("() => { window.deliver = async () => { throw Error('controlled rejection') } }")
+    send.click()
+    expect(alert).to_contain_text("göstermedi" if tr else "did not show")
+    p.evaluate("async () => { finish(); await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame) }")
+    expect(status).to_have_count(0)
+    expect(alert).to_contain_text("göstermedi" if tr else "did not show")
+    assert p.evaluate("seen.length === 2 && answers.length === 0")
+    print("S4-D155", lang, "PASS")
+
+
+def mixed_delivery(ctx, api):
+    owner = account(api, 2)
+    other = account(api, 1)
+    enable = "localStorage.setItem('sts.notify.browser','1');"
+    a = page_for(ctx, owner, "en-US", enable + """
+      window.deliver = async tag => {
+        if (tag === seen[0]) await new Promise((_, reject) => window.failOne = reject)
+      }
+    """)
+    a.wait_for_function("seen.length === 2 && Object.keys(JSON.parse(localStorage['sts.notify.shown'] || '{}')).length === 1")
+    failed, accepted = a.evaluate("seen")
+    # A different account with the same service name can deliver during A's pending call.
+    b = page_for(ctx, other, "tr-TR", enable)
+    b.wait_for_function("seen.length === 1 && Object.keys(JSON.parse(localStorage['sts.notify.shown'])).length === 2")
+    other_tag = b.evaluate("seen[0]")
+    assert other_tag not in [failed, accepted]
+    a.evaluate("failOne(Error('controlled failure'))")
+    a.wait_for_function("async () => !(await navigator.locks.query()).held.some(x => x.name.includes(seen[0]))")
+    # Avoid an additional retry triggered by session storage events in the old tabs.
+    a.close()
+    b.close()
+    c = page_for(ctx, owner, "en-US", enable)
+    c.wait_for_function("Object.keys(JSON.parse(localStorage['sts.notify.shown'])).length === 3")
+    assert c.evaluate("seen") == [failed]
+    assert set(c.evaluate("Object.keys(JSON.parse(localStorage['sts.notify.shown']))")) == {failed, accepted, other_tag}
+    print("S4-D160 mixed outcomes and account switch PASS")
+
+
+def audit(p, case):
+    p.add_script_tag(path=str(args.axe))
+    p.locator(".modal .ok-text").scroll_into_view_if_needed()
+    p.evaluate("document.fonts.ready.then(() => true)")
+    results = p.evaluate("""async () => {
+      const r = await axe.run(document, {runOnly:['color-contrast','aria-allowed-role']})
+      return ['violations','incomplete','passes'].flatMap(group => r[group].flatMap(rule =>
+        rule.nodes.filter(n => document.querySelector(n.target[0])?.matches(
+          rule.id === 'color-contrast' ? '.ok-text' : 'form[role=dialog]'))
+          .map(n => [rule.id, group, n.failureSummary || ''])))
+    }""")
+    print(case, results)
+    if any(row[1] == "violations" for row in results):
+        return "FAIL"
+    if not any(row[0] == "color-contrast" for row in results):
+        return "INCOMPLETE"
+    if any(row[1] == "incomplete" for row in results):
+        return "INCOMPLETE"
+    return "PASS"
+
+
+def quick(ctx, api, lang):
+    p = page_for(ctx, account(api), lang)
+    p.locator(".empty button.primary").first.click()
+    for idx in range(2):
+        p.locator(".svc").nth(idx).click()
+    p.locator(".modal-actions .primary").click()
+    for idx in range(2):
+        p.locator(".qs-row input[inputmode=decimal]").nth(idx).fill("10")
+        p.locator(".qs-row input[type=date]").nth(idx).fill(tomorrow)
+    calls = []
+
+    def intercept(route):
+        if route.request.method == "POST":
+            calls.append(route.request.post_data_json["name"])
+            if len(calls) == 2:
+                return route.abort()
+        return route.continue_()
+
+    p.route("**/subscriptions", intercept)
+    save = p.locator(".modal-actions .primary")
+    save.click()
+    expect(p.locator(".qs-row .err-text")).to_be_visible()
+    result = audit(p, "S4-D182 " + lang)
+    save.click()
+    expect(p.locator(".qs-rows")).to_have_count(0)
+    assert len(calls) == 3 and calls[0] != calls[1] == calls[2]
+    print("S4-D182", lang, result, "retry only failed row PASS")
+    return result
+
+
+if __name__ == "__main__":
+    outcomes = []
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        api = pw.request.new_context(base_url=origin)
+        for locale in ["en-US", "tr-TR"]:
+            with browser.new_context(viewport={"width": 393, "height": 851}) as ctx:
+                permission_and_order(ctx, api, locale)
+                page = page_for(ctx, account(api), locale)
+                dialog(page, locale == "tr-TR").click()
+                expect(page.locator(".modal .ok-text")).to_be_visible()
+                outcomes.append(audit(page, "S4-D161/183 " + locale))
+                outcomes.append(quick(ctx, api, locale))
+        with browser.new_context() as ctx:
+            mixed_delivery(ctx, api)
+        api.dispose()
+        browser.close()
+    if any(result != "PASS" for result in outcomes):
+        raise SystemExit("Accessibility checks require follow-up")
