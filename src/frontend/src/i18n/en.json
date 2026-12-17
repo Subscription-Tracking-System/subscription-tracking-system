@@ -189,6 +189,7 @@
   "notify.browserHint": "Shown while the app is open in this browser, 1, 3 or 7 days before (as chosen above).",
   "notify.browserBlocked": "Notifications are blocked in this browser. Allow them in the site settings.",
   "notify.browserUnsupported": "This browser does not support notifications.",
+  "notify.browserDismissed": "Notifications were not allowed yet. Try again and choose Allow when the browser asks.",
   "notify.test": "Send a test e-mail",
   "notify.testSent": "Test e-mail sent to {to}.",
   "notify.testLogged": "The server has no mail server yet; the test e-mail was written to its log ({to}).",
