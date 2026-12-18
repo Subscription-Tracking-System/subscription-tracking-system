@@ -1,5 +1,6 @@
 import type { Forecast, ReminderDay, Subscription } from "../api/types";
 import { daysBetween, todayKey } from "./dates";
+import { clearSharedMark, pruneSharedMarks, setSharedMark, sharedMark } from "./sharedMarks";
 
 /**
  * Browser notifications (#69, "push" part): while the app is open, the browser shows a system
@@ -119,6 +120,7 @@ export async function notify(items: DueItem[], title: string, body: (i: DueItem)
   if (!browserEnabled()) return 0;
   const shown = readShown(today);
   updateShown(today, () => { /* store the map without old entries */ });
+  void pruneSharedMarks((d) => daysBetween(d, today) <= 10);
   const due = items.map((i) => ({ i, k: `${i.key}|${today}` })).filter(({ k }) => !shown[k] && !pending.has(k));
   for (const { k } of due) pending.add(k);
   let n = 0;
@@ -133,17 +135,27 @@ export async function notify(items: DueItem[], title: string, body: (i: DueItem)
   return n;
 }
 
-/** Shows one due item unless another tab delivered it already (#160); marks it while still holding the lock. */
+/**
+ * Shows one due item unless another tab delivered it already (#160); marks it while still holding the lock.
+ * The shared record (IndexedDB) decides: this tab's copy of localStorage can still miss a mark another tab
+ * wrote a moment ago (account switch, #160 retest). The localStorage map is kept as well, as before.
+ */
 async function deliverOnce(k: string, today: string, title: string, options: NotificationOptions): Promise<boolean> {
   if (readShown(today)[k]) return false;
+  const mark = await sharedMark(k);
+  if (mark) { updateShown(today, (m) => { m[k] = mark; }); return false; } // another tab delivered it
   const accepted = await showNotification(title, options, () => forget(k, today));
-  if (accepted) updateShown(today, (m) => { m[k] = today; }); // before the lock is released, so the next tab sees it
+  if (accepted) {
+    updateShown(today, (m) => { m[k] = today; });
+    await setSharedMark(k, today); // committed before the lock is released, so the next tab sees it
+  }
   return accepted;
 }
 
 /** A notification that failed after it was accepted is forgotten, so it is retried. */
 function forget(k: string, today: string) {
   updateShown(today, (m) => { delete m[k]; });
+  void clearSharedMark(k);
 }
 
 interface TabLocks {
