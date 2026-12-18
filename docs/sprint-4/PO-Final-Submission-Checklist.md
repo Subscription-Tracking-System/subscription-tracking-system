@@ -188,3 +188,14 @@ Evidence:
 - [ ] PRs #180 and #184 remain draft reports; the PO evidence requests posted earlier are not yet satisfied in repository records.
 
 **Release decision remains NOT READY FOR FINAL SIGN-OFF.** #178 is no longer a pending merge item; it is merged to develop. The remaining integration, SonarCloud, formal report, device, persistence and demo gates still apply.
+
+
+## 13. Verification refresh — 18 December 2026
+
+- [x] **PR #190 latest checklist head:** commit `bc8c33894027c44c2b6c2c8b81a9aea6b075dccf` passed all five current checks: Docker build/persistence/production-auth, backend type-check/tests, real-browser E2E smoke, OpenAPI contract validation, and frontend type-check/tests. PR #190 remains open and awaits Ece's review; do not merge or sign off without review.
+- [x] **PR #178 post-merge develop checks:** merged commit `07e5d12f8029242cc1de39c4efc219cd8ac14fad` has six successful checks, including clean-clone Docker Compose, Docker persistence/production-auth, backend tests, frontend tests/build, E2E smoke and OpenAPI contract validation. The commit status endpoint has no separate status contexts; the six check-runs are the evidence.
+- [ ] **PR #180 / #184:** no QA response resolving the PO evidence requests is present in the latest issue comments. Keep both reports DRAFT and retain the requested final-SHA, rerun, persistence/accessibility and physical Android evidence gates.
+- [ ] **PR #181:** no fresh Furkan approval is present; review history still records CHANGES_REQUESTED. The PR bot's Quality Gate result is not a substitute for reviewer approval or the final main-branch analysis.
+- [ ] **PR #191:** no Ece review is recorded yet. Its previously reported three CI checks remain green, but review/merge is still pending.
+
+**Release decision remains NOT READY FOR FINAL SIGN-OFF.** The #178 merge now has successful post-merge checks, and the latest #190 checklist commit has five green checks. Formal QA report completion, Sonar reviewer disposition/final main analysis, reviewer approvals, physical Android verification and final demo rehearsal remain open.
