@@ -199,3 +199,15 @@ Evidence:
 - [ ] **PR #191:** no Ece review is recorded yet. Its previously reported three CI checks remain green, but review/merge is still pending.
 
 **Release decision remains NOT READY FOR FINAL SIGN-OFF.** The #178 merge now has successful post-merge checks, and the latest #190 checklist commit has five green checks. Formal QA report completion, Sonar reviewer disposition/final main analysis, reviewer approvals, physical Android verification and final demo rehearsal remain open.
+
+
+## 14. Latest CI and QA follow-up — 18 December 2026
+
+- [x] **PO checklist PR #190 head** `88c2e4760343dd1847bdc5652b12c5c264bc9d42`: all five checks are now successful — Docker build/persistence/production auth, OpenAPI contract, frontend type-check/tests/build, backend type-check/tests, and real-browser E2E smoke. The PR remains open and requested reviewer Ece has not submitted a review. CI success is not merge approval.
+- [x] **QA report follow-up comments:** PO added a factual accuracy request to #180 to separate the historical #173–#176 QA run from current develop at #178 merge SHA `07e5d12f8029242cc1de39c4efc219cd8ac14fad` and from the still-pending final-candidate rerun. PO also flagged conflicting frontend coverage totals in #184 and requested reconciliation against `six-coverage.json`. No author/QA response or report-head update is present yet; both reports remain DRAFT.
+- [x] **Branch snapshot:** current `develop` head is `07e5d12f8029242cc1de39c4efc219cd8ac14fad`; current `main` head is `5d3bfb8855b76e5cc3a30708f0b7fbb763241bd2`. The two branches are not integrated; do not treat develop QA as final-main acceptance.
+- [ ] **PR #181:** Furkan's recorded review remains CHANGES_REQUESTED. The corrected PNG exclusion and documented main-only workflow do not themselves clear the review. Keep fresh human approval and final main Sonar analysis as gates.
+- [ ] **PR #191:** remains open with its three previously verified checks green; no Ece review is recorded.
+- [ ] **PR #180 / #184:** still open with no updated report commits; maintain DRAFT status and do not close the linked defects or grant release acceptance.
+
+**Release decision remains NOT READY FOR FINAL SIGN-OFF.** The latest PO checklist CI is fully green, but documentation review, QA report revisions, develop→main integration, final-main Sonar analysis, physical Android verification and demo rehearsal remain outstanding.
