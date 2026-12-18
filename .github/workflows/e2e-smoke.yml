@@ -74,7 +74,7 @@ jobs:
       - name: Run bilingual notification and Quick Start regressions
         run: |
           set -o pipefail
-          echo "HOLD #160 - known account-switch failure tracked separately. See docs/final/regression-drafts." >> "$RUNNER_STEP_SUMMARY"
+          echo "HOLD #160 - known account-switch failure tracked separately. See docs/final/regression-drafts." >> "$GITHUB_STEP_SUMMARY"
           python -u docs/final/regression-drafts/browser_cases.py --port 8000 --suite functional |& tee "$RUNNER_TEMP/regressions.log"
       - name: Upload screenshots and logs
         if: always()
