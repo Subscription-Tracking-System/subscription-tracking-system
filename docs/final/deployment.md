@@ -285,4 +285,3 @@ The local Docker environment provides persistent SQLite storage and does not dep
 - ../sprint-3/database.md
 - ../sprint-3/authentication.md
 - ../sprint-3/reminders.md
-
