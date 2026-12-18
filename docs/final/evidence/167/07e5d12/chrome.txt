@@ -1,0 +1,6 @@
+en-US 1 [1262, 804, 1, 1262, 438, 438, []]
+tr-TR 1 [1262, 804, 1, 1262, 438, 438, []]
+en-US 2 [631, 402, 2, 631, 438, 438, []]
+tr-TR 2 [631, 402, 2, 631, 438, 438, []]
+en-US 4 [315, 201, 4, 357, 282, 282, [['button', 'icon-btn'], ['svg', '[object SVGAnimatedString]'], ['path', '[object SVGAnimatedString]'], ['path', '[object SVGAnimatedString]'], ['path', '[object SVGAnimatedString]']]]
+tr-TR 4 [315, 201, 4, 357, 282, 282, [['button', 'icon-btn'], ['svg', '[object SVGAnimatedString]'], ['path', '[object SVGAnimatedString]'], ['path', '[object SVGAnimatedString]'], ['path', '[object SVGAnimatedString]']]]

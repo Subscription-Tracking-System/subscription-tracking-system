@@ -225,3 +225,5 @@ PR #19 (Supplementary QA Plan)
 
 - On 18 December verified develop 07e5d12 after #178 and #189. Both builds, 277 frontend tests and 57 smoke checks passed. Recorded 152 incomplete contrast observations and reproduced duplicate requests on 8/10 account switches in [the integrated evidence](docs/final/evidence/167/07e5d12/README.md). Kept #167 on HOLD.
 - Independently [approved #188](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/188#pullrequestreview-6414904482) after bilingual retry and toast checks. Automated desktop keyboard and focus checks are separate from manual assistive-technology verification.
+
+- Integrated bilingual browser regressions into E2E smoke and prepared a separate [failing #160 command](docs/final/regression-drafts/README.md). Documented native Chrome zoom overflow at 400%.

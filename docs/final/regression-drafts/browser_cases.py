@@ -1,4 +1,4 @@
-"""Opt-in QA drafts for #173–176 and #185–186. Use an isolated local production server."""
+"""Browser regressions for #173–176 and #185–186. Use an isolated local production server."""
 import argparse
 import json
 import secrets
@@ -9,8 +9,13 @@ from playwright.sync_api import expect, sync_playwright
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--port", type=int, required=True)
-parser.add_argument("--axe", type=Path, required=True)
+parser.add_argument("--axe", type=Path)
+parser.add_argument("--suite", choices=["full", "functional", "account-switch"], default="full")
 args = parser.parse_args()
+if not __debug__:
+    parser.error("Assertions must be enabled")
+if args.suite == "full" and not args.axe:
+    parser.error("--axe is required for the full accessibility run")
 origin = f"http://127.0.0.1:{args.port}"
 tomorrow = (date.today() + timedelta(days=1)).isoformat()
 
@@ -105,8 +110,17 @@ def mixed_delivery(ctx, api):
     failed, accepted = a.evaluate("seen")
     # A different account with the same service name can deliver during A's pending call.
     b = page_for(ctx, other, "tr-TR", enable)
-    b.wait_for_function("seen.length === 1 && Object.keys(JSON.parse(localStorage['sts.notify.shown'])).length === 2")
-    other_tag = b.evaluate("seen[0]")
+    if args.suite == "full":
+        # Retain the original draft's stricter tab-B expectation as well.
+        b.wait_for_function("seen.length === 1 && Object.keys(JSON.parse(localStorage['sts.notify.shown'])).length === 2")
+    # Either tab can win following the session change. A map entry alone hides duplicate requests.
+    b.wait_for_function("Object.keys(JSON.parse(localStorage['sts.notify.shown'])).length === 2")
+    b.wait_for_timeout(700)  # Same observation window as the 18 December reproduction.
+    first, second = a.evaluate("seen"), b.evaluate("seen")
+    print("requests", first, second)
+    tags = first + second
+    assert len(tags) == len(set(tags)) == 3, "duplicate or missing reminder"
+    other_tag = tags[-1]
     assert other_tag not in [failed, accepted]
     a.evaluate("failOne(Error('controlled failure'))")
     a.wait_for_function("async () => !(await navigator.locks.query()).held.some(x => x.name.includes(seen[0]))")
@@ -170,7 +184,7 @@ def notification_form(p, lang):
     print("S4-D183", lang, "validation and persistence PASS")
 
 
-def quick(ctx, api, lang):
+def quick(ctx, api, lang, *, functional_only=False):
     p = page_for(ctx, account(api), lang)
     p.locator(".empty button.primary").first.click()
     for idx in range(2):
@@ -197,7 +211,7 @@ def quick(ctx, api, lang):
     expect(saved.locator("input:disabled,select:disabled")).to_have_count(4)
     expect(saved.locator(".ok-text")).to_be_visible()
     expect(p.locator(".qs-row:not(.done) input[type=date]")).to_be_enabled()
-    result = audit(p, "S4-D182 " + lang)
+    result = "functional only" if functional_only else audit(p, "S4-D182 " + lang)
     save.click()
     expect(p.locator(".qs-rows")).to_have_count(0)
     assert len(calls) == 3 and calls[0] != calls[1] == calls[2]
@@ -206,6 +220,25 @@ def quick(ctx, api, lang):
 
 
 if __name__ == "__main__":
+    if args.suite == "account-switch":
+        failures = []
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            api = pw.request.new_context(base_url=origin)
+            for trial in range(1, 11):
+                try:
+                    with browser.new_context() as ctx:
+                        mixed_delivery(ctx, api)
+                except Exception as exc:
+                    print("FAIL #160", trial, repr(exc))
+                    failures.append(trial)
+            api.dispose()
+            browser.close()
+        if failures:
+            raise SystemExit(f"#160 failed trials {failures}")
+        print("No failure observed in 10 trials. Existing #160 evidence still requires review.")
+        raise SystemExit(0)
+
     outcomes = []
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -216,11 +249,18 @@ if __name__ == "__main__":
                 page = page_for(ctx, account(api), locale)
                 dialog(page, locale == "tr-TR").click()
                 expect(page.locator(".modal .ok-text")).to_be_visible()
+                if args.suite == "functional":
+                    notification_form(page, locale)
+                    quick(ctx, api, locale, functional_only=True)
+                    continue
                 outcomes.append(audit(page, "S4-D161/183 " + locale))
                 notification_form(page, locale)
                 outcomes.append(quick(ctx, api, locale))
-        with browser.new_context() as ctx:
-            mixed_delivery(ctx, api)
+        if args.suite == "full":
+            with browser.new_context() as ctx:
+                mixed_delivery(ctx, api)
+        else:
+            print("HOLD #160 known failure (separate --suite account-switch). No axe result in functional mode.")
         api.dispose()
         browser.close()
     if any(result != "PASS" for result in outcomes):

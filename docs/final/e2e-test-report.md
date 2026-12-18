@@ -43,7 +43,7 @@ QA checked visible documents with axe and evaluated individual success messages 
 | [#176](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/176#pullrequestreview-6388972573) | 9996ca9 | Initially commented, subsequently approved for #161 |
 | Local combined candidate | ee80a47 plus the four frontend diffs | Nine frontend files, no merge commit |
 
-[Historical six-fix source revisions and file hashes](evidence/167/six-inputs.json) identify the six-PR candidate. It adds #185 (7015748) and #186 (2ef1bf7) to the four revisions above. The test origin for combined smoke was port 9412. All six fixes received independent QA approval. The documentation branch contains only QA artifacts.
+[Historical six-fix source revisions and file hashes](evidence/167/six-inputs.json) identify the six-PR candidate. It adds #185 (7015748) and #186 (2ef1bf7) to the four revisions above. The test origin for combined smoke was port 9412. All six fixes received independent QA approval. The QA branch includes evidence, tests and E2E workflow changes.
 
 [Full object IDs](evidence/167/commits.txt) matched the refreshed GitHub heads. The approvals apply to the respective revisions. The original tables below describe the historical four-PR build. Historical six-fix results are labeled separately. CI on this documentation branch does not reconstruct the four PRs.
 
@@ -102,6 +102,8 @@ The [57 individual checks](evidence/167/smoke.csv) follow the order in [smoke_te
 | Safari, Firefox and physical tablets | No runs | NOT VERIFIED |
 
 ## 10. Accessibility and WCAG AA Results
+
+**07e5d12** Automated EN/TR keyboard and focus checks passed for Reminders. Native Chrome zoom exposed page overflow at 400%. Manual keyboard and spoken screen-reader verification remain outstanding. See [desktop and zoom observations](evidence/167/07e5d12/README.md#desktop-follow-up). All 152 contrast observations remain inconclusive.
 
 **Historical six-fix.** [48 targeted scans](evidence/167/six-matrix.csv) detected zero violations. Quick Start measured at least 7.684:1 (20 axe passes, four incomplete). Reminders measured at least 4.768:1 (10 passes, 14 incomplete). Both dialog rules passed in 24/24 configurations. [Focus and keyboard results](evidence/167/six-dialogs.json) cover four dialog flows in both languages.
 
