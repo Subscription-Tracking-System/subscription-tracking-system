@@ -264,5 +264,10 @@ page was 360 px wide and Sign out sat off screen (WCAG 2.2 SC 1.4.10).
 - On phones (`max-width:620px`) the controls may wrap; at 320 px the base currency and Sign out move to a second row,
   in the same reading and Tab order. The column gap is 4 px minimum, so 360 px and wider phones keep a single row;
   375 px and wider look the same as before.
-- Tests: `src/header-reflow.test.ts` (rules) and two `#193` checks in `e2e/smoke_test.py` (320 x 800 and 320 x 240:
-  no horizontal scroll, Sign out on screen, on top and reached by Tab from the currency selector).
+- The 12-month forecast's screen-reader table (`ForecastChart`) had `.sr-only` on the `<table>` itself. A table
+  ignores `width:1px` and grows to its content, so with a wider fallback font (no Inter, e.g. DejaVu Sans on the CI
+  runner) it made the page 326 px wide at 320 px. The hidden box is now a wrapper `<div class="sr-only">`; the table
+  inside keeps its caption and table semantics.
+- Tests: `src/header-reflow.test.ts` (phone rules; no `.sr-only` on a `<table>`) and two `#193` checks in
+  `e2e/smoke_test.py` (320 x 800 and 320 x 240: no horizontal scroll, Sign out on screen, on top and reached by Tab
+  from the currency selector).

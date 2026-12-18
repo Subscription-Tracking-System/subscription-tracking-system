@@ -3,7 +3,7 @@
 // sat at x=322-360, off screen (WCAG 2.2 SC 1.4.10 Reflow). The phone rules now let the controls wrap.
 // jsdom has no layout, so this test reads the rules from styles.css; the real-browser check at 320 x 800 and
 // 320 x 240 is in e2e/smoke_test.py ("#193 ...").
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 // Tests run from src/frontend (as in CI and `npm test`).
@@ -54,5 +54,15 @@ describe("#193: the signed-in header reflows on narrow screens", () => {
     expect(gap).not.toBeNull();
     const column = Number(gap![2] ?? gap![1]);
     expect(306 + 5 * column).toBeLessThanOrEqual(332);
+  });
+});
+
+describe("#193: hidden tables do not widen the page", () => {
+  // A table ignores width:1px and grows to its content, so `.sr-only` on the <table> itself made the page wider
+  // than 320 px with a wide fallback font (E2E smoke on Ubuntu, no Inter). Hide a wrapper instead.
+  it("no component puts .sr-only on a <table>", () => {
+    const files = readdirSync("src/components").filter((f) => f.endsWith(".tsx") && !f.includes(".test."));
+    const offenders = files.filter((f) => /<table[^>]*className="[^"]*\bsr-only\b/.test(readFileSync(`src/components/${f}`, "utf8")));
+    expect(offenders).toEqual([]);
   });
 });

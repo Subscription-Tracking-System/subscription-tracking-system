@@ -31,11 +31,15 @@ export function ForecastChart({ forecast }: { forecast: Forecast }) {
         ))}
       </div>
       <p className="help">{t("forecast.hint")}</p>
-      <table className="sr-only">
-        <caption>{t("forecast.title")}</caption>
-        <thead><tr><th scope="col">{t("forecast.month")}</th><th scope="col">{t("forecast.amount")}</th></tr></thead>
-        <tbody>{forecast.months.map((m) => <tr key={m.month}><td>{monthLabel(m.month, locale)}</td><td>{money(m.total)}</td></tr>)}</tbody>
-      </table>
+      {/* #193: a table ignores width:1px and grows to its content, so with a wider fallback font it made the
+          page wider than 320 px. The hidden box is a wrapper; the table inside keeps its table semantics. */}
+      <div className="sr-only">
+        <table>
+          <caption>{t("forecast.title")}</caption>
+          <thead><tr><th scope="col">{t("forecast.month")}</th><th scope="col">{t("forecast.amount")}</th></tr></thead>
+          <tbody>{forecast.months.map((m) => <tr key={m.month}><td>{monthLabel(m.month, locale)}</td><td>{money(m.total)}</td></tr>)}</tbody>
+        </table>
+      </div>
     </article>
   );
 }
