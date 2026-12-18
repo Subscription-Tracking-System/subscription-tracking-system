@@ -176,3 +176,15 @@ Evidence:
 - [ ] **PO PR #191:** all CI green, review pending; merge only after reviewer approval and normal repository checks.
 
 **Release decision unchanged: NOT READY FOR FINAL SIGN-OFF.** There is meaningful progress on documentation CI, Sonar configuration and the dependency PR review, but the integrated release candidate, final QA reports, Docker persistence evidence, physical-device verification and demo rehearsal remain outstanding.
+
+
+## 12. Dependency PR merge confirmed — 18 December 2026
+
+- [x] PR #178 merged into `develop` at `07e5d12f8029242cc1de39c4efc219cd8ac14fad` on 18 December 2026.
+- [x] Pre-merge PR checks were green: App CI #151, E2E smoke #71 and Contract CI #345.
+- [ ] Require post-merge validation on the updated `develop` head, then include the dependency update in the final integrated release-candidate SHA.
+- [ ] PR #181 remains open. The PNG exclusion syntax has been corrected and Mona intentionally retained main-only SonarCloud workflow due to plan limits. Furkan's recorded review is still CHANGES_REQUESTED; obtain a fresh approval after re-review. The PR bot's Quality Gate Passed comment is useful PR analysis evidence but is not the final main-branch analysis.
+- [ ] PR #191 remains open with green Contract CI #379, App CI #183 and E2E smoke #103; review by Ece is still pending.
+- [ ] PRs #180 and #184 remain draft reports; the PO evidence requests posted earlier are not yet satisfied in repository records.
+
+**Release decision remains NOT READY FOR FINAL SIGN-OFF.** #178 is no longer a pending merge item; it is merged to develop. The remaining integration, SonarCloud, formal report, device, persistence and demo gates still apply.
