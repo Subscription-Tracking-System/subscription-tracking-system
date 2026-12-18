@@ -15,9 +15,10 @@ Windows users can also use WSL.
 
 ## 2. Clone the Repository
 
+```bash
 git clone https://github.com/Subscription-Tracking-System/subscription-tracking-system.git
-
 cd subscription-tracking-system
+```
 
 ## 3. One-Command Startup
 
@@ -50,6 +51,10 @@ The health endpoint should return HTTP 200.
 4. Configure email reminders and send a test email.
 5. Check email delivery through Mailpit.
 6. Demonstrate password recovery.
+
+Mailpit is the recommended environment for demonstrating
+email reminders and password recovery during the jury
+presentation, without relying on external SMTP delivery.
 
 ## 6. Stop and Restart
 
