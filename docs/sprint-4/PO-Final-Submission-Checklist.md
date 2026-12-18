@@ -163,3 +163,16 @@ Evidence:
 - [ ] Reviewer approval and merge of #190 remain pending.
 
 **Current release decision remains NOT READY FOR FINAL SIGN-OFF.** #189's timing fix is merged and independently validated. Remaining gates include the requested #181 corrections plus a fresh SonarCloud analysis, merge/post-merge validation of #178 and decision/validation for #188, final integration/E2E reports, Docker persistence, physical Android verification, and live/demo rehearsal.
+
+
+## 11. Follow-up check — 18 December 2026
+
+- [x] **PR #191 documentation CI:** current head `1ff60eb4650fc32da71bb75c8dd622c8d5f525b5` passed Contract CI #379, App CI #183 and E2E smoke #103. PR #191 remains open pending Ece's review; green CI does not equal merge or PO sign-off.
+- [x] **PR #181 Sonar configuration correction:** current `sonar-project.properties` now contains `**/*.png` on the `sonar.exclusions=` value. Mona documented that the workflow intentionally remains main-only due to the current SonarCloud plan limitation. The PR #181 bot comment reports Quality Gate passed, zero new issues and zero security hotspots for PR #181. The final integrated main-branch analysis is still required after develop→main; record its analysis result in the final report.
+- [x] **PR #178 review:** Mona's APPROVED review is present and the PR's App CI #151, E2E smoke #71 and Contract CI #345 all passed. PR remains open at this check; merge and post-merge develop validation are pending.
+- [ ] **PR #181 human review:** Furkan's review remains CHANGES_REQUESTED in the recorded review history, although Mona says the requested configuration correction is now committed. Request a fresh Furkan approval after he rechecks the current head; do not infer approval from the bot's Quality Gate.
+- [ ] **PR #180 / #184 reports:** PO comments are posted. #180 must attach real Docker restart-volume evidence and final candidate SHA. #184 must reconcile axe's 152 incomplete node observations/14 incomplete contrast-related checks, separate them from the 48 targeted scans and pixel-ratio samples, and add physical Android status.
+- [ ] **PR #188 wording:** still open and has no recorded independent review; decide whether to include this P3 change before release freeze, then require CI and regression check.
+- [ ] **PO PR #191:** all CI green, review pending; merge only after reviewer approval and normal repository checks.
+
+**Release decision unchanged: NOT READY FOR FINAL SIGN-OFF.** There is meaningful progress on documentation CI, Sonar configuration and the dependency PR review, but the integrated release candidate, final QA reports, Docker persistence evidence, physical-device verification and demo rehearsal remain outstanding.
