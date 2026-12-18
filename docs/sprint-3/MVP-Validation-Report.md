@@ -318,3 +318,14 @@ The team has made substantial progress: core Sprint 4 fixes are merged, the budg
 
 **Prepared by:** Berrin Şule Güneş — Product Owner, Team 5  
 **Status:** PO addendum draft — team evidence incorporated; final release verification pending.
+
+
+### 10.5 Accessibility evidence clarification — 18 December 2026
+
+A more detailed review of the draft E2E evidence in PR #184 qualifies the earlier summary of contrast results:
+- The report records zero detected axe violations across 48 targeted scans, but explicitly classifies 152 axe node observations as **incomplete/inconclusive**, not passed.
+- Separate pixel-sampling checks report rendered contrast ratios above 4.5:1 for the sampled Quick Start and Reminders success text.
+- Therefore, the earlier aggregate phrase “152/152 additional contrast checks passed” must **not** be used as the accessibility acceptance claim. The correct status is: targeted axe scans detected zero violations; 152 node observations remain incomplete; separate pixel samples passed; physical Android remains unverified.
+- Final accessibility acceptance requires resolving or justifying the incomplete observations, re-running the affected checks on the integrated release candidate, and recording physical Android results or an explicitly accepted scope limitation.
+
+This clarification supersedes any shorter summary in this addendum that could be read as treating all 152 observations as completed passing checks.
