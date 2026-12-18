@@ -1,6 +1,8 @@
-﻿# Windows Narrator · manual checklist · NOT VERIFIED
+# Windows Narrator · manual checklist · PARTIAL / NOT VERIFIED
 
-Use an empty disposable account on the English 07e5d12 test build. Record SHA, Windows version, browser, Narrator voice and date. Use a fresh account for Quick Start so its empty-state button appears. Expected phrases below are listening targets. Exact word order varies.
+**18 December session closed.** The tester confirmed hearing the Quick Start heading “Which services do you pay for?”. The dialog role announcement remains unconfirmed. All checkboxes remain open because each covers more than the heading. [PO decision or teammate verification requested](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167#issuecomment-7850491411).
+
+For an independent follow-up, use an empty disposable account on the English 07e5d12 test build. Record SHA, Windows version, browser, Narrator voice and date. Use a fresh account for Quick Start so its empty-state button appears. Expected phrases below are listening targets. Exact word order varies.
 
 **Keys** Press Win+Ctrl+Enter to start or stop Narrator. Alt+Tab back to Chrome. With the default Narrator key (Caps Lock or Insert), use Narrator+Space to turn scan mode off for typing if needed. Tab and Shift+Tab move focus, Enter activates, Space toggles, Esc closes. Narrator+Tab repeats the current item. First listen without prompting so you can detect missing live announcements.
 
