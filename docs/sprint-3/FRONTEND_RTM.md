@@ -272,3 +272,17 @@ Earlier rows preserve the four-PR baseline. IDs below reference reruns of the sa
 | Saved row and retry | S4-A182, S4-D182 | 7.684:1 minimum, retry PASS, four axe incomplete | #182 / #185 | [Samples](../final/evidence/167/six-incomplete.csv) |
 | Dialog role and keyboard | S4-A183, S4-D183 | Both rules PASS in 24 views, settings persisted | #183 / #186 | [Dialogs](../final/evidence/167/six-dialogs.json) |
 | Physical Android | S4-M01 | NOT VERIFIED | #167 | [Limitations](../final/e2e-test-report.md) |
+
+## 18 December 2026 · Integrated develop 07e5d12
+
+[Current evidence and full SHA](../final/evidence/167/07e5d12/README.md) supersede the historical candidates.
+
+| Cases | Result | References |
+|---|---|---|
+| S4-E01–57, S4-C01 | 57/57, 277/277, build PASS, coverage 86.57–94.23% | #189 #178 #167 |
+| D155, D156 | PASS EN/TR | #173 #174 |
+| D160 | FAIL duplicate requests during account switch | #175 #160 #163 |
+| D161, D182 | Pixel samples meet threshold, 152 matrix observations inconclusive | #176 #185 |
+| D182, D183 | Retry and form persistence PASS | #185 #186 |
+| S4-M01 | NOT VERIFIED | #167 |
+| #187 | Independent PASS only on 15d86a2 | #188 |

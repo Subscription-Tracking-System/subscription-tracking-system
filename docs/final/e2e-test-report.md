@@ -2,11 +2,13 @@
 
 **DRAFT — FINAL VERIFICATION PENDING**
 
-Independent QA · 17 December 2026 · [Report task #167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) · [Deferred defects #163](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163)
+Independent QA · 18 December 2026 · [Report task #167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) · [Deferred defects #163](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163)
 
 ## 1. Executive Summary
 
-**Latest local candidate, six PRs.** All 277 Vitest cases and 57 Chromium checks passed. The production build passed. The two success messages cleared 4.5:1 in all sampled views. No violations were detected in 48 targeted axe scans. Accessibility acceptance remains **INCOMPLETE**. Physical Android is **NOT VERIFIED**. There is no release SHA.
+**18 December 2026 · Integrated develop `07e5d12f8029242cc1de39c4efc219cd8ac14fad` · HOLD.** This is the only current candidate in this update. Release SHA and freeze lift remain unconfirmed. [Integrated evidence](evidence/167/07e5d12/README.md) supersedes all historical results below. Backend and frontend builds passed, Vitest 277/277 and smoke 57/57 passed. The supplemental browser run timed out on S4-D160. Focused follow-up found duplicate requests in 8/10 account switches. Accessibility remains incomplete and physical Android is NOT VERIFIED.
+
+**Historical six-fix local candidate, six PRs.** All 277 Vitest cases and 57 Chromium checks passed. The production build passed. The two success messages cleared 4.5:1 in all sampled views. No violations were detected in 48 targeted axe scans. Accessibility acceptance remains **INCOMPLETE**. Physical Android is **NOT VERIFIED**. There is no release SHA.
 
 **Historical baseline, four PRs.** The local combined candidate passed **57/57 Chromium smoke checks**, **269/269 Vitest cases** and the production build. The original mobile notification message met the contrast threshold in pixel measurements. **Release acceptance is pending.** That build had insufficient contrast in a partially saved row, and the Reminders form used an invalid dialog role. The later candidate adds #185 and #186. The verified candidate has no release SHA.
 
@@ -41,13 +43,13 @@ QA checked visible documents with axe and evaluated individual success messages 
 | [#176](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/176#pullrequestreview-6388972573) | 9996ca9 | Initially commented, subsequently approved for #161 |
 | Local combined candidate | ee80a47 plus the four frontend diffs | Nine frontend files, no merge commit |
 
-[Latest source revisions and file hashes](evidence/167/six-inputs.json) identify the six-PR candidate. It adds #185 (7015748) and #186 (2ef1bf7) to the four revisions above. The test origin for combined smoke was port 9412. All six fixes received independent QA approval. The documentation branch contains only QA artifacts.
+[Historical six-fix source revisions and file hashes](evidence/167/six-inputs.json) identify the six-PR candidate. It adds #185 (7015748) and #186 (2ef1bf7) to the four revisions above. The test origin for combined smoke was port 9412. All six fixes received independent QA approval. The documentation branch contains only QA artifacts.
 
-[Full object IDs](evidence/167/commits.txt) matched the refreshed GitHub heads. The approvals apply to the respective revisions. The original tables below describe the historical four-PR build. Latest results are labeled separately. CI on this documentation branch does not reconstruct the four PRs.
+[Full object IDs](evidence/167/commits.txt) matched the refreshed GitHub heads. The approvals apply to the respective revisions. The original tables below describe the historical four-PR build. Historical six-fix results are labeled separately. CI on this documentation branch does not reconstruct the four PRs.
 
 ## 6. Functional E2E Test Cases and Results
 
-**Latest.** [57/57 Chromium checks](evidence/167/six-smoke.txt) passed in the same assertion order. Targeted checks are separate.
+**Historical six-fix.** [57/57 Chromium checks](evidence/167/six-smoke.txt) passed in the same assertion order. Targeted checks are separate.
 
 The [57 individual checks](evidence/167/smoke.csv) follow the order in [smoke_test.py](../../src/frontend/e2e/smoke_test.py). Each ID represents an assertion within a shared journey.
 
@@ -66,13 +68,13 @@ The [57 individual checks](evidence/167/smoke.csv) follow the order in [smoke_te
 
 ## 7. Frontend Unit and Component Test Results
 
-**Latest.** [277/277 across 21 suites](evidence/167/six-suites.txt), including five Quick Start and three dialog tests. The jsdom canvas warning did not fail the run. The production build passed.
+**Historical six-fix.** [277/277 across 21 suites](evidence/167/six-suites.txt), including five Quick Start and three dialog tests. The jsdom canvas warning did not fail the run. The production build passed.
 
 **19/19 files, 269/269 cases passed** in 77.40 seconds with coverage enabled and file parallelism disabled. [Counts by suite](evidence/167/vitest.txt) include 17 tests added by the four PRs, 21 existing notification tests and five first-charge cases. Targeted runs overlap the full suite. The [opt-in QA drafts](regression-drafts/README.md) contribute no cases to either headline count. Their trial exited with code 1 because of failed and incomplete accessibility checks. The drafts run outside CI.
 
 ## 8. Sprint 4 Bug Regression Matrix
 
-**Latest.** [Notification checks](evidence/167/six-notifications.json) covered delayed failure, stale events, dismissal, retries, tab closure, recovery, same-day suppression and the first paid date. [S4-D182 and S4-D183](evidence/167/six-draft.txt) verified retry isolation and settings persistence. Both prior failures below are historical.
+**Historical six-fix.** [Notification checks](evidence/167/six-notifications.json) covered delayed failure, stale events, dismissal, retries, tab closure, recovery, same-day suppression and the first paid date. [S4-D182 and S4-D183](evidence/167/six-draft.txt) verified retry isolation and settings persistence. Both prior failures below are historical.
 
 | ID | Requirement and expected result | Observed result |
 |---|---|---|
@@ -101,7 +103,7 @@ The [57 individual checks](evidence/167/smoke.csv) follow the order in [smoke_te
 
 ## 10. Accessibility and WCAG AA Results
 
-**Latest.** [48 targeted scans](evidence/167/six-matrix.csv) detected zero violations. Quick Start measured at least 7.684:1 (20 axe passes, four incomplete). Reminders measured at least 4.768:1 (10 passes, 14 incomplete). Both dialog rules passed in 24/24 configurations. [Focus and keyboard results](evidence/167/six-dialogs.json) cover four dialog flows in both languages.
+**Historical six-fix.** [48 targeted scans](evidence/167/six-matrix.csv) detected zero violations. Quick Start measured at least 7.684:1 (20 axe passes, four incomplete). Reminders measured at least 4.768:1 (10 passes, 14 incomplete). Both dialog rules passed in 24/24 configurations. [Focus and keyboard results](evidence/167/six-dialogs.json) cover four dialog flows in both languages.
 
 [All 152 incomplete node observations](evidence/167/six-incomplete.csv) retain their original axe classification. Separate rendered text samples met 4.5:1, with a minimum of 4.6385:1 across all sampled labels and controls. Sampling cannot rule out clipping, occlusion or platform-specific rendering. Accessibility remains INCOMPLETE.
 
@@ -120,7 +122,19 @@ Across the 48 whole-document scans, 31 had a violation and all 48 had at least o
 
 ## 11. Frontend Code Coverage
 
-**Latest [V8 summary](evidence/167/six-coverage.json).** Statements and lines 3,091/3,169 (97.53%), branches 1,610/1,782 (90.34%), functions 368/413 (89.10%). Branches and functions remain below the 95% target.
+**Integrated 07e5d12** [V8 totals](evidence/167/07e5d12/coverage.json) after #178 upgraded Vitest and coverage-v8 from 2 to 5. Denominators changed. All clear 50%, none reach 95%.
+
+| Metric | Covered / total | Percent |
+|---|---:|---:|
+| Statements | 1992 / 2199 | 90.58% |
+| Lines | 1470 / 1560 | 94.23% |
+| Branches | 1341 / 1549 | 86.57% |
+| Functions | 620 / 679 | 91.31% |
+
+
+**Historical six-fix [V8 summary](evidence/167/six-coverage.json).** Statements and lines 3,091/3,169 (97.53%), branches 1,610/1,782 (90.34%), functions 368/413 (89.10%). Branches and functions remain below the 95% target.
+
+**Historical four-fix candidate**
 
 | V8 metric | Covered / total | Candidate | 95% target |
 |---|---:|---:|---|
@@ -147,15 +161,15 @@ Prompt dismissal and worker rejection were controlled. The cross-tab guarantee r
 
 ## 15. Final Acceptance Criteria
 
-| Gate | Current evidence | Remaining action |
+| Gate at 07e5d12 | Evidence | Remaining action |
 |---|---|---|
-| Final E2E and build | Local candidate passed | Identify the final SHA and rerun smoke, build, unit tests and regressions |
-| #163 defect verification | Six local fixes evaluated | Confirm merged versions, linked issues and release decisions |
-| Coverage ≥50%, target ≥95% | Floor met on candidate | Record all four final metrics |
-| Zero axe violations on affected screens | 0 detected in 48 candidate scans | Recheck the final build and resolve outstanding accessibility questions |
-| Browser and device evidence | Emulation documented | Record a physical Android result or retain NOT VERIFIED |
-| #167 report and traceability | Draft and selected evidence prepared | Update with final results, review, merge and link the report in the submission |
+| Build and smoke | PASS 57/57 | Confirm release revision |
+| #163 | FAIL S4-D160 | Resolve duplicates and retest before closure |
+| Coverage | Minimum met, targets missed | See section 11 |
+| Accessibility | 0 violations, 152 incomplete | Document manual review |
+| Android | NOT VERIFIED | Verify deployment and device or obtain approved limitation |
+| #167 | Draft | Confirm scope and freeze, rerun changed candidate, merge and link after acceptance |
 
 ## 16. QA Conclusion
 
-The combined candidate supports the functional fixes and first-charge behavior. The accessibility gate remains unmet. Keep #163 and #167 open for final verification. This draft grants no release approval.
+Hold #184. The technical blockers and evidence are recorded in the [integrated verification](evidence/167/07e5d12/README.md).

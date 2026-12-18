@@ -1,0 +1,898 @@
+[
+ {
+  "view": "en-393-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".check:nth-child(3) > span"
+   ],
+   [
+    "color-contrast",
+    ".check:nth-child(4) > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .check > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(5) > .small.ghost.btn"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "en-393-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "en-393-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".check:nth-child(3) > span"
+   ],
+   [
+    "color-contrast",
+    ".check:nth-child(4) > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .check > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(5) > .small.ghost.btn"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "en-393-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "en-768-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .check > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "en-768-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ]
+  ]
+ },
+ {
+  "view": "en-768-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .check > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "en-768-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ]
+  ]
+ },
+ {
+  "view": "en-1366-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".check:nth-child(3) > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "en-1366-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "en-1366-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".check:nth-child(3) > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "en-1366-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-393-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".qs-step"
+   ],
+   [
+    "color-contrast",
+    "#qs-title"
+   ],
+   [
+    "color-contrast",
+    ".qs-help"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ],
+   [
+    "color-contrast",
+    ".err-text"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-393-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "#qs-title"
+   ],
+   [
+    "color-contrast",
+    ".qs-help"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ],
+   [
+    "color-contrast",
+    ".err-text"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-393-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".qs-step"
+   ],
+   [
+    "color-contrast",
+    "#qs-title"
+   ],
+   [
+    "color-contrast",
+    ".qs-help"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ],
+   [
+    "color-contrast",
+    ".err-text"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-393-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "#qs-title"
+   ],
+   [
+    "color-contrast",
+    ".qs-help"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ],
+   [
+    "color-contrast",
+    ".err-text"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-768-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-768-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-768-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-768-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-1366-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-1366-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-1366-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-en-1366-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "tr-393-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "#nt"
+   ],
+   [
+    "color-contrast",
+    "#ni"
+   ],
+   [
+    "color-contrast",
+    "label[for=\"n-email\"]"
+   ],
+   [
+    "color-contrast",
+    ".check:nth-child(3) > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(5) > .small.ghost.btn"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "tr-393-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "#ni"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "tr-393-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "#nt"
+   ],
+   [
+    "color-contrast",
+    "#ni"
+   ],
+   [
+    "color-contrast",
+    "label[for=\"n-email\"]"
+   ],
+   [
+    "color-contrast",
+    ".check:nth-child(3) > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(5) > .small.ghost.btn"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "tr-393-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "#ni"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ]
+  ]
+ },
+ {
+  "view": "tr-768-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "#nt"
+   ],
+   [
+    "color-contrast",
+    "#ni"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .check > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(5) > .small.ghost.btn"
+   ]
+  ]
+ },
+ {
+  "view": "tr-768-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ]
+  ]
+ },
+ {
+  "view": "tr-768-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "#nt"
+   ],
+   [
+    "color-contrast",
+    "#ni"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .check > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(5) > .small.ghost.btn"
+   ]
+  ]
+ },
+ {
+  "view": "tr-768-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ]
+  ]
+ },
+ {
+  "view": "tr-1366-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".check.full > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .small.ghost.btn"
+   ]
+  ]
+ },
+ {
+  "view": "tr-1366-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ]
+  ]
+ },
+ {
+  "view": "tr-1366-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".check.full > span"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ],
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .small.ghost.btn"
+   ]
+  ]
+ },
+ {
+  "view": "tr-1366-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".full:nth-child(4) > .help"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-393-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".qs-step"
+   ],
+   [
+    "color-contrast",
+    "#qs-title"
+   ],
+   [
+    "color-contrast",
+    ".qs-help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ],
+   [
+    "color-contrast",
+    ".err-text"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-393-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "#qs-title"
+   ],
+   [
+    "color-contrast",
+    ".qs-help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ],
+   [
+    "color-contrast",
+    ".err-text"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-393-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    ".qs-step"
+   ],
+   [
+    "color-contrast",
+    "#qs-title"
+   ],
+   [
+    "color-contrast",
+    ".qs-help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ],
+   [
+    "color-contrast",
+    ".err-text"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-393-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "#qs-title"
+   ],
+   [
+    "color-contrast",
+    ".qs-help"
+   ],
+   [
+    "color-contrast",
+    ".ok-text"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ],
+   [
+    "color-contrast",
+    ".err-text"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-768-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-768-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-768-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-768-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-1366-light-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-1366-light-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-1366-dark-glass",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ },
+ {
+  "view": "quick-tr-1366-dark-solid",
+  "violations": [],
+  "incomplete": [
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(3) > select"
+   ],
+   [
+    "color-contrast",
+    "li:nth-child(2) > .qs-field:nth-child(4) > select"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,142 @@
+{
+  "develop": [
+    {
+      "head_sha": "07e5d12f8029242cc1de39c4efc219cd8ac14fad",
+      "name": "Docker - build, persistence, and production auth check",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072666/job/155108229987"
+    },
+    {
+      "head_sha": "07e5d12f8029242cc1de39c4efc219cd8ac14fad",
+      "name": "docker compose up --build from a clean clone",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072651/job/155107575323"
+    },
+    {
+      "head_sha": "07e5d12f8029242cc1de39c4efc219cd8ac14fad",
+      "name": "Validate OpenAPI and contract acceptance cases",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072729/job/155107575305"
+    },
+    {
+      "head_sha": "07e5d12f8029242cc1de39c4efc219cd8ac14fad",
+      "name": "Frontend - type check, tests and build",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072666/job/155107575241"
+    },
+    {
+      "head_sha": "07e5d12f8029242cc1de39c4efc219cd8ac14fad",
+      "name": "E2E smoke - real browser against the production build",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072634/job/155107574952"
+    },
+    {
+      "head_sha": "07e5d12f8029242cc1de39c4efc219cd8ac14fad",
+      "name": "Backend - type check and tests",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072666/job/155107574836"
+    }
+  ],
+  "main": [
+    {
+      "head_sha": "5d3bfb8855b76e5cc3a30708f0b7fbb763241bd2",
+      "name": "Docker - build, persistence, and production auth check",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063529/job/154666657318"
+    },
+    {
+      "head_sha": "5d3bfb8855b76e5cc3a30708f0b7fbb763241bd2",
+      "name": "Backend - type check and tests",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063529/job/154666175862"
+    },
+    {
+      "head_sha": "5d3bfb8855b76e5cc3a30708f0b7fbb763241bd2",
+      "name": "Validate OpenAPI and contract acceptance cases",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063252/job/154666175254"
+    },
+    {
+      "head_sha": "5d3bfb8855b76e5cc3a30708f0b7fbb763241bd2",
+      "name": "Frontend - type check, tests and build",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063529/job/154666175078"
+    },
+    {
+      "head_sha": "5d3bfb8855b76e5cc3a30708f0b7fbb763241bd2",
+      "name": "E2E smoke - real browser against the production build",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063662/job/154666175064"
+    }
+  ],
+  "4e5f7c1": [
+    {
+      "head_sha": "4e5f7c15f314944996dca8aebfac87128bbdeb38",
+      "name": "Docker - build, persistence, and production auth check",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50251905649/job/154989534063"
+    },
+    {
+      "head_sha": "4e5f7c15f314944996dca8aebfac87128bbdeb38",
+      "name": "docker compose up --build from a clean clone",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50251905734/job/154989055833"
+    },
+    {
+      "head_sha": "4e5f7c15f314944996dca8aebfac87128bbdeb38",
+      "name": "Backend - type check and tests",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50251905649/job/154989055503"
+    },
+    {
+      "head_sha": "4e5f7c15f314944996dca8aebfac87128bbdeb38",
+      "name": "E2E smoke - real browser against the production build",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50251905686/job/154989055431"
+    },
+    {
+      "head_sha": "4e5f7c15f314944996dca8aebfac87128bbdeb38",
+      "name": "Frontend - type check, tests and build",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50251905649/job/154989055199"
+    },
+    {
+      "head_sha": "4e5f7c15f314944996dca8aebfac87128bbdeb38",
+      "name": "Validate OpenAPI and contract acceptance cases",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50251905560/job/154989055193"
+    }
+  ],
+  "15d86a2": [
+    {
+      "head_sha": "15d86a228f67de10586e22d4a31aa6255331fee3",
+      "name": "Docker - build, persistence, and production auth check",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358357/job/154593868667"
+    },
+    {
+      "head_sha": "15d86a228f67de10586e22d4a31aa6255331fee3",
+      "name": "Frontend - type check, tests and build",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358357/job/154593304422"
+    },
+    {
+      "head_sha": "15d86a228f67de10586e22d4a31aa6255331fee3",
+      "name": "Backend - type check and tests",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358357/job/154593304112"
+    },
+    {
+      "head_sha": "15d86a228f67de10586e22d4a31aa6255331fee3",
+      "name": "E2E smoke - real browser against the production build",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358151/job/154593303370"
+    },
+    {
+      "head_sha": "15d86a228f67de10586e22d4a31aa6255331fee3",
+      "name": "Validate OpenAPI and contract acceptance cases",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358166/job/154593302948"
+    }
+  ]
+}
