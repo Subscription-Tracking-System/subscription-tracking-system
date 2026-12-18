@@ -2,7 +2,7 @@
 
 **Presenter:** Berrin Şule Güneş – Product Owner, Team 5  
 **Purpose:** Demonstrate the final MVP workflow in a controlled, repeatable sequence.  
-**Status:** Demo draft – exact UI labels and release-candidate behavior must be checked against the final build before the jury session.
+**Status:** Demo draft updated 18 December 2026 – script flow is prepared; no end-to-end PO rehearsal is claimed. Exact UI labels, release SHA, Docker ports, persistence and email path must be checked on the final build.
 
 ## 1. Pre-demo checklist
 
@@ -146,8 +146,8 @@ Use this fallback if the Render URL is asleep, takes too long to wake, or is una
 | Dashboard/forecast, budget and calendar rehearsed | PO | Pending |
 | Notification test and SMTP path checked | Engineering / PO | Pending |
 | Password-reset email and new-password login rehearsed | Engineering / PO | Pending |
-| #155, #156, #160, #161 issue states and retest evidence checked | Engineering / QA | Pending |
-| Final MVP Validation Report updated to match this build | PO | Pending |
+| #155, #156, #160, #161 fix PRs merged and QA approvals recorded; linked issue closure and final-candidate retest | Engineering / QA | Partially evidenced – final release verification pending |
+| Final MVP Validation Report updated to match this build | PO | Draft addendum prepared; final release SHA pending |
 
 **Prepared by:** Berrin Şule Güneş – Product Owner  
-**Document status:** Draft – rehearsal and engineering verification required
+**Document status:** Draft – rehearsal and engineering verification required. The team-reported 277/277 frontend tests, 57/57 Chromium E2E, 348/348 backend tests, coverage and accessibility results are candidate evidence only; repeat or link them against the exact integrated release SHA before claiming final acceptance.
