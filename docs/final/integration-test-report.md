@@ -199,9 +199,9 @@ All errors are `application/problem+json` with a stable `code` and a localized t
 | #146 / PR #147 (session of an account that no longer exists) | auth: "rejects a valid token whose account no longer exists" |
 | #145 (QA artifacts missing on develop) | `performance.test.ts` and the backend test report are on `develop` and `main` |
 
-### 9.2 Sprint 4 bugs #155, #156, #160, #161
+### 9.2 Sprint 4 bugs #155, #156, #160, #161 and the later findings #193, #187
 
-All four bugs are fixed in the browser code only (`browserNotify.ts`, `NotificationsDialog.tsx`, `styles.css`, i18n texts). #155 and #160 happen only in the browser (Notification API, service worker, locks between tabs), so a backend test cannot reproduce them. Each fix has its own frontend regression test that fails on the old code. The backend is unchanged by the four fixes. The statuses are kept apart in three parts.
+All four bugs are fixed in the browser code only (`browserNotify.ts`, `NotificationsDialog.tsx`, `styles.css`, i18n texts). #155 and #160 happen only in the browser (Notification API, service worker, locks between tabs), so a backend test cannot reproduce them. Each fix has its own frontend regression test that fails on the old code. The backend is unchanged by the four fixes. The statuses are kept apart in three parts. Two later frontend findings are listed after the table of part (b): #160 needed a second fix, and #193 and #187 were found in the final QA.
 
 **(a) Historical QA run, 16 December 2026.** The four fixes were then open pull requests #173 to #176. In a clean workspace they were merged together on top of `develop` (ee80a47): no conflict, no change under `src/backend`, 26 of 26 file runs and 348 of 348 backend tests, `npm run build` exit code 0, and, as stated by the author of the fixes, 269 frontend tests in that workspace (not measured by this report). This run is historical: the pull requests have been merged since then, and the frontend count has changed.
 
@@ -211,10 +211,20 @@ All four bugs are fixed in the browser code only (`browserNotify.ts`, `Notificat
 |---|---|---|---|---|
 | #155 asynchronous notification error shows a success message | Frontend | `src/components/test-notification-late-error.test.tsx` (PR #173) | None. The backend already answers a failing mail server with 500 `INTERNAL_ERROR` without details (existing test in `reminders.test.ts`) | Merged; backend unchanged, 348 of 348 |
 | #156 closed permission prompt reported as blocked | Frontend (browser permission) | `src/components/dismissed-permission-prompt.test.tsx` (PR #174) | None | Merged; backend unchanged, 348 of 348 |
-| #160 two tabs duplicate the reminder notification | Frontend | `src/lib/notify-across-tabs.test.ts` (PR #175) | None. The backend never sends the same reminder twice in one run (existing test in `reminders.test.ts`) | Merged; backend unchanged, 348 of 348 |
+| #160 two tabs duplicate the reminder notification | Frontend | `src/lib/notify-across-tabs.test.ts` (PR #175, first fix); `src/lib/notify-account-switch.test.ts` (4 tests, PR #195, second fix) | None. The backend never sends the same reminder twice in one run (existing test in `reminders.test.ts`) | First fix #175 merged. The frontend QA retest on 07e5d12 still found the duplicate in 8 of 10 account-switch trials; the second fix #195 is open and awaits review (see below). Backend unchanged, 348 of 348 |
 | #161 success message contrast (WCAG AA) | Frontend (CSS) | `src/success-message-contrast.test.ts` (PR #176) | None | Merged; backend unchanged, 348 of 348 |
 
-**(c) Still pending: the final integrated release-candidate run.** After the release merge from `develop` to `main`, the backend commands of section 4 are run again on the release commit, and its SHA, the date and the results are recorded in this section and in section 14. Until then the numbers of (a) and (b) are not final acceptance.
+Open pull requests at the time of writing (19 December 2026, not merged, not part of the numbers of 07e5d12):
+
+| Pull request | What | Regression test | Status |
+|---|---|---|---|
+| #195 | Second fix for #160 (P2): after an account switch both tabs showed the reminder, because the second tab read an older copy of `localStorage`. Delivered reminders are now also recorded in IndexedDB (`sharedMarks.ts`) | `src/lib/notify-account-switch.test.ts` (4 tests, the first two fail on `develop`) | Open, all 6 checks passed, no conflict, review by frontend QA pending |
+| #194 | #193 (P2, WCAG 1.4.10 Reflow): Sign out was outside the screen at 320 px width and 400% zoom; the header controls now wrap, and a hidden table of the forecast chart no longer widens the page | `src/header-reflow.test.ts` (5 tests) and two new checks in `e2e/smoke_test.py` | Open, all 6 checks passed, review by frontend QA pending |
+| #188 | #187 (P3): "Save 1 subscriptions" now uses the singular for one row | `src/components/quick-start-plural.test.tsx` (3 tests, fail on `develop`) | Open, approved by frontend QA, all 5 checks passed; scope decision of the product owner: not a release blocker, merged only if it is ready before the freeze |
+
+Backend check of these three pull requests, done on 19 December 2026 in a clean workspace: `develop` at 07e5d12 with #188, #194 and #195 merged together gives no conflict, no change under `src/backend`, 26 of 26 file runs, 348 of 348 backend tests and `npm run build` exit code 0. The author states 288 frontend tests with all three (not measured by this report). The frontend QA keeps the release on hold until the review of these pull requests is done. They are added to the final run of part (c).
+
+**(c) Still pending: the final integrated release-candidate run.** After #188, #194 and #195 are merged (or explicitly deferred) and the release merge from `develop` to `main` is made, the backend commands of section 4 are run again on the release commit, and its SHA, the date and the results are recorded in this section and in section 14. Until then the numbers of (a) and (b) are not final acceptance.
 
 ## 10. Performance (NFR-PRF-01)
 
@@ -298,7 +308,7 @@ Known limit: on Render's free tier the disk is ephemeral, so the data is lost on
 | Backend suite green | Passed on the historical baseline (348 of 348, `main` at 07731e7) and on the current develop state (348 of 348, `develop` at 07e5d12); the final release-candidate run is pending |
 | Coverage above 50% proven (target 95% or more) | Proven on `develop` at 07e5d12: 98.14% statements, 95.20% branches, 96.93% functions, 99.75% lines (historical: 99.86 / 97.58 / 96.52 / 99.86); the CI run App CI #185 shows the same values and passed the 50% gate |
 | Integration test report merged | This page; the pull request is #180 (draft), review requested |
-| Regression tests for #155, #156, #160, #161 | The frontend tests are merged with the fixes (PRs #173 to #176); backend unchanged and green (section 9.2) |
+| Regression tests for #155, #156, #160, #161 | The frontend tests are merged with the fixes (PRs #173 to #176); backend unchanged and green. A second fix for #160 (#195) and the later findings #193 (#194) and #187 (#188) are open pull requests with their own frontend tests (section 9.2); they are included in the final run |
 | Docker persistence across a restart verified | Proven by the CI workflows App CI (Docker) and Compose smoke, both green on `develop` at 07e5d12; the run links are in section 11 |
 | Backend test report updated with the final counts | Pending (after the final integrated run) |
 | Final integrated release-candidate run | Pending: SHA, commands and results are added here after the release merge |
