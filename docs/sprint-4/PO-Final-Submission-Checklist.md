@@ -2,7 +2,7 @@
 
 **Project:** Subscription Tracking System – Team 5  
 **Owner:** Berrin Şule Güneş – Product Owner  
-**Updated:** 18 December 2026  
+**Updated:** 18 December 2026 (team update incorporated)  
 **Status:** Working checklist – engineering fixes are merged and independently tested in local candidates; final release sign-off remains blocked by QA/report and device/deployment evidence.
 
 This checklist is the Product Owner's release gate. A checkbox may be marked complete only when the linked GitHub evidence, final-candidate commit, or recorded test result exists.
@@ -64,7 +64,7 @@ The following issues were OPEN at the 16 December 2026 GitHub status check. Do n
 
 The final report may be marked **PASS** only when the required final-candidate workflows pass and all mandatory QA evidence is attached. If any required defect remains open or a test is unavailable, record **PASS WITH OBSERVATIONS** or **NOT READY**, list the exact gap, and do not imply that the release gate has passed.
 
-**Current decision:** NOT READY FOR FINAL SIGN-OFF – core code fixes and E2E smoke stabilization are merged, but integration report is missing, E2E report remains a draft, accessibility observations/device validation are incomplete, and final deployment/manual demo rehearsal is not evidenced.
+**Current decision:** NOT READY FOR FINAL SIGN-OFF – core code fixes and E2E smoke stabilization are merged, but integration and E2E reports remain drafts pending final-candidate reruns, #178/#181/#188 are not merged, physical-device/deployment validation is incomplete, and final demo rehearsal is not evidenced.
 
 
 ## 7. CI findings recorded on 16 December 2026
@@ -110,3 +110,30 @@ Evidence:
 - [PR #185](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/185) · [#186](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/186) · [#189](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/189)
 - [E2E report draft](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/88d7a0aeb7ef40ccd66ef311b900ccfd32402d88/docs/final/e2e-test-report.md)
 - [E2E QA issue #167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) · [Integration QA issue #166](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/166)
+
+
+## 9. Team update incorporated — 18 December 2026
+
+### E2E #189 clarification
+- [x] PR #189 is merged. Independent QA reports five positive E2E runs (285/285 assertion checks in aggregate), including controlled 900 ms, 1.5 s and 5 s delays; the negative API rejection test also behaved correctly. All 57 original assertions were preserved.
+- [x] Merge-following CI for #189 passed: E2E smoke #95, Contract CI #371, App CI #175 and Compose smoke #9.
+- [x] A later develop run #94 failure after #185 was traced by engineering to the smoke test's fixed 450 ms wait: the budget dialog had not closed before assertions. PR #189 waits for the dialog to close. Do not revert #185; #185 is unrelated to that timing failure.
+- [x] The earlier #94 two budget assertions were reproduced under delayed real budget PUT responses; PR #189 passed normal and injected-delay runs while preserving all assertions.
+
+### Additional work and open PRs/issues
+- [ ] **#178 dependency tooling update:** open. The PR states the 39 Dependabot alerts are in development tools only; production dependencies are unchanged and `npm audit --omit=dev` was 0 for frontend and backend. Candidate updates Vite 8 / Vitest 5 and reports full audit 0/0. Requires Mona's review and merge; rerun CI after merge.
+- [ ] **#181 SonarCloud:** open. Initial workflow and OIDC authentication succeeded, but PR analysis, coverage import and Quality Gate remain unverified. Require a main-branch analysis result and recorded Quality Gate.
+- [ ] **#180 integration report:** open draft. It contains a substantial baseline report (backend 348/348; memory + SQLite, performance and coverage), but still requires final-candidate rerun, Docker restart-persistence proof with Mona, and update of `docs/sprint-3/backend-test-report.md`. Do not describe the report as missing; it exists as a draft PR.
+- [ ] **#184 E2E report:** open draft, conflicts noted with #172 and #181 in `CONTRIBUTIONS.md`. Pelin's update says independent QA tasks are complete, but the report itself explicitly awaits final merged revision, rerun, physical device record and release SHA. Resolve documentation conflicts after the relevant PRs merge; then update and merge report.
+- [ ] **#187 / #188 Quick Start singular/plural:** issue #187 is open and PR #188 is open. It fixes “Save 1 subscriptions” / “1 subscriptions added” while preserving retry-only-failed-row behavior. Three regression cases are reported. This is P3 wording scope; include it if the release owner accepts the change, and verify after merge.
+- [x] **#177 Docker clean-clone smoke:** merged. Keep a fresh-checkout Compose rehearsal at the final release SHA as a separate PO demo gate.
+- [ ] **#184 CONTRIBUTIONS.md conflict:** reconcile after #172 and #181 settle; ensure the final contribution log is not overwritten by branch merge order.
+- [ ] **#180 / #184 final reports:** after all relevant PRs are merged, use one final candidate SHA and refresh report links, test counts and coverage. Do not combine results from different local candidates as if they were one build.
+
+### Latest documentation PR #190
+- [x] PR #190 opened with the refreshed PO checklist.
+- [x] PR #190 head commit `7f8103fcd8b4841398b03331d15a063823d3087f` passed Contract CI #374, App CI #178 and E2E smoke #98.
+- [ ] PR #190 review/merge remains pending; CI green is not a substitute for review.
+
+### Updated release decision
+**NOT READY FOR FINAL SIGN-OFF.** The budget-smoke timing issue is fixed and #189's merge CI is green. The remaining blockers are final candidate assembly and reruns, #178/#181 review outcomes, draft QA reports (#180/#184), persistence proof, physical Android verification, and live/Docker jury-demo rehearsal.
