@@ -18,7 +18,7 @@ This report records how the backend, the database and the API contract are teste
 | Error cases (400, 401, 404, 409, 429, 500) | Yes | Section 8 |
 | Regression tests for #155, #156, #160 (and #161) | Yes. The four fixes are frontend only; the report lists their frontend regression tests and shows that the backend is unchanged | Section 9 |
 | Performance (NFR-PRF-01) | Yes | Section 10 |
-| Docker container persistence across a restart | Pending (with Mona) | Section 11 |
+| Docker container persistence across a restart | Proven by two green CI workflows (App CI Docker job, Compose smoke) on `develop` at 07e5d12 | Section 11 |
 | Frontend, browser and end-to-end tests | No | Pelin's report: `docs/final/e2e-test-report.md` |
 
 ## 2. Test environment
@@ -70,8 +70,9 @@ Measured on 19 December 2026 between 01:13 and 01:18 (UTC+3), on `develop` at 07
 | Duration | 18.6 s for `npm test`, 26.4 s with coverage |
 | Type check (`npm run build`) | Passed (exit code 0) |
 | Coverage (v8) | 98.14% statements, 95.20% branches, 96.93% functions, 99.75% lines |
+| GitHub CI on Linux (App CI #185, `develop` at 07e5d12, 18 December 2026, 14:36 UTC+3) | Backend job green: 26 of 26 test files, 348 of 348 tests, 23.77 s, Vitest 5.1.2, coverage 98.14 / 95.2 / 96.93 / 99.75 (statements / branches / functions / lines); the coverage gate of 50% passed; the uncovered lines are the same two (`src/db/database.ts` 14, `src/mail/reminder-email.ts` 12) |
 
-Coverage per folder (current develop state):
+Coverage per folder (current develop state; the CI log of App CI #185 shows the same per-folder values):
 
 | Folder | Statements | Branches | Functions | Lines |
 |---|---|---|---|---|
@@ -89,8 +90,8 @@ The requirement is at least 50% and the target is 95% or more. Both are met. The
 
 Two remarks on these numbers:
 
-1. Vitest 5 counts coverage differently from Vitest 2, so the percentages of (b) cannot be compared with the historical ones of (a). The same figures (98.14 / 95.20 / 96.93 / 99.75) were obtained on Linux with Vitest 5 in a clean workspace, so with one Vitest version the result does not depend on the machine. With Vitest 2 the GitHub CI on Linux showed 99.86 / 97.59 / 96.58 / 99.86 and the Windows laptop 99.86 / 97.58 / 96.52 / 99.86, a small environment difference.
-2. One transient error was seen and is kept here on purpose. In the first `npm run test:coverage` right after `npm test`, one test (`contract-responses`, memory storage) failed with `connect ENOBUFS 127.0.0.1:65532` (347 passed, 1 failed). Windows had no free local connection slots for a moment, because the performance test opens thousands of local connections. After about three minutes the same command passed (26 of 26 file runs, 348 of 348). The same test had passed in the `npm test` run just before, and it passes in the GitHub CI on Linux; the error comes from the machine, not from the code.
+1. Vitest 5 counts coverage differently from Vitest 2, so the percentages of (b) cannot be compared with the historical ones of (a). The same figures (98.14 / 95.20 / 96.93 / 99.75) were obtained on Linux with Vitest 5 in a clean workspace and in the GitHub CI run App CI #185, so with one Vitest version the result does not depend on the machine. With Vitest 2 the GitHub CI on Linux showed 99.86 / 97.59 / 96.58 / 99.86 and the Windows laptop 99.86 / 97.58 / 96.52 / 99.86, a small environment difference.
+2. One transient error was seen and is kept here on purpose. In the first `npm run test:coverage` right after `npm test`, one test (`contract-responses`, memory storage) failed with `connect ENOBUFS 127.0.0.1:65532` (347 passed, 1 failed). Windows had no free local connection slots for a moment, because the performance test opens thousands of local connections. After about three minutes the same command passed (26 of 26 file runs, 348 of 348). The same test had passed in the `npm test` run just before, and it passed in the GitHub CI on Linux (App CI #185, first attempt, no `ENOBUFS`); the error comes from the machine, not from the code.
 
 ### 5.2 Historical baseline (a)
 
@@ -233,7 +234,14 @@ Current develop state (b), 19 December 2026, Vitest 5.1.2, `npm test`:
 | `npm test` | memory | 6.8 | 42.0 | 65.8 |
 | `npm test` | SQLite | 11.4 | 45.6 | 54.2 |
 
-The table above is the historical run (a). In the first run with coverage of (b) the SQLite run gave an overall p95 of 101.4 ms (p50 17.9 ms, max 125.9 ms); the memory table of that run was not recorded.
+GitHub CI on Linux, App CI #185 (`develop` at 07e5d12, `npm run test:coverage` in the Backend job, so with the coverage tool switched on):
+
+| Run | Storage | Overall p50 (ms) | Overall p95 (ms) | Max (ms) |
+|---|---|---|---|---|
+| CI backend job | memory | 11.6 | 64.4 | 94.1 |
+| CI backend job | SQLite | 9.8 | 57.7 | 74.2 |
+
+The first table is the historical run (a). In the first run with coverage of (b) the SQLite run gave an overall p95 of 101.4 ms (p50 17.9 ms, max 125.9 ms); the memory table of that run was not recorded.
 
 The slowest endpoints are the forecast and the insights (p95 of 40 to 56 ms in the normal run). The result is about 10 times below the limit. The coverage tool slows the code, so the coverage run is higher; it is shown for completeness. Earlier runs (2 and 13 December 2026, Windows and Linux) gave an overall p95 of 31 to 52 ms.
 
@@ -246,7 +254,14 @@ Persistence of the SQLite data across a container restart is proven by two GitHu
 | App CI, job "Docker - build, persistence, and production auth check" (`.github/workflows/app-ci.yml`) | Builds the production image, starts a container with the named volume `sts-ci-data` mounted on `/data`, registers an account and creates a subscription, removes the container, starts a new container on the same volume, and reads the subscription with the same token | The data of the account and the subscription are still there after the container is replaced (log line: "SQLite persistence across container restart verified.") |
 | Compose smoke, job "docker compose up --build from a clean clone" (`.github/workflows/compose-smoke.yml`, PR #177) | Starts the stack from a clean checkout with `docker compose up --build`, writes data through the UI and API (including the password reset e-mail through Mailpit), runs `docker compose restart app`, then `docker compose down` and `docker compose up` with the volume `sts-data` kept, and verifies the data after each step with `scripts/compose_smoke.py` | The data survives a restart of the app container and a `down` / `up` of the whole Compose stack, because it lives in the `sts-data` volume |
 
-Evidence: the run pages and screenshots of both workflows for `develop` at 07e5d12f8029242cc1de39c4efc219cd8ac14fad are added to `docs/final/evidence/` (see section 13). The App CI job also ended green on pull request #180 after one re-run: the first attempt failed after 13 seconds with `429 Too Many Requests` from Docker Hub while pulling `node:22-alpine` (a rate limit of the registry, not a code problem).
+Evidence for `develop` at 07e5d12f8029242cc1de39c4efc219cd8ac14fad (both runs green, 18 December 2026, 14:36 UTC+3, after the merge of pull request #178):
+
+| Workflow run | Result | Link |
+|---|---|---|
+| Compose smoke #12 (57 s) | All steps passed: `docker compose up --build`; UI, API, SQLite and the reset e-mail through Mailpit; the SQLite file is on the data volume; data survives a restart of the app container; data survives `docker compose down` / `up` (volume kept); the step "Logs on failure" was skipped because nothing failed | https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072651 |
+| App CI #185, job "Docker - build, persistence, and production auth check" (34 s) | All steps passed: production image build; Node.js 22.13 or newer and the `sqlite3` CLI in the image; smoke test of container health, static UI, production auth (401) and SQLite persistence; clean-up | https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072666 |
+
+The App CI Docker job also ended green on pull request #180 after one re-run: the first attempt failed after 13 seconds with `429 Too Many Requests` from Docker Hub while pulling `node:22-alpine` (a rate limit of the registry, not a code problem).
 
 Known limit: on Render's free tier the disk is ephemeral, so the data is lost on a redeploy; the Docker volume is the answer to this limit.
 
@@ -260,6 +275,7 @@ Known limit: on Render's free tier the disk is ephemeral, so the data is lost on
 6. On Windows the long evidence paths of the repository cannot be written by Git (MAX_PATH). This does not affect the tests.
 7. PR #178 moved the backend test tools from Vitest 2.1.9 to Vitest 5.1.2 (merged). The coverage percentages of Vitest 5 are not comparable with those of Vitest 2 (see section 5.1); the historical numbers stay in the report as the record of the run on `main` at 07731e7.
 8. On Windows, running `npm test` and `npm run test:coverage` one right after the other can fail once with `ENOBUFS` because the local connection slots are used up for a few minutes (section 5.1). Waiting about three minutes before the second run avoids it; GitHub CI on Linux is not affected.
+9. The CI runs carry one non-blocking warning: "Node.js 20 is deprecated" for `actions/checkout@v4`, which GitHub runs on Node 24 anyway. It does not affect the product code or the test result. GitHub keeps run pages and artifacts for a limited time (90 days by default), so the totals of the runs are copied into this report.
 
 ## 13. Evidence
 
@@ -267,7 +283,10 @@ Known limit: on Render's free tier the disk is ephemeral, so the data is lost on
 |---|---|
 | Output of `npm test`, `npm run test:coverage` and `npm run build` on `develop` at 07e5d12 (19 December 2026) | Screenshots and logs, added to `docs/final/evidence/` |
 | Output of the same commands on `main` at 07731e7 (16 December 2026, historical) | Screenshots and logs, added to `docs/final/evidence/` |
-| CI runs for `develop` at 07e5d12: App CI (Backend, Frontend, Docker), Contract CI, E2E smoke, Compose smoke | Run pages and the artifacts `backend-coverage-report` and `frontend-coverage-report`; the links and the totals are added after the runs are checked against this report |
+| App CI #185 for `develop` at 07e5d12 (Backend, Frontend and Docker jobs, all green) | https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072666 ; the Backend job log shows 26 of 26 files, 348 of 348 tests and the coverage table 98.14 / 95.2 / 96.93 / 99.75, equal to section 5.1 |
+| Artifacts of App CI #185 | `backend-coverage-report` (197 KB) and `frontend-coverage-report` (286 KB), produced in the same run |
+| Compose smoke #12 for `develop` at 07e5d12 (green) | https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072651 |
+| Contract CI #381 and E2E smoke #105 for `develop` at 07e5d12 | Both green (same commit, 18 December 2026, 14:36 UTC+3), listed under Actions for the branch `develop` |
 | Detailed test plan and Sprint 3 history | `docs/sprint-3/backend-test-report.md` |
 | Contract | `api/openapi.yaml` v0.7.0 |
 | Final integrated release-candidate run | pending (section 9.2, part c) |
@@ -277,9 +296,9 @@ Known limit: on Render's free tier the disk is ephemeral, so the data is lost on
 | Acceptance criterion | Status |
 |---|---|
 | Backend suite green | Passed on the historical baseline (348 of 348, `main` at 07731e7) and on the current develop state (348 of 348, `develop` at 07e5d12); the final release-candidate run is pending |
-| Coverage above 50% proven (target 95% or more) | Proven on `develop` at 07e5d12: 98.14% statements, 95.20% branches, 96.93% functions, 99.75% lines (historical: 99.86 / 97.58 / 96.52 / 99.86); the CI gate shows the same kind of result |
+| Coverage above 50% proven (target 95% or more) | Proven on `develop` at 07e5d12: 98.14% statements, 95.20% branches, 96.93% functions, 99.75% lines (historical: 99.86 / 97.58 / 96.52 / 99.86); the CI run App CI #185 shows the same values and passed the 50% gate |
 | Integration test report merged | This page; the pull request is #180 (draft), review requested |
 | Regression tests for #155, #156, #160, #161 | The frontend tests are merged with the fixes (PRs #173 to #176); backend unchanged and green (section 9.2) |
-| Docker persistence across a restart verified | Proven by the CI workflows App CI (Docker) and Compose smoke (section 11); the run pages are added to the evidence |
+| Docker persistence across a restart verified | Proven by the CI workflows App CI (Docker) and Compose smoke, both green on `develop` at 07e5d12; the run links are in section 11 |
 | Backend test report updated with the final counts | Pending (after the final integrated run) |
 | Final integrated release-candidate run | Pending: SHA, commands and results are added here after the release merge |
