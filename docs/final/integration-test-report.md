@@ -1,7 +1,7 @@
 # Automated Integration Test Report: Backend, Database and API (Sprint 4)
 
 Owner: Baran Nayman (QA & Test Automation Engineer). Sprint 4 task: Backend / DB QA.
-Status: **DRAFT.** The baseline run on `main` (07731e7) is complete. The final run on the final candidate, the regression results for the Sprint 4 bugs and the Docker persistence proof are marked "pending" and are filled in when the fixes and the Docker environment are merged.
+Status: **DRAFT.** The report keeps three states of the code apart: (a) the historical baseline on `main` at 07731e7 (16 December 2026, Vitest 2.1.9); (b) the current `develop` state at 07e5d12f8029242cc1de39c4efc219cd8ac14fad (19 December 2026, Vitest 5.1.2), which contains all Sprint 4 fixes; (c) the final integrated release-candidate run, which is still pending and is recorded with its commit SHA after the release merge. The numbers of (a) are historical and are not the final acceptance.
 
 This report records how the backend, the database and the API contract are tested together, what the latest measurements are, which Sprint 3 and Sprint 4 bugs are protected by regression tests, and what is still open. The page `docs/sprint-3/backend-test-report.md` keeps the detailed test plan and the Sprint 3 history; this report is the formal Sprint 4 result.
 
@@ -23,15 +23,16 @@ This report records how the backend, the database and the API contract are teste
 
 ## 2. Test environment
 
-| Item | Baseline run (16 December 2026) |
-|---|---|
-| Commit under test | `main` at 07731e7 ("docs: add jury product demo script draft"). Since the tag Sprint-3 only documents changed, so the backend code is the one of the tag |
-| Machine | Windows 11 (version 26H2, build 26300.10251) laptop of the QA engineer (PowerShell 5.1) |
-| Node.js | v26.14.0 (the project requires 22.13 or newer) |
-| Test tools | Vitest 2.1.9, Supertest, v8 coverage |
-| Storage | Every test file runs twice: on in-memory storage and on SQLite (Node.js built-in SQLite, in-memory database) |
-| Mail | A fake mailer in the tests; no real SMTP server is used |
-| Final candidate | pending: commit hash and date are added when the Sprint 4 fixes are merged |
+| Item | (a) Historical baseline, 16 December 2026 | (b) Current develop state, 19 December 2026 |
+|---|---|---|
+| Commit under test | `main` at 07731e7 ("docs: add jury product demo script draft"); since the tag Sprint-3 only documents changed | `develop` at 07e5d12f8029242cc1de39c4efc219cd8ac14fad (merge of PR #178) |
+| Machine | Windows 11 (version 26H2, build 26300.10251) laptop of the QA engineer (PowerShell 5.1) | The same machine |
+| Node.js | v26.14.0 (the project requires 22.13 or newer) | v26.14.0 |
+| Test tools | Vitest 2.1.9, Supertest, v8 coverage | Vitest 5.1.2, Supertest, v8 coverage |
+| Install | `npm ci` | `npm ci`: 172 packages, 0 vulnerabilities |
+| Storage | Every test file runs twice: on in-memory storage and on SQLite (Node.js built-in SQLite, in-memory database) | The same; the two runs are now Vitest projects named memory and sqlite in `vitest.config.ts` |
+| Mail | A fake mailer in the tests; no real SMTP server is used | The same |
+| (c) Final release candidate | pending: the commit SHA and the date are added after the release merge | |
 
 ## 3. Why these are integration tests
 
@@ -56,9 +57,44 @@ npm run test:coverage                      # coverage report in coverage/
 npx vitest run tests/performance.test.ts   # NFR-PRF-01 only
 ```
 
-## 5. Results of the baseline run
+## 5. Results
 
-Measured on 16 December 2026 between 22:46 and 22:51 (UTC+3), on `main` at 07731e7.
+### 5.1 Current develop state (b)
+
+Measured on 19 December 2026 between 01:13 and 01:18 (UTC+3), on `develop` at 07e5d12f8029242cc1de39c4efc219cd8ac14fad, Windows 11, Node.js v26.14.0, Vitest 5.1.2. Backend files changed since the Sprint 3 state of `develop` (ee80a47): only `package.json`, `package-lock.json`, `vitest.config.ts` and the removed `vitest.workspace.ts` (PR #178); no file under `src/backend/src` or `src/backend/tests`.
+
+| Item | Result |
+|---|---|
+| Test files | 13 (26 file runs on the two storages): 26 passed |
+| Total test runs | **348 passed, 0 failed** (174 × 2 storages); the cases per file are the same as in section 5.2 |
+| Duration | 18.6 s for `npm test`, 26.4 s with coverage |
+| Type check (`npm run build`) | Passed (exit code 0) |
+| Coverage (v8) | 98.14% statements, 95.20% branches, 96.93% functions, 99.75% lines |
+
+Coverage per folder (current develop state):
+
+| Folder | Statements | Branches | Functions | Lines |
+|---|---|---|---|---|
+| src (app, config, errors, messages, types) | 100 | 100 | 100 | 100 |
+| src/auth | 98 | 91.17 | 91.66 | 100 |
+| src/db | 99.15 | 100 | 100 | 98.98 |
+| src/domain | 100 | 100 | 100 | 100 |
+| src/http | 97.05 | 95.37 | 97.18 | 100 |
+| src/mail | 96.55 | 73.68 | 94.11 | 96.42 |
+| src/rates | 100 | 100 | 100 | 100 |
+| src/repository | 98.92 | 94.59 | 100 | 100 |
+| src/services | 97.92 | 94.23 | 92.85 | 100 |
+
+The requirement is at least 50% and the target is 95% or more. Both are met. The only uncovered lines are `src/db/database.ts` line 14 and `src/mail/reminder-email.ts` line 12.
+
+Two remarks on these numbers:
+
+1. Vitest 5 counts coverage differently from Vitest 2, so the percentages of (b) cannot be compared with the historical ones of (a). The same figures (98.14 / 95.20 / 96.93 / 99.75) were obtained on Linux with Vitest 5 in a clean workspace, so with one Vitest version the result does not depend on the machine. With Vitest 2 the GitHub CI on Linux showed 99.86 / 97.59 / 96.58 / 99.86 and the Windows laptop 99.86 / 97.58 / 96.52 / 99.86, a small environment difference.
+2. One transient error was seen and is kept here on purpose. In the first `npm run test:coverage` right after `npm test`, one test (`contract-responses`, memory storage) failed with `connect ENOBUFS 127.0.0.1:65532` (347 passed, 1 failed). Windows had no free local connection slots for a moment, because the performance test opens thousands of local connections. After about three minutes the same command passed (26 of 26 file runs, 348 of 348). The same test had passed in the `npm test` run just before, and it passes in the GitHub CI on Linux; the error comes from the machine, not from the code.
+
+### 5.2 Historical baseline (a)
+
+Measured on 16 December 2026 between 22:46 and 22:51 (UTC+3), on `main` at 07731e7 with Vitest 2.1.9.
 
 | Item | Result |
 |---|---|
@@ -87,7 +123,7 @@ Test cases per file (each file runs on both storages):
 | subscription-service.test.ts | 10 | Name rules, repository rules, service errors |
 | Total per storage | 174 | |
 
-### 5.1 Coverage (v8)
+#### Coverage of the historical baseline (v8)
 
 | Metric | Result |
 |---|---|
@@ -116,7 +152,7 @@ The requirement is at least 50% and the target is 95% or more. Both are met. The
 |---|---|---|---|
 | API endpoints | api, features, dashboard-service, subscription-service | Create, read, update and delete; duplicate name; user isolation; dashboard summary; forecast; simulator; budget; insights | Passed |
 | Authentication | auth | Salted scrypt password hashes; signed session tokens; altered, foreign and expired tokens; sign-up, sign-in; same answer for unknown e-mail and wrong password; 5 failed sign-ins block an e-mail for 15 minutes; two sign-ups at the same moment give one account and one 409; a token of a missing account is rejected (#146, PR #147) | Passed |
-| Password reset | password-reset, password-reset-qa | 202 without a body for every address; one e-mail per address limit; link works once and expires after 30 minutes; older links stop working; only the SHA-256 of the token is stored; same-second sessions (A); two links at the same moment (B); link created while hashing (C); failed update leaves no half-applied state (D); overlapping old-password sign-in (E) | Passed |
+| Password reset | password-reset, password-reset-qa | 202 without a body for every address; at most 3 reset e-mails per address in 15 minutes (`MAX_RESET_REQUESTS` = 3); link works once and expires after 30 minutes; older links stop working; only the SHA-256 of the token is stored; same-second sessions (A); two links at the same moment (B); link created while hashing (C); failed update leaves no half-applied state (D); overlapping old-password sign-in (E) | Passed |
 | Reminders and notifications | reminders | Due reminders 1, 3 and 7 days ahead; schedule rules; free trial end; paused and cancelled are ignored; localized e-mails; settings API; test e-mail; failing SMTP gives a 500 problem without details; one e-mail per user and the same reminder never twice; retry after a failed send | Passed |
 | Database persistence | database | Data stays after the app is restarted inside the test (#65; the restart of a real Docker container is in section 11); values and ownership are checked by the schema; a failed transaction rolls back completely; exact prices without float drift; health check answers 503 when the database is gone | Passed |
 | Migrations | database | The schema is created once and its version is recorded; a database made by a newer version of the app is refused | Passed |
@@ -164,16 +200,20 @@ All errors are `application/problem+json` with a stable `code` and a localized t
 
 ### 9.2 Sprint 4 bugs #155, #156, #160, #161
 
-All four bugs are fixed in the browser code only (`browserNotify.ts`, `NotificationsDialog.tsx`, `styles.css`, i18n texts). The fixes are in the open pull requests #173 (#155), #174 (#156), #175 (#160) and #176 (#161), all into `develop`. No file in `src/backend` is changed by them. #155 and #160 happen only in the browser (Notification API, service worker, locks between tabs), so a backend test cannot reproduce them. Each fix has its own frontend regression test that fails on the old code.
+All four bugs are fixed in the browser code only (`browserNotify.ts`, `NotificationsDialog.tsx`, `styles.css`, i18n texts). #155 and #160 happen only in the browser (Notification API, service worker, locks between tabs), so a backend test cannot reproduce them. Each fix has its own frontend regression test that fails on the old code. The backend is unchanged by the four fixes. The statuses are kept apart in three parts.
 
-| Bug | Layer | Regression test (frontend, from the fix) | Backend impact | Status |
+**(a) Historical QA run, 16 December 2026.** The four fixes were then open pull requests #173 to #176. In a clean workspace they were merged together on top of `develop` (ee80a47): no conflict, no change under `src/backend`, 26 of 26 file runs and 348 of 348 backend tests, `npm run build` exit code 0, and, as stated by the author of the fixes, 269 frontend tests in that workspace (not measured by this report). This run is historical: the pull requests have been merged since then, and the frontend count has changed.
+
+**(b) Current develop state, 19 December 2026 (07e5d12f8029242cc1de39c4efc219cd8ac14fad).** The fixes are merged into `develop`: #173 (#155), #174 (#156), #175 (#160) and #176 (#161), together with #177 (Compose smoke workflow), #185, #186, #189 and #178 (Vitest 5). The backend suite on this state is the one of section 5.1: 348 of 348 tests, `npm run build` exit code 0. The frontend suite has 277 tests on this state (272 after #186 and 277 after #185, as counted by the reviewer in the review of PR #180); the frontend numbers belong to the frontend QA report (`docs/final/e2e-test-report.md`).
+
+| Bug | Layer | Regression test (frontend, merged with the fix) | Backend impact | Status on develop |
 |---|---|---|---|---|
-| #155 asynchronous notification error shows a success message | Frontend | `src/components/test-notification-late-error.test.tsx` (PR #173) | None. The backend already answers a failing mail server with 500 `INTERNAL_ERROR` without details (existing test in `reminders.test.ts`) | Backend unchanged; frontend test in the PR |
-| #156 closed permission prompt reported as blocked | Frontend (browser permission) | `src/components/dismissed-permission-prompt.test.tsx` (PR #174) | None | Backend unchanged; frontend test in the PR |
-| #160 two tabs duplicate the reminder notification | Frontend | `src/lib/notify-across-tabs.test.ts` (PR #175) | None. The backend never sends the same reminder twice in one run (existing test in `reminders.test.ts`) | Backend unchanged; frontend test in the PR |
-| #161 success message contrast (WCAG AA) | Frontend (CSS) | `src/success-message-contrast.test.ts` (PR #176) | None | Backend unchanged; frontend test in the PR |
+| #155 asynchronous notification error shows a success message | Frontend | `src/components/test-notification-late-error.test.tsx` (PR #173) | None. The backend already answers a failing mail server with 500 `INTERNAL_ERROR` without details (existing test in `reminders.test.ts`) | Merged; backend unchanged, 348 of 348 |
+| #156 closed permission prompt reported as blocked | Frontend (browser permission) | `src/components/dismissed-permission-prompt.test.tsx` (PR #174) | None | Merged; backend unchanged, 348 of 348 |
+| #160 two tabs duplicate the reminder notification | Frontend | `src/lib/notify-across-tabs.test.ts` (PR #175) | None. The backend never sends the same reminder twice in one run (existing test in `reminders.test.ts`) | Merged; backend unchanged, 348 of 348 |
+| #161 success message contrast (WCAG AA) | Frontend (CSS) | `src/success-message-contrast.test.ts` (PR #176) | None | Merged; backend unchanged, 348 of 348 |
 
-Backend check of the four fixes (QA run in a clean workspace on `develop` with PRs #173 to #176 merged together): the merge has no conflict, `git diff` shows no change under `src/backend`, 26 of 26 test file runs and 348 of 348 tests pass, and `npm run build` ends with exit code 0. The frontend numbers (269 of 269 tests, 57 of 57 E2E smoke tests) belong to the frontend QA report (`docs/final/e2e-test-report.md`). The final run on `main` after the release merge is still pending.
+**(c) Still pending: the final integrated release-candidate run.** After the release merge from `develop` to `main`, the backend commands of section 4 are run again on the release commit, and its SHA, the date and the results are recorded in this section and in section 14. Until then the numbers of (a) and (b) are not final acceptance.
 
 ## 10. Performance (NFR-PRF-01)
 
@@ -186,46 +226,60 @@ Requirement: 95% of requests answer in under 500 ms with 1,000 subscriptions. Th
 | `npm run test:coverage` | memory | 20.0 | 106.6 | 125.7 |
 | `npm run test:coverage` | SQLite | 23.4 | 108.2 | 126.6 |
 
+Current develop state (b), 19 December 2026, Vitest 5.1.2, `npm test`:
+
+| Run | Storage | Overall p50 (ms) | Overall p95 (ms) | Max (ms) |
+|---|---|---|---|---|
+| `npm test` | memory | 6.8 | 42.0 | 65.8 |
+| `npm test` | SQLite | 11.4 | 45.6 | 54.2 |
+
+The table above is the historical run (a). In the first run with coverage of (b) the SQLite run gave an overall p95 of 101.4 ms (p50 17.9 ms, max 125.9 ms); the memory table of that run was not recorded.
+
 The slowest endpoints are the forecast and the insights (p95 of 40 to 56 ms in the normal run). The result is about 10 times below the limit. The coverage tool slows the code, so the coverage run is higher; it is shown for completeness. Earlier runs (2 and 13 December 2026, Windows and Linux) gave an overall p95 of 31 to 52 ms.
 
 ## 11. Docker container persistence across a restart
 
-Status: pending. Mona prepares the Docker environment (`docker compose up --build`). The procedure to prove persistence is:
+Persistence of the SQLite data across a container restart is proven by two GitHub Actions workflows of the repository. They run on a Linux runner, not on the QA laptop (Docker is not installed on it).
 
-1. Start the application from a clean clone with `docker compose up --build` and wait for the health check.
-2. Register an account, add two subscriptions and save the notification settings.
-3. Stop and start the container (`docker compose restart`, then once with `docker compose down` and `docker compose up` without removing the volume).
-4. Sign in again and check that the account, the subscriptions and the settings are still there.
-5. Check the health check answer and the schema version.
+| Workflow (job) | What it does | What it proves |
+|---|---|---|
+| App CI, job "Docker - build, persistence, and production auth check" (`.github/workflows/app-ci.yml`) | Builds the production image, starts a container with the named volume `sts-ci-data` mounted on `/data`, registers an account and creates a subscription, removes the container, starts a new container on the same volume, and reads the subscription with the same token | The data of the account and the subscription are still there after the container is replaced (log line: "SQLite persistence across container restart verified.") |
+| Compose smoke, job "docker compose up --build from a clean clone" (`.github/workflows/compose-smoke.yml`, PR #177) | Starts the stack from a clean checkout with `docker compose up --build`, writes data through the UI and API (including the password reset e-mail through Mailpit), runs `docker compose restart app`, then `docker compose down` and `docker compose up` with the volume `sts-data` kept, and verifies the data after each step with `scripts/compose_smoke.py` | The data survives a restart of the app container and a `down` / `up` of the whole Compose stack, because it lives in the `sts-data` volume |
 
-The result, the commands and the screenshots are added here. Known limit: on Render's free tier the disk is ephemeral, so the data is lost on a redeploy; the Docker volume is the answer to this limit.
+Evidence: the run pages and screenshots of both workflows for `develop` at 07e5d12f8029242cc1de39c4efc219cd8ac14fad are added to `docs/final/evidence/` (see section 13). The App CI job also ended green on pull request #180 after one re-run: the first attempt failed after 13 seconds with `429 Too Many Requests` from Docker Hub while pulling `node:22-alpine` (a rate limit of the registry, not a code problem).
+
+Known limit: on Render's free tier the disk is ephemeral, so the data is lost on a redeploy; the Docker volume is the answer to this limit.
 
 ## 12. Known limits and open points
 
-1. The three Sprint 4 browser bugs are tested end to end by the frontend QA, not by this report.
+1. The four Sprint 4 bugs (#155, #156, #160, #161) are browser bugs. They are tested by the frontend QA (unit tests of each fix and the E2E smoke run), not by this report; this report shows that the backend is unchanged and green.
 2. `NotificationService.runOnce()` is not safe for two calls at the same moment: in a test with a slow mailer, two simultaneous runs send the same reminder twice. The real server does not do this: `src/server.ts` starts a run only when the previous one has ended (`running` flag), and `server.ts` is not part of the unit tests. This is a hardening note for a future version (for example, if two server instances share one database), not a Sprint 4 defect. It is why the planned regression tests do not include two simultaneous runs.
-3. `npm audit` reports 11 vulnerabilities (6 moderate, 1 high, 4 critical) in development dependencies; the production dependencies have none at the time of the Sprint 3 check. The count is rechecked at the final candidate.
+3. `npm audit`: 11 development-dependency vulnerabilities (6 moderate, 1 high, 4 critical) were reported before PR #178. On `develop` at 07e5d12 `npm ci` in `src/backend` reports 0 vulnerabilities. The count is checked again at the final candidate.
 4. Only GET endpoints are measured for performance; sign-up and sign-in (password hashing) are not.
 5. The tests use a fake mailer. Real e-mail delivery on the live Render URL is checked by Mona.
 6. On Windows the long evidence paths of the repository cannot be written by Git (MAX_PATH). This does not affect the tests.
-7. Pull request #178 moves the backend test tools from Vitest 2.1.9 to Vitest 5.1.2 to clear the Dependabot alerts. A QA run of `develop` with #178 merged gives 26 of 26 file runs, 348 of 348 tests and `npm run build` exit code 0. The coverage numbers change because the new coverage provider counts differently: 98.14% statements, 95.20% branches, 96.93% functions, 99.75% lines (still far above the 50% requirement and the 95% target). If #178 is merged before the final candidate, sections 2, 5 and 10 are replaced with the numbers of the final run; the baseline above stays as the record of the run on `main` at 07731e7.
+7. PR #178 moved the backend test tools from Vitest 2.1.9 to Vitest 5.1.2 (merged). The coverage percentages of Vitest 5 are not comparable with those of Vitest 2 (see section 5.1); the historical numbers stay in the report as the record of the run on `main` at 07731e7.
+8. On Windows, running `npm test` and `npm run test:coverage` one right after the other can fail once with `ENOBUFS` because the local connection slots are used up for a few minutes (section 5.1). Waiting about three minutes before the second run avoids it; GitHub CI on Linux is not affected.
 
 ## 13. Evidence
 
 | Evidence | Where |
 |---|---|
-| Baseline run output (`npm test`, `npm run test:coverage`, `npm run build`) | Screenshots and logs of 16 December 2026, added to `docs/final/evidence/` with the final run |
+| Output of `npm test`, `npm run test:coverage` and `npm run build` on `develop` at 07e5d12 (19 December 2026) | Screenshots and logs, added to `docs/final/evidence/` |
+| Output of the same commands on `main` at 07731e7 (16 December 2026, historical) | Screenshots and logs, added to `docs/final/evidence/` |
+| CI runs for `develop` at 07e5d12: App CI (Backend, Frontend, Docker), Contract CI, E2E smoke, Compose smoke | Run pages and the artifacts `backend-coverage-report` and `frontend-coverage-report`; the links and the totals are added after the runs are checked against this report |
 | Detailed test plan and Sprint 3 history | `docs/sprint-3/backend-test-report.md` |
 | Contract | `api/openapi.yaml` v0.7.0 |
-| Final run on the final candidate | pending |
+| Final integrated release-candidate run | pending (section 9.2, part c) |
 
 ## 14. Acceptance checklist
 
 | Acceptance criterion | Status |
 |---|---|
-| Backend suite green | Passed on the baseline (348 of 348); final run pending |
-| Coverage above 50% proven (target 95% or more) | Proven: 99.86% statements, 97.58% branches |
-| Integration test report merged | This page; merge pending |
-| Regression tests for #155, #156, #160 | Frontend tests are in PRs #173 to #175; backend unchanged and green (348 of 348); final run on `main` pending |
-| Docker persistence across a restart verified | Pending (Mona) |
-| Backend test report updated with the final counts | Pending (after the final run) |
+| Backend suite green | Passed on the historical baseline (348 of 348, `main` at 07731e7) and on the current develop state (348 of 348, `develop` at 07e5d12); the final release-candidate run is pending |
+| Coverage above 50% proven (target 95% or more) | Proven on `develop` at 07e5d12: 98.14% statements, 95.20% branches, 96.93% functions, 99.75% lines (historical: 99.86 / 97.58 / 96.52 / 99.86); the CI gate shows the same kind of result |
+| Integration test report merged | This page; the pull request is #180 (draft), review requested |
+| Regression tests for #155, #156, #160, #161 | The frontend tests are merged with the fixes (PRs #173 to #176); backend unchanged and green (section 9.2) |
+| Docker persistence across a restart verified | Proven by the CI workflows App CI (Docker) and Compose smoke (section 11); the run pages are added to the evidence |
+| Backend test report updated with the final counts | Pending (after the final integrated run) |
+| Final integrated release-candidate run | Pending: SHA, commands and results are added here after the release merge |
