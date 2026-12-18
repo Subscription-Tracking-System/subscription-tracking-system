@@ -2,8 +2,8 @@
 
 **Project:** Subscription Tracking System – Team 5  
 **Owner:** Berrin Şule Güneş – Product Owner  
-**Updated:** 16 December 2026  
-**Status:** Working checklist – final sign-off is blocked by outstanding engineering and QA evidence.
+**Updated:** 18 December 2026  
+**Status:** Working checklist – engineering fixes are merged and independently tested in local candidates; final release sign-off remains blocked by QA/report and device/deployment evidence.
 
 This checklist is the Product Owner's release gate. A checkbox may be marked complete only when the linked GitHub evidence, final-candidate commit, or recorded test result exists.
 
@@ -13,7 +13,7 @@ This checklist is the Product Owner's release gate. A checkbox may be marked com
 - [x] Product backlog aligned with final MVP scope in `docs/sprint-3/PRODUCT-BACKLOG.md`.
 - [x] Sprint 4 status addendum added to `docs/sprint-3/MVP-Validation-Report.md` in PR #172.
 - [x] Jury demo click path and Render-asleep Docker fallback drafted in `docs/sprint-4/Jury-Product-Demo-Script.md`.
-- [x] PR #172 received an approval review from `eceKocakk`; latest head CI passed. Merge remains a repository/team action.
+- [x] PR #172 approved by `eceKocakk` and merged on 17 December 2026.
 - [ ] Final release-candidate commit SHA recorded consistently in the validation report and demo sign-off.
 
 ## 2. Engineering defect closure
@@ -22,20 +22,20 @@ The following issues were OPEN at the 16 December 2026 GitHub status check. Do n
 
 | Issue | Required evidence | Status |
 |---|---|---|
-| #155 | Async notification failure shows failure feedback, not success; regression test passes | FIX PR #173 OPEN; QA/device retest pending |
-| #156 | Dismissed permission prompt remains distinguishable from denied; retry behavior tested | FIX PR #174 OPEN; QA retest pending |
-| #160 | Concurrent tabs cannot create duplicate reminder requests; regression test passes | FIX PR #175 OPEN; physical Android check pending |
-| #161 | Final success-state text contrast is at least 4.5:1; accessibility retest recorded | FIX PR #176 OPEN; independent QA retest pending |
+| #155 | Async notification failure shows failure feedback, not success; regression test passes | PR #173 MERGED; independent QA PASS; linked issue still open pending release verification |
+| #156 | Dismissed permission prompt remains distinguishable from denied; retry behavior tested | PR #174 MERGED; independent QA PASS; linked issue still open pending release verification |
+| #160 | Concurrent tabs cannot create duplicate reminder requests; regression QA PASS; PR #175 MERGED; physical Android check pending |
+| #161 | Final success-state text contrast is at least 4.5:1; accessibility retest recorded | PR #176 MERGED; independent pixel QA PASS (min 4.768:1); axe incomplete observations and physical Android remain open |
 
-- [ ] Parent tracking issue #163 closed after all four defects are independently verified.
+- [ ] Parent #163 and linked defect tickets closed after final release-candidate verification; code fixes #173–#176 are merged and independent desktop/emulation QA passed.
 - [ ] Frontend coverage is at least 50% and reported (95% remains the stated target).
-- [ ] axe-core reports zero violations on the affected screens.
+- [ ] Accessibility gate closed: PRs #185/#186 are merged for new findings #182/#183, but final axe acceptance remains INCOMPLETE because 152 node observations were inconclusive; physical Android is NOT VERIFIED.
 
 ## 3. Formal QA evidence
 
-- [ ] Integration report delivered at `docs/final/integration-test-report.md` and linked from #166.
+- [ ] Integration report delivered at `docs/final/integration-test-report.md` and linked from #166 (file not found on checked main/report commit).
 - [ ] Integration report records final-candidate SHA, environment, commands, test totals, pass/fail results, coverage, and limitations.
-- [ ] E2E report delivered at `docs/final/e2e-test-report.md` and linked from #167.
+- [ ] E2E report draft and selected evidence exist at commit `88d7a0aeb7ef40ccd66ef311b900ccfd32402d88`; update final traceability (PR #173–#176, #185/#186, #189), remove stale status, and merge/link from #167.
 - [ ] E2E report records browser/device matrix, screenshots or logs, regression results, frontend coverage, and accessibility results.
 - [ ] Auth, password reset, subscriptions, reminders/notifications, migrations, and persistence are covered by the final-candidate test evidence.
 
@@ -64,7 +64,7 @@ The following issues were OPEN at the 16 December 2026 GitHub status check. Do n
 
 The final report may be marked **PASS** only when the required final-candidate workflows pass and all mandatory QA evidence is attached. If any required defect remains open or a test is unavailable, record **PASS WITH OBSERVATIONS** or **NOT READY**, list the exact gap, and do not imply that the release gate has passed.
 
-**Current decision:** NOT READY FOR FINAL SIGN-OFF – documentation is prepared, but defect closure, formal QA reports, final-candidate manual validation, and demo rehearsal remain outstanding.
+**Current decision:** NOT READY FOR FINAL SIGN-OFF – core code fixes and E2E smoke stabilization are merged, but integration report is missing, E2E report remains a draft, accessibility observations/device validation are incomplete, and final deployment/manual demo rehearsal is not evidenced.
 
 
 ## 7. CI findings recorded on 16 December 2026
@@ -80,3 +80,33 @@ Evidence: [E2E smoke run #74](https://github.com/Subscription-Tracking-System/su
 - [x] E2E smoke rerun #75 is green on the current PR head; Contract CI #349 and App CI #155 are also green.
 - [ ] Run #74's US-03 timing/root-cause explanation is documented; run #75 passing is recorded, but the underlying timing hypothesis remains unproven.
 - [ ] Dependency audit findings are reviewed and remediation/exception decisions recorded.
+
+
+## 8. Updated status — 18 December 2026
+
+### Merged engineering and test changes
+- [x] PR #172 merged (PO validation addendum and checklist baseline).
+- [x] PRs #173, #174, #175 and #176 merged; independent QA approved each fix. Linked defect issues #155, #156, #160 and #161 remain open pending release-level verification/closure.
+- [x] PR #185 merged for Quick Start partial-success contrast finding #182.
+- [x] PR #186 merged for invalid dialog semantics finding #183.
+- [x] PR #189 merged to replace fixed 450 ms budget-dialog sleep with a bounded wait. Independent QA confirmed 57/57 under normal and injected 900 ms, 1.5 s and 5 s budget response delays.
+- [x] The current PO documentation branch passed Contract CI #350, App CI #156 and E2E smoke #76.
+- [x] E2E report draft at commit `88d7a0aeb7ef40ccd66ef311b900ccfd32402d88` records the six-fix local candidate: 277/277 frontend tests, 57/57 Chromium smoke, production build pass, statements/lines 97.53%, branches 90.34%, functions 89.10%.
+
+### Remaining release gates
+- [ ] Integration report #166: `docs/final/integration-test-report.md` was not found on the checked main branch or the E2E report commit. Require the report, final candidate SHA, commands, test counts, backend coverage and persistence/auth evidence.
+- [ ] E2E report #167: current artifact is explicitly a DRAFT and has no release SHA. Update and merge it after final candidate is fixed.
+- [ ] Accessibility: PR #185 measured Quick Start saved text at 7.684:1 in the combined local candidate; PR #186 corrected dialog semantics. However axe still has 152 inconclusive node observations in the reported six-PR candidate. Do not call the zero-violation gate complete.
+- [ ] Physical Android notification and OS-banner verification; current evidence is desktop Chromium/Pixel emulation only.
+- [ ] Confirm dependency-audit findings from run #74 have documented remediation or accepted exceptions.
+- [ ] Re-run integration, unit, E2E and accessibility suites on one identified release-candidate SHA after all merges.
+- [ ] Perform live Render and clean Docker Compose rehearsal; verify password-reset email path and exact ports.
+- [ ] Rehearse jury demo and record outcome.
+- [ ] Close #163, #155/#156/#160/#161, #182/#183 only after release-candidate evidence is attached.
+
+Evidence:
+- [PR #172](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/172)
+- [PR #173](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/173) · [#174](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/174) · [#175](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/175) · [#176](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/176)
+- [PR #185](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/185) · [#186](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/186) · [#189](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/189)
+- [E2E report draft](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/88d7a0aeb7ef40ccd66ef311b900ccfd32402d88/docs/final/e2e-test-report.md)
+- [E2E QA issue #167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) · [Integration QA issue #166](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/166)
