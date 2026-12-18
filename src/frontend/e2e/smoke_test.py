@@ -210,10 +210,15 @@ async def main():
         # 4: savings assistant: two music subscriptions
         check('4 same-category suggestion', await pg.locator('[data-testid=insight-SAME_CATEGORY]').count() == 1)
         # 7: budget warning and exceeded
-        await pg.click('button:has-text("Set budget")'); await pg.fill('#b-amount', '250'); await pg.click('.modal button[type=submit]'); await settle()
+        # The dialog closes only after PUT /budget and the dashboard refresh have finished, so wait for that
+        # instead of a fixed delay (E2E smoke run #94 checked while the second save was still in flight).
+        async def save_budget():
+            await pg.click('.modal button[type=submit]')
+            await pg.wait_for_selector('.overlay', state='detached', timeout=15000); await settle(150)
+        await pg.click('button:has-text("Set budget")'); await pg.fill('#b-amount', '250'); await save_budget()
         check('7 budget warning from 80%', 'close to your budget' in await text('[data-testid=budget]'), await text('[data-testid=budget]'))
-        await pg.click('[data-testid=budget] >> text=Change'); await pg.fill('#b-amount', '200'); await pg.click('.modal button[type=submit]'); await settle()
-        check('7 budget exceeded', 'Budget exceeded' in await text('[data-testid=budget]'))
+        await pg.click('[data-testid=budget] >> text=Change'); await pg.fill('#b-amount', '200'); await save_budget()
+        check('7 budget exceeded', 'Budget exceeded' in await text('[data-testid=budget]'), await text('[data-testid=budget]'))
         check('4 budget exceeded suggestion', await pg.locator('[data-testid=insight-BUDGET_EXCEEDED]').count() == 1)
         await shot('features-dashboard')
         # 3: calendar
