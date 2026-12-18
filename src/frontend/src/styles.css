@@ -399,7 +399,9 @@ h1,h2,.section-title{text-wrap:balance}
   /* a blurred ancestor would become the containing block of the fixed tab bar: keep the top bar solid here */
   .topbar{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;position:static}
   .topbar .wrap{flex-wrap:wrap}
-  .controls{flex-wrap:nowrap;width:100%;justify-content:space-between;gap:6px}
+  /* #193: wrap instead of overflowing; below ~375 CSS px (320 px phones, 400% zoom) the last controls move to a
+     second row, so Sign out stays on screen without horizontal scrolling (WCAG 1.4.10). */
+  .controls{flex-wrap:wrap;width:100%;justify-content:space-between;gap:6px}
   .controls .icon-btn,.palette-btn{width:38px;height:38px;min-height:38px;padding:0;justify-content:center}
   .controls .seg button{padding:5px 10px}
   .controls .select{padding:8px 26px 8px 10px;background-position:right 9px center}
@@ -410,7 +412,7 @@ h1,h2,.section-title{text-wrap:balance}
   .nav button{flex-direction:column;gap:2px;padding:6px 2px;min-height:52px;border-radius:16px;font-size:11.5px}
   .nav-txt{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .toast-box{bottom:96px}
-  .controls{gap:8px}
+  .controls{gap:8px 4px} /* #193: 4 px minimum between controls keeps 354-374 px phones on one row; space-between spreads the rest */
   .palette-btn{padding:0 10px}
   .palette-btn kbd{display:none}
 }

@@ -254,6 +254,21 @@ async def main():
         await pg.set_viewport_size({'width': 390, 'height': 844}); await nav(2); await settle(200)
         check('mobile 390 px: no horizontal scroll', await pg.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'))
         await shot('mobile-list')
+        # #193: at 320 CSS px (a small phone, or 1280 px at 400% zoom) the header wraps instead of pushing
+        # Sign out off screen (WCAG 1.4.10); 320 x 240 is the 400% zoom viewport of a 1280 x 960 window.
+        for vw, vh in ((320, 800), (320, 240)):
+            await pg.set_viewport_size({'width': vw, 'height': vh}); await nav(1); await settle(250)
+            await pg.evaluate('window.scrollTo(0, 0)')
+            reflow = await pg.evaluate('''() => {
+              const de = document.documentElement, so = document.querySelector('button[aria-label="Sign out"]');
+              const r = so.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+              return { noScroll: de.scrollWidth <= de.clientWidth, inside: r.left >= 0 && r.right <= de.clientWidth, onTop: so.contains(hit) };
+            }''')
+            await pg.focus('.topbar select'); await pg.keyboard.press('Tab')
+            tab_ok = await pg.evaluate('document.activeElement.getAttribute("aria-label") === "Sign out" && window.scrollX === 0')
+            check(f'#193 {vw}x{vh}: no horizontal scroll, Sign out on screen and reachable by Tab',
+                  reflow['noScroll'] and reflow['inside'] and reflow['onTop'] and tab_ok, f'{reflow} tab_ok={tab_ok}')
+        await shot('mobile-320-header')
 
         unexpected = [e for e in errors if '409' not in e and '401' not in e]
         check('no unexpected console or page errors (the 409 and the wrong-password 401 are expected)', not unexpected, str(unexpected))

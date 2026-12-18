@@ -254,3 +254,15 @@ work out a colour behind the glass), so the pixel check is the one that decides.
 
 Test: `src/success-message-contrast.test.ts` reads the colours from `styles.css` and checks the ratios, including
 `#CBCAD3`.
+
+## Narrow screens: the signed-in header reflows (#193)
+
+At 320 CSS px (a small phone, or a 1280 x 960 window at 400% zoom) the header controls (search, theme, notifications,
+language, base currency, Sign out) needed about 346 px on a 292 px row. The phone rule kept them on one row, so the
+page was 360 px wide and Sign out sat off screen (WCAG 2.2 SC 1.4.10).
+
+- On phones (`max-width:620px`) the controls may wrap; at 320 px the base currency and Sign out move to a second row,
+  in the same reading and Tab order. The column gap is 4 px minimum, so 360 px and wider phones keep a single row;
+  375 px and wider look the same as before.
+- Tests: `src/header-reflow.test.ts` (rules) and two `#193` checks in `e2e/smoke_test.py` (320 x 800 and 320 x 240:
+  no horizontal scroll, Sign out on screen, on top and reached by Tab from the currency selector).
