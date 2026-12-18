@@ -137,3 +137,29 @@ Evidence:
 
 ### Updated release decision
 **NOT READY FOR FINAL SIGN-OFF.** The budget-smoke timing issue is fixed and #189's merge CI is green. The remaining blockers are final candidate assembly and reruns, #178/#181 review outcomes, draft QA reports (#180/#184), persistence proof, physical Android verification, and live/Docker jury-demo rehearsal.
+
+
+## 10. Additional team evidence — 18 December 2026
+
+### SonarCloud PR #181 review disposition
+- [x] Mona reports the SonarCloud integration PR was opened and all 8 CI checks passed; secretless authentication is configured.
+- [ ] Furkan's review is **CHANGES_REQUESTED**, not approval. The review identifies a concrete `sonar-project.properties` formatting defect: `,**/*.png` is on a separate property line and therefore is not part of `sonar.exclusions`. Move it onto the exclusions value and terminate the file with a newline.
+- [ ] The PR targets `develop`, while the SonarCloud workflow currently triggers only for pull requests/pushes to `main`. This explains why the PR dashboard says **Not analyzed**; the previously observed Quality Gate belongs to an earlier commit. PO decision: prefer adding `develop` to the pull-request trigger so the Sprint 4 changes can be analyzed before develop is merged to main. If the SonarCloud plan cannot analyze PRs to develop, explicitly document that limitation and require a fresh main analysis after integration.
+- [ ] Consider `sonar.coverage.exclusions=prototype/**,scripts/**` so untested utility Python files do not artificially count as zero-coverage product code; confirm scope with QA before adopting.
+- [ ] Mona's later message says all 8 CI checks passed and she will run final static analysis after merge. This is not yet evidence of a fresh analysis on the current PR head: the dashboard still displayed "Not analyzed". Require a current analysis ID/result and Quality Gate on the integrated revision.
+- [ ] #181 is not approved/merged at this checklist update; do not mark SonarCloud acceptance complete.
+
+### Dependency tooling PR #178
+- [x] Mona has submitted approval on #178 (review record shows APPROVED).
+- [ ] PR #178 remains open in the repository at this check. Merge and post-merge CI are still required before counting the dependency upgrade as integrated.
+- [x] The PR's own report states production dependencies are unchanged and `npm audit --omit=dev` returned zero findings for frontend/backend; the proposed Vite/Vitest updates clear the reported development-tool alerts in the PR environment.
+
+### Quick Start wording PR #188
+- [ ] #188 remains open at this check, with three reported regression cases for singular/plural English labels, Turkish wording, and partial-save retry behavior. Include in the final release only after review/merge and CI; the issue is P3 and not a data-integrity defect.
+
+### Current PO checklist PR #190
+- [x] Updated this checklist with the team's latest review evidence and decisions.
+- [ ] The newest checklist commit is `b943f71f97b9f5ce1b7219d1e1e4f301d8b77de4`. Contract CI #375 passed; App CI #179 and E2E smoke #99 were still in progress at the latest check. Do not describe all checks as green until those runs finish.
+- [ ] Reviewer approval and merge of #190 remain pending.
+
+**Current release decision remains NOT READY FOR FINAL SIGN-OFF.** #189's timing fix is merged and independently validated. Remaining gates include the requested #181 corrections plus a fresh SonarCloud analysis, merge/post-merge validation of #178 and decision/validation for #188, final integration/E2E reports, Docker persistence, physical Android verification, and live/demo rehearsal.
