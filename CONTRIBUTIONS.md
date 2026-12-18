@@ -227,3 +227,4 @@ PR #19 (Supplementary QA Plan)
 - Independently [approved #188](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/188#pullrequestreview-6414904482) after bilingual retry and toast checks. Automated desktop keyboard and focus checks are separate from manual assistive-technology verification.
 
 - Integrated bilingual browser regressions into E2E smoke and prepared a separate [failing #160 command](docs/final/regression-drafts/README.md). Documented native Chrome zoom overflow at 400%.
+- Completed the [contrast follow-up](docs/final/evidence/167/contrast-samples-07e5d12.csv), reported #193 and prepared isolated #160/#193 retests, coverage reporting and a [single-command QA evidence workflow](docs/final/handover.md). Documented the partial Narrator observation and requested a scope decision or another verifier.

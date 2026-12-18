@@ -6,6 +6,8 @@ Independent QA · 18 December 2026 · [Report task #167](https://github.com/Subs
 
 ## 1. Executive Summary
 
+[Handover and gates](handover.md) · [Coverage](frontend-coverage.md) · [RTM](../sprint-3/FRONTEND_RTM.md) · [Contributions](../../CONTRIBUTIONS.md#sprint-4)
+
 **18 December 2026 · Integrated develop `07e5d12f8029242cc1de39c4efc219cd8ac14fad` · HOLD.** This is the only current candidate in this update. Release SHA and freeze lift remain unconfirmed. [Integrated evidence](evidence/167/07e5d12/README.md) supersedes all historical results below. Backend and frontend builds passed, Vitest 277/277 and smoke 57/57 passed. The supplemental browser run timed out on S4-D160. Focused follow-up found duplicate requests in 8/10 account switches. Accessibility remains incomplete and physical Android is NOT VERIFIED.
 
 **Historical six-fix local candidate, six PRs.** All 277 Vitest cases and 57 Chromium checks passed. The production build passed. The two success messages cleared 4.5:1 in all sampled views. No violations were detected in 48 targeted axe scans. Accessibility acceptance remains **INCOMPLETE**. Physical Android is **NOT VERIFIED**. There is no release SHA.
@@ -111,6 +113,12 @@ The [57 individual checks](evidence/167/smoke.csv) follow the order in [smoke_te
 
 [Contrast review queue](evidence/167/contrast-review-07e5d12.csv) matches all 152 unique view and selector pairs to the geometry records. Of these, 18 success messages have separate pixel samples, 48 are Quick Start currency or billing cycle selects, and 86 are other text observations. No axe classification changed.
 
+**Automated contrast follow-up, 18 December.** [Pixel measurements](evidence/167/contrast-samples-07e5d12.csv) cover the 152 distinct view/selector pairs in the 48 scans. We reused 18 matching success samples from the same SHA and sampled the other 134 in Chromium using the same locale, viewport, theme, surface and UI state. No human visual measurement or screen-reader inference is included. The minimum ratios were 4.7684:1 for the 18 success observations, 15.645:1 for 48 enabled selects and 4.6385:1 for the remaining 86. Lowest was the Reminders help text in English, 393 px, light glass, foreground RGB (81,80,110) on sampled RGB (200,200,208).
+
+The [probe](regression-drafts/contrast.py) reads computed opaque foreground color, takes element screenshots with and without text fill, and uses the least favorable background at pixels changing by more than 30 channel levels. The separate 4.5:1 numerical screen was met in every sample. Gradient shifts, native rendering, untested states and the pixel-selection threshold limit inference. The axe engine still reported 152 incomplete observations. Retain them for reviewer disposition with the measured evidence.
+
+**New harness checks on the known defective build.** [Five same-account controls](evidence/167/retest-check-07e5d12/controls.txt) passed. Of three new instrumented switches, two duplicated and one timed out. These are separate from the original 8/10 and 2/3 evidence. [Reflow](evidence/167/retest-check-07e5d12/reflow.csv) reproduced overflow in 16/16 views. Neither finding is cleared.
+
 **Historical six-fix.** [48 targeted scans](evidence/167/six-matrix.csv) detected zero violations. Quick Start measured at least 7.684:1 (20 axe passes, four incomplete). Reminders measured at least 4.768:1 (10 passes, 14 incomplete). Both dialog rules passed in 24/24 configurations. [Focus and keyboard results](evidence/167/six-dialogs.json) cover four dialog flows in both languages.
 
 [All 152 incomplete node observations](evidence/167/six-incomplete.csv) retain their original axe classification. Separate rendered text samples met 4.5:1, with a minimum of 4.6385:1 across all sampled labels and controls. Sampling cannot rule out clipping, occlusion or platform-specific rendering. Accessibility remains INCOMPLETE.
@@ -174,10 +182,10 @@ Prompt dismissal and worker rejection were controlled. The cross-tab guarantee r
 | Build and smoke | PASS 57/57 | Confirm release revision |
 | #163 | FAIL S4-D160 | Resolve duplicates and retest before closure |
 | Coverage | Minimum met, targets missed | See section 11 |
-| Automated accessibility | 0 detected axe violations, 152 incomplete | Review individual contrast targets |
+| Automated accessibility | 0 detected axe violations, 152 incomplete | Review supplemental measurements and retain incomplete cases |
 | Manual Narrator | PARTIAL / NOT VERIFIED | Await PO scope decision or independent verification |
 | Reflow | [#193](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193) open | Retest the header at 320 CSS px and native 400% zoom after correction |
-| Android | NOT VERIFIED | Verify deployment and device or obtain approved limitation |
+| Android | NOT VERIFIED | Verify the active SHA and device or obtain explicit PO approval for the limitation |
 | #167 | Draft | Confirm scope and freeze, rerun changed candidate, merge and link after acceptance |
 
 ## 16. QA Conclusion

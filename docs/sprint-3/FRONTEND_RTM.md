@@ -288,3 +288,5 @@ Earlier rows preserve the four-PR baseline. IDs below reference reruns of the sa
 | #187 | Independent PASS only on 15d86a2 | #188 |
 | Windows Narrator | PARTIAL / NOT VERIFIED. Quick Start heading heard, dialog role unconfirmed. Remaining speech and focus checks outstanding. | [#167 follow-up](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167#issuecomment-7850491411) |
 | Header reflow | 16/16 affected at 320 CSS px including native 400% zoom | [#193 evidence](../final/evidence/167/reflow-07e5d12/README.md) |
+| Automated contrast follow-up | 134 new and 18 reused samples, minimum 4.6385:1. All 152 axe observations remain incomplete. | [Measurements](../final/evidence/167/contrast-samples-07e5d12.csv) |
+| Final run | HOLD pending agreed SHA and remaining gates | [Commands and owners](../final/handover.md) · [Coverage](../final/frontend-coverage.md) |

@@ -1,0 +1,20 @@
+﻿# Frontend coverage · 18 December 2026 · HOLD
+
+**Verified baseline** `07e5d12f8029242cc1de39c4efc219cd8ac14fad`. Local detached production candidate, Node 22.17.0, locked dependencies, Vitest and V8 coverage 5.1.2. [Raw totals](evidence/167/07e5d12/coverage.json) · [E2E report](e2e-test-report.md) · [Retest workflow](handover.md).
+
+| Metric | Covered | Total | Uncovered | Coverage | 50% minimum | 95% target |
+|---|---:|---:|---:|---:|---|---|
+| Lines | 1,470 | 1,560 | 90 | 94.23% | Met | Below |
+| Statements | 1,992 | 2,199 | 207 | 90.58% | Met | Below |
+| Branches | 1,341 | 1,549 | 208 | 86.57% | Met | Below |
+| Functions | 620 | 679 | 59 | 91.31% | Met | Below |
+
+All 21 files and 277 tests passed. The separate Chromium smoke run passed 57/57. Browser probes and manual tests do not contribute to these V8 counts. The branch metric is the lowest and remains above the mandatory floor. Coverage does not resolve #160 or #193.
+
+From src/frontend after npm ci, run `npm run test:coverage -- --no-file-parallelism --testTimeout=30000`. The full workflow archives the candidate totals separately.
+
+## Historical context
+
+[Four-fix baseline](evidence/167/coverage.json) measured 3,085/3,163 statements and lines, 90.46% branches and 89.10% functions. [Six-fix baseline](evidence/167/six-coverage.json) measured 3,091/3,169 statements and lines, 90.34% branches and 89.10% functions. [PR #178](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/178) upgraded Vitest and coverage-v8 from 2.x to 5.1.2 and Vite from 5.x to 8.x. Scope and denominators changed. These percentages alone cannot establish a change in tested behavior.
+
+Final candidate totals, CI, explicit scope and release approval remain pending.

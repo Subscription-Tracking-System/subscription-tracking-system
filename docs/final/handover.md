@@ -1,0 +1,41 @@
+﻿# Frontend QA handover · HOLD
+
+**18 December 2026** · Tested develop `07e5d12f8029242cc1de39c4efc219cd8ac14fad`. The [21 December technical target and 24 December acceptance target](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167#issuecomment-7851554350) are internal. Keep [#184](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184) Draft until the gates below are satisfied and the freeze decision is confirmed.
+
+[Report](e2e-test-report.md) · [RTM](../sprint-3/FRONTEND_RTM.md) · [Coverage](frontend-coverage.md) · [Contributions](../../CONTRIBUTIONS.md#sprint-4) · [Evidence](evidence/167/07e5d12/README.md)
+
+## Minimum handover checklist
+
+- [ ] **Furkan → Pelin, by 21 Dec.** Supply fix SHAs for [#160](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/160) and [#193](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193). Run only the relevant command per changed fix. Review duplicate requests, timeouts, focus, overlap and reflow. Confirm regression coverage in CI and linked issue disposition. Agree whether #188 ships.
+- [ ] **PO and team.** Record a [Narrator decision or named verifier](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167#issuecomment-7850491411). Only the Quick Start heading was confirmed. Review [contrast measurements](evidence/167/contrast-samples-07e5d12.csv) alongside the 152 incomplete axe records. Retain any remaining limitations explicitly.
+- [ ] **Meriç → Pelin.** Identify the exact integrated candidate. Run final once on that SHA. Check run/RUN.md, CI and all remaining findings. If the SHA changes, keep previous evidence separate and agree the next candidate. Use the new run to update report, RTM and coverage before acceptance.
+- [ ] **Mona and device tester.** Following authorization, verify the live SHA, deploy ID, UTC and asset match. Perform [physical Android checks](evidence/167/07e5d12/android.md) or obtain the explicit PO scope decision. [Last confirmed Render deployment](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167#issuecomment-7848384122) was Sprint 3, 4d43809, auto-deploy off. Desktop and emulation cannot establish Android banners.
+- [ ] **Meriç and reviewers, target 24 Dec.** Verify CI, issue closures, documented decisions, release scope and freeze status. Only after approval complete the draft review process, merge and link the report and include the checked evidence in the submission. The QA archive alone cannot authorize a release.
+
+## Required versus supplementary
+
+| Source | Responsibility and acceptance |
+|---|---|
+| [#167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) · Pelin | Required final-candidate smoke (57+ checks), regressions, affected-screen axe with zero violations, frontend coverage ≥50%, documented 95% target, scope, environment, matrix, commands, results, screenshots/logs, report, RTM and evidence ZIP. Report must be merged and linked. |
+| [#163](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163) · Furkan owns fixes, Pelin and Baran verify | Required independent verification of #155, #156, #160 and #161. Linked PRs and closure for all four, passing regression CI, coverage floor and axe gate. Mobile success contrast ≥4.5:1. #160 remains unresolved. |
+| Additional findings and PO feedback | #193 requires correction and retest. Chrome zoom and numeric contrast support accessibility review. Keep incompletes separate. Android evidence or an approved limitation is a PO condition. Narrator is supplementary to the written #167 criteria and awaits a recorded scope decision. Neither decision can waive unrelated defects. |
+| Supporting checks | 95% coverage is a target. Historical latency injection, negative controls, extra device/browser combinations and repeated unchanged reviews need no routine rerun. Repeat when the relevant behavior changes. |
+| [#168](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/168), [#170](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/170), [#171](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/171) | Ece owns architecture, Pelin is informed. Personal contribution entries are prepared. Meriç owns release, team packaging and submission. #171 is deferred. |
+
+## One command at a time
+
+Run from this QA branch in PowerShell. Use the prepared Python 3.12 environment, Node 22.17.0, Chrome, Playwright 1.66.0 with Chromium, Pillow 13 and axe-core 4.11.1. The runner locates the existing qa4 tool directories. Elsewhere install those tools, put Node on PATH and set AXE_PATH to axe.min.js.
+
+| Need | Command |
+|---|---|
+| Existing baseline ZIP, no tests | `python docs/final/qa.py prepare` |
+| #160 after integration | `python docs/final/qa.py 160 develop` |
+| #193 after integration | `python docs/final/qa.py 193 develop` |
+| Both fixes on an agreed develop HEAD | `python docs/final/qa.py final develop` |
+
+For an unmerged fix replace develop with pr-N, where N is the actual trusted **PR number**, or use the locally fetched full 40-character SHA. Prefer the exact agreed SHA for final verification. Branch and PR inputs are fetched then pinned. Before running PR code review its build scripts. Each run keeps a new detached checkout and uses local temporary SQLite, no SMTP and no live writes.
+
+- **160** runs targeted Vitest, ten account-switch trials, five same-account controls and three lock-instrumented trials. Inspect both tabs, retry and per-tag counts. One timeout or duplicate blocks the run. The 700 ms observation window cannot exclude later OS delivery.
+- **193** runs refresh tests, EN/TR × light/dark × glass/solid at 320 CSS px and native Chrome 400% from 1280 px, keyboard activation, modal overflow and additional pointer and palette controls. Inspect the new screenshots for visual clipping. Incorrect zoom calibration blocks the result.
+- **final** runs both builds, full Vitest coverage, real Chromium smoke, bilingual worker, form and partial-save regressions, 48 axe views, historical geometry checks, new contrast sampling, account-switch, controls and reflow. The runner preserves failures and attempts subsequent independent suites. Exit 1 means failure or interrupted execution, 2 means review required, 0 means the selected automation completed. HOLD remains independent of the exit code.
+- **Output** lives in qa4/technical/qa-* with a ZIP, external SHA-256 and internal manifest. Committed docs describe the baseline. Only run/ describes the selected execution. Exclude local account details and raw logs from external circulation until reviewed. The ZIP excludes local databases, credentials, profiles, server logs and private Narrator screenshots.
