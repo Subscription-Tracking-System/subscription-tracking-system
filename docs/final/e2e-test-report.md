@@ -103,7 +103,13 @@ The [57 individual checks](evidence/167/smoke.csv) follow the order in [smoke_te
 
 ## 10. Accessibility and WCAG AA Results
 
-**07e5d12** Automated EN/TR keyboard and focus checks passed for Reminders. Native Chrome zoom exposed page overflow at 400%. Manual keyboard and spoken screen-reader verification remain outstanding. See [desktop and zoom observations](evidence/167/07e5d12/README.md#desktop-follow-up). All 152 contrast observations remain inconclusive.
+**07e5d12** Automated EN/TR keyboard and focus checks passed for Reminders. Native Chrome zoom exposed page overflow at 400%. Manual keyboard and screen-reader coverage remains partial. See [desktop and zoom observations](evidence/167/07e5d12/README.md#desktop-follow-up). All 152 contrast observations remain inconclusive.
+
+**Windows Narrator · PARTIAL / NOT VERIFIED** — 18 December 2026, English local production build `07e5d12f8029242cc1de39c4efc219cd8ac14fad`, Windows and Chrome 159. The tester confirmed hearing “Which services do you pay for?” in Quick Start. The dialog role announcement was not confirmed. This does not establish that Narrator omitted it. The session ended without confirmation of the other prompts, validation and success messages, Budget, Notifications or focus behavior. Ten local screenshots document visual states only. No audio was recorded.
+
+[PO scope decision or independent retest requested](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167#issuecomment-7850491411). Pending. Use the [manual checklist](evidence/167/reflow-07e5d12/narrator.md) for follow-up. Keep automated outcomes separate.
+
+[Contrast review queue](evidence/167/contrast-review-07e5d12.csv) matches all 152 unique view and selector pairs to the geometry records. Of these, 18 success messages have separate pixel samples, 48 are Quick Start currency or billing cycle selects, and 86 are other text observations. No axe classification changed.
 
 **Historical six-fix.** [48 targeted scans](evidence/167/six-matrix.csv) detected zero violations. Quick Start measured at least 7.684:1 (20 axe passes, four incomplete). Reminders measured at least 4.768:1 (10 passes, 14 incomplete). Both dialog rules passed in 24/24 configurations. [Focus and keyboard results](evidence/167/six-dialogs.json) cover four dialog flows in both languages.
 
@@ -159,7 +165,7 @@ Follow the [reproduction guide](evidence/167/README.md) to reconstruct the candi
 
 ## 14. Known Limitations
 
-Prompt dismissal and worker rejection were controlled. The cross-tab guarantee relies on Web Locks. Physical Android, visible OS banners, live SMTP delivery, screen-reader announcements and other browser engines remain unverified. The observed account checks used distinct subscription IDs. The test suite cannot establish exactly-once OS delivery after an accepted request followed by an immediate tab close. Historical dates in the trial fixture need adjustment for future runs.
+Prompt dismissal and worker rejection were controlled. The cross-tab guarantee relies on Web Locks. Physical Android, visible OS banners, live SMTP delivery, remaining screen-reader announcements and other browser engines remain unverified. The observed account checks used distinct subscription IDs. The test suite cannot establish exactly-once OS delivery after an accepted request followed by an immediate tab close. Historical dates in the trial fixture need adjustment for future runs.
 
 ## 15. Final Acceptance Criteria
 
@@ -168,7 +174,9 @@ Prompt dismissal and worker rejection were controlled. The cross-tab guarantee r
 | Build and smoke | PASS 57/57 | Confirm release revision |
 | #163 | FAIL S4-D160 | Resolve duplicates and retest before closure |
 | Coverage | Minimum met, targets missed | See section 11 |
-| Accessibility | 0 violations, 152 incomplete | Document manual review |
+| Automated accessibility | 0 detected axe violations, 152 incomplete | Review individual contrast targets |
+| Manual Narrator | PARTIAL / NOT VERIFIED | Await PO scope decision or independent verification |
+| Reflow | [#193](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193) open | Retest the header at 320 CSS px and native 400% zoom after correction |
 | Android | NOT VERIFIED | Verify deployment and device or obtain approved limitation |
 | #167 | Draft | Confirm scope and freeze, rerun changed candidate, merge and link after acceptance |
 

@@ -1,0 +1,153 @@
+view,selector,axe,separate_sample_ratio,review
+en-393-light-glass,.check:nth-child(3) > span,INCOMPLETE,,Review text and background in this view
+en-393-light-glass,.check:nth-child(4) > span,INCOMPLETE,,Review text and background in this view
+en-393-light-glass,.full:nth-child(4) > .check > span,INCOMPLETE,,Review text and background in this view
+en-393-light-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+en-393-light-glass,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,,Review text and background in this view
+en-393-light-glass,.ok-text,INCOMPLETE,4.7684,Check success text against rendered background
+en-393-light-solid,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+en-393-light-solid,.ok-text,INCOMPLETE,7.6837,Check success text against rendered background
+en-393-dark-glass,.check:nth-child(3) > span,INCOMPLETE,,Review text and background in this view
+en-393-dark-glass,.check:nth-child(4) > span,INCOMPLETE,,Review text and background in this view
+en-393-dark-glass,.full:nth-child(4) > .check > span,INCOMPLETE,,Review text and background in this view
+en-393-dark-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+en-393-dark-glass,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,,Review text and background in this view
+en-393-dark-glass,.ok-text,INCOMPLETE,10.197,Check success text against rendered background
+en-393-dark-solid,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+en-393-dark-solid,.ok-text,INCOMPLETE,11.6157,Check success text against rendered background
+en-768-light-glass,.full:nth-child(4) > .check > span,INCOMPLETE,,Review text and background in this view
+en-768-light-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+en-768-light-glass,.ok-text,INCOMPLETE,5.692,Check success text against rendered background
+en-768-light-solid,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+en-768-dark-glass,.full:nth-child(4) > .check > span,INCOMPLETE,,Review text and background in this view
+en-768-dark-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+en-768-dark-glass,.ok-text,INCOMPLETE,12.4204,Check success text against rendered background
+en-768-dark-solid,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+en-1366-light-glass,.check:nth-child(3) > span,INCOMPLETE,,Review text and background in this view
+en-1366-light-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+en-1366-light-glass,.ok-text,INCOMPLETE,5.5727,Check success text against rendered background
+en-1366-light-solid,.ok-text,INCOMPLETE,7.6837,Check success text against rendered background
+en-1366-dark-glass,.check:nth-child(3) > span,INCOMPLETE,,Review text and background in this view
+en-1366-dark-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+en-1366-dark-glass,.ok-text,INCOMPLETE,12.1128,Check success text against rendered background
+en-1366-dark-solid,.ok-text,INCOMPLETE,11.6157,Check success text against rendered background
+quick-en-393-light-glass,.qs-step,INCOMPLETE,,Review text and background in this view
+quick-en-393-light-glass,#qs-title,INCOMPLETE,,Review text and background in this view
+quick-en-393-light-glass,.qs-help,INCOMPLETE,,Review text and background in this view
+quick-en-393-light-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-393-light-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-en-393-light-glass,.err-text,INCOMPLETE,,Review text and background in this view
+quick-en-393-light-solid,#qs-title,INCOMPLETE,,Review text and background in this view
+quick-en-393-light-solid,.qs-help,INCOMPLETE,,Review text and background in this view
+quick-en-393-light-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-393-light-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-en-393-light-solid,.err-text,INCOMPLETE,,Review text and background in this view
+quick-en-393-dark-glass,.qs-step,INCOMPLETE,,Review text and background in this view
+quick-en-393-dark-glass,#qs-title,INCOMPLETE,,Review text and background in this view
+quick-en-393-dark-glass,.qs-help,INCOMPLETE,,Review text and background in this view
+quick-en-393-dark-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-393-dark-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-en-393-dark-glass,.err-text,INCOMPLETE,,Review text and background in this view
+quick-en-393-dark-solid,#qs-title,INCOMPLETE,,Review text and background in this view
+quick-en-393-dark-solid,.qs-help,INCOMPLETE,,Review text and background in this view
+quick-en-393-dark-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-393-dark-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-en-393-dark-solid,.err-text,INCOMPLETE,,Review text and background in this view
+quick-en-768-light-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-768-light-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-en-768-light-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-768-light-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-en-768-dark-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-768-dark-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-en-768-dark-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-768-dark-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-en-1366-light-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-1366-light-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-en-1366-light-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-1366-light-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-en-1366-dark-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-1366-dark-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-en-1366-dark-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-en-1366-dark-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+tr-393-light-glass,#nt,INCOMPLETE,,Review text and background in this view
+tr-393-light-glass,#ni,INCOMPLETE,,Review text and background in this view
+tr-393-light-glass,"label[for=""n-email""]",INCOMPLETE,,Review text and background in this view
+tr-393-light-glass,.check:nth-child(3) > span,INCOMPLETE,,Review text and background in this view
+tr-393-light-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+tr-393-light-glass,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,,Review text and background in this view
+tr-393-light-glass,.ok-text,INCOMPLETE,4.7684,Check success text against rendered background
+tr-393-light-solid,#ni,INCOMPLETE,,Review text and background in this view
+tr-393-light-solid,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+tr-393-light-solid,.ok-text,INCOMPLETE,7.6837,Check success text against rendered background
+tr-393-dark-glass,#nt,INCOMPLETE,,Review text and background in this view
+tr-393-dark-glass,#ni,INCOMPLETE,,Review text and background in this view
+tr-393-dark-glass,"label[for=""n-email""]",INCOMPLETE,,Review text and background in this view
+tr-393-dark-glass,.check:nth-child(3) > span,INCOMPLETE,,Review text and background in this view
+tr-393-dark-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+tr-393-dark-glass,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,,Review text and background in this view
+tr-393-dark-glass,.ok-text,INCOMPLETE,10.197,Check success text against rendered background
+tr-393-dark-solid,#ni,INCOMPLETE,,Review text and background in this view
+tr-393-dark-solid,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+tr-393-dark-solid,.ok-text,INCOMPLETE,11.6157,Check success text against rendered background
+tr-768-light-glass,#nt,INCOMPLETE,,Review text and background in this view
+tr-768-light-glass,#ni,INCOMPLETE,,Review text and background in this view
+tr-768-light-glass,.full:nth-child(4) > .check > span,INCOMPLETE,,Review text and background in this view
+tr-768-light-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+tr-768-light-glass,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,,Review text and background in this view
+tr-768-light-solid,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+tr-768-dark-glass,#nt,INCOMPLETE,,Review text and background in this view
+tr-768-dark-glass,#ni,INCOMPLETE,,Review text and background in this view
+tr-768-dark-glass,.full:nth-child(4) > .check > span,INCOMPLETE,,Review text and background in this view
+tr-768-dark-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+tr-768-dark-glass,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,,Review text and background in this view
+tr-768-dark-solid,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+tr-1366-light-glass,.check.full > span,INCOMPLETE,,Review text and background in this view
+tr-1366-light-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+tr-1366-light-glass,.full:nth-child(4) > .small.ghost.btn,INCOMPLETE,,Review text and background in this view
+tr-1366-light-solid,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+tr-1366-dark-glass,.check.full > span,INCOMPLETE,,Review text and background in this view
+tr-1366-dark-glass,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+tr-1366-dark-glass,.full:nth-child(4) > .small.ghost.btn,INCOMPLETE,,Review text and background in this view
+tr-1366-dark-solid,.full:nth-child(4) > .help,INCOMPLETE,,Review text and background in this view
+quick-tr-393-light-glass,.qs-step,INCOMPLETE,,Review text and background in this view
+quick-tr-393-light-glass,#qs-title,INCOMPLETE,,Review text and background in this view
+quick-tr-393-light-glass,.qs-help,INCOMPLETE,,Review text and background in this view
+quick-tr-393-light-glass,.ok-text,INCOMPLETE,7.6837,Check success text against rendered background
+quick-tr-393-light-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-393-light-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-tr-393-light-glass,.err-text,INCOMPLETE,,Review text and background in this view
+quick-tr-393-light-solid,#qs-title,INCOMPLETE,,Review text and background in this view
+quick-tr-393-light-solid,.qs-help,INCOMPLETE,,Review text and background in this view
+quick-tr-393-light-solid,.ok-text,INCOMPLETE,7.6837,Check success text against rendered background
+quick-tr-393-light-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-393-light-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-tr-393-light-solid,.err-text,INCOMPLETE,,Review text and background in this view
+quick-tr-393-dark-glass,.qs-step,INCOMPLETE,,Review text and background in this view
+quick-tr-393-dark-glass,#qs-title,INCOMPLETE,,Review text and background in this view
+quick-tr-393-dark-glass,.qs-help,INCOMPLETE,,Review text and background in this view
+quick-tr-393-dark-glass,.ok-text,INCOMPLETE,10.6708,Check success text against rendered background
+quick-tr-393-dark-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-393-dark-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-tr-393-dark-glass,.err-text,INCOMPLETE,,Review text and background in this view
+quick-tr-393-dark-solid,#qs-title,INCOMPLETE,,Review text and background in this view
+quick-tr-393-dark-solid,.qs-help,INCOMPLETE,,Review text and background in this view
+quick-tr-393-dark-solid,.ok-text,INCOMPLETE,10.6708,Check success text against rendered background
+quick-tr-393-dark-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-393-dark-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-tr-393-dark-solid,.err-text,INCOMPLETE,,Review text and background in this view
+quick-tr-768-light-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-768-light-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-tr-768-light-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-768-light-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-tr-768-dark-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-768-dark-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-tr-768-dark-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-768-dark-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-tr-1366-light-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-1366-light-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-tr-1366-light-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-1366-light-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-tr-1366-dark-glass,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-1366-dark-glass,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background
+quick-tr-1366-dark-solid,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,,Review native select text and background
+quick-tr-1366-dark-solid,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,,Review native select text and background

@@ -286,3 +286,5 @@ Earlier rows preserve the four-PR baseline. IDs below reference reruns of the sa
 | D182, D183 | Retry and form persistence PASS | #185 #186 |
 | S4-M01 | NOT VERIFIED | #167 |
 | #187 | Independent PASS only on 15d86a2 | #188 |
+| Windows Narrator | PARTIAL / NOT VERIFIED. Quick Start heading heard, dialog role unconfirmed. Remaining speech and focus checks outstanding. | [#167 follow-up](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167#issuecomment-7850491411) |
+| Header reflow | 16/16 affected at 320 CSS px including native 400% zoom | [#193 evidence](../final/evidence/167/reflow-07e5d12/README.md) |
