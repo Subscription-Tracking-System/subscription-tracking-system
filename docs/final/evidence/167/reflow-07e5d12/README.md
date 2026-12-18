@@ -1,4 +1,4 @@
-﻿# Header reflow · 18 December 2026 · FAIL
+# Header reflow · 18 December 2026 · FAIL
 
 Develop `07e5d12f8029242cc1de39c4efc219cd8ac14fad`, local production build, fresh SQLite, Windows, headless Chrome 159.0.8154.108. Automated Playwright measurements. Release HOLD. [Manual Narrator checklist](narrator.md) remains unverified.
 
@@ -8,7 +8,7 @@ Sign in with an empty QA account. Open Dashboard at scroll origin. Use a 320 × 
 
 All 16 views required a 37 px horizontal pan to see the complete header. The root measured 357 px wide with vertical content taller than the viewport. Reminders had 286 px client and scroll widths. The background header accounts for the page overflow. Direct 320 px placed the 38 px Sign out button at 319.44–357.44 px. Native 400% placed it at 318.92–356.92 px. Its SVG and paths were entirely off screen. Tab focused it at scrollX 0 and Enter signed out in every view. The icon was visually clipped at the viewport edge, recoverable by panning. On a populated account in light solid mode both locales at both sizes also supported signing out via the visible command palette.
 
-[Full matrix](matrix.csv) · [DOM boxes and diagnostics](dom.json) · [320 px](direct-en-light-solid.png) · [Panned](direct-en-light-solid-pan.png) · [400%](zoom-tr-light-solid.png) · [Panned](zoom-tr-light-solid-pan.png) · [Tab focus](zoom-en-light-solid-focus.png). Main captures use method-language-theme-surface filenames. Focus captures use a populated account.
+[Full matrix](matrix.csv) · [DOM boxes and diagnostics](dom.json) · [320 px](direct-en-light-solid.png) · [Panned](direct-en-light-solid-pan.png) · [400%](zoom-tr-light-solid.png) · [Panned](zoom-tr-light-solid-pan.png) · [Tab focus](zoom-en-light-solid-focus.png). Main captures use method-language-theme-surface filenames. Direct focus captures use a populated account. Native zoom captures use empty accounts and Chrome Page.captureScreenshot at 1280 ? 960 physical pixels. These replace the cropped native screenshots in 4267b70. The original DOM measurements remain unchanged.
 
 ## Cause
 
