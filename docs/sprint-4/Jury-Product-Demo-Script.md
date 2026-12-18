@@ -151,3 +151,8 @@ Use this fallback if the Render URL is asleep, takes too long to wake, or is una
 
 **Prepared by:** Berrin Şule Güneş – Product Owner  
 **Document status:** Draft – rehearsal and engineering verification required. The team-reported 277/277 frontend tests, 57/57 Chromium E2E, 348/348 backend tests, coverage and accessibility results are candidate evidence only; repeat or link them against the exact integrated release SHA before claiming final acceptance.
+
+
+## Accessibility evidence note — 18 December 2026
+
+The current E2E draft report records zero detected axe violations in 48 targeted scans, but 152 axe node observations remain classified as incomplete/inconclusive. Separate pixel-sampling checks passed for the sampled Quick Start and Reminders success text; these do not convert the incomplete axe observations into passes. Physical Android is not verified. Do not state that accessibility is fully accepted until the incomplete observations are resolved or justified and the final integrated candidate is checked.
