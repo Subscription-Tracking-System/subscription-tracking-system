@@ -12,7 +12,7 @@ Both production builds, 277/277 Vitest cases, 57/57 smoke checks and 8/8 functio
 
 Keep #184 draft. Re-fetch develop after integration, confirm both fixes in the tree and run the full workflow on that exact SHA. Recheck CI and closeout evidence for #155, #156, #160 and #161 under #163, and #193 separately. #167 requires the final report to be merged and linked. No freeze lift or acceptance was requested.
 
-The [PO decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7863247047) requires independent manual screen-reader retesting or explicit release-owner approval and disclosure of the limitation. Physical Android is unverified. Live deployment verification still requires authorization. #181 needs review and final main SonarCloud Quality Gate evidence. [#188](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/188#issuecomment-7838834943) is a deferrable copy change.
+The [PO decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7863247047) requires independent manual screen-reader retesting or explicit release-owner approval and disclosure of the limitation. Physical Android is unverified. Live deployment verification still requires authorization. #181 merged at `8e54689` with identical application sources and [6/6 checks passing](evidence/167/dec19-audit/post181-ci.json). The full run remains attributed to `07e5d12`. Final main SonarCloud evidence remains pending. [#188](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/188#issuecomment-7838834943) is a deferrable copy change.
 
 ## 19 December · Isolated fix candidate
 

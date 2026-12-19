@@ -2,7 +2,11 @@
 
 ## Scope and decisions
 
-GitHub and the Git remote agreed on develop `07e5d12f8029242cc1de39c4efc219cd8ac14fad`. The later changes to #184 since `96c942e` were QA documentation and evidence. The four [reviewed PRs](reviews.json) remain open. Existing approvals match the heads of #194, #195 and #188. [#188 can be deferred](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/188#issuecomment-7838834943). #181 changes SonarCloud configuration only. Its previous review requested changes on an earlier SHA. Re-review and final main analysis remain separate from frontend regression testing.
+Develop advanced from tested `07e5d12f8029242cc1de39c4efc219cd8ac14fad` to [8e54689e1966c658715f501fa4830e61bdd70f35](https://github.com/Subscription-Tracking-System/subscription-tracking-system/commit/8e54689e1966c658715f501fa4830e61bdd70f35) during this audit. #181 received approval and merged. Only the SonarCloud workflow and properties changed. Both commits have the same src tree `4c2107bce6107f6ebf3105355e4403ccdb3d2f14`. [Six post-merge checks](post181-ci.json) passed. [Mona owns the final main analysis](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/181#issuecomment-7867205395).
+
+The [initial review snapshot](reviews.json) predates #181 approval and merge. Independent approvals still match the open heads of #194, #195 and #188. [#188 can be deferred](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/188#issuecomment-7838834943). No new frontend source change triggered a repeat run.
+
+[Meri??s release decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/180#issuecomment-7867337832) requires a posted release-candidate SHA after the fixes and documentation align. Before the release PR or tag, #180, #196, #184 and #181 must be merged as applicable and App CI, Contract CI, Compose smoke and E2E smoke must pass on the candidate. The separate backend rerun and Docker persistence evidence belong to #180. Frontend QA must confirm #155/#156/#160/#161 and #193 on the integrated revision.
 
 [CI before this update](ci-before-update.json) covers main, develop and all open PR heads. The current workflow on develop runs fewer cases than the local QA workflow. The local pair is outside GitHub CI.
 

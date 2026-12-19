@@ -310,4 +310,4 @@ Earlier rows preserve the four-PR baseline. IDs below reference reruns of the sa
 | #193 / WCAG 1.4.10 | FAIL · 16/16 showed horizontal overflow in EN/TR across light/dark and solid/glass | [Geometry](../final/evidence/167/dec19-develop/reflow-results.json) |
 | S4-M01 / physical Android | NOT VERIFIED · Render assets differ from both builds. | [Deployment comparison](../final/evidence/167/dec19-audit/README.md) |
 | Manual screen reader | PARTIAL · Only the Quick Start heading confirmed. Independent retest or approved limitation required. | [PO disposition](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7863247047) |
-| #167 | 277/277 Vitest and 57/57 smoke. Integrated retest required. | [Run and gates](../final/evidence/167/dec19-develop/README.md) |
+| #167 | 277/277 Vitest and 57/57 smoke on 07e5d12. CI-only #181 merged at 8e54689. Integrated retest required. | [Run and gates](../final/evidence/167/dec19-develop/README.md) |
