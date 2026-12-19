@@ -283,3 +283,18 @@ Evidence:
 - [ ] **Release blockers unchanged:** #194/#195 Pelin review; #181 fresh human approval and final main SonarCloud analysis; #180/#184 final candidate reruns; manual screen-reader disposition; physical Android; Render and jury rehearsal.
 
 **Release remains NOT READY FOR FINAL SIGN-OFF.**
+
+
+## 20. Latest PR verification and independent QA criteria — 19 December 2026
+
+- [x] **PR #190 latest checklist head** `ea29d39ee58e0cff50b1b51c3ae6f7eb58a8bd57`: all five checks completed successfully (Docker build/persistence/production auth, backend, frontend, OpenAPI contract, and real-browser E2E smoke). Ece's existing APPROVED review is on older commit `1f8fcf2`; fresh review of this latest head remains required. PO posted the current CI result and review requirement to #190.
+- [x] **PR #191 latest validation-report head** `4d0aae3da8a2534590d98e5975873bd610ba9479`: all five checks completed successfully. Ece's existing APPROVED review is on older commit `1ff60eb`; fresh review of this latest head remains required.
+- [x] **PR #194 (#193 reflow) and #195 (#160 account switch):** each still has six successful CI checks. No independent review is recorded yet; Pelin remains the requested reviewer.
+- [x] **PO QA criteria posted to #194:** independently verify 320 CSS px at 800 px and 240 px viewport heights, no horizontal overflow, Sign out visibility and keyboard reachability, and preserved accessible table semantics for ForecastChart. Record browser/version and evidence.
+- [x] **PO QA criteria posted to #195:** independently verify the actual IndexedDB path across two real Chromium tabs (not just the mocked unit test), shared mark visibility after transaction commit, lock release ordering, retry after refused delivery, and duplicate-free account-switch trials. Record browser/version and evidence. Physical Android OS-banner delivery remains a separate NOT VERIFIED gate.
+- [ ] **PR #181:** Furkan's recorded CHANGES_REQUESTED review remains uncleared; require fresh human review/approval. Main-only SonarCloud workflow limitation is documented; final main analysis and Quality Gate evidence remain required after integration.
+- [ ] **PR #180/#184:** retain DRAFT until one final integrated candidate SHA, matching rerun artifacts, accessibility disposition, physical Android status and all report links are attached.
+- [ ] **Defect closure:** keep #160 and #193 open until independent QA and final integrated-candidate verification. Keep #155/#156/#161 and related accessibility findings open until the same release-level evidence is complete.
+- [ ] **Integration and release:** develop remains `07e5d12f8029242cc1de39c4efc219cd8ac14fad`; main remains `5d3bfb8855b76e5cc3a30708f0b7fbb763241bd2` at this verification. No final develop→main integration or final-main Sonar analysis is evidenced.
+
+**Release decision remains NOT READY FOR FINAL SIGN-OFF.** All current PR checks noted above are green, but fresh reviews for #190/#191, Pelin's independent QA for #194/#195, #181 human review, final integrated QA, accessibility/device evidence, deployment validation and demo rehearsal remain outstanding.
