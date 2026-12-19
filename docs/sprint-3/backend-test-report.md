@@ -307,7 +307,8 @@ Status: draft. The numbers below were measured on `develop` at 07e5d12f8029242cc
 | Vulnerabilities reported by `npm ci` | 11 in development tools | 0 (after PR #178) |
 | Duration of `npm test` | 17 to 34 s | 18.6 s (Windows), 23.8 s with coverage on the CI runner |
 
-The 11 new test cases per storage: `password-reset-qa.test.ts` (9, PR #162, section 11.3), one more case in `auth.test.ts` (17 to 18) and one more in `ops.test.ts` (15 to 16). Test cases per file now: api 27, auth 18, contract-responses 1, contract 2, dashboard-service 19, database 19, features 26, ops 16, password-reset 11, password-reset-qa 9, performance 1, reminders 15, subscription-service 10.
+The 11 new test cases per storage were all added on 13 December 2026, at the end of Sprint 3, after the counts in sections 3 to 5 were taken: `password-reset-qa.test.ts` (9, PR #162, section 11.3), one more case in `auth.test.ts` (17 to 18) and one more in `ops.test.ts` (15 to 16). No backend test was added in Sprint 4. Test cases per file now: api 27, auth 18, contract-responses 1, contract 2, dashboard-service 19, database 19, features 26, ops 16, password-reset 11, password-reset-qa 9, performance 1, reminders 15, subscription-service 10.
+
 
 Backend files changed since Sprint 3 by the Sprint 4 pull requests: only `package.json`, `package-lock.json`, `vitest.config.ts` and the removed `vitest.workspace.ts` (PR #178). The Sprint 4 UI fixes (#173 to #176) change nothing under `src/backend`.
 
