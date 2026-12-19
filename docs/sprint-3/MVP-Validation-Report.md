@@ -338,3 +338,13 @@ This clarification supersedes any shorter summary in this addendum that could be
 - The pre-#178 coverage figures above are explicitly historical (Vitest 2.1.9). Post-#178 develop measurements use Vitest 5.1.2: 90.58% statements, 86.57% branches, 91.31% functions and 94.23% lines. These figures must not be blended with the older run; final integrated-candidate coverage still needs rerunning.
 - PR #194 addresses #193 reflow and PR #195 addresses the additional #160 account-switch scenario. Both have six successful CI checks but await Pelin's independent QA review; neither is merged.
 - Windows Narrator remains PARTIAL / NOT VERIFIED, 152 axe observations remain inconclusive, and physical Android notification delivery remains NOT VERIFIED. These are not acceptance passes.
+
+
+### Coverage clarification — frontend and backend are separate suites (19 December 2026)
+
+The post-#178 figures below refer to two different test suites, both using Vitest 5.1.2. They must not be compared as if they were competing measurements of one suite:
+
+- **Frontend (E2E report, develop 07e5d12):** statements 90.58%, branches 86.57%, functions 91.31%, lines 94.23%.
+- **Backend (Integration report / App CI #185, develop 07e5d12):** statements 98.14%, branches 95.20%, functions 96.93%, lines 99.75%; 348/348 backend tests passed.
+
+Both sets are current-develop candidate evidence only. The final integrated release-candidate SHA still requires separate frontend and backend reruns and matching CI artifacts.
