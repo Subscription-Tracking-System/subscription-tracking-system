@@ -103,6 +103,7 @@ Expected result: ok
 
 WARNING: docker compose down -v deletes the database volume.
 
+For database backup and recovery, see [Database documentation - Section 5](../sprint-3/database.md#5-backup-and-recovery), which describes SQLite's online `.backup` procedure and restoration with the application stopped.
 ## 7. Independent Local Verification
 
 Verification was performed on 18 December 2026 using a fresh clone of develop.
