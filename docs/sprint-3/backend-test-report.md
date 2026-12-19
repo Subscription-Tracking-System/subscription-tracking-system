@@ -5,7 +5,7 @@ This report and `tests/performance.test.ts` were first merged by PR #97 into `fe
 #61 → #87 → #89 → #90 before it). PR #92 reached `develop` before PR #97, so both files were missing from `develop`; #145 brings them there.
 Contract: `api/openapi.yaml` v0.7.0 (it includes the password reset operations of PR #139).
 
-Sprint 4 update (draft): sections 1 to 10 are the Sprint 3 record of 13 December 2026 and are kept as written. Section 11 gives the current counts and coverage on `develop` after the Sprint 4 fixes (Vitest 5.1.2, 348 test runs). The final release-candidate numbers are added there after the release merge. The formal Sprint 4 result is `docs/final/integration-test-report.md`.
+Sprint 4 update: sections 1 to 10 are the Sprint 3 record of 13 December 2026 and are kept as written. Section 11 gives the final counts and coverage on the release candidate `develop` at 98093f347c820b0c231f297715200a120cc7fc19 (Vitest 5.1.2, 348 test runs). The formal Sprint 4 result is `docs/final/integration-test-report.md`.
 
 This page records how the backend is tested, what the latest measurements are, which tests protect the database,
 reminders, sign-in and password reset, and what is still open. Every number in sections 3 to 5 comes from a run on 13 December 2026
@@ -291,13 +291,13 @@ Automated checks (not part of the backend tests): `src/frontend/src/components/d
 Screenshots and notes are attached to issue #85: the coverage report in the browser, the terminal output with the test summary and the coverage table,
 the performance test output, and the restore drill (steps, results and a screenshot of the list after the restore).
 
-## 11. Sprint 4 update: current counts (final run pending)
+## 11. Sprint 4 update: final counts on the release candidate
 
-Status: draft. The numbers below were measured on `develop` at 07e5d12f8029242cc1de39c4efc219cd8ac14fad on 19 December 2026 (Windows 11, Node.js v26.14.0, Vitest 5.1.2) and confirmed by the GitHub CI run "App CI" number 185 on Linux (backend job: 26 of 26 files, 348 of 348 tests, same coverage values). Sections 3 to 5 stay as the Sprint 3 record (13 December 2026, Vitest 2.1.9). The final release-candidate run (commit SHA, commands, results) is still pending and is added to this section after the release merge from `develop` to `main`.
+Status: final. The numbers below were measured on the release candidate `develop` at 98093f347c820b0c231f297715200a120cc7fc19 (merge of PR #194, which contains PR #195) on 19 December 2026 between 23:22 and 23:35 (Windows 11, Node.js v26.14.0, Vitest 5.1.2) and confirmed by the GitHub CI run "App CI" number 224 on Linux (backend job: 26 of 26 files, 348 of 348 tests, same coverage values). Sections 3 to 5 stay as the Sprint 3 record (13 December 2026, Vitest 2.1.9). Commands run in `src/backend`: `npm ci` (0 vulnerabilities), `npm test`, `npm run test:coverage`, `npm run build`; all exit code 0, on the memory and the SQLite storage. Nothing under `src/backend` changed after 07e5d12 (the earlier measurement of 19 December); the numbers are the same.
 
 ### 11.1 Counts compared with Sprint 3
 
-| Item | Sprint 3 (13 December, sections 3 to 5) | Current `develop` (19 December) |
+| Item | Sprint 3 (13 December, sections 3 to 5) | Release candidate 98093f3 (19 December) |
 |---|---|---|
 | Test files | 12 | 13 |
 | File runs on the two storages | 24 | 26 |
@@ -305,7 +305,7 @@ Status: draft. The numbers below were measured on `develop` at 07e5d12f8029242cc
 | Total test runs | 326 passed | 348 passed, 0 failed |
 | Type check and build (`npm run build`) | clean | exit code 0 |
 | Vulnerabilities reported by `npm ci` | 11 in development tools | 0 (after PR #178) |
-| Duration of `npm test` | 17 to 34 s | 18.6 s (Windows), 23.8 s with coverage on the CI runner |
+| Duration of `npm test` | 17 to 34 s | 16.7 s (Windows), 30.4 s with coverage on Windows |
 
 The 11 new test cases per storage were all added on 13 December 2026, at the end of Sprint 3, after the counts in sections 3 to 5 were taken: `password-reset-qa.test.ts` (9, PR #162, section 11.3), one more case in `auth.test.ts` (17 to 18) and one more in `ops.test.ts` (15 to 16). No backend test was added in Sprint 4. Test cases per file now: api 27, auth 18, contract-responses 1, contract 2, dashboard-service 19, database 19, features 26, ops 16, password-reset 11, password-reset-qa 9, performance 1, reminders 15, subscription-service 10.
 
@@ -314,7 +314,7 @@ Backend files changed since Sprint 3 by the Sprint 4 pull requests: only `packag
 
 ### 11.2 Coverage (v8, Vitest 5.1.2)
 
-| Metric | Sprint 3 (Vitest 2.1.9) | Current `develop` (Vitest 5.1.2) |
+| Metric | Sprint 3 (Vitest 2.1.9) | Release candidate 98093f3 (Vitest 5.1.2) |
 |---|---|---|
 | Statements | 99.86% | 98.14% |
 | Branches | 97.7% | 95.2% |
@@ -353,16 +353,19 @@ The file holds the 9 tests of my independent backend QA of PR #139 (findings A t
 
 | Run | Storage | Overall p50 (ms) | Overall p95 (ms) | Max (ms) |
 |---|---|---|---|---|
-| `npm test`, Windows, 19 December | memory | 6.8 | 42.0 | 65.8 |
-| `npm test`, Windows, 19 December | SQLite | 11.4 | 45.6 | 54.2 |
-| CI backend job with coverage, Linux, run 185 | memory | 11.6 | 64.4 | 94.1 |
-| CI backend job with coverage, Linux, run 185 | SQLite | 9.8 | 57.7 | 74.2 |
+| `npm test`, Windows, release candidate 98093f3, 19 December (final) | memory | 6.5 | 30.3 | 41.4 |
+| `npm test`, Windows, release candidate 98093f3, 19 December (final) | SQLite | 8.2 | 31.6 | 44.6 |
+| `npm test`, Windows, `develop` at 07e5d12, 19 December (earlier) | memory | 6.8 | 42.0 | 65.8 |
+| `npm test`, Windows, `develop` at 07e5d12, 19 December (earlier) | SQLite | 11.4 | 45.6 | 54.2 |
+| CI backend job with coverage, Linux, run 185 (earlier) | memory | 11.6 | 64.4 | 94.1 |
+| CI backend job with coverage, Linux, run 185 (earlier) | SQLite | 9.8 | 57.7 | 74.2 |
 
-The limit is p95 below 500 ms. The result is at least 7 times below the limit in every run.
+The limit is p95 below 500 ms. The result is at least 7 times below the limit in every run; on the release candidate the highest p95 is 31.6 ms.
 
-### 11.5 Regression status and open points
+### 11.5 Regression status and CI evidence
 
-1. The Sprint 4 bugs #155, #156, #160 and #161 are browser bugs. Their regression tests are frontend tests, listed in `docs/final/integration-test-report.md` (section 9.2). The backend suite is unchanged and green.
-2. Docker persistence across a container restart is proven by the CI workflows "App CI" (Docker job) and "Compose smoke"; see section 11 of the integration test report.
+1. The Sprint 4 bugs #155, #156, #160 and #161, and the later findings #193 (PR #194) and the second fix for #160 (PR #195), are browser bugs. All their fixes are merged and are in the release candidate. Their regression tests are frontend tests, listed in `docs/final/integration-test-report.md` (section 9.2); the frontend job of App CI run 224 passed with 286 tests. The backend suite is unchanged and green. #188 (#187, P3 wording) is not part of the release candidate; it is not a release blocker.
+2. Docker persistence across a container restart is proven on the release candidate by the Docker job of App CI run 224 and by Compose smoke run 38 (data survives a restart of the app container and `docker compose down` / `up` with the volume kept); see section 11 of the integration test report.
 3. The backend regression checklist of section 7 stays valid. Step 1 now means Vitest 5; step 8 and step 9 use the same commands.
-4. Open: the final release-candidate run on the commit that is released to `main`. Its SHA, the commands (`npm ci`, `npm test`, `npm run test:coverage`, `npm run build`) and results are added here and in the integration test report.
+4. CI evidence for the release candidate (all green): App CI run 224 (https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50533865648; artifacts `backend-coverage-report` 197 KB and `frontend-coverage-report` 290 KB), Compose smoke run 38 (https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50533865651), Contract CI run 432 and E2E smoke run 144.
+5. A first attempt of `npm run test:coverage` at about 23:29 was cut off after a few seconds (exit code -1) because extra commands were pasted into the console while it ran; no test failed. It was repeated alone and passed; the numbers above are from the repeated run.
