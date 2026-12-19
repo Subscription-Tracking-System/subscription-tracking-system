@@ -298,3 +298,14 @@ Evidence:
 - [ ] **Integration and release:** develop remains `07e5d12f8029242cc1de39c4efc219cd8ac14fad`; main remains `5d3bfb8855b76e5cc3a30708f0b7fbb763241bd2` at this verification. No final develop→main integration or final-main Sonar analysis is evidenced.
 
 **Release decision remains NOT READY FOR FINAL SIGN-OFF.** All current PR checks noted above are green, but fresh reviews for #190/#191, Pelin's independent QA for #194/#195, #181 human review, final integrated QA, accessibility/device evidence, deployment validation and demo rehearsal remain outstanding.
+
+
+## 21. Team handoff confirmation — 19 December 2026
+
+- [x] **PR #181 configuration rechecked:** `sonar-project.properties` on head `e7a58dc0211045b5b63c74511cfb6d5e3ed4a83a` now has `**/*.png` correctly included in the `sonar.exclusions=` property. Furkan's historical review remains CHANGES_REQUESTED on an older commit; only Furkan can provide the fresh reviewer disposition. Mona's next engineering action is to rebase/reapply #181 on the updated `develop` as agreed by the team, then obtain fresh review and final main analysis after integration.
+- [x] **PR #190 latest checklist commit** `865fff2b58bc6aa35649ebe7ccc0d16cbdda1d03` completed all five CI checks successfully. This confirms the latest PO checklist update is CI-green.
+- [x] **Team handoff received:** #194 and #195 have green CI and no further PO code change is requested. Remaining owners are Pelin for independent QA on both PRs, Meriç for merge after QA/review conditions are met, and Mona for the #181 develop rebase. Do not merge #194/#195 before independent QA acceptance.
+- [ ] **Communication handoff:** Furkan's prepared bilingual #181 review text must be posted by Furkan (or the authorized reviewer) and shared with Baran. The screenshots received by the PO do not contain the actual prepared bilingual review text, so it must not be reconstructed or attributed to Furkan from memory.
+- [ ] **PO release gates remain:** final integrated candidate rerun, report updates #180/#184, final main SonarCloud analysis, manual screen-reader disposition, physical Android notification verification, live deployment and jury rehearsal.
+
+**Release decision remains NOT READY FOR FINAL SIGN-OFF.** The latest PO checklist CI is green; outstanding actions are assigned to the named engineering/QA owners and the final release evidence is still incomplete.
