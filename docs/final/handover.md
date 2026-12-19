@@ -1,5 +1,11 @@
 ﻿# Frontend QA handover · HOLD
 
+[Run and gate evidence](evidence/167/dec19-develop/README.md)
+
+Keep #184 draft. Re-fetch develop after integration, confirm both fixes in the tree and run the full workflow on that exact SHA. Recheck CI and closeout evidence for #155, #156, #160 and #161 under #163, and #193 separately. #167 requires the final report to be merged and linked. No freeze lift or acceptance was requested.
+
+The [PO decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7863247047) requires independent manual screen-reader retesting or explicit release-owner approval and disclosure of the limitation. Physical Android is unverified. Live deployment verification still requires authorization. #181 needs review and final main SonarCloud Quality Gate evidence. [#188](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/188#issuecomment-7838834943) is a deferrable copy change.
+
 **19 December** · #194 and #195 received independent approval. [Local pair and harness correction](evidence/167/dec19/README.md). The fix SHA request below has been fulfilled. Once both changes are integrated, fetch develop, verify both changes are present and run `python docs/final/qa.py final FULL_SHA` on the exact integrated revision. Keep the draft and release hold pending the remaining gates.
 
 ## 18 December handover

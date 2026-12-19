@@ -1,5 +1,16 @@
 ﻿# Frontend coverage · 19 December 2026 · HOLD
 
+## 19 December · Full workflow on pre-integration develop `07e5d12`
+
+[Raw totals](evidence/167/dec19-develop/coverage.json) · [277/277 tests](evidence/167/dec19-develop/vitest.txt). All four metrics exceed the 50% minimum and remain below the 95% target. Recalculate after integration.
+
+| Metric | Covered | Total | Coverage |
+|---|---:|---:|---:|
+| Lines | 1470 | 1560 | 94.23% |
+| Statements | 1992 | 2199 | 90.58% |
+| Functions | 620 | 679 | 91.31% |
+| Branches | 1341 | 1549 | 86.57% |
+
 ## 19 December · Local #194 + #195 candidate `63dd7b7`
 
 [Vitest 286/286](evidence/167/dec19/test-totals.txt) · [V8 totals](evidence/167/dec19/coverage.json). All metrics exceed 50% and remain below 95%. Recalculate on integrated develop.

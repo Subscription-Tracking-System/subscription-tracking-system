@@ -299,3 +299,13 @@ Earlier rows preserve the four-PR baseline. IDs below reference reruns of the sa
 | #155 / #156 / #183 / #182 | EN/TR ordering, dismissal, persistence and selective retry passed. | [Functional log](../final/evidence/167/dec19/candidate-functional.txt) |
 | #193 · WCAG 1.4.10 | 16/16 at 320 × 800 and native 400% (320 × 240), EN/TR × light/dark × solid/glass. Sign out reachable via Tab and Enter. | [Geometry and interactions](../final/evidence/167/dec19/reflow-results.json) |
 | #167 · QA report | 286/286 Vitest, 59/59 smoke. Integrated rerun and manual gates outstanding. | [Report](../final/e2e-test-report.md) · [Coverage](../final/frontend-coverage.md) |
+
+## 19 December · Full workflow on pre-integration develop 07e5d12 · HOLD
+
+| Requirement | Outcome | Evidence |
+|---|---|---|
+| #160 / #163 | FAIL · 4/10 duplicate switch trials, 5/5 same-account passes | [Requests](../final/evidence/167/dec19-develop/account-switch.txt) |
+| #155 / #156 / #182 / #183 | 8/8 EN/TR functional checks passed | [Log](../final/evidence/167/dec19-develop/functional.txt) |
+| #161 / contrast | 182 fresh samples met 4.5:1. Accessibility review remains open. | [Measurements](../final/evidence/167/dec19-develop/contrast.csv) |
+| #193 / WCAG 1.4.10 | FAIL · 16/16 showed horizontal overflow in EN/TR across light/dark and solid/glass | [Geometry](../final/evidence/167/dec19-develop/reflow-results.json) |
+| #167 | 277/277 Vitest and 57/57 smoke. Integrated retest required. | [Run and gates](../final/evidence/167/dec19-develop/README.md) |
