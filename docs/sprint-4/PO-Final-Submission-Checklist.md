@@ -225,3 +225,26 @@ Evidence:
 - [ ] **Final integration/deployment:** develop remains at `07e5d12f8029242cc1de39c4efc219cd8ac14fad` and main at `5d3bfb8855b76e5cc3a30708f0b7fbb763241bd2` at this verification. No develop→main integration, final-main Sonar analysis, or live Render verification is evidenced here.
 
 **Release decision remains NOT READY FOR FINAL SIGN-OFF.** The PO checklist branch is CI-green, but reviewer approvals, final QA report evidence, final-main validation, physical Android verification, and live deployment/demo rehearsal remain outstanding.
+
+
+## 16. Team handover and accessibility scope decision — 19 December 2026
+
+### New frontend QA fixes
+- [x] **PR #194 / issue #193 (320 CSS px and 400% zoom reflow):** current head 75531304cf7563f914049ebe4ef9dedbf5759603 has six successful checks, including Docker/persistence/auth, clean-clone Compose, backend, frontend, E2E smoke and OpenAPI contract. PR remains open and requests Pelin's independent review; do not close #193 until review and acceptance evidence are recorded.
+- [x] **PR #195 / issue #160 (cross-tab account switch):** current head c09556e9eafd0d5a1cbd67553d8c01265262db33 has six successful checks. Its report records 70/70 account-switch trials passing on the branch, compared with reproduced failures on develop. PR remains open and requests Pelin's independent review. Physical Android OS-banner verification is still separate and unverified.
+- [ ] Do not merge or close #160/#193 solely on green CI; wait for Pelin's independent QA review and verify post-merge on the integrated candidate.
+
+### QA report progress
+- [x] **PR #180 integration report:** updated head 2335f557eadaf897d6fee286ade2d92231f2b01e now addresses PO accuracy comments: historical vs current develop evidence is separated, Docker persistence links to Compose smoke #12 and App CI #185 are included, password-reset rate limit is documented, and Vitest-version coverage figures are distinguished. Baran says the report remains DRAFT pending final release-candidate SHA/rerun and final backend report counts.
+- [x] **PR #184 E2E report:** updated head 3038d9b1cccdf2d5c0120b5778894b104388c79e records current develop HOLD, #160 account-switch regression, #193 reflow issue, 152 inconclusive axe observations, contrast sampling limitations, and Windows Narrator partial evidence. Keep DRAFT and rerun after the final fix set is integrated.
+- [x] **PO screen-reader scope decision posted to #184 and #169:** Windows Narrator evidence is PARTIAL / NOT VERIFIED. Only the Quick Start opening prompt was confirmed. The dialog-role announcement, remaining prompts, validation/success messages, Budget, Notifications and focus behavior were not completed. This is a known limitation, not a PASS and not proof of failure.
+- [ ] **Manual screen-reader verification:** keep the gate OPEN until an independent team member completes the manual checklist on the integrated candidate. If release leadership proposes shipping without that retest, require explicit release-owner approval and disclose the limitation; PO sign-off must not imply screen-reader/WCAG conformance.
+- [ ] **Physical Android:** remains a separate NOT VERIFIED gate; browser showNotification checks do not establish real OS-banner delivery.
+
+### Other remaining work / release hold
+- [ ] PR #194 and #195 independent QA review by Pelin.
+- [ ] PR #188 wording fix and remaining integration PRs reviewed/merged in the agreed order.
+- [ ] Final release-candidate SHA, integrated reruns, SonarCloud main analysis, live Render verification, physical Android and jury-demo rehearsal.
+- [ ] Final QA reports #180/#184 marked ready only after final candidate evidence is attached.
+
+**Release decision remains NOT READY FOR FINAL SIGN-OFF.** CI is green on #194/#195, and the report accuracy issues in #180 have been addressed, but independent reviews, final-candidate reruns, manual screen-reader verification or an explicitly approved exception, physical Android, final-main SonarCloud and deployment/demo evidence remain open.
