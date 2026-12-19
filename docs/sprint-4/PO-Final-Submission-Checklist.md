@@ -64,7 +64,7 @@ The following issues were OPEN at the 16 December 2026 GitHub status check. Do n
 
 The final report may be marked **PASS** only when the required final-candidate workflows pass and all mandatory QA evidence is attached. If any required defect remains open or a test is unavailable, record **PASS WITH OBSERVATIONS** or **NOT READY**, list the exact gap, and do not imply that the release gate has passed.
 
-**Current decision:** NOT READY FOR FINAL SIGN-OFF – core code fixes and E2E smoke stabilization are merged, but integration and E2E reports remain drafts pending final-candidate reruns, #178/#181/#188 are not merged, physical-device/deployment validation is incomplete, and final demo rehearsal is not evidenced.
+**Current decision (updated 19 December 2026):** NOT READY FOR FINAL SIGN-OFF – #178 is merged into develop; #188 has independent QA approval and green checks but remains open; #190 and #191 have reviewer approvals and green checks, with non-blocking documentation corrections recorded below. #181 still has a CHANGES_REQUESTED review and requires a fresh human approval plus final main analysis. #180/#184 remain DRAFT pending integrated release-candidate reruns. PRs #194/#195 have green CI but await Pelin's independent QA review. Physical Android, manual screen-reader disposition, live deployment and jury rehearsal remain incomplete.
 
 
 ## 7. CI findings recorded on 16 December 2026
@@ -248,3 +248,16 @@ Evidence:
 - [ ] Final QA reports #180/#184 marked ready only after final candidate evidence is attached.
 
 **Release decision remains NOT READY FOR FINAL SIGN-OFF.** CI is green on #194/#195, and the report accuracy issues in #180 have been addressed, but independent reviews, final-candidate reruns, manual screen-reader verification or an explicitly approved exception, physical Android, final-main SonarCloud and deployment/demo evidence remain open.
+
+
+## 17. Reviewer follow-up and post-#178 coverage correction — 19 December 2026
+
+- [x] **PR #190 approval:** reviewer approved the current checklist PR after checking docs-only diff and repository references. Non-blocking corrections identified: update the stale top-level #178 status and clarify that the old Vitest 2.1.9 coverage figures are pre-#178 historical values. The post-#178 develop run uses Vitest 5.1.2 and reports statements 90.58%, branches 86.57%, functions 91.31%, lines 94.23%. Do not mix these figures with the pre-#178 Vitest 2 figures.
+- [x] **PR #191 approval:** reviewer approved the two docs files and verified Docker fallback instructions. Non-blocking corrections identified: remove stale #178-open status and replace pre-#178 coverage figures with the post-#178 Vitest 5.1.2 figures above.
+- [x] **PR #188:** independent QA APPROVED the singular/plural copy fix; all five current checks are green. Approval is limited to the copy change; release remains HOLD.
+- [ ] **PR #190 / #191 corrections:** update their stale #178 references and coverage version notes before merge. Do not merge a document containing contradictory current status.
+- [ ] **PR #181:** latest human review remains CHANGES_REQUESTED; bot Quality Gate is not a substitute for fresh reviewer approval. Main-only SonarCloud workflow limitation remains documented; final main analysis still required.
+- [ ] **PR #194 / #195:** six CI checks each are successful, but independent QA review by Pelin is still pending.
+- [ ] **Final release remains blocked:** PR #180/#184 final candidate reruns, physical Android, manual screen-reader completion or explicit release-owner exception, live Render, and demo rehearsal remain open.
+
+**Release decision: NOT READY FOR FINAL SIGN-OFF.**
