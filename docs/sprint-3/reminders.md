@@ -117,6 +117,16 @@ delivering tab marks it before it releases the lock, and the next tab re-reads t
 stays unmarked, so the next run in any tab retries it. Without the API (older browsers) the page-local rule still
 applies. Tests: `src/lib/notify-across-tabs.test.ts` (two copies of the module share one storage and lock manager).
 
+**#160 retest (Sprint 4): account switch.** When one tab signs in with another account, the shared session switches
+the other tabs too, and all of them evaluate the new account's reminders. In Chrome each tab keeps its own copy of
+localStorage and a write reaches the other tabs a little later, so the tab that took the lock next could still read
+a map without the mark and show the reminder again (8 of 10 trials on 07e5d12). Delivered reminders are now also
+recorded in IndexedDB (`src/lib/sharedMarks.ts`, database `sts-notify`), which every tab reads in the same state:
+under the lock a tab checks that record first, and the delivering tab writes it (and waits for the write to commit)
+before it releases the lock. The localStorage map is kept as before; a failed delivery is removed from both, so it is
+still retried. Without IndexedDB the earlier behaviour applies. Tests: `src/lib/notify-account-switch.test.ts`;
+in Chromium the QA account-switch suite (`browser_cases.py --suite account-switch`, PR #184) passed 70 of 70 trials.
+
 ## Tests
 
 - Backend `tests/reminders.test.ts` (runs on in-memory and SQLite storage): due dates for 1/3/7 days and trial ends, schedule edge cases, paused/cancelled skipped, TR/EN texts, settings API and validation, test e-mail, SMTP failure → 500 without internals, one e-mail per user, no repeats on the hourly re-run, retry after failure, nodemailer hand-off.
