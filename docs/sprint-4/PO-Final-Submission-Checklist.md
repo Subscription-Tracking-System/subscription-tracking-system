@@ -309,3 +309,14 @@ Evidence:
 - [ ] **PO release gates remain:** final integrated candidate rerun, report updates #180/#184, final main SonarCloud analysis, manual screen-reader disposition, physical Android notification verification, live deployment and jury rehearsal.
 
 **Release decision remains NOT READY FOR FINAL SIGN-OFF.** The latest PO checklist CI is green; outstanding actions are assigned to the named engineering/QA owners and the final release evidence is still incomplete.
+
+
+## 22. Reviewer requests renewed on current documentation heads — 19 December 2026
+
+- [x] **PR #190:** Ece's review was re-requested against current head `0e329a7cbecb0ca6bb987961b342aa9b6347a521`; the previous approval predates this head. Latest head CI remains 5/5 successful. A concise PO comment records the exact SHA and asks for review of sections 20–21.
+- [x] **PR #191:** Ece's review was re-requested against current head `4d0aae3da8a2534590d98e5975873bd610ba9479`; the previous approval predates this head. Latest head CI remains 5/5 successful. A PO comment records the exact SHA and asks for review of the latest coverage/evidence reconciliation.
+- [ ] Wait for Ece's new review decisions before merging either documentation PR. Existing approvals on old commits are not treated as approval of the current heads.
+- [ ] #181 remains on head `e7a58dc0211045b5b63c74511cfb6d5e3ed4a83a`; six CI checks are green, but Furkan's review remains CHANGES_REQUESTED on older head `23f39af`. Mona's agreed rebase onto updated develop and fresh review remain outstanding.
+- [ ] #194/#195 remain six-check green and awaiting Pelin's independent QA. Do not merge before that review.
+ 
+**Release decision remains NOT READY FOR FINAL SIGN-OFF.**
