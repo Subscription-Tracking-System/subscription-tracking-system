@@ -6,7 +6,7 @@ Items marked **[TBD]** need a team decision. Items marked **[Pending]** wait for
 ## What changed in Sprint 4 (final submission)
 
 - No contract change: `api/openapi.yaml` stays at v0.7.0. The backend source (`src/backend/src`) is unchanged since the Sprint 3 delivery commit `ee80a47`; only the test tooling changed (#178: Vitest 5, Vite 8, `vitest.config.ts` projects instead of `vitest.workspace.ts`, development dependencies updated so that `npm audit` reports no vulnerabilities).
-- Frontend fixes without a new component or interface: a closed permission prompt is no longer reported as blocked (#156), a late browser error replaces the test notification's success message (#155), one tab of a browser delivers a reminder notification (#160, Web Locks API, Section 5.5), the success message contrast (#161, #182) and the dialog role (#183).
+- Frontend fixes without a new component or interface: a closed permission prompt is no longer reported as blocked (#156), a late browser error replaces the test notification's success message (#155), one tab of a browser delivers a reminder notification (#160 and its account-switch retest #195: Web Locks API plus a shared record of delivered reminders in IndexedDB, Section 5.5), the success message contrast (#161, #182), the dialog role (#183) and the header controls wrapping on narrow screens (#193, #194).
 - CI: Compose smoke (`docker compose up --build` from a clean checkout, reset e-mail through Mailpit, data kept after a restart and after `down` / `up`) and SonarCloud Analysis (`sonar-project.properties`, #181) were added next to Contract CI, App CI and E2E smoke (Section 2.1).
 
 ## What changed since Sprint 2
@@ -735,7 +735,7 @@ sequenceDiagram
     N-->>J: users, e-mails, reminders, failures
 ```
 
-Browser notifications do not use the server: the frontend shows them on that device while the app is open, once per item and day, after the user allowed them. In a browser that provides the Web Locks API only one tab delivers an item (#160); without it the rule applies per page, so two tabs of the same browser can both show it.
+Browser notifications do not use the server: the frontend shows them on that device while the app is open, once per item and day, after the user allowed them. In a browser that provides the Web Locks API only one tab delivers an item (#160); without it the rule applies per page, so two tabs of the same browser can both show it. Under the lock a tab also checks a record of delivered reminders in IndexedDB (database `sts-notify`, `src/frontend/src/lib/sharedMarks.ts`, #195), because the localStorage copies of two tabs can differ for a moment, for example after an account switch; without IndexedDB it falls back to the localStorage map (`docs/sprint-3/reminders.md`).
 
 ### 5.6 Forgot password and reset (POST /auth/forgot-password, POST /auth/reset-password)
 
