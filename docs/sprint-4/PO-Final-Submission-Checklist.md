@@ -261,3 +261,14 @@ Evidence:
 - [ ] **Final release remains blocked:** PR #180/#184 final candidate reruns, physical Android, manual screen-reader completion or explicit release-owner exception, live Render, and demo rehearsal remain open.
 
 **Release decision: NOT READY FOR FINAL SIGN-OFF.**
+
+
+## 18. Evidence reconciliation — frontend vs backend coverage and QA report review — 19 December 2026
+
+- [x] **Coverage clarification:** the 90.58 / 86.57 / 91.31 / 94.23 figures are the post-#178 FRONTEND V8 coverage in #184 (Vitest 5.1.2). The 98.14 / 95.20 / 96.93 / 99.75 figures are the post-#178 BACKEND V8 coverage in #180 / App CI #185 (Vitest 5.1.2). They are different suites, not conflicting measurements of the same suite.
+- [x] **PR #180 author response reviewed:** Baran's updated report separates historical main, current develop at 07e5d12, and pending final candidate; documents password reset max 3 requests per address per 15 minutes; links Docker persistence to Compose smoke #12 and App CI #185; and records backend 348/348 with backend coverage 98.14 / 95.20 / 96.93 / 99.75. Keep DRAFT until final release-candidate rerun and final SHA are added.
+- [x] **PR #184 current evidence reviewed:** integrated develop at 07e5d12 remains HOLD; the 8/10 account-switch duplicate regression and 16/16 reflow reproduction are documented on the defective develop candidate. The report clearly keeps 152 axe observations inconclusive and Narrator partial. Keep DRAFT; rerun after #194/#195 are reviewed and integrated.
+- [ ] **#194 / #195:** six CI checks each are green, but independent QA review by Pelin is outstanding. Their results must be included in final integrated rerun, not retroactively treated as evidence for develop 07e5d12.
+- [ ] **Final candidate:** run backend and frontend coverage independently, identify Vitest version and exact SHA, attach matching CI artifacts. Do not copy either current develop coverage figure into final acceptance without rerun.
+
+**Release remains NOT READY FOR FINAL SIGN-OFF.**
