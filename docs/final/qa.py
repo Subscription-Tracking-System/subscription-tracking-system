@@ -100,7 +100,9 @@ def suites(out,work,env,status,names):
     scripts={"smoke":[work/"src/frontend/e2e/smoke_test.py"],
              "matrix":[tools/"matrix.py",out],"contrast":[tools/"contrast.py"],
              "account-switch":[tools/"browser_cases.py","--suite","account-switch"],
-             "controls":[tools/"controls.py"],"reflow":[tools/"reflow.py"]}
+             "controls":[tools/"controls.py","--suite","account-switch"],
+             "functional":[tools/"browser_cases.py","--suite","functional"],
+             "reflow":[tools/"reflow.py"]}
     if "matrix" in names:
         if not axe.is_file() or sha(axe)!=json.loads((base/"revision.json").read_text())["axe"]:
             raise RuntimeError("Pin axe-core 4.11.1 to the verified baseline or review the version change")
@@ -126,11 +128,11 @@ def run(work,out,env,status,mode):
     flags=["--no-file-parallelism","--testTimeout=30000"]
     if mode=="final":
         stage(out,status,"coverage",[npm,"run","test:coverage","--",*flags],front,env)
-        names=["smoke","matrix","contrast","account-switch","controls","reflow"]
+        names=["smoke","functional","matrix","contrast","account-switch","controls","reflow"]
     else:
-        filters=["notify-across-tabs","notifications.test"] if mode=="160" else ["refresh.test"]
+        filters=["notify-across-tabs","notifications.test","notify-account-switch"] if mode=="160" else ["refresh.test","header-reflow"]
         stage(out,status,"targeted",[npm,"test","--",*filters,*flags],front,env)
-        names=["account-switch","controls"] if mode=="160" else ["reflow"]
+        names=["account-switch","controls","functional"] if mode=="160" else ["reflow"]
     suites(out,work,env,status,names)
 
 def package(out,mode,revision,status):

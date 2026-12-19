@@ -37,7 +37,7 @@ ServiceWorkerRegistration.prototype.showNotification = async (_, options) => {
 """
 
 
-def account(api, count=0):
+def account(api, count=0, *, tags=None):
     email = secrets.token_hex(8) + "@example.com"
     response = api.post("/auth/register", data=dict(email=email, password=secrets.token_hex(16)))
     assert response.ok, response.status
@@ -47,6 +47,8 @@ def account(api, count=0):
                        data=dict(name=f"Plan {idx}", price=10, currency="USD", billingCycle="MONTHLY",
                                  renewalDate=tomorrow + "T00:00:00Z"))
         assert sub.ok, sub.status
+        if tags is not None:
+            tags.add(f"P|{sub.json()['id']}|{tomorrow}|{date.today().isoformat()}")
     return session
 
 
@@ -98,8 +100,10 @@ def permission_and_order(ctx, api, lang):
 
 
 def mixed_delivery(ctx, api):
-    owner = account(api, 2)
-    other = account(api, 1)
+    owner_tags, other_tags = set(), set()
+    owner = account(api, 2, tags=owner_tags)
+    other = account(api, 1, tags=other_tags)
+    assert len(owner_tags | other_tags) == 3
     enable = "localStorage.setItem('sts.notify.browser','1');"
     a = page_for(ctx, owner, "en-US", enable + """
       window.deliver = async tag => {
@@ -108,11 +112,9 @@ def mixed_delivery(ctx, api):
     """)
     a.wait_for_function("seen.length === 2 && Object.keys(JSON.parse(localStorage['sts.notify.shown'] || '{}')).length === 1")
     failed, accepted = a.evaluate("seen")
+    assert {failed, accepted} == owner_tags
     # A different account with the same service name can deliver during A's pending call.
     b = page_for(ctx, other, "tr-TR", enable)
-    if args.suite == "full":
-        # Retain the original draft's stricter tab-B expectation as well.
-        b.wait_for_function("seen.length === 1 && Object.keys(JSON.parse(localStorage['sts.notify.shown'])).length === 2")
     # Either tab can win following the session change. A map entry alone hides duplicate requests.
     b.wait_for_function("Object.keys(JSON.parse(localStorage['sts.notify.shown'])).length === 2")
     b.wait_for_timeout(700)  # Same observation window as the 18 December reproduction.
@@ -120,8 +122,10 @@ def mixed_delivery(ctx, api):
     print("requests", first, second)
     tags = first + second
     assert len(tags) == len(set(tags)) == 3, "duplicate or missing reminder"
-    other_tag = tags[-1]
-    assert other_tag not in [failed, accepted]
+    other_tag, = other_tags
+    assert first[:2] == [failed, accepted] and first[2:] + second == [other_tag]
+    assert set(b.evaluate("Object.keys(JSON.parse(localStorage['sts.notify.shown']))")) == {accepted, other_tag}
+    print("switch winner", "B" if second else "A")
     a.evaluate("failOne(Error('controlled failure'))")
     a.wait_for_function("async () => !(await navigator.locks.query()).held.some(x => x.name.includes(seen[0]))")
     # Avoid an additional retry triggered by session storage events in the old tabs.
@@ -236,7 +240,7 @@ if __name__ == "__main__":
             browser.close()
         if failures:
             raise SystemExit(f"#160 failed trials {failures}")
-        print("No failure observed in 10 trials. Existing #160 evidence still requires review.")
+        print("10/10 account-switch trials passed")
         raise SystemExit(0)
 
     outcomes = []
@@ -260,7 +264,7 @@ if __name__ == "__main__":
             with browser.new_context() as ctx:
                 mixed_delivery(ctx, api)
         else:
-            print("HOLD #160 known failure (separate --suite account-switch). No axe result in functional mode.")
+            print("Functional only. Account switch and axe require separate runs.")
         api.dispose()
         browser.close()
     if any(result != "PASS" for result in outcomes):

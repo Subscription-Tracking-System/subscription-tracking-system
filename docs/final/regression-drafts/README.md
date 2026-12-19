@@ -2,7 +2,7 @@
 
 The E2E smoke workflow now runs the functional group against its existing production server. It reuses the EN/TR worker ordering, dismissal, dialog validation and persistence, and Quick Start partial-retry checks. The original smoke, Vitest and full axe assertions remain separate. The [functional output](../evidence/167/07e5d12/functional.txt) covers eight locale/case combinations.
 
-## Known failure #160 — HOLD
+## Account-switch regression #160 — HOLD
 
 Use a disposable local production server with fresh SQLite, public reminders disabled and no SMTP, as in the [E2E workflow](../../../.github/workflows/e2e-smoke.yml). Build the application from 07e5d12f8029242cc1de39c4efc219cd8ac14fad for the baseline. Keep this QA checkout for the test commands. With Python 3.12 and Playwright Chromium installed, run from the QA root against that server.
 
@@ -11,9 +11,9 @@ python -u docs/final/regression-drafts/browser_cases.py --port 8000 --suite func
 python -u docs/final/regression-drafts/browser_cases.py --port 8000 --suite account-switch
 ```
 
-The second command runs ten fresh contexts and exits nonzero on any failed trial. Count calls in both tabs since either can handle the shared session change. The controlled rejection then exercises recovery on the original account. The original full mode additionally retains its tab-B assertion and requires --axe. The 700 ms window matches the diagnostic run and cannot rule out later calls.
+The second command runs ten fresh contexts and exits nonzero on any failed trial. Count calls in both tabs since either can handle the shared session change. The controlled rejection then exercises recovery on the original account. All modes compare the combined request sequence with the exact tags derived from both accounts. Full mode also requires --axe. The 700 ms window matches the diagnostic run and cannot rule out later calls.
 
-The [original investigation](../evidence/167/07e5d12/README.md) found duplicates in 8/10 trials. The [independent command validation](../evidence/167/07e5d12/account-switch.txt) failed 5/10. Both results are FAIL. The routine job reports this known failure in its summary. After Furkan fixes #160, run the second command on the corrected build, check repeated runs for stable synchronization and add it as a required step after the functional group with no error suppression. Keep logs on failure.
+The [original investigation](../evidence/167/07e5d12/README.md) found duplicates in 8/10 trials. The [independent command validation](../evidence/167/07e5d12/account-switch.txt) failed 5/10. Both results are FAIL. On 19 December the controls runner stopped requiring tab B to win. Run python docs/final/qa.py 160 FULL_SHA to include five same-account controls, three instrumented switches, and accepted and rejected transaction probes. The probes remove the local mirror between tabs and require a native IndexedDB commit before the lock callback exits, a hit without resubmission after acceptance, and a miss with exactly one retry after rejection. The baseline predates IndexedDB. Use duplicate request tags from the ten uninstrumented trials to identify the original defect independently of the transaction probes. CI on this draft still targets the pre-integration application. Enable the race suite as a required CI step once both fixes are integrated.
 
 ## Historical draft notes
 
