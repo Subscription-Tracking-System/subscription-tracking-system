@@ -320,3 +320,24 @@ Evidence:
 - [ ] #194/#195 remain six-check green and awaiting Pelin's independent QA. Do not merge before that review.
  
 **Release decision remains NOT READY FOR FINAL SIGN-OFF.**
+
+
+## 23. Release-candidate update — 19 December 2026, 23:16–23:20 UTC+3
+
+This section supersedes earlier status statements in sections 20–22 where the PR merge state or candidate SHA has since changed.
+
+- [x] **Integrated develop candidate:** `98093f347c820b0c231f297715200a120cc7fc19` is the current `develop` HEAD.
+- [x] **Candidate CI:** all six checks on that exact SHA completed successfully: Docker build/persistence/production auth; real-browser E2E smoke; backend type-check/tests; frontend type-check/tests/build; Compose clean-clone smoke; OpenAPI contract validation.
+- [x] **PR #194:** merged into develop on 19 December at 20:08 UTC. Pelin and Meriç approvals are recorded.
+- [x] **PR #195:** merged into develop on 19 December at 20:06 UTC. Pelin and Meriç approvals are recorded.
+- [x] **PR #181:** merged into develop on 19 December at 12:40 UTC (merge commit is in the current develop history).
+- [x] **PR #190:** Ece's latest review on checklist head `265b290` confirms the earlier non-blocking points are satisfied. The current checklist branch head is `522835fa33be9b77de243fc5a92d9e404ea74f10` before this update; its CI had 5/5 successful checks.
+- [x] **PR #180:** Ece confirmed the non-blocking report corrections (password reset limit, Docker persistence references, coverage-version labels and historical/current separation). PO reiterated the six final evidence gates against candidate `98093f3`. The PR remains DRAFT until Baran updates it with exact candidate rerun outputs, candidate-matched Docker evidence/artifacts, regression results and links.
+- [x] **PR #196:** Ece's chronology comment was addressed in section 11.1: the 11 tests were added on 13 December after Sprint 3 measurement; no backend tests were added in Sprint 4. PO asked Baran to add results only after rerunning on the exact candidate SHA. PR remains DRAFT.
+- [x] **PR #184:** Pelin's report contains independent isolated-pair QA evidence for #194/#195, but it predates integrated candidate `98093f3`. PO asked Pelin to refresh the report on the exact integrated SHA and preserve the unresolved accessibility/device limitations unless new evidence closes them.
+- [ ] **Final report evidence:** #180 and #196 must include actual backend commands/results on `98093f3` and matching CI artifacts. Green CI is not a substitute for report-specific measurements or artifact links.
+- [ ] **Frontend final evidence:** #184 must include full rerun on `98093f3`, updated defect/traceability status, screen-reader disposition, and physical Android status.
+- [ ] **Release to main:** main remains `5d3bfb8855b76e5cc3a30708f0b7fbb763241bd2`; no develop-to-main release merge or final tag is evidenced. Final main SonarCloud analysis, deployment identity/live SMTP check and jury demo rehearsal remain required.
+- [ ] **Defect closure:** do not close #155/#156/#160/#161/#163/#167/#193 solely because PRs #194/#195 merged. Close only after the integrated candidate evidence and their issue-specific acceptance criteria are recorded.
+ 
+**Release decision: NOT READY FOR FINAL SIGN-OFF.** Candidate CI is 6/6 green and the major code PRs are integrated, but final report reruns, accessibility disposition, physical Android verification, release-to-main and deployment/demo evidence remain open.
