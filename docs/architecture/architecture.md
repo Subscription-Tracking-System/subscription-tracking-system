@@ -1,7 +1,13 @@
-# Sprint 3 Architecture: Subscription Tracking System
+# Architecture: Subscription Tracking System (Sprint 3, updated in Sprint 4)
 
 Owner: Ece Koçak (Lead Architect). Source of truth for the API: `api/openapi.yaml` (v0.7.0).
 Items marked **[TBD]** need a team decision. Items marked **[Pending]** wait for the confirmation of Berrin Şule (SRS owner), see Section 9, item 8.
+
+## What changed in Sprint 4 (final submission)
+
+- No contract change: `api/openapi.yaml` stays at v0.7.0. The backend source (`src/backend/src`) is unchanged since the Sprint 3 delivery commit `ee80a47`; only the test tooling changed (#178: Vitest 5, Vite 8, `vitest.config.ts` projects instead of `vitest.workspace.ts`, development dependencies updated so that `npm audit` reports no vulnerabilities).
+- Frontend fixes without a new component or interface: a closed permission prompt is no longer reported as blocked (#156), a late browser error replaces the test notification's success message (#155), one tab of a browser delivers a reminder notification (#160, Web Locks API, Section 5.5), the success message contrast (#161, #182) and the dialog role (#183).
+- CI: Compose smoke (`docker compose up --build` from a clean checkout, reset e-mail through Mailpit, data kept after a restart and after `down` / `up`) and SonarCloud Analysis (`sonar-project.properties`, #181) were added next to Contract CI, App CI and E2E smoke (Section 2.1).
 
 ## What changed since Sprint 2
 
@@ -84,7 +90,7 @@ Decisions (closing the Sprint 2 [TBD] items on hosting, persistence and the Dock
 - **Docker approach:** the API serves the built UI (`STATIC_DIR`), so UI and API share one origin in one container. No reverse proxy and no CORS setup are needed. In development and preview the Vite proxy forwards the API calls to the API (`VITE_API_URL`).
 - **Persistence:** SQLite on a volume or disk mounted at `/data` (`sts-data` in Docker Compose, a disk in `render.yaml`, a mount in `fly.toml`).
 - **Hosting:** the repository contains configurations for Render (`render.yaml`) and Fly.io (`fly.toml`); the steps are in `docs/sprint-3/deployment.md`. The live setup (including the persistent disk at `/data`) belongs to the deployment task (Mona) and is not claimed here.
-- **CI:** Contract CI validates `api/openapi.yaml`. App CI builds and tests backend and frontend with a 50% coverage gate, builds the image and runs a Docker smoke test (see `.github/workflows/app-ci.yml`).
+- **CI:** Contract CI validates `api/openapi.yaml`. App CI builds and tests backend and frontend with a 50% coverage gate, builds the image and runs a Docker smoke test (see `.github/workflows/app-ci.yml`). Compose smoke checks the single-command start and the persistence in the `sts-data` volume (`.github/workflows/compose-smoke.yml`), E2E smoke runs the browser smoke test against the production build, and SonarCloud Analysis runs on pushes and pull requests to `main` (`.github/workflows/sonarcloud.yml`).
 
 ### 2.2 Configuration (environment variables, `config.ts`)
 
@@ -729,7 +735,7 @@ sequenceDiagram
     N-->>J: users, e-mails, reminders, failures
 ```
 
-Browser notifications do not use the server: the frontend shows them on that device while the app is open, once per item and day, after the user allowed them.
+Browser notifications do not use the server: the frontend shows them on that device while the app is open, once per item and day, after the user allowed them. In a browser that provides the Web Locks API only one tab delivers an item (#160); without it the rule applies per page, so two tabs of the same browser can both show it.
 
 ### 5.6 Forgot password and reset (POST /auth/forgot-password, POST /auth/reset-password)
 
@@ -935,10 +941,10 @@ Further deliberate differences between the architecture and the integration are 
 - **Accounts:** password reset exists (a one-time link by e-mail, 30 minutes, `docs/sprint-3/authentication.md` section 8). There is still no e-mail verification, password change while signed in, account deletion or server-side sign-out (a token stays valid for 7 days, or until the next password reset). The failed-sign-in counter and the reset e-mail limit (3 per address in 15 minutes) are kept in memory per process, so they restart with the server, and anyone can block an e-mail address for 15 minutes with 5 wrong attempts. The session token is kept in the browser's `localStorage`.
 - **Test tokens:** they are on unless `NODE_ENV=production` or `AUTH_TEST_TOKENS=off`. After every deployment `curl <url>/subscriptions -H "Authorization: Bearer test-token-user-1"` must answer 401.
 - **Secret:** without `JWT_SECRET` the server makes a random secret at each start, so all sign-ins end on a restart.
-- **Storage:** one SQLite file means one API instance. Backup and restore are manual (`docs/sprint-3/database.md`, section 5): there is no backup command or endpoint and no automated restore test. The manual procedure is accepted for release 1 as a documented limitation (decision on #64). A restore drill was done once by hand with the app stopped, on Windows and not in Docker, and recorded on #85 (`docs/sprint-3/backend-test-report.md`, section 9). The online `.backup` method needs the `sqlite3` program in the image; a commit for it is on #64 and was not reviewed here, so it is not claimed as done.
+- **Storage:** one SQLite file means one API instance. Backup and restore are manual (`docs/sprint-3/database.md`, section 5): there is no backup command or endpoint and no automated restore test. The manual procedure is accepted for release 1 as a documented limitation (decision on #64). A restore drill was done once by hand with the app stopped, on Windows and not in Docker, and recorded on #85 (`docs/sprint-3/backend-test-report.md`, section 9). The Docker image installs the `sqlite3` program (Dockerfile), which the online `.backup` command in `database.md`, section 5, needs. A restore drill with that command inside Docker is not recorded in the documents checked for this update.
 - **Reminders:** the job runs inside the API process, so the service has to keep running (`fly.toml` keeps one machine running). Delivery depends on the SMTP configuration; without `SMTP_URL` the e-mails (reminders and password reset links) are only written to the server log. Browser notifications only appear while the app is open in that browser.
 - **Currency:** fixed mock rates (TRY 1, USD 50, EUR 56), not market rates.
-- **Dependencies:** `npm ci` reports 11 vulnerabilities (6 moderate, 1 high, 4 critical); they are all in development dependencies (`npm audit --omit=dev` finds none) and are unchanged.
+- **Dependencies:** after #178 `npm audit` reports no vulnerabilities for the backend and the frontend (checked on `develop` at `07e5d12`). The 11 reported in Sprint 3 were all in development dependencies.
 
 ## 9. Open points
 
@@ -950,5 +956,5 @@ Further deliberate differences between the architecture and the integration are 
 6. **Decided:** cross-origin handling. UI and API share one origin in production, so no CORS setup is needed. The API also has an optional CORS setting for a separately hosted frontend.
 7. **[TBD] Contract follow-ups** (the 500 response and the `price` rule were already tracked in a separate issue in Sprint 2): the 500 of `POST /notifications/test` is documented since v0.6.1; still open are a generic 500 `INTERNAL_ERROR` response for the other operations, the `NOT_FOUND` code of unknown routes, and a `price` maximum with two decimal places (the contract only has a minimum of 0).
 8. **[Pending]** Two questions from the Sprint 2 consultation notes (`docs/sprint-2/ece-consultation.md`, section F, status of 18 Nov 2026), both owned by Berrin Şule for the SRS. Q4: the name uniqueness rule trims the name and lower-cases it (`trim().toLowerCase()`), so "İstanbul" and "istanbul" do not collide; Berrin has to confirm the rule. Q5: in release 1 any status may change to any other status (Section 6); Berrin has to confirm. For both, a test was added in PR #40. No later decision was found in the Sprint 3 documents checked for this update (SRS addendum v0.3, backend test report, `mvp-integration.md` was not part of that check). If Berrin has decided since, this item is updated.
-9. **[TBD]** Backup and restore: a backup and restore section in `deployment.md` for the Docker volume (Mona, requested on #64). A restore drill inside Docker and with the online `.backup` method is not done yet (Section 8.2).
+9. **[TBD]** Backup and restore: a backup and restore section in `deployment.md` for the Docker volume (Mona, requested on #64). The image has the `sqlite3` program now, but a restore drill inside Docker with the online `.backup` method is not recorded yet (Section 8.2).
 10. Backlog mapping: the diagrams of Sprint 2 (C4 levels 1 to 3, class diagram, sequence diagrams 5.1 to 5.3) are delivered under issue #32 "[Arch] Create C4 Models & UML Diagrams". The ERD and the data management model are covered by #64. Mapping of individual sequence diagrams to implementation issues is added when those issues exist.
