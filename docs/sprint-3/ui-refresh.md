@@ -70,6 +70,7 @@ The Figma file and `prototype/screens` stay the Sprint 2 baseline. The pages, th
 - `color-mix()` (heat colours, dark category chips) needs Chrome 111, Edge 111 or Firefox 113 or newer; `backdrop-filter` falls back to solid cards and a solid top bar where it is missing (`@supports`). The top bar draws its glass on a pseudo-element, because a blurred ancestor would capture the fixed rail and tab bar.
 - Motion respects `prefers-reduced-motion`; transitions name their properties (no `transition: all`).
 - The PNG uses the system font if Inter is not loaded; without canvas support the download button does nothing and the card stays on screen.
+- Quick start wording (#187): in English the save button and the toast use the singular for exactly one subscription ("Save 1 subscription", "1 subscription added."), also after a partial save; Turkish keeps one form for any number. Keys `quick.saveOne` and `quick.doneOne`, tests in `src/components/quick-start-plural.test.tsx`.
 
 ## 5. Verification
 

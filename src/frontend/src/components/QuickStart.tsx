@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { ApiProblem } from "../api/client";
 import { localDetailKey } from "../api/problemText";
 import { CURRENCIES, type BillingCycle, type Currency, type NewSubscription } from "../api/types";
-import { useI18n } from "../i18n";
+import { useI18n, type MessageKey } from "../i18n";
 import { CATALOG, searchCatalog, type CatalogService } from "../lib/catalog";
 import { parsePrice, toRenewalDate } from "../lib/money";
 import { Avatar } from "./Avatar";
@@ -17,6 +17,16 @@ interface Row { svc: CatalogService; price: string; date: string; currency: Curr
  * with the normal POST /subscriptions, one request per row. Rows that fail (e.g. 409 duplicate name)
  * stay with their message; saved rows are marked.
  */
+/** #187: English needs the singular for one row ("Save 1 subscription"); Turkish uses the same form for any number. */
+export function saveLabel(t: (key: MessageKey, vars?: Record<string, string | number>) => string, n: number) {
+  return n === 1 ? t("quick.saveOne") : t("quick.save", { n });
+}
+
+/** The toast after saving: "1 subscription added." / "3 subscriptions added." (#187). */
+export function doneMessage(t: (key: MessageKey, vars?: Record<string, string | number>) => string, n: number) {
+  return n === 1 ? t("quick.doneOne") : t("quick.done", { n });
+}
+
 export function QuickStart({ onClose, onCreate, onDone }: {
   onClose: () => void;
   onCreate: (body: NewSubscription) => Promise<void>;
@@ -117,7 +127,7 @@ export function QuickStart({ onClose, onCreate, onDone }: {
             {tried && rows.some((r) => !r.done && invalid(r)) && <p className="err-text" role="alert">{t("quick.fill")}</p>}
             <div className="modal-actions">
               <button type="button" className="btn ghost" onClick={() => setStep(1)} disabled={saving}>{t("quick.back")}</button>
-              <button type="button" className="btn primary" onClick={() => void save()} disabled={saving}>{t("quick.save", { n: rows.filter((r) => !r.done).length })}</button>
+              <button type="button" className="btn primary" onClick={() => void save()} disabled={saving}>{saveLabel(t, rows.filter((r) => !r.done).length)}</button>
             </div>
           </>
         )}

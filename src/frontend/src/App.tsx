@@ -6,7 +6,7 @@ import { BudgetDialog } from "./components/BudgetDialog";
 import { CalendarView } from "./components/CalendarView";
 import { CommandPalette, type Command } from "./components/CommandPalette";
 import { SubscriptionDetail } from "./components/SubscriptionDetail";
-import { QuickStart } from "./components/QuickStart";
+import { QuickStart, doneMessage } from "./components/QuickStart";
 import { SummaryCard } from "./components/SummaryCard";
 import { Avatar } from "./components/Avatar";
 import { Dashboard } from "./components/Dashboard";
@@ -437,7 +437,7 @@ function Workspace({ session }: { session: Session }) {
       {modal?.type === "notifications" && <NotificationsDialog accountEmail={session.email} onClose={() => setModal(null)} onSaved={savedNotifications} />}
       {modal?.type === "quick" && (
         <QuickStart onClose={() => { setModal(null); void refresh(); }} onCreate={(body) => api.createSubscription(locale, body).then(() => undefined)}
-          onDone={(n) => { void refresh().then(() => { setModal(null); setToast(t("quick.done", { n })); }); }} />
+          onDone={(n) => { void refresh().then(() => { setModal(null); setToast(doneMessage(t, n)); }); }} />
       )}
       {modal?.type === "summary" && data && <SummaryCard data={data} onClose={() => setModal(null)} />}
       {modal?.type === "tour" && <Tour onClose={() => setModal(null)} />}
