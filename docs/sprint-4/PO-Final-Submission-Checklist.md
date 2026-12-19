@@ -71,7 +71,7 @@ The final report may be marked **PASS** only when the required final-candidate w
 
 The earlier PR #172 head commit `6b6415dc63a7e90d262e438e3ea25c749e6a983f` triggered E2E smoke run #74, which passed **55/57 checks**. After the checklist update at commit `b9b549c8bd63985723b7e06ced245b1affc366d3`, a fresh CI set completed successfully: E2E smoke run **#75**, Contract CI **#349**, and App CI **#155**. The E2E job's build, app startup, smoke-test, and artifact-upload steps all completed successfully. This confirms the current PR head's smoke run is green; it does not by itself replace the formal QA reports or prove physical-device behavior.
 
-- **US-03 monthly total:** the test expected `TRY 899.50` using an assumed USD/TRY rate of 50; the observed total was `TRY 799.50`. This is not yet classified as a product defect or a stale test assumption. The team must make the exchange-rate fixture deterministic for CI or document and approve the correct expected value/source.
+- **US-03 monthly total:** the test expected `TRY 899.50` using an assumed USD/TRY rate of 50; the observed total was `TRY 799.50`. The architecture review confirms the exchange rate is already fixed by FixedRateProvider (USD = 50); do not create a separate exchange-rate remediation. The unresolved point in historical run #74 is why the 1200/12 subscription was absent from the total. The fixed wait interval makes timing a plausible explanation, but the root cause remains unproven; retain run #75 as the passing follow-up and require final-candidate rerun.
 - **US-03 active count:** the assertion expecting 2 failed in run #74. The architecture reviewer noted that the missing `TRY 100.00` annual-subscription contribution also explains an active count of 1, and that the test waits a fixed interval; a timing issue is plausible but has not been conclusively proven. Run #75 now passes, so retain run #74 as historical evidence rather than treating it as a current CI failure.
 - **Dependency audit:** the same CI run reported 10 frontend dependency vulnerabilities (6 moderate, 1 high, 3 critical) and 11 backend dependency vulnerabilities (6 moderate, 1 high, 4 critical). These are audit findings, not proof that the application is exploitable. Engineering must review the affected packages, identify reachable production dependencies, and document remediation or a justified exception.
 
@@ -270,5 +270,16 @@ Evidence:
 - [x] **PR #184 current evidence reviewed:** integrated develop at 07e5d12 remains HOLD; the 8/10 account-switch duplicate regression and 16/16 reflow reproduction are documented on the defective develop candidate. The report clearly keeps 152 axe observations inconclusive and Narrator partial. Keep DRAFT; rerun after #194/#195 are reviewed and integrated.
 - [ ] **#194 / #195:** six CI checks each are green, but independent QA review by Pelin is outstanding. Their results must be included in final integrated rerun, not retroactively treated as evidence for develop 07e5d12.
 - [ ] **Final candidate:** run backend and frontend coverage independently, identify Vitest version and exact SHA, attach matching CI artifacts. Do not copy either current develop coverage figure into final acceptance without rerun.
+
+**Release remains NOT READY FOR FINAL SIGN-OFF.**
+
+
+## 19. Reviewer comment reconciliation and current CI — 19 December 2026
+
+- [x] **Latest PR #190 checklist commit** 9f0d6bf861a7d9fb11da4158b3a1462f4afa3a70 now has all five checks successful: Docker build/persistence/production auth, frontend, backend, OpenAPI and real-browser E2E smoke.
+- [x] **Latest PR #191 MVP Validation commit** 4d0aae3da8a2534590d98e5975873bd610ba9479 now has all five checks successful: Docker build/persistence/production auth, frontend, backend, OpenAPI and real-browser E2E smoke.
+- [x] **Reviewer note on #190 / run #74:** the USD/TRY rate is already fixed at USD = 50 in FixedRateProvider. The unresolved historical run #74 issue is the missing 1200/12 subscription contribution and likely fixed-wait timing, not an unconfigured exchange rate. Root cause is not claimed as proven; run #75 passed and the final candidate still needs a rerun.
+- [ ] **Fresh review after latest commits:** Ece's recorded approvals on #190 and #191 refer to earlier heads (before commits 9f0d6bf and 4d0aae3). The new commits are CI-green but have not yet received fresh review of their latest content. Keep both PRs open until the updated diffs are reviewed.
+- [ ] **Release blockers unchanged:** #194/#195 Pelin review; #181 fresh human approval and final main SonarCloud analysis; #180/#184 final candidate reruns; manual screen-reader disposition; physical Android; Render and jury rehearsal.
 
 **Release remains NOT READY FOR FINAL SIGN-OFF.**
