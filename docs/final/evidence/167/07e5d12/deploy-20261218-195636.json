@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-18T16:56:36.685604+00:00",
+  "url": "https://subscription-tracking-system.onrender.com",
+  "mode": "final",
+  "revision": "07e5d12f8029242cc1de39c4efc219cd8ac14fad",
+  "live": {
+    "assets/index-B_S0ix1M.js": "eecb03d1c03e9534a64876cce5f80f6f40041c547dd094aefc3e00446225750c",
+    "assets/index-CdQKG90o.css": "451ba3a6704adf3a72528725bb97be1f2828fae683f23f955be81968bc3d6231",
+    "sw.js": "b599c68342b2c5e5e8c55a5aa745c337d963479b7b909024f6de607fa9d35176"
+  },
+  "assetsMatch": false,
+  "physicalAndroid": "NOT VERIFIED",
+  "deploymentSHA": "NOT VERIFIED"
+}

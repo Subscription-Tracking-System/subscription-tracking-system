@@ -214,3 +214,20 @@ PR #19 (Supplementary QA Plan)
 - **Related Artifacts:** 
   - Issue #34 (Update CI/CD Pipeline)
   - PR Merges (#46, #48, #50, #51, #52)
+
+## Sprint 4
+
+### Pelin Yüksel (QA)
+
+- Independently reproduced and reviewed the notification and accessibility fixes in #173–176, #185 and #186 for #163. Reported #182 and #183.
+- Prepared [the draft E2E report](docs/final/e2e-test-report.md), Sprint 4 traceability, opt-in regression checks and [selected evidence](docs/final/evidence/167/README.md) for #167 in #184. Verified 277 Vitest cases and 57 Chromium checks on the six-PR local candidate.
+- Investigated cross-tab recovery, classified inconclusive axe results and prepared physical Android test steps. Device verification and release acceptance remain pending.
+
+- On 18 December verified develop 07e5d12 after #178 and #189. Both builds, 277 frontend tests and 57 smoke checks passed. Recorded 152 incomplete contrast observations and reproduced duplicate requests on 8/10 account switches in [the integrated evidence](docs/final/evidence/167/07e5d12/README.md). Kept #167 on HOLD.
+- Independently [approved #188](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/188#pullrequestreview-6414904482) after bilingual retry and toast checks. Automated desktop keyboard and focus checks are separate from manual assistive-technology verification.
+
+- Integrated bilingual browser regressions into E2E smoke and prepared a separate [failing #160 command](docs/final/regression-drafts/README.md). Documented native Chrome zoom overflow at 400%.
+- Completed the [contrast follow-up](docs/final/evidence/167/contrast-samples-07e5d12.csv), reported #193 and prepared isolated #160/#193 retests, coverage reporting and a [single-command QA evidence workflow](docs/final/handover.md). Documented the partial Narrator observation and requested a scope decision or another verifier.
+- On 19 December independently [approved #194](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/194#pullrequestreview-6423322752) and [approved #195](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/195#pullrequestreview-6423323146). Verified 16 reflow combinations, forecast table semantics, cross-tab IndexedDB commit order and retry behavior. The [local pair](docs/final/evidence/167/dec19/README.md) passed 286 frontend tests and 59 smoke checks.
+- Corrected the race harness to accept either winning tab while checking exact per-account requests. Preserved the original timeouts and demonstrated duplicate detection in 7/10 baseline trials and zero duplicates in 10 corrected candidate trials.
+- Ran the [full workflow on pre-integration develop](docs/final/evidence/167/dec19-develop/README.md), reconciled coverage and RTM evidence, verified package hashes and [compared Render assets](docs/final/evidence/167/dec19-audit/README.md). Retained the release hold for #160, #193 and manual acceptance.

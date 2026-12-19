@@ -1,0 +1,9 @@
+﻿case,device,android,chrome,sha,local_time,timezone,observed,result,evidence,deploy_id,activation_utc
+S4-M01-permission,,,,,,,,NOT VERIFIED,,,
+S4-M01-shade,,,,,,,,NOT VERIFIED,,,
+S4-M01-focus,,,,,,,,NOT VERIFIED,,,
+S4-M01-reminder,,,,,,,,NOT VERIFIED,,,
+S4-M01-reopen,,,,,,,,NOT VERIFIED,,,
+S4-M01-dismiss,,,,,,,,NOT VERIFIED,,,
+S4-M01-denied,,,,,,,,NOT VERIFIED,,,
+S4-M01-account-switch,,,,,,,,NOT VERIFIED,,,

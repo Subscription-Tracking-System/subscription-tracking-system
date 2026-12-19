@@ -1,0 +1,17 @@
+view,width,height,dpr,pageWidth,pageHeight,rowWidth,rowScroll,buttonName,left,right,pan,tabFocused,tabScrollX,dialogClient,dialogScroll,enter
+direct-en-dark-glass,320,800,1,357,970,292,343,Sign out,319.4375,357.4375,37,True,0,286,286,keyboard PASS
+direct-en-dark-solid,320,800,1,357,970,292,343,Sign out,319.4375,357.4375,37,True,0,286,286,keyboard PASS
+direct-en-light-glass,320,800,1,357,970,292,343,Sign out,319.4375,357.4375,37,True,0,286,286,keyboard PASS
+direct-en-light-solid,320,800,1,357,970,292,343,Sign out,319.4375,357.4375,37,True,0,286,286,keyboard PASS
+direct-tr-dark-glass,320,800,1,357,953,292,343,Çıkış yap,319.4375,357.4375,37,True,0,286,286,keyboard PASS
+direct-tr-dark-solid,320,800,1,357,953,292,343,Çıkış yap,319.4375,357.4375,37,True,0,286,286,keyboard PASS
+direct-tr-light-glass,320,800,1,357,953,292,343,Çıkış yap,319.4375,357.4375,37,True,0,286,286,keyboard PASS
+direct-tr-light-solid,320,800,1,357,953,292,343,Çıkış yap,319.4375,357.4375,37,True,0,286,286,keyboard PASS
+zoom-en-dark-glass,320,240,4,357,970,292,343,Sign out,318.91796875,356.91796875,37,True,0,286,286,keyboard PASS
+zoom-en-dark-solid,320,240,4,357,970,292,343,Sign out,318.91796875,356.91796875,37,True,0,286,286,keyboard PASS
+zoom-en-light-glass,320,240,4,357,970,292,343,Sign out,318.91796875,356.91796875,37,True,0,286,286,keyboard PASS
+zoom-en-light-solid,320,240,4,357,970,292,343,Sign out,318.91796875,356.91796875,37,True,0,286,286,keyboard PASS
+zoom-tr-dark-glass,320,240,4,357,952,292,343,Çıkış yap,318.91796875,356.91796875,37,True,0,286,286,keyboard PASS
+zoom-tr-dark-solid,320,240,4,357,952,292,343,Çıkış yap,318.91796875,356.91796875,37,True,0,286,286,keyboard PASS
+zoom-tr-light-glass,320,240,4,357,952,292,343,Çıkış yap,318.91796875,356.91796875,37,True,0,286,286,keyboard PASS
+zoom-tr-light-solid,320,240,4,357,952,292,343,Çıkış yap,318.91796875,356.91796875,37,True,0,286,286,keyboard PASS

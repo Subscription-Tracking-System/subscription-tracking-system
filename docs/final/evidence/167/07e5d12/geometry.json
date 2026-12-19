@@ -1,0 +1,3346 @@
+[
+ {
+  "view": "en-393-light-glass",
+  "selector": ".check:nth-child(3) > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-light-glass",
+  "selector": ".check:nth-child(4) > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-light-glass",
+  "selector": ".full:nth-child(4) > .check > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-light-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-light-glass",
+  "selector": ".full:nth-child(5) > .small.ghost.btn",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-light-glass",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-light-solid",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-light-solid",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-dark-glass",
+  "selector": ".check:nth-child(3) > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-dark-glass",
+  "selector": ".check:nth-child(4) > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-dark-glass",
+  "selector": ".full:nth-child(4) > .check > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-dark-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-dark-glass",
+  "selector": ".full:nth-child(5) > .small.ghost.btn",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-dark-glass",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-dark-solid",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-393-dark-solid",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-768-light-glass",
+  "selector": ".full:nth-child(4) > .check > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-768-light-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-768-light-glass",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-768-light-solid",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-768-dark-glass",
+  "selector": ".full:nth-child(4) > .check > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-768-dark-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-768-dark-glass",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-768-dark-solid",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-1366-light-glass",
+  "selector": ".check:nth-child(3) > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-1366-light-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-1366-light-glass",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-1366-light-solid",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-1366-dark-glass",
+  "selector": ".check:nth-child(3) > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-1366-dark-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-1366-dark-glass",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "en-1366-dark-solid",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-light-glass",
+  "selector": ".qs-step",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-light-glass",
+  "selector": "#qs-title",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-light-glass",
+  "selector": ".qs-help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-light-glass",
+  "selector": ".err-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-light-solid",
+  "selector": "#qs-title",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-light-solid",
+  "selector": ".qs-help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-light-solid",
+  "selector": ".err-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-dark-glass",
+  "selector": ".qs-step",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-dark-glass",
+  "selector": "#qs-title",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-dark-glass",
+  "selector": ".qs-help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-dark-glass",
+  "selector": ".err-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-dark-solid",
+  "selector": "#qs-title",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-dark-solid",
+  "selector": ".qs-help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-393-dark-solid",
+  "selector": ".err-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-768-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-768-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-768-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-768-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-768-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-768-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-768-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-768-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-1366-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-1366-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-1366-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-1366-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-1366-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-1366-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-1366-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-en-1366-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-light-glass",
+  "selector": "#nt",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-light-glass",
+  "selector": "#ni",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-light-glass",
+  "selector": "label[for=\"n-email\"]",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-light-glass",
+  "selector": ".check:nth-child(3) > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-light-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-light-glass",
+  "selector": ".full:nth-child(5) > .small.ghost.btn",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-light-glass",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-light-solid",
+  "selector": "#ni",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-light-solid",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-light-solid",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-dark-glass",
+  "selector": "#nt",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-dark-glass",
+  "selector": "#ni",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-dark-glass",
+  "selector": "label[for=\"n-email\"]",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-dark-glass",
+  "selector": ".check:nth-child(3) > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-dark-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-dark-glass",
+  "selector": ".full:nth-child(5) > .small.ghost.btn",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-dark-glass",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-dark-solid",
+  "selector": "#ni",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-dark-solid",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-393-dark-solid",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 27,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-light-glass",
+  "selector": "#nt",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-light-glass",
+  "selector": "#ni",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-light-glass",
+  "selector": ".full:nth-child(4) > .check > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-light-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-light-glass",
+  "selector": ".full:nth-child(5) > .small.ghost.btn",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-light-solid",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-dark-glass",
+  "selector": "#nt",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-dark-glass",
+  "selector": "#ni",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-dark-glass",
+  "selector": ".full:nth-child(4) > .check > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-dark-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-dark-glass",
+  "selector": ".full:nth-child(5) > .small.ghost.btn",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-768-dark-solid",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-1366-light-glass",
+  "selector": ".check.full > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-1366-light-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-1366-light-glass",
+  "selector": ".full:nth-child(4) > .small.ghost.btn",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-1366-light-solid",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-1366-dark-glass",
+  "selector": ".check.full > span",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-1366-dark-glass",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-1366-dark-glass",
+  "selector": ".full:nth-child(4) > .small.ghost.btn",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "tr-1366-dark-solid",
+  "selector": ".full:nth-child(4) > .help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-glass",
+  "selector": ".qs-step",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-glass",
+  "selector": "#qs-title",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-glass",
+  "selector": ".qs-help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-glass",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-glass",
+  "selector": ".err-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-solid",
+  "selector": "#qs-title",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-solid",
+  "selector": ".qs-help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-solid",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-light-solid",
+  "selector": ".err-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-glass",
+  "selector": ".qs-step",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-glass",
+  "selector": "#qs-title",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-glass",
+  "selector": ".qs-help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-glass",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-glass",
+  "selector": ".err-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-solid",
+  "selector": "#qs-title",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-solid",
+  "selector": ".qs-help",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-solid",
+  "selector": ".ok-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-393-dark-solid",
+  "selector": ".err-text",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 18,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-768-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-768-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-768-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-768-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-768-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-768-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-768-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-768-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-1366-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-1366-light-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-1366-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-1366-light-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-1366-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-1366-dark-glass",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-1366-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(3) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ },
+ {
+  "view": "quick-tr-1366-dark-solid",
+  "selector": "li:nth-child(2) > .qs-field:nth-child(4) > select",
+  "initial": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  },
+  "after": {
+   "hidden": false,
+   "clipped": false,
+   "overflow": false,
+   "blocked": 0,
+   "samples": 9,
+   "overlap": 0,
+   "visible": true
+  }
+ }
+]

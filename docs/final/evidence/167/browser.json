@@ -1,0 +1,773 @@
+{
+  "develop": {
+    "two": {
+      "callsByTab": [
+        1,
+        1
+      ],
+      "marks": 0
+    },
+    "three": {
+      "callsByTab": [
+        1,
+        1,
+        1
+      ],
+      "marks": 0
+    },
+    "reopen": {
+      "callsByTab": [
+        1,
+        1,
+        1
+      ],
+      "marks": 0
+    },
+    "failure": {
+      "callsByTab": [
+        1,
+        1,
+        1
+      ],
+      "marks": 0
+    },
+    "retry": {
+      "callsByTab": [
+        1
+      ],
+      "marks": 1
+    },
+    "dedup": {
+      "callsByTab": [
+        1,
+        0
+      ],
+      "marks": 1
+    },
+    "different": {
+      "callsByTab": [
+        2
+      ],
+      "marks": 1
+    },
+    "secondAccountCalls": 1,
+    "en-denied": [
+      "denied",
+      0,
+      true,
+      true
+    ],
+    "en-dismiss": [
+      [
+        "Notifications are blocked in this browser. Allow them in the site settings."
+      ],
+      [
+        "default",
+        1,
+        0,
+        0
+      ]
+    ],
+    "en-retry": [
+      [
+        "A test notification was sent to this device. If it does not appear, allow notifications for this browser in the system settings."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ],
+    "en-late": [
+      [
+        "A test notification was sent to this device. If it does not appear, allow notifications for this browser in the system settings."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ],
+    "en-stale": [
+      [
+        "A test notification was sent to this device. If it does not appear, allow notifications for this browser in the system settings."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        0
+      ]
+    ],
+    "en-reject": [
+      [
+        "This browser did not show the notification. Try another browser, or install the app first on iPhone."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        1
+      ]
+    ],
+    "en-worker": [
+      [
+        "A test notification was sent to this device. If it does not appear, allow notifications for this browser in the system settings."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        2
+      ]
+    ],
+    "tr-denied": [
+      "denied",
+      0,
+      true,
+      true
+    ],
+    "tr-dismiss": [
+      [
+        "Bildirimler bu tarayıcıda engellenmiş. Site ayarlarından izin verin."
+      ],
+      [
+        "default",
+        1,
+        0,
+        0
+      ]
+    ],
+    "tr-retry": [
+      [
+        "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ],
+    "tr-late": [
+      [
+        "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ],
+    "tr-stale": [
+      [
+        "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        0
+      ]
+    ],
+    "tr-reject": [
+      [
+        "Bu tarayıcı bildirimi göstermedi. Başka bir tarayıcı deneyin; iPhone'da önce uygulamayı ana ekrana ekleyin."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        1
+      ]
+    ],
+    "tr-worker": [
+      [
+        "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        2
+      ]
+    ],
+    "native": [
+      [
+        "denied",
+        "constructed",
+        [
+          "error",
+          true
+        ]
+      ],
+      [
+        "A test notification was sent to this device. If it does not appear, allow notifications for this browser in the system settings."
+      ]
+    ],
+    "workerAcceptance": [
+      393,
+      727,
+      "granted",
+      [
+        "sts-test",
+        "accepted"
+      ]
+    ],
+    "threeItems-reject": {
+      "callsByTab": [
+        3,
+        3,
+        3
+      ],
+      "outcomes": {
+        "rejected": 9
+      },
+      "marks": 0
+    },
+    "threeItems-accept": {
+      "callsByTab": [
+        3,
+        3,
+        3
+      ],
+      "outcomes": {
+        "accepted": 9
+      },
+      "marks": 3
+    },
+    "threeItems-dedup": {
+      "callsByTab": [
+        0,
+        0,
+        0
+      ],
+      "outcomes": {},
+      "marks": 3
+    }
+  },
+  "173": {
+    "en-late": [
+      [
+        "This browser did not show the notification. Try another browser, or install the app first on iPhone."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ],
+    "en-stale": [
+      [
+        "A test notification was sent to this device. If it does not appear, allow notifications for this browser in the system settings."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        0
+      ]
+    ],
+    "en-reject": [
+      [
+        "This browser did not show the notification. Try another browser, or install the app first on iPhone."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        1
+      ]
+    ],
+    "en-worker": [
+      [
+        "A test notification was sent to this device. If it does not appear, allow notifications for this browser in the system settings."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        2
+      ]
+    ],
+    "tr-late": [
+      [
+        "Bu tarayıcı bildirimi göstermedi. Başka bir tarayıcı deneyin; iPhone'da önce uygulamayı ana ekrana ekleyin."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ],
+    "tr-stale": [
+      [
+        "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        0
+      ]
+    ],
+    "tr-reject": [
+      [
+        "Bu tarayıcı bildirimi göstermedi. Başka bir tarayıcı deneyin; iPhone'da önce uygulamayı ana ekrana ekleyin."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        1
+      ]
+    ],
+    "tr-worker": [
+      [
+        "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        2
+      ]
+    ],
+    "native": [
+      [
+        "denied",
+        "constructed",
+        [
+          "error",
+          true
+        ]
+      ],
+      [
+        "This browser did not show the notification. Try another browser, or install the app first on iPhone."
+      ]
+    ],
+    "workerAcceptance": [
+      393,
+      727,
+      "granted",
+      [
+        "sts-test",
+        "accepted"
+      ]
+    ]
+  },
+  "174": {
+    "en-denied": [
+      "denied",
+      0,
+      true,
+      true
+    ],
+    "en-dismiss": [
+      [
+        "Notifications were not allowed yet. Try again and choose Allow when the browser asks."
+      ],
+      [
+        "default",
+        1,
+        0,
+        0
+      ]
+    ],
+    "en-retry": [
+      [
+        "A test notification was sent to this device. If it does not appear, allow notifications for this browser in the system settings."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ],
+    "tr-denied": [
+      "denied",
+      0,
+      true,
+      true
+    ],
+    "tr-dismiss": [
+      [
+        "Bildirimlere henüz izin verilmedi. Tekrar deneyin ve tarayıcı sorduğunda İzin ver'i seçin."
+      ],
+      [
+        "default",
+        1,
+        0,
+        0
+      ]
+    ],
+    "tr-retry": [
+      [
+        "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  "175": {
+    "two": {
+      "callsByTab": [
+        1,
+        0
+      ],
+      "marks": 0
+    },
+    "three": {
+      "callsByTab": [
+        1,
+        0,
+        0
+      ],
+      "marks": 0
+    },
+    "reopen": {
+      "callsByTab": [
+        0,
+        0,
+        1
+      ],
+      "marks": 0
+    },
+    "failure": {
+      "callsByTab": [
+        0,
+        0,
+        1
+      ],
+      "marks": 0
+    },
+    "retry": {
+      "callsByTab": [
+        1
+      ],
+      "marks": 1
+    },
+    "dedup": {
+      "callsByTab": [
+        1,
+        0
+      ],
+      "marks": 1
+    },
+    "different": {
+      "callsByTab": [
+        2
+      ],
+      "marks": 1
+    },
+    "secondAccountCalls": 1,
+    "threeItems-reject": {
+      "callsByTab": [
+        3,
+        0,
+        0
+      ],
+      "outcomes": {
+        "rejected": 3
+      },
+      "marks": 0
+    },
+    "threeItems-accept": {
+      "callsByTab": [
+        3,
+        0,
+        0
+      ],
+      "outcomes": {
+        "accepted": 3
+      },
+      "marks": 3
+    },
+    "threeItems-dedup": {
+      "callsByTab": [
+        0,
+        0,
+        0
+      ],
+      "outcomes": {},
+      "marks": 3
+    }
+  },
+  "176": {
+    "workerAcceptance": [
+      393,
+      727,
+      "granted",
+      [
+        "sts-test",
+        "accepted"
+      ]
+    ]
+  },
+  "all": {
+    "two": {
+      "callsByTab": [
+        1,
+        0
+      ],
+      "marks": 0
+    },
+    "three": {
+      "callsByTab": [
+        1,
+        0,
+        0
+      ],
+      "marks": 0
+    },
+    "reopen": {
+      "callsByTab": [
+        0,
+        0,
+        1
+      ],
+      "marks": 0
+    },
+    "failure": {
+      "callsByTab": [
+        0,
+        0,
+        1
+      ],
+      "marks": 0
+    },
+    "retry": {
+      "callsByTab": [
+        1
+      ],
+      "marks": 1
+    },
+    "dedup": {
+      "callsByTab": [
+        1,
+        0
+      ],
+      "marks": 1
+    },
+    "different": {
+      "callsByTab": [
+        2
+      ],
+      "marks": 1
+    },
+    "secondAccountCalls": 1,
+    "en-denied": [
+      "denied",
+      0,
+      true,
+      true
+    ],
+    "en-dismiss": [
+      [
+        "Notifications were not allowed yet. Try again and choose Allow when the browser asks."
+      ],
+      [
+        "default",
+        1,
+        0,
+        0
+      ]
+    ],
+    "en-retry": [
+      [
+        "A test notification was sent to this device. If it does not appear, allow notifications for this browser in the system settings."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ],
+    "en-late": [
+      [
+        "This browser did not show the notification. Try another browser, or install the app first on iPhone."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ],
+    "en-stale": [
+      [
+        "A test notification was sent to this device. If it does not appear, allow notifications for this browser in the system settings."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        0
+      ]
+    ],
+    "en-reject": [
+      [
+        "This browser did not show the notification. Try another browser, or install the app first on iPhone."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        1
+      ]
+    ],
+    "en-worker": [
+      [
+        "A test notification was sent to this device. If it does not appear, allow notifications for this browser in the system settings."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        2
+      ]
+    ],
+    "tr-denied": [
+      "denied",
+      0,
+      true,
+      true
+    ],
+    "tr-dismiss": [
+      [
+        "Bildirimlere henüz izin verilmedi. Tekrar deneyin ve tarayıcı sorduğunda İzin ver'i seçin."
+      ],
+      [
+        "default",
+        1,
+        0,
+        0
+      ]
+    ],
+    "tr-retry": [
+      [
+        "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ],
+    "tr-late": [
+      [
+        "Bu tarayıcı bildirimi göstermedi. Başka bir tarayıcı deneyin; iPhone'da önce uygulamayı ana ekrana ekleyin."
+      ],
+      [
+        "granted",
+        2,
+        1,
+        0
+      ]
+    ],
+    "tr-stale": [
+      [
+        "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        0
+      ]
+    ],
+    "tr-reject": [
+      [
+        "Bu tarayıcı bildirimi göstermedi. Başka bir tarayıcı deneyin; iPhone'da önce uygulamayı ana ekrana ekleyin."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        1
+      ]
+    ],
+    "tr-worker": [
+      [
+        "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin."
+      ],
+      [
+        "granted",
+        2,
+        3,
+        2
+      ]
+    ],
+    "native": [
+      [
+        "denied",
+        "constructed",
+        [
+          "error",
+          true
+        ]
+      ],
+      [
+        "This browser did not show the notification. Try another browser, or install the app first on iPhone."
+      ]
+    ],
+    "en-first": [
+      "FIRST CHARGE\nJan 25, 2027"
+    ],
+    "tr-first": [
+      "İLK ÜCRETLİ ÖDEME\n25 Oca 2027"
+    ],
+    "workerAcceptance": [
+      393,
+      727,
+      "granted",
+      [
+        "sts-test",
+        "accepted"
+      ]
+    ],
+    "threeItems-reject": {
+      "callsByTab": [
+        3,
+        0,
+        0
+      ],
+      "outcomes": {
+        "rejected": 3
+      },
+      "marks": 0
+    },
+    "threeItems-accept": {
+      "callsByTab": [
+        3,
+        0,
+        0
+      ],
+      "outcomes": {
+        "accepted": 3
+      },
+      "marks": 3
+    },
+    "threeItems-dedup": {
+      "callsByTab": [
+        0,
+        0,
+        0
+      ],
+      "outcomes": {},
+      "marks": 3
+    }
+  }
+}

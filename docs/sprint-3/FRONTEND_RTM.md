@@ -230,3 +230,84 @@ Candidate `186f7e13` tree on develop `3c90f68`. PR #129 is merged. PRs #131, #13
 [Boundary evidence](evidence/frontend-qa/2026-12-13/boundaries/README.md) · [#67](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/67#issuecomment-7671244638) · [#75](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/75#issuecomment-7671244980) · [#68](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/68#issuecomment-7671245283) · [#102](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/102) · [#114 cancellation retest](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/114#issuecomment-7477027580)
 
 [Revised SRS](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/a9b27e2/docs/sprint-3/SRS.md) · [#149](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/149) · [#150](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/150) — first-charge display and Android notification changes were not tested in this evidence set. Render persistence remains unverified.
+
+## Sprint 4 independent frontend QA
+
+**DRAFT — FINAL VERIFICATION PENDING** · 17 December 2026
+
+These entries supplement the historical Sprint 3 runs. [Candidate report](../final/e2e-test-report.md) · [Full SHAs](../final/evidence/167/commits.txt) · [Separate unmerged PR drafts](../final/regression-drafts/README.md). Results apply to develop ee80a47 with the four frontend diffs.
+
+| Requirement | Case ID | Verification | Candidate result | GitHub | Evidence |
+|---|---|---|---|---|---|
+| Authentication and language headers | S4-E01–05 | Session and invalid login | PASS · 5/5 | [#167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) | [smoke.csv](../final/evidence/167/smoke.csv) |
+| US-03 and US-06 | S4-E06–09 | Totals and currency conversion | PASS · 4/4 | [#167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) | [smoke.csv](../final/evidence/167/smoke.csv) |
+| US-01 and form accessibility | S4-E10–26 | Validation, localization and keyboard flow | PASS · 17/17 | [#167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) | [smoke.csv](../final/evidence/167/smoke.csv) |
+| Subscription lifecycle | S4-E27–36 | Edit, status and deletion | PASS · 10/10 | [#167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) | [smoke.csv](../final/evidence/167/smoke.csv) |
+| Dashboard and planning | S4-E37–52 | Trials, forecast, calendar, budget and simulator | PASS · 16/16 | [#167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) | [smoke.csv](../final/evidence/167/smoke.csv) |
+| Reminders and mobile layout | S4-E53–57 | Settings, test mail, overflow and console | PASS · 5/5 | [#167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) | [smoke.csv](../final/evidence/167/smoke.csv) |
+| Frontend regression | S4-U01 | Run full Vitest suite | PASS · 269/269 | [#163](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163) | [vitest.txt](../final/evidence/167/vitest.txt) |
+| Frontend coverage | S4-C01 | Minimum 50% per metric | PASS at floor · 89.10% to 97.53% | [#167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) | [coverage.json](../final/evidence/167/coverage.json) |
+| Production build | S4-B01 | Type check and bundle | PASS · 85 modules | [#167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) | [build.txt](../final/evidence/167/build.txt) |
+| US-09 · Delivery feedback | S4-R155 | Replace success after a late error and ignore older attempts | PASS · Latest result retained in EN/TR | [#155](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/155) | [browser.json](../final/evidence/167/browser.json) |
+| US-09 · Permission feedback | S4-R156 | Offer retry after dismissal and distinguish denied | PASS · No submission on dismissal and retry succeeds | [#156](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/156) | [browser.json](../final/evidence/167/browser.json) |
+| US-09 · Concurrent delivery | S4-R160 | Submit each reminder once per day | PASS with Web Locks · Three tabs made three calls for three items | [#160](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/160) | [browser.json](../final/evidence/167/browser.json) |
+| US-09 · Recovery | S4-R154 | Retry failed items and suppress accepted items | PASS · Three rejections then three accepted retries and zero repeat calls | [#154](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/154) | [browser.json](../final/evidence/167/browser.json) |
+| Trial billing | S4-R150 | Show first paid date in both languages | PASS · 25 January 2027 in EN/TR | [#150](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/150) | [browser.json](../final/evidence/167/browser.json) |
+| WCAG 1.4.3 · Reminders | S4-R161 | Minimum contrast 4.5:1 | Pixel threshold met / axe INCOMPLETE · Minimum 4.768:1, 14 unresolved axe targets | [#161](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/161) | [accessibility.csv](../final/evidence/167/accessibility.csv) |
+| WCAG 1.4.3 · Quick Start | S4-A182 | Saved text at least 4.5:1 | FAIL · 3.76:1 in light solid EN | [#182](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/182) | [axe.json](../final/evidence/167/axe.json) |
+| Dialog semantics | S4-A183 | Valid ARIA role | FAIL · Invalid form role in 24 of 24 scans | [#183](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/183) | [accessibility.csv](../final/evidence/167/accessibility.csv) |
+| US-09 · Physical Android | S4-M01 | Confirm visible notification on hardware | NOT VERIFIED · No hardware run | [#167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) | [README.md](../final/evidence/167/README.md) |
+
+### Sprint 4 follow-up · six-PR local candidate
+
+Earlier rows preserve the four-PR baseline. IDs below reference reruns of the same requirements. Release verification is pending.
+
+| Requirement | Test ID | Latest observation | Issue / PR | Evidence |
+|---|---|---|---|---|
+| Frontend regression and production build | S4-U01, S4-B01 | 277/277 PASS, build PASS | #163, #167 | [Suites](../final/evidence/167/six-suites.txt) |
+| Core journeys | S4-E01–57 | 57/57 PASS | #167 | [Smoke](../final/evidence/167/six-smoke.txt) |
+| Coverage | S4-C01 | 97.53% statements and lines, 90.34% branches, 89.10% functions | #167 | [V8](../final/evidence/167/six-coverage.json) |
+| Delivery, recovery and trial dates | S4-R155, S4-R156, S4-R160, S4-R154, S4-R150 | PASS in tested contexts | #155, #156, #160, #154, #150 | [Trace](../final/evidence/167/six-notifications.json) |
+| Notification text | S4-R161 | 4.768:1 minimum, 14 axe incomplete | #161 / #176 | [Matrix](../final/evidence/167/six-matrix.csv) |
+| Saved row and retry | S4-A182, S4-D182 | 7.684:1 minimum, retry PASS, four axe incomplete | #182 / #185 | [Samples](../final/evidence/167/six-incomplete.csv) |
+| Dialog role and keyboard | S4-A183, S4-D183 | Both rules PASS in 24 views, settings persisted | #183 / #186 | [Dialogs](../final/evidence/167/six-dialogs.json) |
+| Physical Android | S4-M01 | NOT VERIFIED | #167 | [Limitations](../final/e2e-test-report.md) |
+
+## 18 December 2026 · Integrated develop 07e5d12
+
+[Current evidence and full SHA](../final/evidence/167/07e5d12/README.md) supersede the historical candidates.
+
+| Cases | Result | References |
+|---|---|---|
+| S4-E01–57, S4-C01 | 57/57, 277/277, build PASS, coverage 86.57–94.23% | #189 #178 #167 |
+| D155, D156 | PASS EN/TR | #173 #174 |
+| D160 | FAIL duplicate requests during account switch | #175 #160 #163 |
+| D161, D182 | Pixel samples meet threshold, 152 matrix observations inconclusive | #176 #185 |
+| D182, D183 | Retry and form persistence PASS | #185 #186 |
+| S4-M01 | NOT VERIFIED | #167 |
+| #187 | Independent PASS only on 15d86a2 | #188 |
+| Windows Narrator | PARTIAL / NOT VERIFIED. Quick Start heading heard, dialog role unconfirmed. Remaining speech and focus checks outstanding. | [#167 follow-up](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167#issuecomment-7850491411) |
+| Header reflow | 16/16 affected at 320 CSS px including native 400% zoom | [#193 evidence](../final/evidence/167/reflow-07e5d12/README.md) |
+| Automated contrast follow-up | 134 new and 18 reused samples, minimum 4.6385:1. All 152 axe observations remain incomplete. | [Measurements](../final/evidence/167/contrast-samples-07e5d12.csv) |
+| Final run | HOLD pending agreed SHA and remaining gates | [Commands and owners](../final/handover.md) · [Coverage](../final/frontend-coverage.md) |
+
+## 19 December 2026 · Local #194 + #195 · 63dd7b7 · HOLD
+
+| Requirement | Independent result | Evidence |
+|---|---|---|
+| S4-D160 · #160 / #163 | 7/10 duplicate failures on 07e5d12. Local pair passed 10 switches, 5 same-account controls, 3 instrumented switches and 2 native commit/retry probes. | [Requests and harness correction](../final/evidence/167/dec19/README.md) |
+| #155 / #156 / #183 / #182 | EN/TR ordering, dismissal, persistence and selective retry passed. | [Functional log](../final/evidence/167/dec19/candidate-functional.txt) |
+| #193 · WCAG 1.4.10 | 16/16 at 320 × 800 and native 400% (320 × 240), EN/TR × light/dark × solid/glass. Sign out reachable via Tab and Enter. | [Geometry and interactions](../final/evidence/167/dec19/reflow-results.json) |
+| #167 · QA report | 286/286 Vitest, 59/59 smoke. Integrated rerun and manual gates outstanding. | [Report](../final/e2e-test-report.md) · [Coverage](../final/frontend-coverage.md) |
+
+## 19 December · Full workflow on pre-integration develop 07e5d12 · HOLD
+
+| Requirement | Outcome | Evidence |
+|---|---|---|
+| #160 / #163 | FAIL · 4/10 duplicate switch trials, 5/5 same-account passes | [Requests](../final/evidence/167/dec19-develop/account-switch.txt) |
+| #155 / #156 / #182 / #183 | 8/8 EN/TR functional checks passed | [Log](../final/evidence/167/dec19-develop/functional.txt) |
+| #161 / contrast | Reminders minimum 4.7684:1 across 24 success-text samples. All 182 samples met 4.5:1. Accessibility review remains open. | [Measurements](../final/evidence/167/dec19-develop/contrast.csv) |
+| #193 / WCAG 1.4.10 | FAIL · 16/16 showed horizontal overflow in EN/TR across light/dark and solid/glass | [Geometry](../final/evidence/167/dec19-develop/reflow-results.json) |
+| S4-M01 / physical Android | NOT VERIFIED · Render assets differ from both builds. | [Deployment comparison](../final/evidence/167/dec19-audit/README.md) |
+| Manual screen reader | PARTIAL · Only the Quick Start heading confirmed. Independent retest or approved limitation required. | [PO disposition](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7863247047) |
+| #167 | 277/277 Vitest and 57/57 smoke on 07e5d12. CI-only #181 merged at 8e54689. Integrated retest required. | [Run and gates](../final/evidence/167/dec19-develop/README.md) |

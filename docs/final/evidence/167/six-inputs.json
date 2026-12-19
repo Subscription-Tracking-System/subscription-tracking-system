@@ -1,0 +1,26 @@
+{
+  "base": "ee80a473215afd9fabf0edb22b3cad5a91f42342",
+  "inputs": {
+    "173": "cc50b59a8c16b32875dcd53f8f398ad7392e5b95",
+    "174": "e2dd2d33ac6e0a46c465fe2fdd9050940a4546f2",
+    "175": "aa35231b68a16b8c96f926a7fbd64f50d45f2823",
+    "176": "9996ca96b4a62f58e8d3a3fea0e822d53e568d08",
+    "185": "70157483f4bc555e94a77178be90bdcc44bb1fcc",
+    "186": "2ef1bf77ac68746258e29ac14b88f761470e29f6"
+  },
+  "files": {
+    "src/frontend/src/components/BudgetDialog.tsx": "88d335b8bf3dfadc1f09efd0453785cce2aa0626e909e7ac8eb2c01f4014760c",
+    "src/frontend/src/components/NotificationsDialog.tsx": "8e0115a00bf37247bb096a4b98177ea00db4fbdc766f391c7e5b0f82e41cd4b3",
+    "src/frontend/src/components/SubscriptionForm.tsx": "45ec4a252f0125233ced7baf0348102e8f9905e30265e0afac90db3391c545fe",
+    "src/frontend/src/components/dialog-semantics.test.tsx": "6bc98fb86dbb200e00d5d30a8974a7dba7732cc88a4d084e43829613853cadaa",
+    "src/frontend/src/components/dismissed-permission-prompt.test.tsx": "f289cafd33732005b505bbef90c9c8ee32a278d7d8a379749e13a0751e845d0d",
+    "src/frontend/src/components/quick-start-saved-contrast.test.tsx": "6ecf13e154ef7d8c39b79abf08c718e077a8b0cad5f962008dd95fc823a6448e",
+    "src/frontend/src/components/test-notification-late-error.test.tsx": "090c36b2097d7bde9a143a95f311ed0df0ad4066a3ebc2771dbec73fef6a42df",
+    "src/frontend/src/i18n/en.json": "f0bc295c64c376ca653a35aa6dd48dbc1d3fbcb59247ab58bb67e4a5a30be2f0",
+    "src/frontend/src/i18n/tr.json": "ebb7ac8cc879b7ce68231d197f945a0ac79ec50c42b01337504d67320da491c5",
+    "src/frontend/src/lib/browserNotify.ts": "ff22938c5b6ee189ed0928314171c5a62a2504d0b778fa8821ea055607e4b008",
+    "src/frontend/src/lib/notify-across-tabs.test.ts": "aa5cc3f47043cb1c36b04fd9582afbdb7b342f4bf361d9e1b6d50cd2fb867eb6",
+    "src/frontend/src/styles.css": "4bb464ab5ce023291313d569e63fe276ad03efa7bba6380e8880ff535186eb18",
+    "src/frontend/src/success-message-contrast.test.ts": "780be1b7b81f0a44a280da8bbc14af15582fbbca1d18505f4864d37ad027e06f"
+  }
+}

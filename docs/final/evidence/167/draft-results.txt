@@ -1,0 +1,13 @@
+Draft trial on the local candidate. Exit 1 due to accessibility findings.
+S4-D156 en-US PASS
+S4-D155 en-US PASS
+S4-D161/183 en-US [['aria-allowed-role', 'violations', 'Fix any of the following:\n  ARIA role dialog is not allowed for given element'], ['color-contrast', 'incomplete', "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"]]
+S4-D182 en-US [['color-contrast', 'violations', 'Fix any of the following:\n  Element has insufficient color contrast of 3.76 (foreground color: #518f7e, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1']]
+S4-D182 en-US FAIL retry only failed row PASS
+S4-D156 tr-TR PASS
+S4-D155 tr-TR PASS
+S4-D161/183 tr-TR [['aria-allowed-role', 'violations', 'Fix any of the following:\n  ARIA role dialog is not allowed for given element'], ['color-contrast', 'incomplete', "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"]]
+S4-D182 tr-TR [['color-contrast', 'incomplete', "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"]]
+S4-D182 tr-TR INCOMPLETE retry only failed row PASS
+S4-D160 mixed outcomes and account switch PASS
+Accessibility checks require follow-up
