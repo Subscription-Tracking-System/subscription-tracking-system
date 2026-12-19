@@ -1,6 +1,8 @@
 # Sprint 4 · Automated frontend E2E test report
 
-**19 December 2026 · Full workflow on develop · HOLD**
+**DRAFT · 19 December 2026 · Full workflow on develop · HOLD**
+
+[Responsibility audit, reviews and deployment check](evidence/167/dec19-audit/README.md) · [Current acceptance table](#15-final-acceptance-criteria)
 
 Verified `07e5d12f8029242cc1de39c4efc219cd8ac14fad` with QA `96c942e1c4e4e0750976cda4fe46abf346bd41e7`. At verification GitHub still reported #194 and #195 open. The tree lacks both fixes. This run measures pre-integration develop. The earlier local pair remains separate.
 
@@ -12,7 +14,7 @@ Keep #184 draft. Re-fetch develop after integration, confirm both fixes in the t
 
 The [PO decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7863247047) requires independent manual screen-reader retesting or explicit release-owner approval and disclosure of the limitation. Physical Android is unverified. Live deployment verification still requires authorization. #181 needs review and final main SonarCloud Quality Gate evidence. [#188](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/188#issuecomment-7838834943) is a deferrable copy change.
 
-## 19 December 2026 · Draft update · HOLD
+## 19 December · Isolated fix candidate
 
 [Selected evidence and reproduction](evidence/167/dec19/README.md) · [Coverage](frontend-coverage.md) · [RTM](../sprint-3/FRONTEND_RTM.md)
 
@@ -39,6 +41,10 @@ Independent QA · 18 December 2026 · [Report task #167](https://github.com/Subs
 Verify core subscription journeys, localized feedback, notification delivery attempts, recovery, cross-tab deduplication, trial billing and the two uses of the shared success style. Compare each fix with develop, then check their interaction. The evidence covers a local production build with synthetic data. Device-level delivery, live mail and final deployment verification remain outside these results.
 
 ## 3. Test Environment
+
+The [19 December develop run](evidence/167/dec19-develop/environment.json) used Windows 11, Node 22.17.0, Python 3.12.10, Vite 8.4.4, Vitest and V8 coverage 5.1.2, Chromium 160.0.8195.19 and axe-core 4.11.1. Each browser stage used a fresh loopback server and isolated SQLite database.
+
+### Historical four-PR environment
 
 | Component | Recorded configuration |
 |---|---|
@@ -95,6 +101,8 @@ The [57 individual checks](evidence/167/smoke.csv) follow the order in [smoke_te
 **19/19 files, 269/269 cases passed** in 77.40 seconds with coverage enabled and file parallelism disabled. [Counts by suite](evidence/167/vitest.txt) include 17 tests added by the four PRs, 21 existing notification tests and five first-charge cases. Targeted runs overlap the full suite. The [opt-in QA drafts](regression-drafts/README.md) contribute no cases to either headline count. Their trial exited with code 1 because of failed and incomplete accessibility checks. The drafts run outside CI.
 
 ## 8. Sprint 4 Bug Regression Matrix
+
+On develop `07e5d12`, [EN/TR checks](evidence/167/dec19-develop/functional.txt) passed for #155 stale success handling, #156 dismissal and retry, #182 selective retry and #183 form persistence. Across 24 views per message, the [success-text samples](evidence/167/dec19-develop/contrast.csv) reached minima of 4.7684:1 for #161 Reminders and 7.6837:1 for #182 Quick Start. Both minima occurred at 393 CSS px. The [switch trace](evidence/167/dec19-develop/account-switch.txt) shows duplicate worker requests in trials 1, 2, 3 and 9. Visible OS banners cannot be inferred from request counts.
 
 **Historical six-fix.** [Notification checks](evidence/167/six-notifications.json) covered delayed failure, stale events, dismissal, retries, tab closure, recovery, same-day suppression and the first paid date. [S4-D182 and S4-D183](evidence/167/six-draft.txt) verified retry isolation and settings persistence. Both prior failures below are historical.
 
@@ -158,7 +166,7 @@ Across the 48 whole-document scans, 31 had a violation and all 48 had at least o
 
 ## 11. Frontend Code Coverage
 
-**Integrated 07e5d12** [V8 totals](evidence/167/07e5d12/coverage.json) after #178 upgraded Vitest and coverage-v8 from 2 to 5. Denominators changed. All clear 50%, none reach 95%.
+**19 December develop 07e5d12** [V8 totals](evidence/167/dec19-develop/coverage.json) after #178 upgraded Vitest and coverage-v8 from 2 to 5. Denominators changed. All clear 50%, none reach 95%.
 
 | Metric | Covered / total | Percent |
 |---|---:|---:|
@@ -203,11 +211,11 @@ Prompt dismissal and worker rejection were controlled. The cross-tab guarantee r
 | #163 | FAIL S4-D160 | Resolve duplicates and retest before closure |
 | Coverage | Minimum met, targets missed | See section 11 |
 | Automated accessibility | 0 detected axe violations, 152 incomplete | Review supplemental measurements and retain incomplete cases |
-| Manual Narrator | PARTIAL / NOT VERIFIED | Await PO scope decision or independent verification |
+| Manual Narrator | PARTIAL / NOT VERIFIED | Independent retest or explicit release-owner approval and disclosure per the [PO decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7863247047) |
 | Reflow | [#193](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193) open | Retest the header at 320 CSS px and native 400% zoom after correction |
-| Android | NOT VERIFIED | Verify the active SHA and device or obtain explicit PO approval for the limitation |
+| Android | NOT VERIFIED | [Live assets differ](evidence/167/dec19-audit/render.json). Confirm deployment identity, then verify on hardware or document an approved limitation |
 | #167 | Draft | Confirm scope and freeze, rerun changed candidate, merge and link after acceptance |
 
 ## 16. QA Conclusion
 
-Hold #184. The technical blockers and evidence are recorded in the [integrated verification](evidence/167/07e5d12/README.md).
+Keep #184 draft. The [19 December workflow](evidence/167/dec19-develop/README.md) failed on develop. The [isolated fixes](evidence/167/dec19/README.md) passed the affected scenarios. Final acceptance requires an integrated build and the [outstanding decisions](evidence/167/dec19-audit/README.md).

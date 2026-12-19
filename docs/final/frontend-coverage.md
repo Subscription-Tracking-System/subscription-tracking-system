@@ -1,5 +1,7 @@
 ﻿# Frontend coverage · 19 December 2026 · HOLD
 
+The [19 December audit](evidence/167/dec19-audit/README.md) checked both frontend coverage files against the original run archives and recalculated each percentage from covered and total counts using V8’s two-decimal truncation. The two runs use different source trees and denominators. Neither includes backend coverage from #180. No release coverage value is available until the fixes are integrated.
+
 ## 19 December · Full workflow on pre-integration develop `07e5d12`
 
 [Raw totals](evidence/167/dec19-develop/coverage.json) · [277/277 tests](evidence/167/dec19-develop/vitest.txt). All four metrics exceed the 50% minimum and remain below the 95% target. Recalculate after integration.

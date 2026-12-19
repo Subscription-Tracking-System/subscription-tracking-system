@@ -1,5 +1,7 @@
 ﻿# Frontend QA handover · HOLD
 
+[Latest audit](evidence/167/dec19-audit/README.md) · Independent reviews are recorded for #188, #194 and #195. The public Render assets differ from both tested builds. Use the manual checklists only with a verified candidate.
+
 [Run and gate evidence](evidence/167/dec19-develop/README.md)
 
 Keep #184 draft. Re-fetch develop after integration, confirm both fixes in the tree and run the full workflow on that exact SHA. Recheck CI and closeout evidence for #155, #156, #160 and #161 under #163, and #193 separately. #167 requires the final report to be merged and linked. No freeze lift or acceptance was requested.

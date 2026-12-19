@@ -306,6 +306,8 @@ Earlier rows preserve the four-PR baseline. IDs below reference reruns of the sa
 |---|---|---|
 | #160 / #163 | FAIL · 4/10 duplicate switch trials, 5/5 same-account passes | [Requests](../final/evidence/167/dec19-develop/account-switch.txt) |
 | #155 / #156 / #182 / #183 | 8/8 EN/TR functional checks passed | [Log](../final/evidence/167/dec19-develop/functional.txt) |
-| #161 / contrast | 182 fresh samples met 4.5:1. Accessibility review remains open. | [Measurements](../final/evidence/167/dec19-develop/contrast.csv) |
+| #161 / contrast | Reminders minimum 4.7684:1 across 24 success-text samples. All 182 samples met 4.5:1. Accessibility review remains open. | [Measurements](../final/evidence/167/dec19-develop/contrast.csv) |
 | #193 / WCAG 1.4.10 | FAIL · 16/16 showed horizontal overflow in EN/TR across light/dark and solid/glass | [Geometry](../final/evidence/167/dec19-develop/reflow-results.json) |
+| S4-M01 / physical Android | NOT VERIFIED · Render assets differ from both builds. | [Deployment comparison](../final/evidence/167/dec19-audit/README.md) |
+| Manual screen reader | PARTIAL · Only the Quick Start heading confirmed. Independent retest or approved limitation required. | [PO disposition](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7863247047) |
 | #167 | 277/277 Vitest and 57/57 smoke. Integrated retest required. | [Run and gates](../final/evidence/167/dec19-develop/README.md) |
