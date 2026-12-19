@@ -285,8 +285,8 @@ The team reported a combined frontend candidate with:
 - Frontend Vitest: 277/277 passed.
 - Chromium E2E smoke: 57/57 passed.
 - Production build: passed.
-- Frontend coverage: statements 97.53%, branches 90.34%, functions 89.10%, lines 97.53%.
-- Accessibility: zero axe violations across 48 targeted scans; 152/152 additional contrast checks met the threshold.
+- Frontend coverage (historical pre-#178 candidate, Vitest 2.1.9): statements 97.53%, branches 90.34%, functions 89.10%, lines 97.53%. These are not the current post-#178 measurements. The current develop baseline after #178 uses Vitest 5.1.2 and reports statements 90.58%, branches 86.57%, functions 91.31%, lines 94.23%; use these version-labelled figures for current develop evidence and rerun on the final integrated release candidate.
+- Accessibility (historical candidate): zero axe violations were detected in 48 targeted scans. However, 152 axe node observations remained incomplete/inconclusive; supplemental pixel sampling met the numerical 4.5:1 threshold but does not convert those axe observations into passes. Accessibility acceptance remains INCOMPLETE; physical Android remains NOT VERIFIED.
 
 These are team-reported results for the combined candidate. The PO must not represent them as final-release results until the exact integrated release-candidate SHA, commands, artifacts, and test reports are linked. Backend QA separately reported 348/348 tests passing; the formal integration report must document the matching candidate SHA and persistence evidence.
 
@@ -297,8 +297,8 @@ These are team-reported results for the combined candidate. The PO must not repr
 | Formal integration report, backend/API/DB/contract and persistence evidence | Baran / Ece, #166 and draft PR #180 | Draft exists; final-candidate rerun and Docker restart-persistence proof remain required. |
 | Formal E2E report and evidence package | Pelin / Furkan, #167 and draft PR #184 | Draft exists; update after merged fixes, include final SHA, device matrix and evidence. |
 | SonarCloud analysis and technical-debt report | Mona / team, #165 / PR #181 | PR #181 open. Furkan's review requested changes to the PNG exclusion property and workflow branch trigger. The dashboard was reported as “Not analyzed”; require a fresh analysis and Quality Gate on the integrated revision. |
-| Development-tool dependency updates | Furkan / Mona, PR #178 | PR open at last check; approvals reported, but merge and post-merge CI still required. |
-| Quick Start singular/plural copy | Furkan, PR #188 / issue #187 | Open; P3. |
+| Development-tool dependency updates | Furkan / Mona, PR #178 | Merged into develop at `07e5d12f8029242cc1de39c4efc219cd8ac14fad`; six post-merge checks passed. |
+| Quick Start singular/plural copy | Furkan, PR #188 / issue #187 | Independent QA approved; five checks green; PR remains open pending integration. |
 | Physical Android notification verification | Engineering / QA / PO | Not yet evidenced on a physical device. Desktop Chromium and emulation do not count as physical-device verification. |
 | Live deployment and durable storage | Mona / Engineering | Must be checked on the exact release candidate; Render Free limitations remain disclosed. |
 | Clean Docker Compose rehearsal | Engineering / PO | Pending on the exact release candidate; verify ports, health checks, database volume and mail catcher. |
@@ -329,3 +329,12 @@ A more detailed review of the draft E2E evidence in PR #184 qualifies the earlie
 - Final accessibility acceptance requires resolving or justifying the incomplete observations, re-running the affected checks on the integrated release candidate, and recording physical Android results or an explicitly accepted scope limitation.
 
 This clarification supersedes any shorter summary in this addendum that could be read as treating all 152 observations as completed passing checks.
+
+
+### 19 December 2026 — PO evidence clarification
+
+- PR #178 is merged into develop at 07e5d12; its six post-merge checks passed. The earlier statement that #178 was open is historical and superseded.
+- PR #188 has independent QA approval and five successful checks; the approval covers only the Quick Start singular/plural copy change.
+- The pre-#178 coverage figures above are explicitly historical (Vitest 2.1.9). Post-#178 develop measurements use Vitest 5.1.2: 90.58% statements, 86.57% branches, 91.31% functions and 94.23% lines. These figures must not be blended with the older run; final integrated-candidate coverage still needs rerunning.
+- PR #194 addresses #193 reflow and PR #195 addresses the additional #160 account-switch scenario. Both have six successful CI checks but await Pelin's independent QA review; neither is merged.
+- Windows Narrator remains PARTIAL / NOT VERIFIED, 152 axe observations remain inconclusive, and physical Android notification delivery remains NOT VERIFIED. These are not acceptance passes.
