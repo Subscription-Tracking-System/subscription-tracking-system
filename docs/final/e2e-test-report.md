@@ -1,5 +1,13 @@
 # Sprint 4 · Automated frontend E2E test report
 
+## 19 December 2026 · Draft update · HOLD
+
+[Selected evidence and reproduction](evidence/167/dec19/README.md) · [Coverage](frontend-coverage.md) · [RTM](../sprint-3/FRONTEND_RTM.md)
+
+The isolated #194 + #195 candidate `63dd7b7` passed production builds, 286/286 frontend tests, 59/59 smoke checks and 16/16 reflow cases. The original controls timed out when tab A won. The corrected #160 workflow detected duplicates in 7/10 baseline trials and passed 10/10 on the pair, plus five same-account controls, three instrumented switches and two transaction probes. No integrated release result is claimed. Android, Narrator and the 152 prior incomplete axe observations remain open.
+
+## 18 December baseline and historical runs
+
 **DRAFT — FINAL VERIFICATION PENDING**
 
 Independent QA · 18 December 2026 · [Report task #167](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167) · [Deferred defects #163](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163)

@@ -290,3 +290,12 @@ Earlier rows preserve the four-PR baseline. IDs below reference reruns of the sa
 | Header reflow | 16/16 affected at 320 CSS px including native 400% zoom | [#193 evidence](../final/evidence/167/reflow-07e5d12/README.md) |
 | Automated contrast follow-up | 134 new and 18 reused samples, minimum 4.6385:1. All 152 axe observations remain incomplete. | [Measurements](../final/evidence/167/contrast-samples-07e5d12.csv) |
 | Final run | HOLD pending agreed SHA and remaining gates | [Commands and owners](../final/handover.md) · [Coverage](../final/frontend-coverage.md) |
+
+## 19 December 2026 · Local #194 + #195 · 63dd7b7 · HOLD
+
+| Requirement | Independent result | Evidence |
+|---|---|---|
+| S4-D160 · #160 / #163 | 7/10 duplicate failures on 07e5d12. Local pair passed 10 switches, 5 same-account controls, 3 instrumented switches and 2 native commit/retry probes. | [Requests and harness correction](../final/evidence/167/dec19/README.md) |
+| #155 / #156 / #183 / #182 | EN/TR ordering, dismissal, persistence and selective retry passed. | [Functional log](../final/evidence/167/dec19/candidate-functional.txt) |
+| #193 · WCAG 1.4.10 | 16/16 at 320 × 800 and native 400% (320 × 240), EN/TR × light/dark × solid/glass. Sign out reachable via Tab and Enter. | [Geometry and interactions](../final/evidence/167/dec19/reflow-results.json) |
+| #167 · QA report | 286/286 Vitest, 59/59 smoke. Integrated rerun and manual gates outstanding. | [Report](../final/e2e-test-report.md) · [Coverage](../final/frontend-coverage.md) |

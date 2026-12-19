@@ -137,12 +137,12 @@ def run(work,out,env,status,mode):
 
 def package(out,mode,revision,status):
     summary=["# Frontend QA · HOLD", "",f"Mode {mode} · revision `{revision}`","",
-             "The report in docs records the December 18 baseline. Only files in run describe this execution.",
+             "The report separates the December 18 baseline and December 19 local pair. Only files in run describe this execution.",
              "Release approval, issue closure, deployment, Android and Narrator decisions require separate evidence.",
              "Omitted stages have no result. Review local screenshots and raw logs before sharing.",""]
     if mode=="prepare":
         summary+=["Baseline results are in docs/final/e2e-test-report.md. Start with docs/final/handover.md.",
-                  "Build passed. Vitest 277/277. Smoke 57/57. #160 and #193 unresolved.",
+                  "December 19 local pair passed 286/286 Vitest and 59/59 smoke. Integrated verification pending.",
                   "Manual Narrator PARTIAL / NOT VERIFIED. Physical Android NOT VERIFIED.",""]
     summary.extend(f"- {k} — {v}" for k,v in status.items())
     coverage=out/"coverage.json"

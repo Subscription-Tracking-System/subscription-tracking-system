@@ -1,4 +1,17 @@
-﻿# Frontend coverage · 18 December 2026 · HOLD
+﻿# Frontend coverage · 19 December 2026 · HOLD
+
+## 19 December · Local #194 + #195 candidate `63dd7b7`
+
+[Vitest 286/286](evidence/167/dec19/test-totals.txt) · [V8 totals](evidence/167/dec19/coverage.json). All metrics exceed 50% and remain below 95%. Recalculate on integrated develop.
+
+| Metric | Covered | Total | Coverage |
+|---|---:|---:|---:|
+| Lines | 1485 | 1603 | 92.63% |
+| Statements | 2012 | 2265 | 88.83% |
+| Branches | 1346 | 1569 | 85.78% |
+| Functions | 627 | 702 | 89.31% |
+
+## 18 December baseline
 
 **Verified baseline** `07e5d12f8029242cc1de39c4efc219cd8ac14fad`. Local detached production candidate, Node 22.17.0, locked dependencies, Vitest and V8 coverage 5.1.2. [Raw totals](evidence/167/07e5d12/coverage.json) · [E2E report](e2e-test-report.md) · [Retest workflow](handover.md).
 

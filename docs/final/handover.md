@@ -1,5 +1,9 @@
 ﻿# Frontend QA handover · HOLD
 
+**19 December** · #194 and #195 received independent approval. [Local pair and harness correction](evidence/167/dec19/README.md). The fix SHA request below has been fulfilled. Once both changes are integrated, fetch develop, verify both changes are present and run `python docs/final/qa.py final FULL_SHA` on the exact integrated revision. Keep the draft and release hold pending the remaining gates.
+
+## 18 December handover
+
 **18 December 2026** · Tested develop `07e5d12f8029242cc1de39c4efc219cd8ac14fad`. The [21 December technical target and 24 December acceptance target](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167#issuecomment-7851554350) are internal. Keep [#184](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184) Draft until the gates below are satisfied and the freeze decision is confirmed.
 
 [Report](e2e-test-report.md) · [RTM](../sprint-3/FRONTEND_RTM.md) · [Coverage](frontend-coverage.md) · [Contributions](../../CONTRIBUTIONS.md#sprint-4) · [Evidence](evidence/167/07e5d12/README.md)
