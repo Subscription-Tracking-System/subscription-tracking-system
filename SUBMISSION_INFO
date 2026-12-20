@@ -1,0 +1,43 @@
+BM321 / SENG 321 - Sprint 4 Final Submission (Team 5)
+Submission Date: December 27, 2026
+
+1. Team Information & GitHub Repository Link:
+   - Team: 5
+   - Project: Subscription Tracking System
+   - GitHub Repository: https://github.com/Subscription-Tracking-System/subscription-tracking-system
+
+2. Final Release / Tag Information:
+   - Release Tag: v1.0.0 (final) — to be created on main after the final develop → main release PR is merged
+   - Verified Release-Candidate Application Code/Tests SHA: 98093f347c820b0c231f297715200a120cc7fc19
+   - Isolated Staging Deployment SHA (QA evidence): 8c75825818afccaabfd2094bbb6c0728ca6c6c02 (13 documentation-only files vs RC; no source/deps/Docker/CI changes)
+   - Note: #188 (P3 Quick Start singular wording) is DEFERRED as a post-release copy-only limitation and is not part of the verified RC.
+
+3. Live / Deployed System & Docker:
+   - Production URL: https://subscription-tracking-system.onrender.com (final production deployment will occur after release merge; Render auto-deploy was OFF until final authorization)
+   - Isolated Staging URL used for QA: https://sts-sprint4-staging.onrender.com
+   - Single-command Docker launch: `docker compose up --build` (see RUN.md / docs/final/deployment.md; includes Mailpit for reproducible email demo)
+
+4. Team Members & Responsibilities:
+   - See CONTRIBUTIONS.md in the repository root (Sprint 1–4 individual contributions and PR/issue links).
+
+5. Artifacts & Evidence:
+   - Integration Test Report: docs/final/integration-test-report.md (#180)
+   - Backend Test Report: docs/sprint-3/backend-test-report.md (#196)
+   - E2E Test Report & Regression Evidence: docs/final/e2e-test-report.md (#184)
+   - Architecture & Traceability: docs/architecture/architecture.md (#197), docs/architecture/traceability.md (#198)
+   - Deployment Report & Jury Quick-Start: RUN.md, docs/final/deployment.md (#192)
+   - SonarCloud Quality Gate & Technical Debt Report: docs/final/sonarqube-report.md (#165) — to be finalized on main after release merge
+   - CI/CD: GitHub Actions (App CI, Contract CI, E2E smoke, Compose smoke)
+
+6. Automated Testing & Coverage:
+   - Backend: 348/348 tests; coverage 98.14% statements / 95.20% branches / 96.93% functions / 99.75% lines (Vitest 5.1.2)
+   - Frontend: 286/286 Vitest; 59/59 E2E smoke; V8 lines 92.63% (above 50% mandatory)
+   - Performance NFR-PRF-01: p95 30.3 ms (memory) / 31.6 ms (SQLite) under 1,000 subscriptions (limit 500 ms)
+
+7. Known Limitations & Accepted Disclosures (21 December Freeze Decision):
+   - Accessibility (axe): 152 incomplete/inconclusive observations remain Category C — unverified. Zero detected axe violations and 182 supplemental contrast samples pass, but no WCAG conformance is claimed.
+   - Screen reader (Windows Narrator): PARTIAL / NOT VERIFIED — accepted limitation; no screen-reader conformance is claimed.
+   - Physical Android OS banner: Local Redmi 13C USB notification delivery/tap PASS (supplemental local evidence only); staging-specific Android verification NOT VERIFIED — accepted limitation due to 21 December freeze; no staging/deployed Android result is claimed.
+   - Password reset email: Staging password-reset verification PASS on isolated staging deployment 8c75825818afccaabfd2094bbb6c0728ca6c6c02 (Dec 20, 2026; real Brevo email received, reset link worked, new password login succeeded, old password rejected). Final production live Render password-reset delivery remains pending post-deploy verification / documented limitation; local Docker/Mailpit fallback is the reproducible jury demo path.
+   - Render Free ephemeral storage: data resets on redeploy/spin-down; documented in docs/final/deployment.md and deployment notes.
+   - #188 P3 Quick Start singular wording: deferred post-release; not part of verified RC.
