@@ -1,4 +1,4 @@
-# Frontend coverage · 20 December 2026 · HOLD
+# Frontend coverage · 20 December 2026 · [Release scope](e2e-test-report.md#accepted-limitations)
 
 [Integrated develop 98093f3](evidence/167/dec20/README.md) · [V8 totals](evidence/167/dec20/coverage.json) · [286/286 tests](evidence/167/dec20/vitest.txt). All metrics exceed 50% and remain below 95%.
 

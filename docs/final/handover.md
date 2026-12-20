@@ -1,4 +1,10 @@
-﻿# Frontend QA handover · HOLD
+# Frontend QA handover · Ready for review
+
+[Release-owner decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#pullrequestreview-6431123011) · [Accepted limitations and disclosure status](e2e-test-report.md#accepted-limitations)
+
+The 21 December freeze ends manual Android and preview work. #163 and #193 are closed. Keep #167 open until Meriç merges #184 and the merged evidence is linked in the final submission. The release owner must confirm the disclosures and green required CI before tagging.
+
+## Historical handover · Before the final decision
 
 **20 December 2026 · Integrated develop · DRAFT · HOLD**
 

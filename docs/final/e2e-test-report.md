@@ -1,29 +1,40 @@
 # Sprint 4 · Automated frontend E2E test report
 
-**20 December 2026 · Integrated develop · DRAFT · HOLD**
+**20 December 2026 · Integrated develop · Ready for review**
 
 [PO request](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7874028163) · Candidate [`98093f347c820b0c231f297715200a120cc7fc19`](https://github.com/Subscription-Tracking-System/subscription-tracking-system/commit/98093f347c820b0c231f297715200a120cc7fc19) includes #195 (`2f6a18e`) and #194 (`98093f3`). Both reviewed heads are ancestors. QA revision `7fac3a1`. This run supersedes the pre-integration failures and the isolated pair for candidate assessment.
 
 Both production builds passed. GitHub CI passed 6/6. Local results were 286/286 Vitest, 59/59 smoke and 8/8 EN/TR functional checks. V8 measured 92.63% lines, 88.83% statements, 85.85% branches, 89.31% functions. All exceed 50% and miss the 95% target.
 
-#160 passed 10/10 switches, 5/5 same-account controls, 3/3 instrumented switches and both commit probes. #193 passed 16/16 empty and 16/16 populated views. Axe reported zero violations and 152 incomplete observations in 48 views. All 182 separate contrast samples met 4.5:1 (minimum 4.6385:1). Accessibility remains under review.
+#160 passed 10/10 switches, 5/5 same-account controls, 3/3 instrumented switches and both commit probes. #193 passed 16/16 empty and 16/16 populated views. Axe reported zero violations and 152 incomplete observations in 48 views. All 182 separate contrast samples met 4.5:1 (minimum 4.6385:1). All 152 observations remain inconclusive.
 
-Narrator remains PARTIAL / NOT VERIFIED. Only the earlier Quick Start heading was confirmed. Independent retest or explicit release-owner approval with disclosure is required. [Physical Redmi 13C over local USB](evidence/167/redmi-local/README.md) verified delivery, tap-to-app, two-tab deduplication, account switching and retry after a controlled rejection. Enabling the installed Subscriptions permission and launching it resolved the disabled control. [Device trace](evidence/167/redmi-local/delivery.json). Deployed Android acceptance remains open. Render assets differ from this build and SonarCloud returned NONE. Keep #184 draft and retain the release hold.
+## Accepted limitations
+
+[Release-owner decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#pullrequestreview-6431123011) · The wording below records Meriç’s decision for the 21 December freeze. QA could not independently verify the final SUBMISSION_INFO.txt or Sprint 4 release notes in the available repository or GitHub releases. The release owner must confirm both artifacts before submission.
+
+| Release scope | Disposition |
+|---|---|
+| Physical Android OS banner | NOT VERIFIED — accepted limitation due to the 21 December freeze; no authorized preview deployment completed before freeze; disclosed in SUBMISSION_INFO.txt and release notes. |
+| Live password-reset | NOT VERIFIED on live Render deployment — Brevo SMTP/email limitations documented; Docker/Mailpit is the reproducible demo fallback; accepted limitation disclosed in SUBMISSION_INFO.txt. |
+| axe | 152 Category C observations remain unverified. Accepted as a documented limitation. Zero detected violations and 182 supplemental measurements do not establish WCAG conformance. |
+| Windows Narrator | PARTIAL / NOT VERIFIED. Only the earlier Quick Start heading was confirmed. Independent retesting was not completed before freeze. No screen-reader conformance is claimed. |
+
+[Local Redmi USB](evidence/167/redmi-local/README.md) and [local SMTP capture](evidence/167/dec20-local/README.md) remain supplemental evidence only. Neither establishes a deployed result. Manual Android and preview testing stopped. #188 is deferred as a post-release P3 Quick Start wording change outside the verified candidate.
 
 [Integrated evidence](evidence/167/dec20/README.md) · [Coverage](frontend-coverage.md) · [Traceability](../sprint-3/FRONTEND_RTM.md#integrated-frontend-qa--20-december)
 
 ## Integrated acceptance status
 
-[Environment and acceptance update](evidence/167/dec20-local/README.md) · Local SMTP capture, reset link and fresh sign-in passed on 98093f3. Staging approval, physical Android and external inbox delivery remain unverified.
+[Environment and acceptance update](evidence/167/dec20-local/README.md) · Local SMTP capture, reset link and fresh sign-in passed on 98093f3. The release limitations above govern deployed verification.
 
 [PO follow-up](evidence/167/dec20-review/README.md) · [152 selector and view dispositions](evidence/167/dec20-review/axe-disposition.csv) · All remain category C, still unverified.
 
 | Gate | Candidate evidence | Remaining action |
 |---|---|---|
-| #163 | [#155 and #156](evidence/167/dec20/functional.txt), [#160](evidence/167/dec20/controls.txt) and [#161](evidence/167/dec20/contrast.csv) passed in scope | Closed with evidence: [#155](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/155#issuecomment-7884187990), [#156](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/156#issuecomment-7884188604), [#160](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/160#issuecomment-7884189236), [#161](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/161#issuecomment-7884189872). [163 owner confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888102367) · [PO confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888524344) · Meriç to handle closure. Separate release gates remain open |
+| #163 | [#155 and #156](evidence/167/dec20/functional.txt), [#160](evidence/167/dec20/controls.txt) and [#161](evidence/167/dec20/contrast.csv) passed in scope | Closed with evidence: [#155](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/155#issuecomment-7884187990), [#156](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/156#issuecomment-7884188604), [#160](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/160#issuecomment-7884189236), [#161](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/161#issuecomment-7884189872). [163 owner confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888102367) · [PO confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888524344) · [Aggregate #163 closed](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163) |
 | #193 | [Empty](evidence/167/dec20/reflow-results.json) and [populated](evidence/167/dec20/populated.json) passed | [Tab and Shift+Tab](evidence/167/dec20-review/header.csv) passed 128/128 each, dialog focus returned 48/48. [Furkan’s focus-order decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193#issuecomment-7888081202) confirms logical order. #193 closed per [PO acceptance](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193#issuecomment-7888523855). Both earlier behaviors are non-blocking |
-| #167 | [Smoke](evidence/167/dec20/smoke.txt), [V8](evidence/167/dec20/coverage.json), [axe](evidence/167/dec20/summary.json) | Resolve manual disposition, merge and link the report |
-| Release | [Public services and CI](evidence/167/dec20/external.json) | Confirm final main Quality Gate, deployment identity, physical Android and external inbox password reset evidence and release decision |
+| #167 | [Smoke](evidence/167/dec20/smoke.txt), [V8](evidence/167/dec20/coverage.json), [axe](evidence/167/dec20/summary.json) | Link the merged report and evidence in the final submission after #184 merges |
+| Release | [Public services and CI](evidence/167/dec20/external.json) | Confirm final disclosures and green required CI on the final release candidate before tagging |
 
 ## Historical runs through 19 December
 
@@ -238,4 +249,4 @@ See the [integrated acceptance table](#integrated-acceptance-status) for the 20 
 
 ## 16. QA Conclusion
 
-The integrated regression passed the functional checks. Accessibility review and external release gates remain open. Keep #184 draft.
+The integrated functional regression passed. The [accepted limitations](#accepted-limitations) remain unverified. #184 may proceed to review. Final tagging requires green required CI on the final release candidate.

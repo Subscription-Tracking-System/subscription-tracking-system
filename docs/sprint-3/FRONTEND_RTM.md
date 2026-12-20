@@ -319,8 +319,13 @@ Candidate `98093f347c820b0c231f297715200a120cc7fc19` supersedes earlier results 
 | Regression | Integrated outcome |
 |---|---|
 | #167 S4-U01 / B01 / C01 / E2E | Builds PASS, 286/286 Vitest, 59/59 smoke, coverage minimum met. Merge and submission link pending. |
-| #163 S4-D155 / D156 / D160 / R161 | EN/TR functional PASS, 10/10 switches, two transaction probes PASS and 24 success samples above threshold. Four defects closed. [163 owner confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888102367) · [PO confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888524344) · Meriç to handle #163 closure. |
-| #182 / #183 | Retry, dialog validation and persistence PASS in EN/TR. 152 incomplete axe observations across 48 views remain under review. |
+| #163 S4-D155 / D156 / D160 / R161 | EN/TR functional PASS, 10/10 switches, two transaction probes PASS and 24 success samples above threshold. Four defects closed. [163 owner confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888102367) · [PO confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888524344) · Aggregate #163 closed. |
+| #182 / #183 | Retry, dialog validation and persistence PASS in EN/TR. 152 Category C observations across 48 views remain unverified as an accepted limitation. |
 | #193 | 16/16 empty and 16/16 populated layouts PASS. [Furkan’s focus-order decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193#issuecomment-7888081202) confirms logical order. #193 closed per [PO acceptance](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193#issuecomment-7888523855). |
-| S4-M01 / screen reader | [Redmi 13C LOCAL-USB](../final/evidence/167/redmi-local/README.md) delivery and tap PASS after WebAPK permission recovery. One request per tested tag across tabs and account switch. Controlled rejection retried successfully. Deployed acceptance pending. Narrator PARTIAL / NOT VERIFIED. |
-| Password reset / #167 | [Local SMTP, reset and fresh login PASS](../final/evidence/167/dec20-local/README.md). Staging and external inbox NOT VERIFIED. |
+| S4-M01 / Physical Android OS banner | NOT VERIFIED — accepted limitation due to the 21 December freeze; no authorized preview deployment completed before freeze; disclosed in SUBMISSION_INFO.txt and release notes. |
+| Live password-reset / #167 | NOT VERIFIED on live Render deployment — Brevo SMTP/email limitations documented; Docker/Mailpit is the reproducible demo fallback; accepted limitation disclosed in SUBMISSION_INFO.txt. |
+| Windows Narrator | PARTIAL / NOT VERIFIED. Accepted limitation. No WCAG or screen-reader conformance claim. |
+
+[Release-owner decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#pullrequestreview-6431123011) · [Disclosure verification status](../final/e2e-test-report.md#accepted-limitations) · [152 mapped observations](../final/evidence/167/dec20-review/axe-disposition.csv)
+
+[Physical Redmi LOCAL-USB](../final/evidence/167/redmi-local/README.md) and [SMTP capture](../final/evidence/167/dec20-local/README.md) cover local behavior only. Historical run statuses retain their original dates.
