@@ -1,0 +1,33 @@
+# Sprint 4 Final Release Notes — Team 5 Subscription Tracking System
+
+Release tag: `v1.0.0` (final, to be created on `main` after release PR merge)
+Verified release-candidate application code/tests: `98093f347c820b0c231f297715200a120cc7fc19`
+
+## Included Deliverables
+- Working MVP with persistent SQLite database, authentication, password reset, subscriptions, categories/chart, forecast, budget, calendar, one-click add, simulator, savings assistant, and TR/EN localization.
+- Docker single-command launch: `docker compose up --build` (see RUN.md and docs/final/deployment.md).
+- Automated CI pipeline: App CI, Contract CI, E2E smoke, Compose smoke.
+- Automated tests & coverage: backend 348/348 (98.14/95.20/96.93/99.75), frontend 286/286 Vitest, 59/59 E2E smoke, 92.63% frontend lines.
+- SonarCloud static analysis integration (#181); final Quality Gate/technical debt report (#165) will be finalized on `main` post-merge.
+- Sprint 4 reports: Integration Report (#180), Backend Report (#196), E2E/Regression Evidence (#184), Architecture/Traceability (#197/#198), Deployment/Jury Guide (#192).
+
+## Defects Resolved in Sprint 4
+- #155, #156, #160, #161 via #173–#176, #195; #193 via #194; #182/#183 via #185/#186.
+- E2E timing stabilization via #189.
+- Dependency security/test tooling update via #178.
+- #188 (Quick Start singular wording) is deferred post-release (P3 copy-only).
+
+## QA Evidence & Staging Verification
+- Isolated staging deployment: https://sts-sprint4-staging.onrender.com
+- Staging SHA: `8c75825818afccaabfd2094bbb6c0728ca6c6c02` (docs-only difference vs RC; production untouched, auto-deploy OFF)
+- Staging password-reset verification: PASS (Dec 20, 2026) — Brevo email received, reset link directed to staging, password updated, new login succeeded, old password rejected.
+- Local Docker verification (13/13 checks): build/health, register/auth, password recovery via Mailpit, subscription creation/dashboard calculations, SQLite persistence across restart and recreation, DB integrity ok.
+- Local physical Redmi 13C USB notification delivery/tap: PASS (supplemental local evidence only).
+
+## Known Limitations / Accepted Disclosures (21 December Freeze)
+- 152 incomplete axe observations remain Category C — unverified; no WCAG conformance claimed.
+- Windows Narrator verification: PARTIAL / NOT VERIFIED; no screen-reader conformance claimed.
+- Physical Android OS banner: staging verification NOT VERIFIED — accepted limitation; local Redmi USB evidence is supplemental only.
+- Production live Render password-reset delivery: pending final production deployment verification / documented limitation; Docker/Mailpit is the reproducible fallback.
+- Render Free ephemeral storage limitation documented.
+- #188 deferred post-release P3.
