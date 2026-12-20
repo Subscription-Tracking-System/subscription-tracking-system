@@ -14,12 +14,12 @@ Both production builds passed. GitHub CI passed 6/6. Local results were 286/286 
 
 | Release scope | Disposition |
 |---|---|
-| Physical Android OS banner | NOT VERIFIED — accepted limitation due to the 21 December freeze; no authorized preview deployment completed before freeze; disclosed in SUBMISSION_INFO.txt and release notes. |
-| Live password-reset | NOT VERIFIED on live Render deployment — Brevo SMTP/email limitations documented; Docker/Mailpit is the reproducible demo fallback; accepted limitation disclosed in SUBMISSION_INFO.txt. |
+| Physical Android OS banner | Local USB delivery and tap PASS on Redmi 13C. Staging OS banner NOT VERIFIED. |
+| Password reset / #167 | Staging form opened. Mailbox access pending, delivery and reset NOT VERIFIED. Production remains NOT VERIFIED with the accepted Brevo SMTP limitation and Docker/Mailpit demo fallback. |
 | axe | 152 Category C observations remain unverified. Accepted as a documented limitation. Zero detected violations and 182 supplemental measurements do not establish WCAG conformance. |
 | Windows Narrator | PARTIAL / NOT VERIFIED. Only the earlier Quick Start heading was confirmed. Independent retesting was not completed before freeze. No screen-reader conformance is claimed. |
 
-[Local Redmi USB](evidence/167/redmi-local/README.md) and [local SMTP capture](evidence/167/dec20-local/README.md) remain supplemental evidence only. Neither establishes a deployed result. Manual Android and preview testing stopped. #188 is deferred as a post-release P3 Quick Start wording change outside the verified candidate.
+[20 December staging checks and permission evidence](evidence/167/staging-dec20/README.md) cover the authorized follow-up. [Local Redmi USB](evidence/167/redmi-local/README.md) and [local SMTP capture](evidence/167/dec20-local/README.md) remain supplemental evidence only. Neither establishes a deployed result. #188 is deferred as a post-release P3 Quick Start wording change outside the verified candidate.
 
 [Integrated evidence](evidence/167/dec20/README.md) · [Coverage](frontend-coverage.md) · [Traceability](../sprint-3/FRONTEND_RTM.md#integrated-frontend-qa--20-december)
 
