@@ -341,3 +341,17 @@ This section supersedes earlier status statements in sections 20–22 where the 
 - [ ] **Defect closure:** do not close #155/#156/#160/#161/#163/#167/#193 solely because PRs #194/#195 merged. Close only after the integrated candidate evidence and their issue-specific acceptance criteria are recorded.
  
 **Release decision: NOT READY FOR FINAL SIGN-OFF.** Candidate CI is 6/6 green and the major code PRs are integrated, but final report reruns, accessibility disposition, physical Android verification, release-to-main and deployment/demo evidence remain open.
+
+
+## 24. Integrated QA closeout reconciliation — 20 December 2026
+
+- [x] **PR #184 latest reviewed head:** `c7e6f0d6bd6263dadb579dfd551a458de07d1357` has 7/7 successful checks. PO submitted a COMMENT review, not APPROVE. The report is correctly scoped to integrated candidate `98093f347c820b0c231f297715200a120cc7fc19`.
+- [x] **Linked defects:** #155, #156, #160 and #161 are individually CLOSED (GitHub timestamps 20 Dec 09:26:13Z–09:26:22Z) after integrated candidate QA. PR #184 Section 12 was corrected in commit `fbbb2515163b7695cccefad7c04407db52835435` to remove the stale statement that all four remain open.
+- [ ] **Aggregate #163:** remains OPEN for release-level closeout. The four linked bug closures do not resolve the separate accessibility/device gates.
+- [ ] **Accessibility:** 152 axe observations remain INCOMPLETE / INCONCLUSIVE; Windows Narrator remains PARTIAL / NOT VERIFIED. Require selector/view-level disposition or an explicit, documented release-owner acceptance of the limitation. No WCAG/screen-reader conformance claim.
+- [ ] **Responsive focus:** #193 remains OPEN pending Furkan's explicit focus-order technical decision and linked evidence, despite successful integrated reflow tests.
+- [ ] **Physical Android:** remains NOT VERIFIED pending a deployment matching candidate SHA and actual device evidence.
+- [x] **PR #192:** current head `bfd8d5557596097e1143506e6744c37e78438eed` has 6/6 checks and both Ece and Furkan approvals. Live password-reset email delivery still requires a final deployed-candidate end-to-end test.
+- [ ] **PR #197:** Q4/Q5 PO decisions are recorded in GitHub, but `docs/architecture/architecture.md` on develop still contains both [Pending] markers; Ece must reconcile the document before the architecture record is considered complete.
+
+**Release decision remains HOLD / NOT READY FOR FINAL SIGN-OFF.**
