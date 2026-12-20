@@ -355,3 +355,16 @@ This section supersedes earlier status statements in sections 20–22 where the 
 - [ ] **PR #197:** Q4/Q5 PO decisions are recorded in GitHub, but `docs/architecture/architecture.md` on develop still contains both [Pending] markers; Ece must reconcile the document before the architecture record is considered complete.
 
 **Release decision remains HOLD / NOT READY FOR FINAL SIGN-OFF.**
+
+
+## 25. Final owner decisions and remaining release gates — 20 December 2026
+
+- [x] **#193 focus-order decision:** Furkan confirmed the header Tab sequence is logical on candidate `98093f3`; forward and reverse traversal, visible focus, and dialog return evidence are recorded. PO accepted the two pre-existing observations (bottom navigation before header; Settings focus after Notifications) as documented, non-blocking behaviors for this release candidate. They were not introduced by #193. PO disposition posted to #193; owner closure requested.
+- [x] **#163 technical acceptance:** Furkan confirmed candidate `98093f3` locally: frontend 286/286, backend 348/348, E2E smoke 59/59, clean build; all four linked defect criteria satisfied. PO agrees the technical criteria are met. Issue-owner closure by Meriç remains pending to avoid unintended Sprint-2/Sprint-4 board automation.
+- [x] **#188 Quick Start copy:** independent approval and 5/5 CI are present. PO confirms the precondition for merge is met; merge/defer remains Meriç's release-freeze decision. If deferred, #187 remains a non-blocking P3 copy item.
+- [ ] **Android physical verification:** Mona has the detailed six-scenario Chrome-on-Android test procedure for candidate `98093f3`. The procedure explicitly tests browser notifications while Chrome is open; closed-app push is out of scope by design (#69). Await authorized Render deployment matching the exact candidate SHA, then device evidence.
+- [ ] **Deployment authorization:** Meriç/Ece must confirm authorization. Technical feasibility alone is not deployment authorization.
+- [ ] **Narrator:** independent Windows Narrator verification or explicit release-owner acceptance of the documented limitation remains outstanding.
+- [ ] **Live password-reset email:** rerun after final deployment; assign a named verifier and attach evidence.
+
+**Release remains HOLD / NOT READY FOR FINAL SIGN-OFF until the remaining manual/deployment gates are resolved or explicitly accepted by the release owner.**
