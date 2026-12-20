@@ -17,8 +17,10 @@ The 202 response alone cannot demonstrate delivery. This check exercised the act
 
 ## Acceptance updates
 
-[163 owner confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888102367) records all four issue-specific criteria met. Furkan asked Meriç to handle #163 closure because of its two boards. Release gates remain separate.
+Develop advanced to 8c9a3dd through #180 and #196. The diff from 98093f3 contains only the integration and backend reports. The application and workflows are unchanged. Test evidence stays attributed to 98093f3.
 
-[Furkan’s focus-order decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193#issuecomment-7888081202) confirms the logical order for #193. [Keyboard and dialog results](../dec20-review/header.csv) remain applicable. The PO still needs to decide whether to accept or separately schedule two pre-existing behaviors. Bottom navigation receives focus before the header on phones. Settings is in the logo row visually but follows Notifications in keyboard order. Neither is new to #194.
+[163 owner confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888102367) records all four issue-specific criteria met. Furkan asked Meriç to handle #163 closure because of its two boards. [PO confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888524344) keeps release gates separate.
+
+[Furkan’s focus-order decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193#issuecomment-7888081202) confirms the logical order for #193. [Keyboard and dialog results](../dec20-review/header.csv) remain applicable. #193 closed after [PO acceptance](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193#issuecomment-7888523855) of two documented non-blocking behaviors. Bottom navigation receives focus before the header on phones. Settings is in the logo row visually but follows Notifications in keyboard order. Neither is new to #194.
 
 The [PO follow-up](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#pullrequestreview-6430649903) is a comment. All 152 axe observations remain category C. Narrator is PARTIAL / NOT VERIFIED without independent retest or explicit release-owner waiver. SonarCloud returned NONE. No release authorization is inferred.
