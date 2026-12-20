@@ -1,0 +1,153 @@
+observation,view,rule,selector,axe,contrastCsvLine,automatedPixelRatio,disposition,rationale
+1,en-393-light-glass,color-contrast,.check:nth-child(3) > span,INCOMPLETE,2,12.2986,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+2,en-393-light-glass,color-contrast,.check:nth-child(4) > span,INCOMPLETE,3,11.2373,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+3,en-393-light-glass,color-contrast,.full:nth-child(4) > .check > span,INCOMPLETE,4,11.5295,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+4,en-393-light-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,5,4.6385,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+5,en-393-light-glass,color-contrast,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,6,10.1776,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+6,en-393-light-glass,color-contrast,.ok-text,INCOMPLETE,7,4.7684,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+7,en-393-light-solid,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,8,7.7135,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+8,en-393-light-solid,color-contrast,.ok-text,INCOMPLETE,9,7.6837,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+9,en-393-dark-glass,color-contrast,.check:nth-child(3) > span,INCOMPLETE,10,16.2675,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+10,en-393-dark-glass,color-contrast,.check:nth-child(4) > span,INCOMPLETE,11,15.5062,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+11,en-393-dark-glass,color-contrast,.full:nth-child(4) > .check > span,INCOMPLETE,12,14.8523,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+12,en-393-dark-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,13,7.4181,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+13,en-393-dark-glass,color-contrast,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,14,12.0528,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+14,en-393-dark-glass,color-contrast,.ok-text,INCOMPLETE,15,10.197,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+15,en-393-dark-solid,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,16,8.6671,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+16,en-393-dark-solid,color-contrast,.ok-text,INCOMPLETE,17,11.6157,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+17,en-768-light-glass,color-contrast,.full:nth-child(4) > .check > span,INCOMPLETE,18,10.6873,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+18,en-768-light-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,19,4.9413,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+19,en-768-light-glass,color-contrast,.ok-text,INCOMPLETE,20,5.692,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+20,en-768-light-solid,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,21,7.7135,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+21,en-768-dark-glass,color-contrast,.full:nth-child(4) > .check > span,INCOMPLETE,23,15.9109,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+22,en-768-dark-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,24,7.8838,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+23,en-768-dark-glass,color-contrast,.ok-text,INCOMPLETE,25,12.4204,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+24,en-768-dark-solid,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,26,8.6671,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+25,en-1366-light-glass,color-contrast,.check:nth-child(3) > span,INCOMPLETE,28,12.3984,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+26,en-1366-light-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,29,4.9364,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+27,en-1366-light-glass,color-contrast,.ok-text,INCOMPLETE,30,5.5727,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+28,en-1366-light-solid,color-contrast,.ok-text,INCOMPLETE,31,7.6837,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+29,en-1366-dark-glass,color-contrast,.check:nth-child(3) > span,INCOMPLETE,32,16.2675,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+30,en-1366-dark-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,33,7.2425,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+31,en-1366-dark-glass,color-contrast,.ok-text,INCOMPLETE,34,12.1128,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+32,en-1366-dark-solid,color-contrast,.ok-text,INCOMPLETE,35,11.6157,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+33,quick-en-393-light-glass,color-contrast,.qs-step,INCOMPLETE,36,4.9991,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+34,quick-en-393-light-glass,color-contrast,#qs-title,INCOMPLETE,37,10.6873,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+35,quick-en-393-light-glass,color-contrast,.qs-help,INCOMPLETE,38,4.6385,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+36,quick-en-393-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,39,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+37,quick-en-393-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,40,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+38,quick-en-393-light-glass,color-contrast,.err-text,INCOMPLETE,41,6.47,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+39,quick-en-393-light-solid,color-contrast,#qs-title,INCOMPLETE,43,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+40,quick-en-393-light-solid,color-contrast,.qs-help,INCOMPLETE,44,7.7135,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+41,quick-en-393-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,45,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+42,quick-en-393-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,46,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+43,quick-en-393-light-solid,color-contrast,.err-text,INCOMPLETE,47,6.47,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+44,quick-en-393-dark-glass,color-contrast,.qs-step,INCOMPLETE,49,8.7445,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+45,quick-en-393-dark-glass,color-contrast,#qs-title,INCOMPLETE,50,15.6655,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+46,quick-en-393-dark-glass,color-contrast,.qs-help,INCOMPLETE,51,7.4181,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+47,quick-en-393-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,52,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+48,quick-en-393-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,53,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+49,quick-en-393-dark-glass,color-contrast,.err-text,INCOMPLETE,54,8.5697,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+50,quick-en-393-dark-solid,color-contrast,#qs-title,INCOMPLETE,56,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+51,quick-en-393-dark-solid,color-contrast,.qs-help,INCOMPLETE,57,8.6671,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+52,quick-en-393-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,58,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+53,quick-en-393-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,59,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+54,quick-en-393-dark-solid,color-contrast,.err-text,INCOMPLETE,60,8.5697,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+55,quick-en-768-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,62,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+56,quick-en-768-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,63,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+57,quick-en-768-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,65,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+58,quick-en-768-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,66,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+59,quick-en-768-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,68,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+60,quick-en-768-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,69,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+61,quick-en-768-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,71,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+62,quick-en-768-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,72,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+63,quick-en-1366-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,74,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+64,quick-en-1366-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,75,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+65,quick-en-1366-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,77,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+66,quick-en-1366-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,78,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+67,quick-en-1366-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,80,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+68,quick-en-1366-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,81,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+69,quick-en-1366-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,83,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+70,quick-en-1366-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,84,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+71,tr-393-light-glass,color-contrast,#nt,INCOMPLETE,86,10.3636,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+72,tr-393-light-glass,color-contrast,#ni,INCOMPLETE,87,4.6385,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+73,tr-393-light-glass,color-contrast,"label[for=""n-email""]",INCOMPLETE,88,7.7033,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+74,tr-393-light-glass,color-contrast,.check:nth-child(3) > span,INCOMPLETE,89,12.2986,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+75,tr-393-light-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,90,4.6385,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+76,tr-393-light-glass,color-contrast,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,91,10.1776,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+77,tr-393-light-glass,color-contrast,.ok-text,INCOMPLETE,92,4.7684,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+78,tr-393-light-solid,color-contrast,#ni,INCOMPLETE,93,7.7135,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+79,tr-393-light-solid,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,94,7.7135,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+80,tr-393-light-solid,color-contrast,.ok-text,INCOMPLETE,95,7.6837,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+81,tr-393-dark-glass,color-contrast,#nt,INCOMPLETE,96,13.8023,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+82,tr-393-dark-glass,color-contrast,#ni,INCOMPLETE,97,7.4181,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+83,tr-393-dark-glass,color-contrast,"label[for=""n-email""]",INCOMPLETE,98,10.3491,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+84,tr-393-dark-glass,color-contrast,.check:nth-child(3) > span,INCOMPLETE,99,16.2675,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+85,tr-393-dark-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,100,7.4181,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+86,tr-393-dark-glass,color-contrast,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,101,12.0528,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+87,tr-393-dark-glass,color-contrast,.ok-text,INCOMPLETE,102,10.197,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+88,tr-393-dark-solid,color-contrast,#ni,INCOMPLETE,103,8.6671,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+89,tr-393-dark-solid,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,104,8.6671,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+90,tr-393-dark-solid,color-contrast,.ok-text,INCOMPLETE,105,11.6157,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+91,tr-768-light-glass,color-contrast,#nt,INCOMPLETE,106,12.952,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+92,tr-768-light-glass,color-contrast,#ni,INCOMPLETE,107,5.8323,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+93,tr-768-light-glass,color-contrast,.full:nth-child(4) > .check > span,INCOMPLETE,108,10.3636,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+94,tr-768-light-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,109,4.9413,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+95,tr-768-light-glass,color-contrast,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,110,10.6909,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+96,tr-768-light-solid,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,112,7.7135,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+97,tr-768-dark-glass,color-contrast,#nt,INCOMPLETE,114,16.4067,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+98,tr-768-dark-glass,color-contrast,#ni,INCOMPLETE,115,9.0002,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+99,tr-768-dark-glass,color-contrast,.full:nth-child(4) > .check > span,INCOMPLETE,116,13.1383,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+100,tr-768-dark-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,117,7.8838,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+101,tr-768-dark-glass,color-contrast,.full:nth-child(5) > .small.ghost.btn,INCOMPLETE,118,12.9738,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+102,tr-768-dark-solid,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,120,8.6671,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+103,tr-1366-light-glass,color-contrast,.check.full > span,INCOMPLETE,122,12.9262,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+104,tr-1366-light-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,123,4.9364,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+105,tr-1366-light-glass,color-contrast,.full:nth-child(4) > .small.ghost.btn,INCOMPLETE,124,10.1776,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+106,tr-1366-light-solid,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,126,7.7135,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+107,tr-1366-dark-glass,color-contrast,.check.full > span,INCOMPLETE,128,16.0741,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+108,tr-1366-dark-glass,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,129,8.7709,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+109,tr-1366-dark-glass,color-contrast,.full:nth-child(4) > .small.ghost.btn,INCOMPLETE,130,12.8775,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+110,tr-1366-dark-solid,color-contrast,.full:nth-child(4) > .help,INCOMPLETE,132,8.6671,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+111,quick-tr-393-light-glass,color-contrast,.qs-step,INCOMPLETE,134,4.9991,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+112,quick-tr-393-light-glass,color-contrast,#qs-title,INCOMPLETE,135,10.6873,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+113,quick-tr-393-light-glass,color-contrast,.qs-help,INCOMPLETE,136,4.6385,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+114,quick-tr-393-light-glass,color-contrast,.ok-text,INCOMPLETE,137,7.6837,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+115,quick-tr-393-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,138,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+116,quick-tr-393-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,139,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+117,quick-tr-393-light-glass,color-contrast,.err-text,INCOMPLETE,140,6.47,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+118,quick-tr-393-light-solid,color-contrast,#qs-title,INCOMPLETE,141,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+119,quick-tr-393-light-solid,color-contrast,.qs-help,INCOMPLETE,142,7.7135,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+120,quick-tr-393-light-solid,color-contrast,.ok-text,INCOMPLETE,143,7.6837,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+121,quick-tr-393-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,144,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+122,quick-tr-393-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,145,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+123,quick-tr-393-light-solid,color-contrast,.err-text,INCOMPLETE,146,6.47,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+124,quick-tr-393-dark-glass,color-contrast,.qs-step,INCOMPLETE,147,8.7445,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+125,quick-tr-393-dark-glass,color-contrast,#qs-title,INCOMPLETE,148,15.6655,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+126,quick-tr-393-dark-glass,color-contrast,.qs-help,INCOMPLETE,149,7.4181,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+127,quick-tr-393-dark-glass,color-contrast,.ok-text,INCOMPLETE,150,10.6708,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+128,quick-tr-393-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,151,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+129,quick-tr-393-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,152,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+130,quick-tr-393-dark-glass,color-contrast,.err-text,INCOMPLETE,153,8.5697,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+131,quick-tr-393-dark-solid,color-contrast,#qs-title,INCOMPLETE,154,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+132,quick-tr-393-dark-solid,color-contrast,.qs-help,INCOMPLETE,155,8.6671,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+133,quick-tr-393-dark-solid,color-contrast,.ok-text,INCOMPLETE,156,10.6708,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+134,quick-tr-393-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,157,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+135,quick-tr-393-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,158,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+136,quick-tr-393-dark-solid,color-contrast,.err-text,INCOMPLETE,159,8.5697,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+137,quick-tr-768-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,160,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+138,quick-tr-768-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,161,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+139,quick-tr-768-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,163,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+140,quick-tr-768-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,164,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+141,quick-tr-768-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,166,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+142,quick-tr-768-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,167,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+143,quick-tr-768-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,169,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+144,quick-tr-768-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,170,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+145,quick-tr-1366-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,172,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+146,quick-tr-1366-light-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,173,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+147,quick-tr-1366-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,175,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+148,quick-tr-1366-light-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,176,16.6996,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+149,quick-tr-1366-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,178,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+150,quick-tr-1366-dark-glass,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,179,15.645,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+151,quick-tr-1366-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(3) > select,INCOMPLETE,181,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.
+152,quick-tr-1366-dark-solid,color-contrast,li:nth-child(2) > .qs-field:nth-child(4) > select,INCOMPLETE,182,15.7226,C - still unverified,Automated pixel sample only. No manual alternative verification or exclusion documented.

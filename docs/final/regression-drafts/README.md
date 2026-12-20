@@ -2,7 +2,9 @@
 
 The E2E smoke workflow now runs the functional group against its existing production server. It reuses the EN/TR worker ordering, dismissal, dialog validation and persistence, and Quick Start partial-retry checks. The original smoke, Vitest and full axe assertions remain separate. The [functional output](../evidence/167/07e5d12/functional.txt) covers eight locale/case combinations.
 
-## Account-switch regression #160 — HOLD
+## Account-switch regression #160 · historical reproduction
+
+[Integrated 98093f3](../evidence/167/dec20/README.md) passed 10/10 switches and both transaction probes. The failure below applies to the earlier baseline.
 
 Use a disposable local production server with fresh SQLite, public reminders disabled and no SMTP, as in the [E2E workflow](../../../.github/workflows/e2e-smoke.yml). Build the application from 07e5d12f8029242cc1de39c4efc219cd8ac14fad for the baseline. Keep this QA checkout for the test commands. With Python 3.12 and Playwright Chromium installed, run from the QA root against that server.
 
