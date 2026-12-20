@@ -1,0 +1,40 @@
+Chromium 160.0.8195.19
+same account ['P|SUB-8091|2026-12-21|2026-12-20']
+control 1 PASS
+trace []
+trace []
+same account ['P|SUB-8092|2026-12-21|2026-12-20']
+control 2 PASS
+trace []
+trace []
+same account ['P|SUB-8093|2026-12-21|2026-12-20']
+control 3 PASS
+trace []
+trace []
+same account ['P|SUB-8094|2026-12-21|2026-12-20']
+control 4 PASS
+trace []
+trace []
+same account ['P|SUB-8095|2026-12-21|2026-12-20']
+control 5 PASS
+trace []
+trace []
+requests ['P|SUB-8096|2026-12-21|2026-12-20', 'P|SUB-8097|2026-12-21|2026-12-20', 'P|SUB-8098|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+instrumented 1 PASS
+trace [[1797757306056, 'held', 'sts-notify:P|SUB-8096|2026-12-21|2026-12-20', '{"P|SUB-8097|2026-12-21|2026-12-20":"2026-12-20","P|SUB-8098|2026-12-21|2026-12-20":"2026-12-20"}'], [1797757306076, 'end', 'sts-notify:P|SUB-8096|2026-12-21|2026-12-20', '{"P|SUB-8097|2026-12-21|2026-12-20":"2026-12-20","P|SUB-8098|2026-12-21|2026-12-20":"2026-12-20","P|SUB-8096|2026-12-21|2026-12-20":"2026-12-20"}']]
+requests ['P|SUB-8099|2026-12-21|2026-12-20', 'P|SUB-8100|2026-12-21|2026-12-20', 'P|SUB-8101|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+instrumented 2 PASS
+trace [[1797757307832, 'held', 'sts-notify:P|SUB-8099|2026-12-21|2026-12-20', '{"P|SUB-8100|2026-12-21|2026-12-20":"2026-12-20","P|SUB-8101|2026-12-21|2026-12-20":"2026-12-20"}'], [1797757307838, 'end', 'sts-notify:P|SUB-8099|2026-12-21|2026-12-20', '{"P|SUB-8100|2026-12-21|2026-12-20":"2026-12-20","P|SUB-8101|2026-12-21|2026-12-20":"2026-12-20","P|SUB-8099|2026-12-21|2026-12-20":"2026-12-20"}']]
+requests ['P|SUB-8102|2026-12-21|2026-12-20', 'P|SUB-8103|2026-12-21|2026-12-20', 'P|SUB-8104|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+instrumented 3 PASS
+trace [[1797757309570, 'held', 'sts-notify:P|SUB-8102|2026-12-21|2026-12-20', '{"P|SUB-8103|2026-12-21|2026-12-20":"2026-12-20","P|SUB-8104|2026-12-21|2026-12-20":"2026-12-20"}'], [1797757309583, 'end', 'sts-notify:P|SUB-8102|2026-12-21|2026-12-20', '{"P|SUB-8103|2026-12-21|2026-12-20":"2026-12-20","P|SUB-8104|2026-12-21|2026-12-20":"2026-12-20","P|SUB-8102|2026-12-21|2026-12-20":"2026-12-20"}']]
+accepted [['held', 'miss', 'get-commit', 'put', 'put-commit', 'end'], ['P|SUB-8105|2026-12-21|2026-12-20']] [['held', 'hit', 'get-commit', 'end'], []]
+commit order False PASS
+rejected [['held', 'miss', 'get-commit', 'end'], ['P|SUB-8106|2026-12-21|2026-12-20']] [['held', 'miss', 'get-commit', 'put', 'put-commit', 'end'], ['P|SUB-8106|2026-12-21|2026-12-20']]
+commit order True PASS

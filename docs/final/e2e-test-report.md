@@ -1,5 +1,30 @@
 # Sprint 4 · Automated frontend E2E test report
 
+**20 December 2026 · Integrated develop · DRAFT · HOLD**
+
+[PO request](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7874028163) · Candidate [`98093f347c820b0c231f297715200a120cc7fc19`](https://github.com/Subscription-Tracking-System/subscription-tracking-system/commit/98093f347c820b0c231f297715200a120cc7fc19) includes #195 (`2f6a18e`) and #194 (`98093f3`). Both reviewed heads are ancestors. QA revision `7fac3a1`. This run supersedes the pre-integration failures and the isolated pair for candidate assessment.
+
+Both production builds passed. GitHub CI passed 6/6. Local results were 286/286 Vitest, 59/59 smoke and 8/8 EN/TR functional checks. V8 measured 92.63% lines, 88.83% statements, 85.85% branches, 89.31% functions. All exceed 50% and miss the 95% target.
+
+#160 passed 10/10 switches, 5/5 same-account controls, 3/3 instrumented switches and both commit probes. #193 passed 16/16 empty and 16/16 populated views. Axe reported zero violations and 152 incomplete observations in 48 views. All 182 separate contrast samples met 4.5:1 (minimum 4.6385:1). Accessibility remains under review.
+
+Narrator remains PARTIAL / NOT VERIFIED. Only the earlier Quick Start heading was confirmed. Independent retest or explicit release-owner approval with disclosure is required. Physical Android remains NOT VERIFIED. Render assets differ from this build and SonarCloud returned NONE. Keep #184 draft and retain the release hold.
+
+[Integrated evidence](evidence/167/dec20/README.md) · [Coverage](frontend-coverage.md) · [Traceability](../sprint-3/FRONTEND_RTM.md#integrated-frontend-qa--20-december)
+
+## Integrated acceptance status
+
+| Gate | Candidate evidence | Remaining action |
+|---|---|---|
+| #163 | [#155 and #156](evidence/167/dec20/functional.txt), [#160](evidence/167/dec20/controls.txt) and [#161](evidence/167/dec20/contrast.csv) passed in scope | Record linked issue closures and confirm CI regression scope |
+| #193 | [Empty](evidence/167/dec20/reflow-results.json) and [populated](evidence/167/dec20/populated.json) passed | Review focus evidence before issue closure |
+| #167 | [Smoke](evidence/167/dec20/smoke.txt), [V8](evidence/167/dec20/coverage.json), [axe](evidence/167/dec20/summary.json) | Resolve manual disposition, merge and link the report |
+| Release | [Public services and CI](evidence/167/dec20/external.json) | Confirm final main Quality Gate, deployment identity, device and live delivery evidence and release decision |
+
+## Historical runs through 19 December
+
+The following sections 1–14 retain the earlier scope, environments and results. Their pending actions and defect outcomes refer to the dated runs.
+
 **DRAFT · 19 December 2026 · Full workflow on develop · HOLD**
 
 [Responsibility audit, reviews and deployment check](evidence/167/dec19-audit/README.md) · [Current acceptance table](#15-final-acceptance-criteria)
@@ -205,17 +230,8 @@ Prompt dismissal and worker rejection were controlled. The cross-tab guarantee r
 
 ## 15. Final Acceptance Criteria
 
-| Gate at 07e5d12 | Evidence | Remaining action |
-|---|---|---|
-| Build and smoke | PASS 57/57 | Confirm release revision |
-| #163 | FAIL S4-D160 | Resolve duplicates and retest before closure |
-| Coverage | Minimum met, targets missed | See section 11 |
-| Automated accessibility | 0 detected axe violations, 152 incomplete | Review supplemental measurements and retain incomplete cases |
-| Manual Narrator | PARTIAL / NOT VERIFIED | Independent retest or explicit release-owner approval and disclosure per the [PO decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7863247047) |
-| Reflow | [#193](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193) open | Retest the header at 320 CSS px and native 400% zoom after correction |
-| Android | NOT VERIFIED | [Live assets differ](evidence/167/dec19-audit/render.json). Confirm deployment identity, then verify on hardware or document an approved limitation |
-| #167 | Draft | Confirm scope and freeze, rerun changed candidate, merge and link after acceptance |
+See the [integrated acceptance table](#integrated-acceptance-status) for the 20 December candidate.
 
 ## 16. QA Conclusion
 
-Keep #184 draft. The [19 December workflow](evidence/167/dec19-develop/README.md) failed on develop. The [isolated fixes](evidence/167/dec19/README.md) passed the affected scenarios. Final acceptance requires an integrated build and the [outstanding decisions](evidence/167/dec19-audit/README.md).
+The integrated regression passed the functional checks. Accessibility review and external release gates remain open. Keep #184 draft.

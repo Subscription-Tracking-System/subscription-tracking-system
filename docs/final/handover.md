@@ -1,5 +1,21 @@
 ﻿# Frontend QA handover · HOLD
 
+**20 December 2026 · Integrated develop · DRAFT · HOLD**
+
+[PO request](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7874028163) · Candidate [`98093f347c820b0c231f297715200a120cc7fc19`](https://github.com/Subscription-Tracking-System/subscription-tracking-system/commit/98093f347c820b0c231f297715200a120cc7fc19) includes #195 (`2f6a18e`) and #194 (`98093f3`). Both reviewed heads are ancestors. QA revision `7fac3a1`. This run supersedes the pre-integration failures and the isolated pair for candidate assessment.
+
+Both production builds passed. GitHub CI passed 6/6. Local results were 286/286 Vitest, 59/59 smoke and 8/8 EN/TR functional checks. V8 measured 92.63% lines, 88.83% statements, 85.85% branches, 89.31% functions. All exceed 50% and miss the 95% target.
+
+#160 passed 10/10 switches, 5/5 same-account controls, 3/3 instrumented switches and both commit probes. #193 passed 16/16 empty and 16/16 populated views. Axe reported zero violations and 152 incomplete observations in 48 views. All 182 separate contrast samples met 4.5:1 (minimum 4.6385:1). Accessibility remains under review.
+
+Narrator remains PARTIAL / NOT VERIFIED. Only the earlier Quick Start heading was confirmed. Independent retest or explicit release-owner approval with disclosure is required. Physical Android remains NOT VERIFIED. Render assets differ from this build and SonarCloud returned NONE. Keep #184 draft and retain the release hold.
+
+[Integrated evidence](evidence/167/dec20/README.md) · [Coverage](frontend-coverage.md) · [Traceability](../sprint-3/FRONTEND_RTM.md#integrated-frontend-qa--20-december)
+
+Keep #163 open until linked closures and #167 until report merge and submission link. Retest only changes affecting the evidence or outstanding manual gates.
+
+## Historical handover · 19 December
+
 [Latest audit](evidence/167/dec19-audit/README.md) · Independent reviews are recorded for #188, #194 and #195. The public Render assets differ from both tested builds. Use the manual checklists only with a verified candidate.
 
 [Run and gate evidence](evidence/167/dec19-develop/README.md)

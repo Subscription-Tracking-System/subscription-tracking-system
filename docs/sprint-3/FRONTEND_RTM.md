@@ -311,3 +311,15 @@ Earlier rows preserve the four-PR baseline. IDs below reference reruns of the sa
 | S4-M01 / physical Android | NOT VERIFIED · Render assets differ from both builds. | [Deployment comparison](../final/evidence/167/dec19-audit/README.md) |
 | Manual screen reader | PARTIAL · Only the Quick Start heading confirmed. Independent retest or approved limitation required. | [PO disposition](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7863247047) |
 | #167 | 277/277 Vitest and 57/57 smoke on 07e5d12. CI-only #181 merged at 8e54689. Integrated retest required. | [Run and gates](../final/evidence/167/dec19-develop/README.md) |
+
+## Integrated frontend QA · 20 December
+
+Candidate `98093f347c820b0c231f297715200a120cc7fc19` supersedes earlier results for release review. [Run and issue mapping](../final/evidence/167/dec20/README.md).
+
+| Regression | Integrated outcome |
+|---|---|
+| #167 S4-U01 / B01 / C01 / E2E | Builds PASS, 286/286 Vitest, 59/59 smoke, coverage minimum met. Merge and submission link pending. |
+| #163 S4-D155 / D156 / D160 / R161 | EN/TR functional PASS, 10/10 switches, two transaction probes PASS and 24 success samples above threshold. Linked closures pending. |
+| #182 / #183 | Retry, dialog validation and persistence PASS in EN/TR. 152 incomplete axe observations across 48 views remain under review. |
+| #193 | 16/16 empty and 16/16 populated layouts PASS. |
+| S4-M01 / screen reader | Physical Android NOT VERIFIED. Narrator PARTIAL / NOT VERIFIED. |

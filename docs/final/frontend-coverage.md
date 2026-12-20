@@ -1,4 +1,15 @@
-﻿# Frontend coverage · 19 December 2026 · HOLD
+# Frontend coverage · 20 December 2026 · HOLD
+
+[Integrated develop 98093f3](evidence/167/dec20/README.md) · [V8 totals](evidence/167/dec20/coverage.json) · [286/286 tests](evidence/167/dec20/vitest.txt). All metrics exceed 50% and remain below 95%.
+
+| Metric | Covered | Total | Coverage |
+|---|---:|---:|---:|
+| lines | 1485 | 1603 | 92.63% |
+| statements | 2012 | 2265 | 88.83% |
+| functions | 627 | 702 | 89.31% |
+| branches | 1347 | 1569 | 85.85% |
+
+## Historical measurements
 
 The [19 December audit](evidence/167/dec19-audit/README.md) checked both frontend coverage files against the original run archives and recalculated each percentage from covered and total counts using V8’s two-decimal truncation. The two runs use different source trees and denominators. Neither includes backend coverage from #180. The [#181 merge](evidence/167/dec19-audit/README.md) changed CI configuration only. The values below retain their original run SHAs. No release coverage value is available until the fixes are integrated.
 
