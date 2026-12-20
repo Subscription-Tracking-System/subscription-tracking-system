@@ -319,7 +319,8 @@ Candidate `98093f347c820b0c231f297715200a120cc7fc19` supersedes earlier results 
 | Regression | Integrated outcome |
 |---|---|
 | #167 S4-U01 / B01 / C01 / E2E | Builds PASS, 286/286 Vitest, 59/59 smoke, coverage minimum met. Merge and submission link pending. |
-| #163 S4-D155 / D156 / D160 / R161 | EN/TR functional PASS, 10/10 switches, two transaction probes PASS and 24 success samples above threshold. Linked closures pending. |
+| #163 S4-D155 / D156 / D160 / R161 | EN/TR functional PASS, 10/10 switches, two transaction probes PASS and 24 success samples above threshold. Four defects closed. [163 owner confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888102367) · Meriç to handle #163 closure. |
 | #182 / #183 | Retry, dialog validation and persistence PASS in EN/TR. 152 incomplete axe observations across 48 views remain under review. |
-| #193 | 16/16 empty and 16/16 populated layouts PASS. |
+| #193 | 16/16 empty and 16/16 populated layouts PASS. [Furkan’s focus-order decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193#issuecomment-7888081202) confirms logical order. Two earlier behaviors await PO disposition. |
 | S4-M01 / screen reader | Physical Android NOT VERIFIED. Narrator PARTIAL / NOT VERIFIED. |
+| Password reset / #167 | [Local SMTP, reset and fresh login PASS](../final/evidence/167/dec20-local/README.md). Staging and external inbox NOT VERIFIED. |

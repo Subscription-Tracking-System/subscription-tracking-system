@@ -14,14 +14,16 @@ Narrator remains PARTIAL / NOT VERIFIED. Only the earlier Quick Start heading wa
 
 ## Integrated acceptance status
 
+[Environment and acceptance update](evidence/167/dec20-local/README.md) · Local SMTP capture, reset link and fresh sign-in passed on 98093f3. Staging approval, physical Android and external inbox delivery remain unverified.
+
 [PO follow-up](evidence/167/dec20-review/README.md) · [152 selector and view dispositions](evidence/167/dec20-review/axe-disposition.csv) · All remain category C, still unverified.
 
 | Gate | Candidate evidence | Remaining action |
 |---|---|---|
-| #163 | [#155 and #156](evidence/167/dec20/functional.txt), [#160](evidence/167/dec20/controls.txt) and [#161](evidence/167/dec20/contrast.csv) passed in scope | Closed with evidence: [#155](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/155#issuecomment-7884187990), [#156](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/156#issuecomment-7884188604), [#160](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/160#issuecomment-7884189236), [#161](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/161#issuecomment-7884189872). Aggregate accessibility and device decisions pending |
-| #193 | [Empty](evidence/167/dec20/reflow-results.json) and [populated](evidence/167/dec20/populated.json) passed | [Tab and Shift+Tab](evidence/167/dec20-review/header.csv) passed 128/128 each, dialog focus returned 48/48. Furkan’s order decision pending |
+| #163 | [#155 and #156](evidence/167/dec20/functional.txt), [#160](evidence/167/dec20/controls.txt) and [#161](evidence/167/dec20/contrast.csv) passed in scope | Closed with evidence: [#155](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/155#issuecomment-7884187990), [#156](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/156#issuecomment-7884188604), [#160](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/160#issuecomment-7884189236), [#161](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/161#issuecomment-7884189872). [163 owner confirmation](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/163#issuecomment-7888102367) · Meriç to handle closure. Separate release gates remain open |
+| #193 | [Empty](evidence/167/dec20/reflow-results.json) and [populated](evidence/167/dec20/populated.json) passed | [Tab and Shift+Tab](evidence/167/dec20-review/header.csv) passed 128/128 each, dialog focus returned 48/48. [Furkan’s focus-order decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/193#issuecomment-7888081202) confirms logical order. Two pre-existing observations await PO disposition |
 | #167 | [Smoke](evidence/167/dec20/smoke.txt), [V8](evidence/167/dec20/coverage.json), [axe](evidence/167/dec20/summary.json) | Resolve manual disposition, merge and link the report |
-| Release | [Public services and CI](evidence/167/dec20/external.json) | Confirm final main Quality Gate, deployment identity, physical Android and end-to-end password reset evidence and release decision |
+| Release | [Public services and CI](evidence/167/dec20/external.json) | Confirm final main Quality Gate, deployment identity, physical Android and external inbox password reset evidence and release decision |
 
 ## Historical runs through 19 December
 
