@@ -46,9 +46,10 @@ The page records where a requirement is covered; it does not repeat test results
 | Requirement | Architecture | Automated check |
 |---|---|---|
 | Responses and routes follow `api/openapi.yaml` | §8.1 differences between contract and implementation | `contract.test.ts` (valid OpenAPI 3.1 document, routes), `contract-responses.test.ts` (every response of a CRUD and dashboard scenario against its schema); CI workflow "Contract CI" |
-| NFR-PRF-01 p95 below 500 ms with 1,000 subscriptions | §8.2 | `performance.test.ts` |
+| NFR-PRF-01 p95 below 500 ms with 1,000 subscriptions | Not described in `architecture.md`; results are in `docs/final/integration-test-report.md` section 10 | `performance.test.ts` |
 | NFR-MNT-05 replaceable exchange-rate provider | §4.1 `ExchangeRateProvider` | `dashboard-service.test.ts` |
 | NFR-SEC headers, token-only access, CORS, health | §3 Operational routes, Auth Filter | `ops.test.ts`, `auth.test.ts` |
+| US-01 to US-06 in a real browser (real React UI, real API) | §2.1 CI workflows | `src/frontend/e2e/smoke_test.py`, CI workflow "E2E smoke" |
 | Single-command start and data kept after a restart | §2.1 | CI workflows "Compose smoke" and the Docker job of "App CI" |
 
 ## 4. Gaps and notes
@@ -57,4 +58,5 @@ The page records where a requirement is covered; it does not repeat test results
 - **US-04 has no automated test tagged with its id.** Its evidence is in `docs/sprint-1/us-04-*.md` and in the Sprint 2 design documents; the narrow-screen behaviour (#193) is checked by `header-reflow.test.ts`.
 - **US-14 and the language switch are frontend only.** They have no API operation, so the contract test does not apply.
 - **Sprint 3 backend tests are named after the features, not after the story ids** (`features.test.ts` uses "feature 1" to "feature 7" next to US-10). The mapping above follows the test descriptions.
+- **NFR-PRF-01 is not described in `architecture.md`.** The architecture document has no section on performance. The requirement is checked by `performance.test.ts` and reported in `docs/final/integration-test-report.md` section 10.
 - **Cross-tab reminder delivery** (#160, #195) is a browser behaviour, checked only by the frontend tests listed under US-09.
