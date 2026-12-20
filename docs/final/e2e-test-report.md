@@ -8,7 +8,7 @@ Both production builds passed. GitHub CI passed 6/6. Local results were 286/286 
 
 #160 passed 10/10 switches, 5/5 same-account controls, 3/3 instrumented switches and both commit probes. #193 passed 16/16 empty and 16/16 populated views. Axe reported zero violations and 152 incomplete observations in 48 views. All 182 separate contrast samples met 4.5:1 (minimum 4.6385:1). Accessibility remains under review.
 
-Narrator remains PARTIAL / NOT VERIFIED. Only the earlier Quick Start heading was confirmed. Independent retest or explicit release-owner approval with disclosure is required. Physical Android remains NOT VERIFIED. Render assets differ from this build and SonarCloud returned NONE. Keep #184 draft and retain the release hold.
+Narrator remains PARTIAL / NOT VERIFIED. Only the earlier Quick Start heading was confirmed. Independent retest or explicit release-owner approval with disclosure is required. [Physical Redmi 13C over local USB](evidence/167/redmi-local/README.md) showed site permission denied despite Android permission granted. The disabled control matched the application rule. Delivery, tap navigation, deduplication, account switching and retry remain NOT VERIFIED on Android. Render assets differ from this build and SonarCloud returned NONE. Keep #184 draft and retain the release hold.
 
 [Integrated evidence](evidence/167/dec20/README.md) · [Coverage](frontend-coverage.md) · [Traceability](../sprint-3/FRONTEND_RTM.md#integrated-frontend-qa--20-december)
 

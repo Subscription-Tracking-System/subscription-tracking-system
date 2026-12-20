@@ -1,0 +1,189 @@
+[
+  {
+    "utc": "2026-12-20T15:33:41.827815+00:00",
+    "event": "device",
+    "data": [
+      "23106RN0DA",
+      "15",
+      "158.0.8127.107",
+      1,
+      "No operations.\r\nDefault mode: allow"
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:33:41.902563+00:00",
+    "event": "before",
+    "data": {
+      "origin": "http://localhost:9184",
+      "secure": true,
+      "visibility": "visible",
+      "lang": "tr",
+      "perm": "denied",
+      "query": "denied",
+      "sw": "activated",
+      "worker": "http://localhost:9184/sw.js",
+      "controller": true,
+      "signedIn": true,
+      "boxes": [
+        [
+          false,
+          false,
+          "E-postayla hatırlat"
+        ],
+        [
+          false,
+          true,
+          "1 gün önce"
+        ],
+        [
+          false,
+          true,
+          "3 gün önce"
+        ],
+        [
+          false,
+          true,
+          "7 gün önce"
+        ],
+        [
+          true,
+          false,
+          "Bu cihazda tarayıcı bildirimi göster"
+        ]
+      ],
+      "assets": [
+        "/assets/index-DM6Uz-AF.js"
+      ],
+      "notices": []
+    }
+  },
+  {
+    "utc": "2026-12-20T15:33:42.203010+00:00",
+    "event": "health",
+    "data": 200
+  },
+  {
+    "utc": "2026-12-20T15:33:42.292360+00:00",
+    "event": "consoleErrors",
+    "data": []
+  },
+  {
+    "utc": "2026-12-20T15:34:42.953466+00:00",
+    "event": "consoleErrors",
+    "data": []
+  },
+  {
+    "utc": "2026-12-20T15:35:13.561079+00:00",
+    "event": "consoleErrors",
+    "data": []
+  },
+  {
+    "utc": "2026-12-20T15:36:09.520197+00:00",
+    "event": "consoleErrors",
+    "data": []
+  },
+  {
+    "utc": "2026-12-20T15:37:24.447850+00:00",
+    "event": "site",
+    "data": {
+      "origin": "http://localhost:9184",
+      "secure": true,
+      "visibility": "visible",
+      "lang": "tr",
+      "perm": "denied",
+      "query": "denied",
+      "sw": "activated",
+      "worker": "http://localhost:9184/sw.js",
+      "controller": true,
+      "signedIn": true,
+      "boxes": [
+        [
+          false,
+          false,
+          "E-postayla hatırlat"
+        ],
+        [
+          false,
+          true,
+          "1 gün önce"
+        ],
+        [
+          false,
+          true,
+          "3 gün önce"
+        ],
+        [
+          false,
+          true,
+          "7 gün önce"
+        ],
+        [
+          true,
+          false,
+          "Bu cihazda tarayıcı bildirimi göster"
+        ]
+      ],
+      "assets": [
+        "/assets/index-DM6Uz-AF.js"
+      ],
+      "notices": []
+    }
+  },
+  {
+    "utc": "2026-12-20T15:37:24.451878+00:00",
+    "event": "consoleErrors",
+    "data": []
+  },
+  {
+    "utc": "2026-12-20T15:39:59.289925+00:00",
+    "event": "androidRuntime",
+    "data": "android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]"
+  },
+  {
+    "utc": "2026-12-20T15:39:59.302029+00:00",
+    "event": "browserPermission",
+    "data": "denied"
+  },
+  {
+    "utc": "2026-12-20T15:40:01.021138+00:00",
+    "event": "loopback server assets",
+    "data": {
+      "index.html": true,
+      "manifest.webmanifest": true,
+      "sw.js": true,
+      "assets/index-Bb0ABwCv.css": true,
+      "assets/index-DM6Uz-AF.js": true,
+      "icons/apple-touch-icon.png": true,
+      "icons/icon-192.png": true,
+      "icons/icon-512.png": true,
+      "icons/icon-maskable-512.png": true,
+      "icons/icon.svg": true
+    }
+  },
+  {
+    "utc": "2026-12-20T15:40:01.068168+00:00",
+    "event": "site scope",
+    "data": [
+      "http://localhost:9184",
+      true,
+      "http://localhost:9184/",
+      "denied",
+      true
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:40:01.071699+00:00",
+    "event": "consoleErrors",
+    "data": []
+  },
+  {
+    "utc": "2026-12-20T15:41:35.330621+00:00",
+    "event": "permission waiting",
+    "data": "denied"
+  },
+  {
+    "utc": "2026-12-20T15:41:35.333627+00:00",
+    "event": "consoleErrors",
+    "data": []
+  }
+]
