@@ -1,0 +1,58 @@
+Chromium 160.0.8195.19
+S4-D156 en-US PASS
+S4-D155 en-US PASS
+en-393-light-glass 6 0 6
+en-393-light-solid 2 0 2
+en-393-dark-glass 6 0 6
+en-393-dark-solid 2 0 2
+en-768-light-glass 3 0 3
+en-768-light-solid 1 0 1
+en-768-dark-glass 3 0 3
+en-768-dark-solid 1 0 1
+en-1366-light-glass 3 0 3
+en-1366-light-solid 1 0 1
+en-1366-dark-glass 3 0 3
+en-1366-dark-solid 1 0 1
+S4-D183 en-US validation and persistence PASS
+quick-en-393-light-glass 6 0 6
+quick-en-393-light-solid 5 0 5
+quick-en-393-dark-glass 6 0 6
+quick-en-393-dark-solid 5 0 5
+quick-en-768-light-glass 2 0 2
+quick-en-768-light-solid 2 0 2
+quick-en-768-dark-glass 2 0 2
+quick-en-768-dark-solid 2 0 2
+quick-en-1366-light-glass 2 0 2
+quick-en-1366-light-solid 2 0 2
+quick-en-1366-dark-glass 2 0 2
+quick-en-1366-dark-solid 2 0 2
+S4-D182 en-US RECORDED retry only failed row PASS
+S4-D156 tr-TR PASS
+S4-D155 tr-TR PASS
+tr-393-light-glass 7 0 7
+tr-393-light-solid 3 0 3
+tr-393-dark-glass 7 0 7
+tr-393-dark-solid 3 0 3
+tr-768-light-glass 5 0 5
+tr-768-light-solid 1 0 1
+tr-768-dark-glass 5 0 5
+tr-768-dark-solid 1 0 1
+tr-1366-light-glass 3 0 3
+tr-1366-light-solid 1 0 1
+tr-1366-dark-glass 3 0 3
+tr-1366-dark-solid 1 0 1
+S4-D183 tr-TR validation and persistence PASS
+quick-tr-393-light-glass 7 0 7
+quick-tr-393-light-solid 6 0 6
+quick-tr-393-dark-glass 7 0 7
+quick-tr-393-dark-solid 6 0 6
+quick-tr-768-light-glass 2 0 2
+quick-tr-768-light-solid 2 0 2
+quick-tr-768-dark-glass 2 0 2
+quick-tr-768-dark-solid 2 0 2
+quick-tr-1366-light-glass 2 0 2
+quick-tr-1366-light-solid 2 0 2
+quick-tr-1366-dark-glass 2 0 2
+quick-tr-1366-dark-solid 2 0 2
+S4-D182 tr-TR RECORDED retry only failed row PASS
+{'views': 48, 'violations': 0, 'incomplete': 152, 'geometryReview': 0}

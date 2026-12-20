@@ -2,18 +2,25 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiProblem, NetworkError, api } from "../api/client";
 import { REMINDER_DAYS, type NotificationSettings, type ReminderDay } from "../api/types";
 import { useI18n, type MessageKey } from "../i18n";
-import { browserEnabled, browserPermission, sendTestNotification, setBrowserEnabled } from "../lib/browserNotify";
+import { browserEnabled, browserPermission, sendTestNotification, setBrowserEnabled, type TestResult } from "../lib/browserNotify";
 import { useDialog } from "./useDialog";
 
 interface Props { onClose: () => void; onSaved: (s: NotificationSettings) => void; accountEmail?: string | null }
 
 type Msg = { key: MessageKey; vars?: Record<string, string> } | { text: string };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** Message for each failed test notification; a closed prompt (#156) is not a block, only "denied" is. */
+const TEST_ERROR: Record<Exclude<TestResult, "sent">, MessageKey> = {
+  blocked: "notify.browserBlocked",
+  dismissed: "notify.browserDismissed",
+  unsupported: "notify.browserUnsupported",
+  failed: "notify.browserTestFailed",
+};
 
 /** #69: e-mail reminders (server) and browser notifications (this device), 1, 3 or 7 days before. */
 export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: Props) {
   const { t, locale } = useI18n();
-  const ref = useRef<HTMLFormElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useDialog(ref, onClose);
   const [saved, setSaved] = useState<NotificationSettings | null>(null);
   const [email, setEmail] = useState("");
@@ -26,6 +33,7 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
   // #95: the initial GET has its own flag, so a failed load clears aria-busy instead of leaving it on.
   const [loading, setLoading] = useState(true);
   const [perm, setPerm] = useState(browserPermission());
+  const testRun = useRef(0); // #155: only the latest test attempt may change the message
 
   useEffect(() => {
     let live = true;
@@ -76,10 +84,18 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
   async function testBrowser() {
     setStatus(null);
     setError(null);
-    const r = await sendTestNotification(t("push.testTitle"), t("push.testBody"));
+    const attempt = ++testRun.current;
+    // #155: an error reported after the notification was created replaces the success message.
+    const lateError = () => {
+      if (testRun.current !== attempt) return;
+      setStatus(null);
+      setError({ key: "notify.browserTestFailed" });
+    };
+    const r = await sendTestNotification(t("push.testTitle"), t("push.testBody"), lateError);
     setPerm(browserPermission());
+    if (testRun.current !== attempt) return;
     if (r === "sent") setStatus({ key: "notify.browserTestSent" });
-    else setError({ key: r === "blocked" ? "notify.browserBlocked" : r === "unsupported" ? "notify.browserUnsupported" : "notify.browserTestFailed" });
+    else setError({ key: TEST_ERROR[r] });
   }
 
   const text = (m: Msg) => ("key" in m ? t(m.key, m.vars) : m.text);
@@ -87,7 +103,9 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
 
   return (
     <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
-      <form ref={ref} className="modal narrow" role="dialog" aria-modal="true" aria-labelledby="nt" aria-describedby="ni" aria-busy={loading || busy} onSubmit={submit} noValidate>
+      <div ref={ref} className="modal narrow" role="dialog" aria-modal="true" aria-labelledby="nt" aria-describedby="ni" aria-busy={loading || busy}>
+        {/* #183: role="dialog" is not allowed on <form>; the form sits inside the dialog. */}
+        <form onSubmit={submit} noValidate>
         <h2 id="nt">{t("notify.title")}</h2>
         <p className="help" id="ni">{t("notify.intro")}</p>
         {loading && <p className="help" role="status">{t("notify.loading")}</p>}
@@ -129,7 +147,8 @@ export function NotificationsDialog({ onClose, onSaved, accountEmail = null }: P
           <button type="button" className="btn ghost" onClick={onClose}>{t("action.cancel")}</button>
           <button type="submit" className="btn primary" disabled={busy || !saved}>{t("action.save")}</button>
         </div>
-      </form>
+        </form>
+      </div>
     </div>
   );
 }

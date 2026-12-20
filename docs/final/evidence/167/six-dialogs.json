@@ -1,0 +1,500 @@
+{
+  "develop": [
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Notifications",
+      "tag": "FORM",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "violations",
+          "Fix any of the following:\n  ARIA role dialog is not allowed for given element"
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true,
+      "cancel": true,
+      "save": 200
+    },
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Set budget",
+      "tag": "FORM",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "violations",
+          "Fix any of the following:\n  ARIA role dialog is not allowed for given element"
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Add subscription",
+      "tag": "FORM",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "violations",
+          "Fix any of the following:\n  ARIA role dialog is not allowed for given element"
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Edit",
+      "tag": "FORM",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "violations",
+          "Fix any of the following:\n  ARIA role dialog is not allowed for given element"
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Bildirimler",
+      "tag": "FORM",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "violations",
+          "Fix any of the following:\n  ARIA role dialog is not allowed for given element"
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true,
+      "cancel": true,
+      "save": 200
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Bütçe belirle",
+      "tag": "FORM",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "violations",
+          "Fix any of the following:\n  ARIA role dialog is not allowed for given element"
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Abonelik ekle",
+      "tag": "FORM",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "violations",
+          "Fix any of the following:\n  ARIA role dialog is not allowed for given element"
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Düzenle",
+      "tag": "FORM",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "violations",
+          "Fix any of the following:\n  ARIA role dialog is not allowed for given element"
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    }
+  ],
+  "186": [
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Notifications",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true,
+      "cancel": true,
+      "save": 200
+    },
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Set budget",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Add subscription",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Edit",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Bildirimler",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true,
+      "cancel": true,
+      "save": 200
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Bütçe belirle",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Abonelik ekle",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Düzenle",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    }
+  ],
+  "six": [
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Notifications",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true,
+      "cancel": true,
+      "save": 200
+    },
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Set budget",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Add subscription",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "en-US",
+      "label": "Edit",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Bildirimler",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true,
+      "cancel": true,
+      "save": 200
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Bütçe belirle",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Abonelik ekle",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    },
+    {
+      "case": "183",
+      "lang": "tr-TR",
+      "label": "Düzenle",
+      "tag": "DIV",
+      "axe": [
+        [
+          "aria-allowed-role",
+          "passes",
+          ""
+        ],
+        [
+          "aria-dialog-name",
+          "passes",
+          ""
+        ]
+      ],
+      "inside": true,
+      "back": true
+    }
+  ]
+}

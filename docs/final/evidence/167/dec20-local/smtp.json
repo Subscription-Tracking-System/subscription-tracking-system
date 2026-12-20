@@ -1,0 +1,16 @@
+{
+  "revision": "98093f347c820b0c231f297715200a120cc7fc19",
+  "environment": "Windows loopback, disposable SQLite, synthetic account, aiosmtpd 1.4.6 in-memory SMTP sink",
+  "browser": "160.0.8195.19",
+  "startedUTC": "2026-12-20T14:23:17.369275+00:00",
+  "assetsMatched": 10,
+  "loopbackSecureContext": true,
+  "forgot-password": 202,
+  "localSMTP": "Received matching recipient and loopback reset URL",
+  "reset-password": 200,
+  "login": 200,
+  "finishedUTC": "2026-12-20T14:23:18.313318+00:00",
+  "freshSession": "Dashboard reached after new-password login",
+  "externalInbox": "NOT VERIFIED",
+  "physicalAndroid": "NOT VERIFIED"
+}

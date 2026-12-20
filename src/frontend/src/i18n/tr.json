@@ -189,6 +189,7 @@
   "notify.browserHint": "Uygulama bu tarayıcıda açıkken, yukarıda seçtiğiniz gibi 1, 3 veya 7 gün önce gösterilir.",
   "notify.browserBlocked": "Bildirimler bu tarayıcıda engellenmiş. Site ayarlarından izin verin.",
   "notify.browserUnsupported": "Bu tarayıcı bildirimleri desteklemiyor.",
+  "notify.browserDismissed": "Bildirimlere henüz izin verilmedi. Tekrar deneyin ve tarayıcı sorduğunda İzin ver'i seçin.",
   "notify.test": "Deneme e-postası gönder",
   "notify.testSent": "Deneme e-postası {to} adresine gönderildi.",
   "notify.testLogged": "Sunucuda henüz e-posta sunucusu yok; deneme e-postası sunucu kaydına yazıldı ({to}).",

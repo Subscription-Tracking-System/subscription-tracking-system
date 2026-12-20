@@ -1,0 +1,19 @@
+185
+Test Files  16 passed (16)
+Tests  257 passed (257)
+Duration  48.03s (transform 898ms, setup 0ms, collect 7.05s, tests 22.21s, environment 13.27s, prepare 1.99s)
+✓ 85 modules transformed.
+✓ built in 1.25s
+186
+Test Files  16 passed (16)
+Tests  255 passed (255)
+Duration  52.40s (transform 1.02s, setup 0ms, collect 8.00s, tests 24.39s, environment 14.44s, prepare 2.03s)
+✓ 85 modules transformed.
+✓ built in 1.24s
+six
+Test Files  21 passed (21)
+Tests  277 passed (277)
+Duration  118.74s (transform 1.32s, setup 0ms, collect 12.96s, tests 59.95s, environment 31.45s, prepare 4.76s)
+All files          |   97.53 |    90.34 |    89.1 |   97.53 |
+✓ 85 modules transformed.
+✓ built in 1.94s

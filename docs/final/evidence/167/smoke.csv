@@ -1,0 +1,58 @@
+ID,Result,Check
+S4-E01,PASS,sign-in screen without a session
+S4-E02,PASS,sign-up signs the user in
+S4-E03,PASS,wrong password is refused
+S4-E04,PASS,empty state on a fresh backend
+S4-E05,PASS,UI sends authentication and exact Accept-Language en-US (NFR-CMP-02)
+S4-E06,PASS,US-03 total TRY 899.50 (15.99 USD x 50 + 1200 / 12)
+S4-E07,PASS,US-03 active count 2
+S4-E08,PASS,US-06 USD total $17.99
+S4-E09,PASS,US-06 EUR total €16.06 (16.0625 rounded half up)
+S4-E10,PASS,"validation: name, price and date errors shown"
+S4-E11,PASS,validation: focus moves to the first invalid field
+S4-E12,PASS,409 duplicate (trim + case-insensitive) under the name field
+S4-E13,PASS,#53 form switched to TR
+S4-E14,PASS,#53 typed name kept
+S4-E15,PASS,#53 typed price kept
+S4-E16,PASS,#53 error shown again in Turkish
+S4-E17,PASS,US-01 language saved
+S4-E18,PASS,#54 Tab after Save stays in the dialog
+S4-E19,PASS,#54 20 more Tab presses never reach the page behind
+S4-E20,PASS,#54 page behind is inert
+S4-E21,PASS,#55 Escape closes the dialog
+S4-E22,PASS,#55 focus is back on Add subscription
+S4-E23,PASS,US-01 heading in Turkish
+S4-E24,PASS,US-01 money in Turkish format
+S4-E25,PASS,US-01 API called with tr-TR
+S4-E26,PASS,US-01 language kept after reload
+S4-E27,PASS,US-05 edit price -> total TRY 999.50
+S4-E28,PASS,pause shows PAUSED badge
+S4-E29,PASS,"paused subscription excluded: TRY 100.00, count 1"
+S4-E30,PASS,resume counts it again: TRY 999.50
+S4-E31,PASS,delete dialog offers cancel instead; status CANCELLED
+S4-E32,PASS,"cancelled subscription excluded: TRY 899.50, count 1"
+S4-E33,PASS,delete dialog starts on Keep subscription
+S4-E34,PASS,deleted row is gone
+S4-E35,PASS,#55 focus moves to the page heading after the row is gone
+S4-E36,PASS,"dashboard after delete: TRY 0.00, count 0"
+S4-E37,PASS,8 popular service fills the name
+S4-E38,PASS,8 and sets the category
+S4-E39,PASS,2 trial badge in the list
+S4-E40,PASS,1 total TRY 239.99
+S4-E41,PASS,"1 yearly TRY 2,879.88"
+S4-E42,PASS,1 category split shows Music and Software
+S4-E43,PASS,5 forecast total shown
+S4-E44,PASS,3 reminder for Apple Music in 3 days
+S4-E45,PASS,3 reminder for the ending trial
+S4-E46,PASS,4 same-category suggestion
+S4-E47,PASS,7 budget warning from 80%
+S4-E48,PASS,7 budget exceeded
+S4-E49,PASS,4 budget exceeded suggestion
+S4-E50,PASS,3 calendar shows the payment on its day
+S4-E51,PASS,6 simulator saving TRY 80.00 per month
+S4-E52,PASS,6 simulation stored nothing
+S4-E53,PASS,69 reminder settings saved
+S4-E54,PASS,69 saved address is shown again
+S4-E55,PASS,69 test e-mail accepted
+S4-E56,PASS,mobile 390 px: no horizontal scroll
+S4-E57,PASS,no unexpected console or page errors (the 409 and the wrong-password 401 are expected)

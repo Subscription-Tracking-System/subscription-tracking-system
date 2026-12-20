@@ -1,0 +1,74 @@
+{
+  "ci": [
+    {
+      "name": "Docker - build, persistence, and production auth check",
+      "head_sha": "98093f347c820b0c231f297715200a120cc7fc19",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50533865648/job/155926567251",
+      "completed_at": "2026-12-19T20:09:48Z"
+    },
+    {
+      "name": "E2E smoke - real browser against the production build",
+      "head_sha": "98093f347c820b0c231f297715200a120cc7fc19",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50533865664/job/155926277176",
+      "completed_at": "2026-12-19T20:09:35Z"
+    },
+    {
+      "name": "Backend - type check and tests",
+      "head_sha": "98093f347c820b0c231f297715200a120cc7fc19",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50533865648/job/155926276740",
+      "completed_at": "2026-12-19T20:09:02Z"
+    },
+    {
+      "name": "Frontend - type check, tests and build",
+      "head_sha": "98093f347c820b0c231f297715200a120cc7fc19",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50533865648/job/155926276503",
+      "completed_at": "2026-12-19T20:09:08Z"
+    },
+    {
+      "name": "docker compose up --build from a clean clone",
+      "head_sha": "98093f347c820b0c231f297715200a120cc7fc19",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50533865651/job/155926226936",
+      "completed_at": "2026-12-19T20:08:58Z"
+    },
+    {
+      "name": "Validate OpenAPI and contract acceptance cases",
+      "head_sha": "98093f347c820b0c231f297715200a120cc7fc19",
+      "conclusion": "success",
+      "html_url": "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50533865655/job/155926226854",
+      "completed_at": "2026-12-19T20:08:29Z"
+    }
+  ],
+  "render": {
+    "utc": "2026-12-20 08:56:30.343924+00:00",
+    "status": 200,
+    "sha256": "ff7caa74317b6f6b01457aa6c544e21c7ddad62607f363a9c1507edc8aba7022",
+    "assets": [
+      "/assets/index-B_S0ix1M.js",
+      "/assets/index-CdQKG90o.css"
+    ]
+  },
+  "health": {
+    "utc": "2026-12-20 08:56:30.763919+00:00",
+    "status": 200,
+    "sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+    "assets": []
+  },
+  "sonar": {
+    "utc": "2026-12-20 08:56:31.043918+00:00",
+    "status": 200,
+    "sha256": "4fe16c6997b8c25aff275c39d939f32fdf177ff348bfcfd62b1a19dc40a58caf",
+    "assets": [],
+    "gate": {
+      "projectStatus": {
+        "status": "NONE",
+        "conditions": [],
+        "periods": []
+      }
+    }
+  }
+}

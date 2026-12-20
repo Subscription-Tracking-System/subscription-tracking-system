@@ -1,0 +1,3 @@
+159.0.8154.108
+en-US ['12-month forecast'] 2 13 24
+tr-TR ['12 aylık harcama tahmini'] 2 13 24

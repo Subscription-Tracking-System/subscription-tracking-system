@@ -14,6 +14,7 @@ Contract: `api/openapi.yaml` v0.5.0, tag **Notifications** (additive; no existin
 - The payment dates come from the same schedule as the calendar and forecast (`src/backend/src/domain/schedule.ts`): monthly repeats, yearly in its month, the 31st on the last day of shorter months.
 - E-mails are in the language the settings were saved in (TR or EN), with amounts and dates formatted for that language.
 - A reminder is never sent twice: each sent one is stored in `sent_reminders` (user, subscription, kind, due date, days before). If the mail server fails, nothing is marked sent and the next run tries again; other users are not affected.
+- **#156 (Sprint 4): closed permission prompt.** If the browser's prompt is closed without a choice, permission stays `default`. "Send a test notification" then says "Notifications were not allowed yet. Try again and choose Allow when the browser asks." (TR: "Bildirimlere henüz izin verilmedi…") and keeps the button. The blocked / site-settings text is only for a `denied` permission. Tests: `src/components/dismissed-permission-prompt.test.tsx`.
 
 ## API
 
@@ -98,12 +99,33 @@ Fix:
 - **"Send a test notification"** in the Reminders dialog asks for permission if needed and shows one notification
   immediately, so it can be checked on any device without waiting for a due payment. If the browser does not show
   it, the dialog says so. iPhone: Safari shows notifications only for an app added to the Home Screen (iOS 16.4+).
+- **#155 (Sprint 4): late error after the test notification.** A browser can create the notification and report an
+  `error` event afterwards (for example when the system blocks it). The dialog then replaces "A test notification was
+  sent" with "This browser did not show the notification." Only the latest test attempt can change the message. Tests:
+  `src/components/test-notification-late-error.test.tsx`.
 
 **#154 (Pelin, P1): only delivered notifications are remembered.** A notification is marked as shown for the day
 (`sts.notify.shown`) only after the browser accepted it: `new Notification()` did not throw, or the service worker's
 `showNotification` resolved. A refused or later failing delivery is not marked, so the next run on the same day (for
 example after a reload) tries it again; a page notification that reports an `error` event after it was shown is
 forgotten as well. A delivered reminder is still shown only once a day, also when two runs happen at the same time.
+
+**#160 (Sprint 4): two tabs of the same browser.** The guard above only covered one page, so two open tabs could
+both submit the same reminder to the service worker. Each delivery now runs under a Web Locks API lock named after
+the reminder and day (`sts-notify:<key>`, `ifAvailable`). A tab that finds the lock taken skips the item; the
+delivering tab marks it before it releases the lock, and the next tab re-reads the marks first. A failed delivery
+stays unmarked, so the next run in any tab retries it. Without the API (older browsers) the page-local rule still
+applies. Tests: `src/lib/notify-across-tabs.test.ts` (two copies of the module share one storage and lock manager).
+
+**#160 retest (Sprint 4): account switch.** When one tab signs in with another account, the shared session switches
+the other tabs too, and all of them evaluate the new account's reminders. In Chrome each tab keeps its own copy of
+localStorage and a write reaches the other tabs a little later, so the tab that took the lock next could still read
+a map without the mark and show the reminder again (8 of 10 trials on 07e5d12). Delivered reminders are now also
+recorded in IndexedDB (`src/lib/sharedMarks.ts`, database `sts-notify`), which every tab reads in the same state:
+under the lock a tab checks that record first, and the delivering tab writes it (and waits for the write to commit)
+before it releases the lock. The localStorage map is kept as before; a failed delivery is removed from both, so it is
+still retried. Without IndexedDB the earlier behaviour applies. Tests: `src/lib/notify-account-switch.test.ts`;
+in Chromium the QA account-switch suite (`browser_cases.py --suite account-switch`, PR #184) passed 70 of 70 trials.
 
 ## Tests
 

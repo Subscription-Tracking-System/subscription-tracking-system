@@ -1,5 +1,6 @@
 import type { Forecast, ReminderDay, Subscription } from "../api/types";
 import { daysBetween, todayKey } from "./dates";
+import { clearSharedMark, pruneSharedMarks, setSharedMark, sharedMark } from "./sharedMarks";
 
 /**
  * Browser notifications (#69, "push" part): while the app is open, the browser shows a system
@@ -63,14 +64,18 @@ export async function showNotification(title: string, options: NotificationOptio
   try { await reg.showNotification(title, options); return true; } catch { return false; }
 }
 
-export type TestResult = "sent" | "blocked" | "unsupported" | "failed";
+/** `dismissed` (#156): the prompt was closed without a choice; permission is still "default", so it can be asked again. */
+export type TestResult = "sent" | "blocked" | "dismissed" | "unsupported" | "failed";
 
 /** "Send a test notification": asks for permission if needed and shows one notification now. */
-export async function sendTestNotification(title: string, body: string): Promise<TestResult> {
+export async function sendTestNotification(title: string, body: string, onLateError?: () => void): Promise<TestResult> {
   if (!browserSupported()) return "unsupported";
   const p = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+  if (p === "default") return "dismissed"; // #156: not a block; only "denied" is
   if (p !== "granted") return "blocked";
-  return (await showNotification(title, { body, tag: "sts-test" })) ? "sent" : "failed";
+  // #155: the browser can report an error after the notification was created; `onLateError` lets the
+  // dialog replace its success message then.
+  return (await showNotification(title, { body, tag: "sts-test" }, onLateError)) ? "sent" : "failed";
 }
 
 export interface DueItem { key: string; name: string; date: string; trial: boolean; amount: number }
@@ -115,6 +120,7 @@ export async function notify(items: DueItem[], title: string, body: (i: DueItem)
   if (!browserEnabled()) return 0;
   const shown = readShown(today);
   updateShown(today, () => { /* store the map without old entries */ });
+  void pruneSharedMarks((d) => daysBetween(d, today) <= 10);
   const due = items.map((i) => ({ i, k: `${i.key}|${today}` })).filter(({ k }) => !shown[k] && !pending.has(k));
   for (const { k } of due) pending.add(k);
   let n = 0;
@@ -122,9 +128,58 @@ export async function notify(items: DueItem[], title: string, body: (i: DueItem)
   await Promise.all(due.map(async ({ i, k }) => {
     let ok = false;
     try {
-      ok = await showNotification(title, { body: body(i), tag: k }, () => updateShown(today, (m) => { delete m[k]; }));
+      ok = await acrossTabs(k, () => deliverOnce(k, today, title, { body: body(i), tag: k }));
     } catch { ok = false; } finally { pending.delete(k); }
-    if (ok) { updateShown(today, (m) => { m[k] = today; }); n += 1; }
+    if (ok) n += 1;
   }));
   return n;
+}
+
+/**
+ * Shows one due item unless another tab delivered it already (#160); marks it while still holding the lock.
+ * The shared record (IndexedDB) decides: this tab's copy of localStorage can still miss a mark another tab
+ * wrote a moment ago (account switch, #160 retest). The localStorage map is kept as well, as before.
+ */
+async function deliverOnce(k: string, today: string, title: string, options: NotificationOptions): Promise<boolean> {
+  if (readShown(today)[k]) return false;
+  const mark = await sharedMark(k);
+  if (mark) { updateShown(today, (m) => { m[k] = mark; }); return false; } // another tab delivered it
+  const accepted = await showNotification(title, options, () => forget(k, today));
+  if (accepted) {
+    updateShown(today, (m) => { m[k] = today; });
+    await setSharedMark(k, today); // committed before the lock is released, so the next tab sees it
+  }
+  return accepted;
+}
+
+/** A notification that failed after it was accepted is forgotten, so it is retried. */
+function forget(k: string, today: string) {
+  updateShown(today, (m) => { delete m[k]; });
+  void clearSharedMark(k);
+}
+
+interface TabLocks {
+  request(name: string, options: { ifAvailable: boolean }, callback: (lock: unknown) => Promise<boolean>): Promise<boolean>;
+}
+
+/**
+ * #160: `pending` only covers this page, so two tabs of one browser could both show the same reminder.
+ * With the Web Locks API (Chrome, Edge, Firefox, Safari) one tab at a time delivers an item; a tab that
+ * finds it locked skips it. If the delivering tab fails, the item stays unmarked and the next run, in
+ * any tab, tries it again. Without the API the page-local rule above still applies.
+ */
+async function acrossTabs(key: string, deliver: () => Promise<boolean>): Promise<boolean> {
+  const locks = typeof navigator === "undefined" ? undefined : (navigator as Navigator & { locks?: TabLocks }).locks;
+  if (!locks) return deliver();
+  let started = false;
+  try {
+    return await locks.request(`sts-notify:${key}`, { ifAvailable: true }, async (lock) => {
+      if (!lock) return false; // another tab is delivering it right now
+      started = true;
+      return deliver();
+    });
+  } catch {
+    // The lock manager failed (not the delivery): deliver as before, but never twice from this tab.
+    return started ? false : deliver();
+  }
 }

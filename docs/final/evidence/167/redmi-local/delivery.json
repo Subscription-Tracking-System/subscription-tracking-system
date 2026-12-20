@@ -1,0 +1,709 @@
+[
+  {
+    "utc": "2026-12-20T15:44:03.428759+00:00",
+    "event": "after reload",
+    "data": {
+      "origin": "http://localhost:9184",
+      "secure": true,
+      "visibility": "visible",
+      "lang": "tr",
+      "perm": "denied",
+      "query": "denied",
+      "sw": "activated",
+      "worker": "http://localhost:9184/sw.js",
+      "controller": true,
+      "signedIn": true,
+      "boxes": [],
+      "assets": [
+        "/assets/index-DM6Uz-AF.js"
+      ],
+      "notices": []
+    }
+  },
+  {
+    "utc": "2026-12-20T15:44:04.698010+00:00",
+    "event": "dialog refreshed",
+    "data": [
+      true,
+      false,
+      "Bu cihazda tarayıcı bildirimi göster"
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:45:27.786703+00:00",
+    "event": "Subscriptions OS permission",
+    "data": true
+  },
+  {
+    "utc": "2026-12-20T15:45:28.875338+00:00",
+    "event": "site",
+    "data": {
+      "origin": "http://localhost:9184",
+      "secure": true,
+      "visibility": "visible",
+      "lang": "tr",
+      "perm": "denied",
+      "query": "denied",
+      "sw": "activated",
+      "worker": "http://localhost:9184/sw.js",
+      "controller": true,
+      "signedIn": true,
+      "boxes": [],
+      "assets": [
+        "/assets/index-DM6Uz-AF.js"
+      ],
+      "notices": []
+    }
+  },
+  {
+    "utc": "2026-12-20T15:46:04.909211+00:00",
+    "event": "WebAPK runtime",
+    "data": "android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]"
+  },
+  {
+    "utc": "2026-12-20T15:46:04.936232+00:00",
+    "event": "chrome after change",
+    "data": {
+      "origin": "http://localhost:9184",
+      "secure": true,
+      "visibility": "visible",
+      "lang": "tr",
+      "perm": "denied",
+      "query": "denied",
+      "sw": "activated",
+      "worker": "http://localhost:9184/sw.js",
+      "controller": true,
+      "signedIn": true,
+      "boxes": [],
+      "assets": [
+        "/assets/index-DM6Uz-AF.js"
+      ],
+      "notices": []
+    }
+  },
+  {
+    "utc": "2026-12-20T15:46:22.522353+00:00",
+    "event": "site",
+    "data": {
+      "origin": "http://localhost:9184",
+      "secure": true,
+      "visibility": "visible",
+      "lang": "tr",
+      "perm": "granted",
+      "query": "granted",
+      "sw": "activated",
+      "worker": "http://localhost:9184/sw.js",
+      "controller": true,
+      "signedIn": true,
+      "boxes": [],
+      "assets": [
+        "/assets/index-DM6Uz-AF.js"
+      ],
+      "notices": []
+    }
+  },
+  {
+    "utc": "2026-12-20T15:46:23.260369+00:00",
+    "event": "checkbox",
+    "data": {
+      "checked": true,
+      "disabled": false
+    }
+  },
+  {
+    "utc": "2026-12-20T15:46:35.173138+00:00",
+    "event": "saved",
+    "data": {
+      "enabled": true,
+      "checked": true
+    }
+  },
+  {
+    "utc": "2026-12-20T15:46:45.113037+00:00",
+    "event": "test result",
+    "data": {
+      "permission": "granted",
+      "worker": [
+        {
+          "tag": "sts-test",
+          "ts": 1797781602441,
+          "test": true,
+          "qa": false
+        }
+      ],
+      "android": [
+        {
+          "app": "Subscriptions",
+          "test": true,
+          "tag": [],
+          "importance": [
+            "3"
+          ]
+        }
+      ],
+      "feedback": [
+        "Bu cihaza deneme bildirimi gönderildi. Görünmüyorsa sistem ayarlarından bu tarayıcının bildirimlerine izin verin."
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-20T15:46:45.541231+00:00",
+    "event": "consoleErrors",
+    "data": []
+  },
+  {
+    "utc": "2026-12-20T15:46:57.403395+00:00",
+    "event": "preclick",
+    "data": {
+      "active": [
+        {
+          "tag": "sts-test",
+          "ts": 1797781607744,
+          "test": true,
+          "qa": false
+        }
+      ],
+      "android": [
+        {
+          "app": "Subscriptions",
+          "test": true,
+          "tag": [],
+          "importance": [
+            "3"
+          ]
+        }
+      ],
+      "pages": 2
+    }
+  },
+  {
+    "utc": "2026-12-20T15:47:33.971345+00:00",
+    "event": "test OS events",
+    "data": [
+      "12-20 18:46:41.530  1622  1622 I notification_enqueue:",
+      "12-20 18:46:42.467  1622  1622 I notification_enqueue:",
+      "12-20 18:46:47.773  1622  1622 I notification_enqueue:",
+      "12-20 18:47:21.501  1622  4698 I notification_visibility:"
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:48:34.307306+00:00",
+    "event": "Android action",
+    "data": [
+      "12-20 18:47:21.501  1622  4698 I notification_visibility: [0|Subscriptions|-1|p#http://localhost:9184/#1sts-test|[uid],1,39974,33729,0,7]",
+      "12-20 18:47:35.974  1622  2451 I notification_visibility: [0|Subscriptions|-1|p#http://localhost:9184/#1sts-test|[uid],0,54447,48202,0,7]"
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:50:38.790422+00:00",
+    "event": "click log",
+    "data": [
+      "12-20 18:48:47.845  1622  4698 I notification_clicked: [0|Subscriptions|-1|p#http://localhost:9184/#1sts-test|[uid],126318,120073,1764,135,129]",
+      "12-20 18:48:47.888  1622  2451 I wm_set_resumed_activity: [0,com.android.chrome/org.chromium.chrome.browser.notifications.NotificationIntentInterceptor$TrampolineActivity,realStart",
+      "12-20 18:48:47.996  1622  4713 I wm_set_resumed_activity: [0,com.android.chrome/org.chromium.chrome.browser.webapps.SameTaskWebApkActivity,resumeTopActivity - onActivityStateChange",
+      "12-20 18:48:48.000  1622  4713 I wm_resume_activity: [0,104003930,24933,com.android.chrome/org.chromium.chrome.browser.webapps.SameTaskWebApkActivity]",
+      "12-20 18:48:48.243  1622  1622 I notification_canceled: [0|Subscriptions|-1|p#http://localhost:9184/#1sts-test|[uid],8,126716,120471,2162,-1,-1,NULL]"
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:48:58.423270+00:00",
+    "event": "fixture QA-A-3f1e48",
+    "data": {
+      "status": 400
+    }
+  },
+  {
+    "utc": "2026-12-20T15:48:58.941436+00:00",
+    "event": "consoleErrors",
+    "data": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:49:19.445519+00:00",
+    "event": "fixture QA-A-c48cd8",
+    "data": {
+      "id": "SUB-8091",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "utc": "2026-12-20T15:49:20.638241+00:00",
+    "event": "native worker request",
+    "data": [
+      "first",
+      "P|SUB-8091|2026-12-21|2026-12-20"
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:49:24.820805+00:00",
+    "event": "two tabs A",
+    "data": {
+      "calls": [
+        [
+          "first",
+          "P|SUB-8091|2026-12-21|2026-12-20"
+        ]
+      ],
+      "worker": [
+        {
+          "tag": "P|SUB-8091|2026-12-21|2026-12-20",
+          "ts": 1797781760999,
+          "test": false,
+          "qa": true
+        }
+      ],
+      "android": [
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8091|2026-12-21|2026-12-20",
+            "P|SUB-8091|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        }
+      ],
+      "tabs": [
+        [
+          "visible",
+          true,
+          true,
+          true
+        ],
+        [
+          "visible",
+          true,
+          true,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-20T15:49:30.177699+00:00",
+    "event": "same day reload A",
+    "data": {
+      "calls": [
+        [
+          "first",
+          "P|SUB-8091|2026-12-21|2026-12-20"
+        ]
+      ],
+      "worker": [
+        {
+          "tag": "P|SUB-8091|2026-12-21|2026-12-20",
+          "ts": 1797781760999,
+          "test": false,
+          "qa": true
+        }
+      ],
+      "android": [
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8091|2026-12-21|2026-12-20",
+            "P|SUB-8091|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        }
+      ],
+      "tabs": [
+        [
+          "visible",
+          true,
+          true,
+          true
+        ],
+        [
+          "visible",
+          true,
+          true,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-20T15:49:37.947193+00:00",
+    "event": "consoleErrors",
+    "data": []
+  },
+  {
+    "utc": "2026-12-20T15:49:50.691475+00:00",
+    "event": "A restored",
+    "data": true
+  },
+  {
+    "utc": "2026-12-20T15:50:39.244304+00:00",
+    "event": "seed B",
+    "data": "SUB-8092"
+  },
+  {
+    "utc": "2026-12-20T15:50:40.403660+00:00",
+    "event": "native worker request",
+    "data": [
+      "second",
+      "P|SUB-8092|2026-12-21|2026-12-20"
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:50:43.536886+00:00",
+    "event": "B login",
+    "data": {
+      "calls": [
+        [
+          "second",
+          "P|SUB-8092|2026-12-21|2026-12-20"
+        ]
+      ],
+      "worker": [
+        {
+          "tag": "P|SUB-8091|2026-12-21|2026-12-20",
+          "ts": 1797781760999,
+          "test": false,
+          "qa": true
+        },
+        {
+          "tag": "P|SUB-8092|2026-12-21|2026-12-20",
+          "ts": 1797781840763,
+          "test": false,
+          "qa": true
+        }
+      ],
+      "android": [
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8092|2026-12-21|2026-12-20",
+            "P|SUB-8092|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        },
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8091|2026-12-21|2026-12-20",
+            "P|SUB-8091|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        }
+      ],
+      "tabs": [
+        [
+          "visible",
+          true,
+          true,
+          true
+        ],
+        [
+          "visible",
+          true,
+          true,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-20T15:50:43.559046+00:00",
+    "event": "B sync",
+    "data": [
+      true,
+      true
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:50:48.622668+00:00",
+    "event": "A restored",
+    "data": {
+      "calls": [
+        [
+          "second",
+          "P|SUB-8092|2026-12-21|2026-12-20"
+        ]
+      ],
+      "worker": [
+        {
+          "tag": "P|SUB-8091|2026-12-21|2026-12-20",
+          "ts": 1797781760999,
+          "test": false,
+          "qa": true
+        },
+        {
+          "tag": "P|SUB-8092|2026-12-21|2026-12-20",
+          "ts": 1797781840763,
+          "test": false,
+          "qa": true
+        }
+      ],
+      "android": [
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8092|2026-12-21|2026-12-20",
+            "P|SUB-8092|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        },
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8091|2026-12-21|2026-12-20",
+            "P|SUB-8091|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        }
+      ],
+      "tabs": [
+        [
+          "visible",
+          true,
+          true,
+          true
+        ],
+        [
+          "visible",
+          true,
+          true,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-20T15:50:48.641666+00:00",
+    "event": "A sync",
+    "data": [
+      true,
+      true
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:50:49.329147+00:00",
+    "event": "consoleErrors",
+    "data": []
+  },
+  {
+    "utc": "2026-12-20T15:51:29.187862+00:00",
+    "event": "fixture QA-Retry-bd131f",
+    "data": {
+      "id": "SUB-8093",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "utc": "2026-12-20T15:51:33.079043+00:00",
+    "event": "controlled rejection",
+    "data": {
+      "id": "SUB-8093",
+      "events": [
+        "QA_REJECT P|SUB-8093|2026-12-21|2026-12-20"
+      ],
+      "marked": false,
+      "os": [
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8092|2026-12-21|2026-12-20",
+            "P|SUB-8092|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        },
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8091|2026-12-21|2026-12-20",
+            "P|SUB-8091|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-20T15:51:34.705208+00:00",
+    "event": "native worker request",
+    "data": [
+      "retry",
+      "P|SUB-8093|2026-12-21|2026-12-20"
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:51:37.352357+00:00",
+    "event": "native retry",
+    "data": {
+      "id": "SUB-8093",
+      "calls": [
+        [
+          "retry",
+          "P|SUB-8093|2026-12-21|2026-12-20"
+        ]
+      ],
+      "os": [
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8093|2026-12-21|2026-12-20",
+            "P|SUB-8093|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        },
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8092|2026-12-21|2026-12-20",
+            "P|SUB-8092|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        },
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8091|2026-12-21|2026-12-20",
+            "P|SUB-8091|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        }
+      ],
+      "worker": [
+        {
+          "tag": "P|SUB-8091|2026-12-21|2026-12-20",
+          "ts": 1797781760999,
+          "test": false,
+          "qa": true
+        },
+        {
+          "tag": "P|SUB-8092|2026-12-21|2026-12-20",
+          "ts": 1797781840763,
+          "test": false,
+          "qa": true
+        },
+        {
+          "tag": "P|SUB-8093|2026-12-21|2026-12-20",
+          "ts": 1797781895062,
+          "test": false,
+          "qa": true
+        }
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-20T15:51:40.004566+00:00",
+    "event": "retry reload",
+    "data": {
+      "calls": [
+        [
+          "retry",
+          "P|SUB-8093|2026-12-21|2026-12-20"
+        ]
+      ],
+      "os": [
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8093|2026-12-21|2026-12-20",
+            "P|SUB-8093|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        },
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8092|2026-12-21|2026-12-20",
+            "P|SUB-8092|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        },
+        {
+          "app": "Subscriptions",
+          "test": false,
+          "tag": [
+            "P|SUB-8091|2026-12-21|2026-12-20",
+            "P|SUB-8091|2026-12-21|2026-12-20"
+          ],
+          "importance": [
+            "3"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-20T15:51:40.112841+00:00",
+    "event": "consoleErrors",
+    "data": []
+  },
+  {
+    "utc": "2026-12-20T15:52:35.383684+00:00",
+    "event": "local cleanup",
+    "data": [
+      [
+        "SUB-8091",
+        204
+      ],
+      [
+        "SUB-8093",
+        204
+      ]
+    ]
+  },
+  {
+    "utc": "2026-12-20T15:52:47.208926+00:00",
+    "event": "final device",
+    "data": {
+      "grant": "granted",
+      "saved": true,
+      "signed": true,
+      "worker": [],
+      "remaining": "0",
+      "instrumented": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-20T15:52:47.214925+00:00",
+    "event": "consoleErrors",
+    "data": []
+  }
+]

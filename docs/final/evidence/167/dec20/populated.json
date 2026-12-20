@@ -1,0 +1,1458 @@
+[
+  {
+    "width": 320,
+    "height": 240,
+    "dpr": 4,
+    "client": 320,
+    "scroll": 320,
+    "theme": "light",
+    "glass": "solid",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.76953125,
+        "right": 96.76953125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.54296875,
+        "right": 141.54296875,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 152.3125,
+        "right": 190.89453125,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.58203125,
+        "height": 34
+      },
+      {
+        "left": 190.89453125,
+        "right": 230.73046875,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.8359375,
+        "height": 34
+      },
+      {
+        "left": 241.5,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 64.5,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "zoom-en-light-solid",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "dpr": 4,
+    "client": 320,
+    "scroll": 320,
+    "theme": "light",
+    "glass": "glass",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.76953125,
+        "right": 96.76953125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.54296875,
+        "right": 141.54296875,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 152.3125,
+        "right": 190.89453125,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.58203125,
+        "height": 34
+      },
+      {
+        "left": 190.89453125,
+        "right": 230.73046875,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.8359375,
+        "height": 34
+      },
+      {
+        "left": 241.5,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 64.5,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "zoom-en-light-glass",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "dpr": 4,
+    "client": 320,
+    "scroll": 320,
+    "theme": "dark",
+    "glass": "solid",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.76953125,
+        "right": 96.76953125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.54296875,
+        "right": 141.54296875,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 152.3125,
+        "right": 190.89453125,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.58203125,
+        "height": 34
+      },
+      {
+        "left": 190.89453125,
+        "right": 230.73046875,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.8359375,
+        "height": 34
+      },
+      {
+        "left": 241.5,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 64.5,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "zoom-en-dark-solid",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "dpr": 4,
+    "client": 320,
+    "scroll": 320,
+    "theme": "dark",
+    "glass": "glass",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.76953125,
+        "right": 96.76953125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.54296875,
+        "right": 141.54296875,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 152.3125,
+        "right": 190.89453125,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.58203125,
+        "height": 34
+      },
+      {
+        "left": 190.89453125,
+        "right": 230.73046875,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.8359375,
+        "height": 34
+      },
+      {
+        "left": 241.5,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 64.5,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "zoom-en-dark-glass",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "dpr": 4,
+    "client": 320,
+    "scroll": 320,
+    "theme": "light",
+    "glass": "solid",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.76953125,
+        "right": 96.76953125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.54296875,
+        "right": 141.54296875,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 152.3125,
+        "right": 190.89453125,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.58203125,
+        "height": 34
+      },
+      {
+        "left": 190.89453125,
+        "right": 230.73046875,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.8359375,
+        "height": 34
+      },
+      {
+        "left": 241.5,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 64.5,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "zoom-tr-light-solid",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "dpr": 4,
+    "client": 320,
+    "scroll": 320,
+    "theme": "light",
+    "glass": "glass",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.76953125,
+        "right": 96.76953125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.54296875,
+        "right": 141.54296875,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 152.3125,
+        "right": 190.89453125,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.58203125,
+        "height": 34
+      },
+      {
+        "left": 190.89453125,
+        "right": 230.73046875,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.8359375,
+        "height": 34
+      },
+      {
+        "left": 241.5,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 64.5,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "zoom-tr-light-glass",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "dpr": 4,
+    "client": 320,
+    "scroll": 320,
+    "theme": "dark",
+    "glass": "solid",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.76953125,
+        "right": 96.76953125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.54296875,
+        "right": 141.54296875,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 152.3125,
+        "right": 190.89453125,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.58203125,
+        "height": 34
+      },
+      {
+        "left": 190.89453125,
+        "right": 230.73046875,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.8359375,
+        "height": 34
+      },
+      {
+        "left": 241.5,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 64.5,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "zoom-tr-dark-solid",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "dpr": 4,
+    "client": 320,
+    "scroll": 320,
+    "theme": "dark",
+    "glass": "glass",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.76953125,
+        "right": 96.76953125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.54296875,
+        "right": 141.54296875,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 152.3125,
+        "right": 190.89453125,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.58203125,
+        "height": 34
+      },
+      {
+        "left": 190.89453125,
+        "right": 230.73046875,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.8359375,
+        "height": 34
+      },
+      {
+        "left": 241.5,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 64.5,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "zoom-tr-dark-glass",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 800,
+    "dpr": 1,
+    "client": 320,
+    "scroll": 320,
+    "theme": "light",
+    "glass": "solid",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.640625,
+        "right": 96.640625,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.28125,
+        "right": 141.28125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 151.921875,
+        "right": 190.515625,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.59375,
+        "height": 34
+      },
+      {
+        "left": 190.515625,
+        "right": 230.359375,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.84375,
+        "height": 34
+      },
+      {
+        "left": 241,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 65,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "direct-en-light-solid",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 800,
+    "dpr": 1,
+    "client": 320,
+    "scroll": 320,
+    "theme": "light",
+    "glass": "glass",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.640625,
+        "right": 96.640625,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.28125,
+        "right": 141.28125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 151.921875,
+        "right": 190.515625,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.59375,
+        "height": 34
+      },
+      {
+        "left": 190.515625,
+        "right": 230.359375,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.84375,
+        "height": 34
+      },
+      {
+        "left": 241,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 65,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "direct-en-light-glass",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 800,
+    "dpr": 1,
+    "client": 320,
+    "scroll": 320,
+    "theme": "dark",
+    "glass": "solid",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.640625,
+        "right": 96.640625,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.28125,
+        "right": 141.28125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 151.921875,
+        "right": 190.515625,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.59375,
+        "height": 34
+      },
+      {
+        "left": 190.515625,
+        "right": 230.359375,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.84375,
+        "height": 34
+      },
+      {
+        "left": 241,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 65,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "direct-en-dark-solid",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 800,
+    "dpr": 1,
+    "client": 320,
+    "scroll": 320,
+    "theme": "dark",
+    "glass": "glass",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.640625,
+        "right": 96.640625,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.28125,
+        "right": 141.28125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 151.921875,
+        "right": 190.515625,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.59375,
+        "height": 34
+      },
+      {
+        "left": 190.515625,
+        "right": 230.359375,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.84375,
+        "height": 34
+      },
+      {
+        "left": 241,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 65,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "direct-en-dark-glass",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 800,
+    "dpr": 1,
+    "client": 320,
+    "scroll": 320,
+    "theme": "light",
+    "glass": "solid",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.640625,
+        "right": 96.640625,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.28125,
+        "right": 141.28125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 151.921875,
+        "right": 190.515625,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.59375,
+        "height": 34
+      },
+      {
+        "left": 190.515625,
+        "right": 230.359375,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.84375,
+        "height": 34
+      },
+      {
+        "left": 241,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 65,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "direct-tr-light-solid",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 800,
+    "dpr": 1,
+    "client": 320,
+    "scroll": 320,
+    "theme": "light",
+    "glass": "glass",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.640625,
+        "right": 96.640625,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.28125,
+        "right": 141.28125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 151.921875,
+        "right": 190.515625,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.59375,
+        "height": 34
+      },
+      {
+        "left": 190.515625,
+        "right": 230.359375,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.84375,
+        "height": 34
+      },
+      {
+        "left": 241,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 65,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "direct-tr-light-glass",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 800,
+    "dpr": 1,
+    "client": 320,
+    "scroll": 320,
+    "theme": "dark",
+    "glass": "solid",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.640625,
+        "right": 96.640625,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.28125,
+        "right": 141.28125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 151.921875,
+        "right": 190.515625,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.59375,
+        "height": 34
+      },
+      {
+        "left": 190.515625,
+        "right": 230.359375,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.84375,
+        "height": 34
+      },
+      {
+        "left": 241,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 65,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "direct-tr-dark-solid",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  },
+  {
+    "width": 320,
+    "height": 800,
+    "dpr": 1,
+    "client": 320,
+    "scroll": 320,
+    "theme": "dark",
+    "glass": "glass",
+    "controls": [
+      {
+        "left": 14,
+        "right": 52,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 58.640625,
+        "right": 96.640625,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 103.28125,
+        "right": 141.28125,
+        "top": 62,
+        "bottom": 100,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 268,
+        "right": 306,
+        "top": 12,
+        "bottom": 50,
+        "width": 38,
+        "height": 38
+      },
+      {
+        "left": 151.921875,
+        "right": 190.515625,
+        "top": 64,
+        "bottom": 98,
+        "width": 38.59375,
+        "height": 34
+      },
+      {
+        "left": 190.515625,
+        "right": 230.359375,
+        "top": 64,
+        "bottom": 98,
+        "width": 39.84375,
+        "height": 34
+      },
+      {
+        "left": 241,
+        "right": 306,
+        "top": 61,
+        "bottom": 101,
+        "width": 65,
+        "height": 40
+      },
+      {
+        "left": 14,
+        "right": 52,
+        "top": 110,
+        "bottom": 148,
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "collision": false,
+    "months": 12,
+    "view": "direct-tr-dark-glass",
+    "focused": true,
+    "focusScroll": 0,
+    "button": {
+      "x": 14,
+      "y": 110,
+      "width": 38,
+      "height": 38
+    },
+    "dialogOverflow": 0,
+    "keyboard": true,
+    "pointer": true,
+    "palette": true,
+    "outcome": "PASS"
+  }
+]

@@ -1,0 +1,10 @@
+en-US tabs 8 AX - dialog "Reminders":
+en-US 1280 overflow px 0 0
+en-US 640 overflow px 0 0
+en-US 320 overflow px 37 0
+en-US focus containment and return PASS
+tr-TR tabs 8 AX - dialog "Hatırlatmalar":
+tr-TR 1280 overflow px 0 0
+tr-TR 640 overflow px 0 0
+tr-TR 320 overflow px 37 0
+tr-TR focus containment and return PASS

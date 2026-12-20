@@ -1,0 +1,9 @@
+S4-D156 en-US PASS
+S4-D155 en-US PASS
+S4-D183 en-US validation and persistence PASS
+S4-D182 en-US functional only retry only failed row PASS
+S4-D156 tr-TR PASS
+S4-D155 tr-TR PASS
+S4-D183 tr-TR validation and persistence PASS
+S4-D182 tr-TR functional only retry only failed row PASS
+Functional only. Account switch and axe require separate runs.

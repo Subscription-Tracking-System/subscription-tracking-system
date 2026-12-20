@@ -1,0 +1,9 @@
+Combined suite
+ Test Files  23 passed (23)
+      Tests  286 passed (286)
+Corrected candidate selection
+ Test Files  3 passed (3)
+      Tests  29 passed (29)
+Baseline selection
+ Test Files  2 passed (2)
+      Tests  25 passed (25)

@@ -32,7 +32,7 @@ This document lists what the refresh adds, where every value comes from, how the
 | 8 | Initials badges: catalog display colour (US-14), otherwise the category colour; text colour chosen for AA contrast | Catalog and category |
 | 9 | Dark theme: follows the system setting, manual switch in the top bar and the palette, saved as `sts.theme` | Local |
 | 10 | Glass look: a blurred "room with windows" behind the page, drawn with CSS gradients (no image file, no extra request), frosted cards, a left icon rail on desktop and, on phones, a floating bottom tab bar | Local |
-| 11 | Quick start for an empty account: pick several popular services, enter price and date, save | Catalog + `POST /subscriptions` |
+| 11 | Quick start for an empty account: pick several popular services, enter price and date, save. After a partial save the saved rows keep a green edge, disabled fields and "✓ Saved" at full contrast (not faded with opacity, #182), and only the failed rows are sent again | Catalog + `POST /subscriptions` |
 | 12 | Yearly card ("your year in subscriptions") with PNG download made in the browser; no data leaves the device | Summary totals, category totals, forecast payments (largest picked, items counted) |
 | 13 | Reduce transparency: when the system asks for less transparency or more contrast (`prefers-reduced-transparency`, `prefers-contrast: more`), the glass and the backdrop become solid surfaces with visible borders | Local |
 | 14 | Loading skeleton: a grey outline of the dashboard while the first data loads (for example while the free server wakes up); decorative, the "Loading…" status stays the accessible message | Local |
@@ -237,3 +237,37 @@ them. The card simply showed the stored renewal date.
 - The hint under "Trial ends on" says that the first charge is the first renewal on or after that date.
 - Tests: `src/components/trial-first-charge.test.tsx` (EN and TR).
 
+
+## Success message contrast (#161, Sprint 4)
+
+Pelin's axe-core check on a phone (Pixel 5 emulation, 393 CSS px) found the green success message `.ok-text` (for
+example "A test notification was sent to this device.") at 4.24:1: `#047857` on the dialog surface `#E2E2E7`. WCAG 2.2
+AA 1.4.3 needs 4.5:1 for this 13.5 px bold text. The light theme now uses `#065F46` for `.ok-text`: 7.68:1 on white,
+7.02:1 on the page background `#F3F4FF` and 5.95:1 on `#E2E2E7`. The dark theme keeps its own green (`--green-700`,
+`#6EE7B7`), which is above 4.5:1 on the dark surfaces. Only the message text changes. Badges, meters and charts keep
+`--green-700`.
+
+Measured on rendered pixels as well (Chromium, Pixel 5 emulation, production build): the text was made transparent
+and every pixel behind the message was compared with the text colour. The darkest glass pixel is `#CBCAD3`. Before:
+3.38:1 (light). After: 4.73:1 (light) and 9.71:1 (dark). axe-core reports this element as "incomplete" (it cannot
+work out a colour behind the glass), so the pixel check is the one that decides.
+
+Test: `src/success-message-contrast.test.ts` reads the colours from `styles.css` and checks the ratios, including
+`#CBCAD3`.
+
+## Narrow screens: the signed-in header reflows (#193)
+
+At 320 CSS px (a small phone, or a 1280 x 960 window at 400% zoom) the header controls (search, theme, notifications,
+language, base currency, Sign out) needed about 346 px on a 292 px row. The phone rule kept them on one row, so the
+page was 360 px wide and Sign out sat off screen (WCAG 2.2 SC 1.4.10).
+
+- On phones (`max-width:620px`) the controls may wrap; at 320 px the base currency and Sign out move to a second row,
+  in the same reading and Tab order. The column gap is 4 px minimum, so 360 px and wider phones keep a single row;
+  375 px and wider look the same as before.
+- The 12-month forecast's screen-reader table (`ForecastChart`) had `.sr-only` on the `<table>` itself. A table
+  ignores `width:1px` and grows to its content, so with a wider fallback font (no Inter, e.g. DejaVu Sans on the CI
+  runner) it made the page 326 px wide at 320 px. The hidden box is now a wrapper `<div class="sr-only">`; the table
+  inside keeps its caption and table semantics.
+- Tests: `src/header-reflow.test.ts` (phone rules; no `.sr-only` on a `<table>`) and two `#193` checks in
+  `e2e/smoke_test.py` (320 x 800 and 320 x 240: no horizontal scroll, Sign out on screen, on top and reached by Tab
+  from the currency selector).
