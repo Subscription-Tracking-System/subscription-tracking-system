@@ -1,0 +1,11 @@
+ID,Requirement,Expected,Observed,Candidate decision,GitHub,Evidence
+S4-R155,US-09 · Delivery feedback,Replace success after a late error and ignore older attempts,Latest result retained in EN/TR,PASS,155,browser.json
+S4-R156,US-09 · Permission feedback,Offer retry after dismissal and distinguish denied,No submission on dismissal and retry succeeds,PASS,156,browser.json
+S4-R160,US-09 · Concurrent delivery,Submit each reminder once per day,Three tabs made three calls for three items,PASS with Web Locks,160,browser.json
+S4-R154,US-09 · Recovery,Retry failed items and suppress accepted items,Three rejections then three accepted retries and zero repeat calls,PASS,154,browser.json
+S4-R150,Trial billing,Show first paid date in both languages,25 January 2027 in EN/TR,PASS,150,browser.json
+S4-R161,WCAG 1.4.3 · Reminders,Minimum contrast 4.5:1,"Minimum 4.768:1, 14 unresolved axe targets",Pixel threshold met / axe INCOMPLETE,161,accessibility.csv
+S4-A182,WCAG 1.4.3 · Quick Start,Saved text at least 4.5:1,3.76:1 in light solid EN,FAIL,182,axe.json
+S4-A183,Dialog semantics,Valid ARIA role,Invalid form role in 24 of 24 scans,FAIL,183,accessibility.csv
+S4-M01,US-09 · Physical Android,Confirm visible notification on hardware,No hardware run,NOT VERIFIED,167,README.md
+S4-D160B,US-09 account switch with open tabs,One acceptance per item after one rejection,Six accepts on develop and three on both fixed builds in each trial,PASS with Web Locks,160,open-tabs.csv

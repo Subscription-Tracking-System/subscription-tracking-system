@@ -1,0 +1,14 @@
+{
+  "install-backend": "PASS",
+  "install-frontend": "PASS",
+  "build-backend": "PASS",
+  "build-frontend": "PASS",
+  "coverage": "PASS",
+  "smoke": "PASS",
+  "functional": "PASS",
+  "matrix": "REVIEW",
+  "contrast": "PASS",
+  "account-switch": "PASS",
+  "controls": "PASS",
+  "reflow": "PASS"
+}

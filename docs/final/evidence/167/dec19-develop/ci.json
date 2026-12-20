@@ -1,0 +1,668 @@
+[
+ {
+  "ref": "develop",
+  "sha": "07e5d12f8029242cc1de39c4efc219cd8ac14fad",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072666/job/155108229987"
+   ],
+   [
+    "docker compose up --build from a clean clone",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072651/job/155107575323"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072729/job/155107575305"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072666/job/155107575241"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072634/job/155107574952"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072666/job/155107574836"
+   ]
+  ],
+  "workflows": [
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072729"
+   ],
+   [
+    "Compose smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072651"
+   ],
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072634"
+   ],
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50287072666"
+   ]
+  ]
+ },
+ {
+  "ref": "main",
+  "sha": "5d3bfb8855b76e5cc3a30708f0b7fbb763241bd2",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063529/job/154666657318"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063529/job/154666175862"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063252/job/154666175254"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063529/job/154666175078"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063662/job/154666175064"
+   ]
+  ],
+  "workflows": [
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063252"
+   ],
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063529"
+   ],
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50156063662"
+   ]
+  ]
+ },
+ {
+  "ref": "196",
+  "sha": "f6f3315e17a9e3a81f2ef86f413eec0d83f8d6b5",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50410450737/job/155535776496"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50410450737/job/155535273506"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50410450737/job/155535272903"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50410450728/job/155535272902"
+   ],
+   [
+    "docker compose up --build from a clean clone",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50410450704/job/155535272532"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50410450688/job/155535272510"
+   ]
+  ],
+  "workflows": [
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50410450728"
+   ],
+   [
+    "Compose smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50410450704"
+   ],
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50410450688"
+   ],
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50410450737"
+   ]
+  ]
+ },
+ {
+  "ref": "195",
+  "sha": "c09556e9eafd0d5a1cbd67553d8c01265262db33",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50382149272/job/155437988557"
+   ],
+   [
+    "docker compose up --build from a clean clone",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50382149267/job/155437554593"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50382149272/job/155437554503"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50382149378/job/155437554353"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50382149272/job/155437553953"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50382149262/job/155437553781"
+   ]
+  ],
+  "workflows": [
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50382149272"
+   ],
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50382149378"
+   ],
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50382149262"
+   ],
+   [
+    "Compose smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50382149267"
+   ]
+  ]
+ },
+ {
+  "ref": "194",
+  "sha": "75531304cf7563f914049ebe4ef9dedbf5759603",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50385045326/job/155448358970"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50385045424/job/155447765626"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50385045326/job/155447764527"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50385045326/job/155447764157"
+   ],
+   [
+    "docker compose up --build from a clean clone",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50385045417/job/155447763713"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50385045223/job/155447761785"
+   ]
+  ],
+  "workflows": [
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50385045223"
+   ],
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50385045326"
+   ],
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50385045424"
+   ],
+   [
+    "Compose smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50385045417"
+   ]
+  ]
+ },
+ {
+  "ref": "192",
+  "sha": "1ba549e5be6245e0f2429f2dd7d27724c272babf",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50333628509/job/155268121350"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50333628509/job/155267525252"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50333628509/job/155267524688"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50333628220/job/155267524323"
+   ],
+   [
+    "docker compose up --build from a clean clone",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50333628289/job/155267524209"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50333628412/job/155267524159"
+   ]
+  ],
+  "workflows": [
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50333628412"
+   ],
+   [
+    "Compose smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50333628289"
+   ],
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50333628220"
+   ],
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50333628509"
+   ]
+  ]
+ },
+ {
+  "ref": "191",
+  "sha": "4d0aae3da8a2534590d98e5975873bd610ba9479",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50467280776/job/155720451104"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50467280770/job/155720170034"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50467280776/job/155720169925"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50467280776/job/155720169750"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50467280763/job/155720169572"
+   ]
+  ],
+  "workflows": [
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50467280770"
+   ],
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50467280763"
+   ],
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50467280776"
+   ]
+  ]
+ },
+ {
+  "ref": "190",
+  "sha": "265b290ae13146dbb5f37e9514239f75a9db86d3",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50476020080/job/155747783645"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50476020080/job/155747489288"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50476020103/job/155747489106"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50476020080/job/155747489069"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50476020082/job/155747488949"
+   ]
+  ],
+  "workflows": [
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50476020082"
+   ],
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50476020103"
+   ],
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50476020080"
+   ]
+  ]
+ },
+ {
+  "ref": "188",
+  "sha": "15d86a228f67de10586e22d4a31aa6255331fee3",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358357/job/154593868667"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358357/job/154593304422"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358357/job/154593304112"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358151/job/154593303370"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358166/job/154593302948"
+   ]
+  ],
+  "workflows": [
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358166"
+   ],
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358151"
+   ],
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50135358357"
+   ]
+  ]
+ },
+ {
+  "ref": "184",
+  "sha": "96c942e1c4e4e0750976cda4fe46abf346bd41e7",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484473620/job/155773659141"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484473620/job/155773426423"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484473602/job/155773426295"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484473620/job/155773426198"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484473604/job/155773426155"
+   ],
+   [
+    "docker compose up --build from a clean clone",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484473527/job/155773426017"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484469284/job/155773413439"
+   ]
+  ],
+  "workflows": [
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484473602"
+   ],
+   [
+    "Compose smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484473527"
+   ],
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484473620"
+   ],
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484473604"
+   ],
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50484469284"
+   ]
+  ]
+ },
+ {
+  "ref": "181",
+  "sha": "be71ea0e6e59b48db6e063c3d5528fa79acd5267",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50482244472/job/155766910684"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50482244472/job/155766621644"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50482244342/job/155766621521"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50482244472/job/155766621474"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50482244338/job/155766621433"
+   ],
+   [
+    "docker compose up --build from a clean clone",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50482244369/job/155766621306"
+   ]
+  ],
+  "workflows": [
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50482244342"
+   ],
+   [
+    "Compose smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50482244369"
+   ],
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50482244338"
+   ],
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50482244472"
+   ]
+  ]
+ },
+ {
+  "ref": "180",
+  "sha": "2335f557eadaf897d6fee286ade2d92231f2b01e",
+  "checks": [
+   [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50414294960/job/155548666993"
+   ],
+   [
+    "docker compose up --build from a clean clone",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50414294990/job/155548260277"
+   ],
+   [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50414294980/job/155548260226"
+   ],
+   [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50414294960/job/155548259989"
+   ],
+   [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50414294947/job/155548259848"
+   ],
+   [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50414294960/job/155548259838"
+   ]
+  ],
+  "workflows": [
+   [
+    "Contract CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50414294980"
+   ],
+   [
+    "App CI",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50414294960"
+   ],
+   [
+    "Compose smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50414294990"
+   ],
+   [
+    "E2E smoke",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50414294947"
+   ]
+  ]
+ }
+]

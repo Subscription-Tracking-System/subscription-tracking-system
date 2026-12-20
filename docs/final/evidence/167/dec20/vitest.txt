@@ -1,0 +1,7 @@
+ Test Files  23 passed (23)
+      Tests  286 passed (286)
+   Duration  73.10s (tests 52%, environment 33%, import 11%, transform 3%, worker 1%)
+Statements   : 88.83% ( 2012/2265 )
+Branches     : 85.85% ( 1347/1569 )
+Functions    : 89.31% ( 627/702 )
+Lines        : 92.63% ( 1485/1603 )

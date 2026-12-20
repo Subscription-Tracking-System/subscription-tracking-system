@@ -1,0 +1,21 @@
+[
+  {
+    "path": "",
+    "utc": "2026-12-19T12:35:36.024103+00:00",
+    "status": 200,
+    "sha256": "ff7caa74317b6f6b01457aa6c544e21c7ddad62607f363a9c1507edc8aba7022",
+    "assets": [
+      "/assets/index-B_S0ix1M.js",
+      "/assets/index-CdQKG90o.css"
+    ],
+    "content_type": "text/html"
+  },
+  {
+    "path": "health",
+    "utc": "2026-12-19T12:35:36.054105+00:00",
+    "status": 200,
+    "sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+    "assets": [],
+    "content_type": "application/json"
+  }
+]

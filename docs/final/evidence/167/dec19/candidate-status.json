@@ -1,0 +1,10 @@
+{
+  "install-backend": "PASS",
+  "install-frontend": "PASS",
+  "build-backend": "PASS",
+  "build-frontend": "PASS",
+  "targeted": "PASS",
+  "account-switch": "PASS",
+  "controls": "PASS",
+  "functional": "PASS"
+}

@@ -1,0 +1,17 @@
+view,client,scroll,keyboard,pointer,palette,reflow
+zoom-en-light-solid,320,357,True,True,True,FAIL
+zoom-en-light-glass,320,357,True,untested,untested,FAIL
+zoom-en-dark-solid,320,357,True,untested,untested,FAIL
+zoom-en-dark-glass,320,357,True,untested,untested,FAIL
+zoom-tr-light-solid,320,357,True,True,True,FAIL
+zoom-tr-light-glass,320,357,True,untested,untested,FAIL
+zoom-tr-dark-solid,320,357,True,untested,untested,FAIL
+zoom-tr-dark-glass,320,357,True,untested,untested,FAIL
+direct-en-light-solid,320,357,True,True,True,FAIL
+direct-en-light-glass,320,357,True,untested,untested,FAIL
+direct-en-dark-solid,320,357,True,untested,untested,FAIL
+direct-en-dark-glass,320,357,True,untested,untested,FAIL
+direct-tr-light-solid,320,357,True,True,True,FAIL
+direct-tr-light-glass,320,357,True,untested,untested,FAIL
+direct-tr-dark-solid,320,357,True,untested,untested,FAIL
+direct-tr-dark-glass,320,357,True,untested,untested,FAIL

@@ -1,0 +1,31 @@
+requests ['P|SUB-8091|2026-12-21|2026-12-20', 'P|SUB-8092|2026-12-21|2026-12-20', 'P|SUB-8093|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+requests ['P|SUB-8094|2026-12-21|2026-12-20', 'P|SUB-8095|2026-12-21|2026-12-20', 'P|SUB-8096|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+requests ['P|SUB-8097|2026-12-21|2026-12-20', 'P|SUB-8098|2026-12-21|2026-12-20', 'P|SUB-8099|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+requests ['P|SUB-8100|2026-12-21|2026-12-20', 'P|SUB-8101|2026-12-21|2026-12-20', 'P|SUB-8102|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+requests ['P|SUB-8103|2026-12-21|2026-12-20', 'P|SUB-8104|2026-12-21|2026-12-20', 'P|SUB-8105|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+requests ['P|SUB-8106|2026-12-21|2026-12-20', 'P|SUB-8107|2026-12-21|2026-12-20', 'P|SUB-8108|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+requests ['P|SUB-8109|2026-12-21|2026-12-20', 'P|SUB-8110|2026-12-21|2026-12-20', 'P|SUB-8111|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+requests ['P|SUB-8112|2026-12-21|2026-12-20', 'P|SUB-8113|2026-12-21|2026-12-20', 'P|SUB-8114|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+requests ['P|SUB-8115|2026-12-21|2026-12-20', 'P|SUB-8116|2026-12-21|2026-12-20', 'P|SUB-8117|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+requests ['P|SUB-8118|2026-12-21|2026-12-20', 'P|SUB-8119|2026-12-21|2026-12-20', 'P|SUB-8120|2026-12-21|2026-12-20'] []
+switch winner A
+S4-D160 mixed outcomes and account switch PASS
+10/10 account-switch trials passed

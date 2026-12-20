@@ -1,0 +1,26 @@
+Test Files  19 passed (19)
+Tests  269 passed (269)
+Duration  77.40s (transform 1.03s, setup 0ms, collect 8.84s, tests 39.68s, environment 18.72s, prepare 2.98s)
+V8 coverage        | % Stmts | % Branch | % Funcs | % Lines |
+All files          |   97.53 |    90.46 |    89.1 |   97.53 |
+
+Passed cases by suite
+ 19  src/App.test.tsx
+  7  src/api/client.test.ts
+  9  src/components/BudgetDialog.test.tsx
+ 26  src/components/auth.test.tsx
+ 15  src/components/dialogs.test.tsx
+  3  src/components/dismissed-permission-prompt.test.tsx
+ 20  src/components/extras.test.tsx
+ 40  src/components/features.test.tsx
+  5  src/components/final-payment.test.tsx
+ 21  src/components/notifications.test.tsx
+ 52  src/components/refresh.test.tsx
+  4  src/components/test-notification-late-error.test.tsx
+  5  src/components/trial-first-charge.test.tsx
+  3  src/i18n/coverage.test.tsx
+  2  src/i18n/i18n.test.ts
+  6  src/lib/catalog.test.ts
+ 22  src/lib/money.test.ts
+  4  src/lib/notify-across-tabs.test.ts
+  6  src/success-message-contrast.test.ts

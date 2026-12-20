@@ -1,0 +1,61 @@
+{
+  "url": "https://sts-sprint4-staging.onrender.com/",
+  "date": "Sun, 20 Dec 2026 17:31:52 GMT",
+  "status": 200,
+  "server": "Render",
+  "health": 200,
+  "chromium": "160.0.8195.19",
+  "assets": {
+    "index.html": [
+      200,
+      "83b9ddf9b43d09feb3514a401821caec68e38d02c5ff3c0e44b76bab66b23a94",
+      false
+    ],
+    "manifest.webmanifest": [
+      200,
+      "a646d0f2dbdc36a9daeedb4409e61e29ca1ca4ba7f347166b0afda62b045ef69",
+      false
+    ],
+    "sw.js": [
+      200,
+      "b599c68342b2c5e5e8c55a5aa745c337d963479b7b909024f6de607fa9d35176",
+      false
+    ],
+    "assets/index-Bb0ABwCv.css": [
+      200,
+      "b82e1d732817811d88d1ba5774276a0b7080f2a39d300a70acd720e6f87842ee",
+      true
+    ],
+    "assets/index-DM6Uz-AF.js": [
+      200,
+      "14f66b95ec5267dfa2299f1beef97531387ff603d6e2833ce0686bea5d092b5f",
+      true
+    ],
+    "icons/apple-touch-icon.png": [
+      200,
+      "ae9ddd3f3a5760aeb6970fe9652e0421272b9139490c213d3a69472e89eb7a5e",
+      true
+    ],
+    "icons/icon-192.png": [
+      200,
+      "0eccdcb4b9e34dd988f0b1b8f4607bbb44653f99a6fa2162edaf419addf3729b",
+      true
+    ],
+    "icons/icon-512.png": [
+      200,
+      "43dd0eee11a6cff602b6d8ea41a588ab74bdc4d5c63d464546a731b748a1f47a",
+      true
+    ],
+    "icons/icon-maskable-512.png": [
+      200,
+      "0a7c9141569b64c83671eff20568bd7165d15fec128b35759495ffc54e53cdbb",
+      true
+    ],
+    "icons/icon.svg": [
+      200,
+      "c25bf15b672a57341edbff78408d869cdfca42206146ec1755d5a135a63dbb26",
+      true
+    ]
+  },
+  "completedUTC": "2026-12-20T17:31:57.342262+00:00"
+}

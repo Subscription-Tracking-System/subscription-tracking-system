@@ -1,0 +1,18 @@
+S4-D156 en-US PASS
+S4-D155 en-US PASS
+S4-D161/183 en-US [['color-contrast', 'incomplete', "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"], ['aria-allowed-role', 'passes', ''], ['aria-dialog-name', 'passes', '']]
+S4-D183 aria-allowed-role ['passes']
+S4-D183 aria-dialog-name ['passes']
+S4-D183 en-US validation and persistence PASS
+S4-D182 en-US [['aria-allowed-role', 'passes', ''], ['aria-dialog-name', 'passes', ''], ['color-contrast', 'passes', '']]
+S4-D182 en-US PASS retry only failed row PASS
+S4-D156 tr-TR PASS
+S4-D155 tr-TR PASS
+S4-D161/183 tr-TR [['color-contrast', 'incomplete', "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"], ['aria-allowed-role', 'passes', ''], ['aria-dialog-name', 'passes', '']]
+S4-D183 aria-allowed-role ['passes']
+S4-D183 aria-dialog-name ['passes']
+S4-D183 tr-TR validation and persistence PASS
+S4-D182 tr-TR [['color-contrast', 'incomplete', "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"], ['aria-allowed-role', 'passes', ''], ['aria-dialog-name', 'passes', '']]
+S4-D182 tr-TR INCOMPLETE retry only failed row PASS
+S4-D160 mixed outcomes and account switch PASS
+Accessibility checks require follow-up

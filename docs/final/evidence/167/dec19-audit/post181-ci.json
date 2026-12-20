@@ -1,0 +1,32 @@
+[
+  [
+    "Docker - build, persistence, and production auth check",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50488570153/job/155786301913"
+  ],
+  [
+    "Backend - type check and tests",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50488570153/job/155785972722"
+  ],
+  [
+    "Frontend - type check, tests and build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50488570153/job/155785972480"
+  ],
+  [
+    "E2E smoke - real browser against the production build",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50488569793/job/155785970216"
+  ],
+  [
+    "Validate OpenAPI and contract acceptance cases",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50488569688/job/155785970140"
+  ],
+  [
+    "docker compose up --build from a clean clone",
+    "success",
+    "https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50488569736/job/155785970077"
+  ]
+]
