@@ -12,4 +12,8 @@ All six [Redmi checksums](../redmi-local/SHA256SUMS) verified. [Initial capture]
 
 ## Password reset
 
-The form opened. No authorized test address and accessible inbox were available for this run. No submission, delivery verdict, link validation, password change or login. Staging remains open pending mailbox access. No staging SMTP limitation has been accepted.
+**Staging PASS, manual test by Mona Hamdane.** [Mona's report](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7892540556), posted 20 December 2026 at 18:54:01 UTC, identifies the exact staging URL, deployed SHA and deployment ID above. The [release owner's submission record](https://github.com/Subscription-Tracking-System/subscription-tracking-system/blob/706c616b7d3c7e2ab1ac6f6d362ce9e39400586e/SUBMISSION_INFO) corroborates the result.
+
+Mona received a real Brevo reset email for an authorized account. The link opened staging and she changed the password. Login succeeded with the new password, failed with the old password and succeeded again with the new password.
+
+The timestamp is the comment time. The report provides no device, browser, exact execution time or synthetic account creation details. The screenshot and Chromium log above cover only the earlier form check. QA did not submit a separate request and [requested a dedicated inbox](https://github.com/Subscription-Tracking-System/subscription-tracking-system/issues/167#issuecomment-7893430391) for an independent repeat. Production delivery remains unverified. Docker/Mailpit remains the local demo fallback.

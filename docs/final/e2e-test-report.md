@@ -10,12 +10,12 @@ Both production builds passed. GitHub CI passed 6/6. Local results were 286/286 
 
 ## Accepted limitations
 
-[Release-owner decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#pullrequestreview-6431123011) · The wording below records Meriç’s decision for the 21 December freeze. QA could not independently verify the final SUBMISSION_INFO.txt or Sprint 4 release notes in the available repository or GitHub releases. The release owner must confirm both artifacts before submission.
+[Release-owner decision](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#pullrequestreview-6431123011) · The wording below records Meriç’s decision for the 21 December freeze. The [submission record](../../SUBMISSION_INFO) documents the staging result and production limitation. Sprint 4 release notes remain unverified by QA.
 
 | Release scope | Disposition |
 |---|---|
 | Physical Android OS banner | Local USB delivery and tap PASS on Redmi 13C. Staging OS banner NOT VERIFIED. |
-| Password reset / #167 | Staging form opened. Mailbox access pending, delivery and reset NOT VERIFIED. Production remains NOT VERIFIED with the accepted Brevo SMTP limitation and Docker/Mailpit demo fallback. |
+| Password reset / #167 | Staging PASS per [Mona's manual test](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/184#issuecomment-7892540556) on 20 December. Brevo delivered the link, reset succeeded, the new password worked twice and the old password was rejected. Production remains NOT VERIFIED with the accepted Brevo SMTP limitation and Docker/Mailpit demo fallback. |
 | axe | 152 Category C observations remain unverified. Accepted as a documented limitation. Zero detected violations and 182 supplemental measurements do not establish WCAG conformance. |
 | Windows Narrator | PARTIAL / NOT VERIFIED. Only the earlier Quick Start heading was confirmed. Independent retesting was not completed before freeze. No screen-reader conformance is claimed. |
 
