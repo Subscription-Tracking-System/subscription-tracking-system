@@ -5,6 +5,8 @@ This report and `tests/performance.test.ts` were first merged by PR #97 into `fe
 #61 → #87 → #89 → #90 before it). PR #92 reached `develop` before PR #97, so both files were missing from `develop`; #145 brings them there.
 Contract: `api/openapi.yaml` v0.7.0 (it includes the password reset operations of PR #139).
 
+Sprint 4 update: sections 1 to 10 are the Sprint 3 record of 13 December 2026 and are kept as written. Section 11 gives the final counts and coverage on the release candidate `develop` at 98093f347c820b0c231f297715200a120cc7fc19 (Vitest 5.1.2, 348 test runs). The formal Sprint 4 result is `docs/final/integration-test-report.md`.
+
 This page records how the backend is tested, what the latest measurements are, which tests protect the database,
 reminders, sign-in and password reset, and what is still open. Every number in sections 3 to 5 comes from a run on 13 December 2026
 at the head of `develop` (fe3e0c6, with PR #139) plus the two files of #145 (Linux, Node.js 22.23.5, Vitest 2.1.9; the project requires
@@ -34,7 +36,7 @@ npm run test:coverage                      # coverage report, written to coverag
 npx vitest run tests/performance.test.ts   # NFR-PRF-01 only
 ```
 
-The tests use Vitest and Supertest and live in `src/backend/tests/`. `vitest.workspace.ts` runs every test file twice:
+The tests use Vitest and Supertest and live in `src/backend/tests/`. `vitest.config.ts` (two Vitest projects, `memory` and `sqlite`) runs every test file twice (in Sprint 3 this was done by `vitest.workspace.ts`, which PR #178 removed):
 once on in-memory storage and once on SQLite (`TEST_STORAGE=sqlite`). `createTestApp()` in `tests/helpers.ts` picks the storage.
 
 ## 3. Results
@@ -280,7 +282,7 @@ Automated checks (not part of the backend tests): `src/frontend/src/components/d
 
 1. Backup and restore (#64). `docs/sprint-3/database.md`, section 5, describes it as manual steps: `sqlite3 .backup` while the app runs, copying the database file (and `-wal` / `-shm` files) while it is stopped, and restoring by placing the file at `DB_PATH`. The app has no backup command or endpoint, and no test restores a backup. The existing restart test (`database.test.ts`, line 91) checks persistence, not restore. Ece answered on #64: the manual procedure is enough for release 1 and stays a documented limitation (no automated backup, single instance), and she asked Mona for a backup and restore section in `deployment.md`. A restore drill was done by hand on the night of 2 to 3 December 2026 and recorded on #85: two subscriptions were created, the app was stopped, `data.db` was copied, one subscription was deleted, the backup was copied back, and after the restart both subscriptions were back. The drill ran on Windows with Node.js (not in Docker) and only with the "app stopped" method, because the `sqlite3` program is not installed on that machine. Mona's commit `fix(docker,ci): install and verify sqlite3 CLI in runtime image (#64)` is on #64, its content was not reviewed in this task. An automated backup and restore test is optional and was not added.
 2. Performance test limits are listed in section 5.
-3. `npm ci` reported 11 vulnerabilities in dependencies (6 moderate, 1 high, 4 critical) and a warning about install scripts of two `esbuild` versions. `npm audit --omit=dev` finds 0 in the production dependencies, so they are in development tools only. They were not changed in this task.
+3. `npm ci` reported 11 vulnerabilities in dependencies (6 moderate, 1 high, 4 critical) and a warning about install scripts of two `esbuild` versions. `npm audit --omit=dev` finds 0 in the production dependencies, so they are in development tools only. They were not changed in this task. Sprint 4 update: PR #178 moved the test tools to Vitest 5, and `npm ci` in `src/backend` now reports 0 vulnerabilities (section 11).
 4. Manual verification of the features and of #53, #54, #55 in the browser is outside this report (Pelin, #84).
 5. Independent backend QA of PR #139 (password reset), commit `d27d61b`: five findings. A (two resets in the same second leave the first session valid), C (a link requested while the password is hashed survives the reset) and E (a sign-in with the old password that overlaps a reset gives a surviving session, timing dependent) were confirmed. B (two resets at the same moment) was not confirmed, only one is accepted. D (the reset steps are separate operations) is accepted: a failed save uses up the link, nothing is half-changed. Furkan fixed A, C and E in `54eface`, and I ran the QA tests again on that commit: all pass, the full backend suite passes, and no backend finding is open.
 
@@ -288,3 +290,82 @@ Automated checks (not part of the backend tests): `src/frontend/src/components/d
 
 Screenshots and notes are attached to issue #85: the coverage report in the browser, the terminal output with the test summary and the coverage table,
 the performance test output, and the restore drill (steps, results and a screenshot of the list after the restore).
+
+## 11. Sprint 4 update: final counts on the release candidate
+
+Status: final. The numbers below were measured on the release candidate `develop` at 98093f347c820b0c231f297715200a120cc7fc19 (merge of PR #194, which contains PR #195) on 19 December 2026 between 23:22 and 23:35 (Windows 11, Node.js v26.14.0, Vitest 5.1.2) and confirmed by the GitHub CI run "App CI" number 224 on Linux (backend job: 26 of 26 files, 348 of 348 tests, same coverage values). Sections 3 to 5 stay as the Sprint 3 record (13 December 2026, Vitest 2.1.9). Commands run in `src/backend`: `npm ci` (0 vulnerabilities), `npm test`, `npm run test:coverage`, `npm run build`; all exit code 0, on the memory and the SQLite storage. Nothing under `src/backend` changed after 07e5d12 (the earlier measurement of 19 December); the numbers are the same.
+
+### 11.1 Counts compared with Sprint 3
+
+| Item | Sprint 3 (13 December, sections 3 to 5) | Release candidate 98093f3 (19 December) |
+|---|---|---|
+| Test files | 12 | 13 |
+| File runs on the two storages | 24 | 26 |
+| Test cases per storage | 163 | 174 |
+| Total test runs | 326 passed | 348 passed, 0 failed |
+| Type check and build (`npm run build`) | clean | exit code 0 |
+| Vulnerabilities reported by `npm ci` | 11 in development tools | 0 (after PR #178) |
+| Duration of `npm test` | 17 to 34 s | 16.7 s (Windows), 30.4 s with coverage on Windows |
+
+The 11 new test cases per storage were all added on 13 December 2026, at the end of Sprint 3, after the counts in sections 3 to 5 were taken: `password-reset-qa.test.ts` (9, PR #162, section 11.3), one more case in `auth.test.ts` (17 to 18) and one more in `ops.test.ts` (15 to 16). No backend test was added in Sprint 4. Test cases per file now: api 27, auth 18, contract-responses 1, contract 2, dashboard-service 19, database 19, features 26, ops 16, password-reset 11, password-reset-qa 9, performance 1, reminders 15, subscription-service 10.
+
+
+Backend files changed since Sprint 3 by the Sprint 4 pull requests: only `package.json`, `package-lock.json`, `vitest.config.ts` and the removed `vitest.workspace.ts` (PR #178). The Sprint 4 UI fixes (#173 to #176) change nothing under `src/backend`.
+
+### 11.2 Coverage (v8, Vitest 5.1.2)
+
+| Metric | Sprint 3 (Vitest 2.1.9) | Release candidate 98093f3 (Vitest 5.1.2) |
+|---|---|---|
+| Statements | 99.86% | 98.14% |
+| Branches | 97.7% | 95.2% |
+| Functions | 96.56% | 96.93% |
+| Lines | 99.86% | 99.75% |
+
+The requirement is at least 50% and the target is 95% or more. Both are met. Vitest 5 counts coverage in a different way from Vitest 2, so the two columns cannot be compared one to one; no test was removed. The only uncovered lines are `src/db/database.ts` line 14 and `src/mail/reminder-email.ts` line 12.
+
+| Folder | Statements | Branches | Functions | Lines |
+|---|---|---|---|---|
+| src | 100% | 100% | 100% | 100% |
+| src/auth | 98% | 91.17% | 91.66% | 100% |
+| src/db | 99.15% | 100% | 100% | 98.98% |
+| src/domain | 100% | 100% | 100% | 100% |
+| src/http | 97.05% | 95.37% | 97.18% | 100% |
+| src/mail | 96.55% | 73.68% | 94.11% | 96.42% |
+| src/rates | 100% | 100% | 100% | 100% |
+| src/repository | 98.92% | 94.59% | 100% | 100% |
+| src/services | 97.92% | 94.23% | 92.85% | 100% |
+
+The lowest branch coverage is in `src/mail` (73.68%, `reminder-email.ts`). The module builds the reminder e-mail text; all lines but line 12 are executed.
+
+### 11.3 Password reset QA tests (`tests/password-reset-qa.test.ts`, PR #162)
+
+The file holds the 9 tests of my independent backend QA of PR #139 (findings A to E of section 9). All of them pass on both storages.
+
+| Finding | Tests |
+|---|---|
+| A. Two resets in the same second | 3 (first session rejected after the second reset; the same inside the second; control with different seconds) |
+| B. Two resets at the same moment | 2 (same link twice; two different links) |
+| C. A link created while the password is hashed | 1 |
+| D. The reset steps are separate operations | 2 (a failed update leaves no half-applied state; the used-up link is recorded as an availability limit) |
+| E. A sign-in with the old password that overlaps a reset | 1 |
+
+### 11.4 Performance (NFR-PRF-01)
+
+| Run | Storage | Overall p50 (ms) | Overall p95 (ms) | Max (ms) |
+|---|---|---|---|---|
+| `npm test`, Windows, release candidate 98093f3, 19 December (final) | memory | 6.5 | 30.3 | 41.4 |
+| `npm test`, Windows, release candidate 98093f3, 19 December (final) | SQLite | 8.2 | 31.6 | 44.6 |
+| `npm test`, Windows, `develop` at 07e5d12, 19 December (earlier) | memory | 6.8 | 42.0 | 65.8 |
+| `npm test`, Windows, `develop` at 07e5d12, 19 December (earlier) | SQLite | 11.4 | 45.6 | 54.2 |
+| CI backend job with coverage, Linux, run 185 (earlier) | memory | 11.6 | 64.4 | 94.1 |
+| CI backend job with coverage, Linux, run 185 (earlier) | SQLite | 9.8 | 57.7 | 74.2 |
+
+The limit is p95 below 500 ms. The result is at least 7 times below the limit in every run; on the release candidate the highest p95 is 31.6 ms.
+
+### 11.5 Regression status and CI evidence
+
+1. The Sprint 4 bugs #155, #156, #160 and #161, and the later findings #193 (PR #194) and the second fix for #160 (PR #195), are browser bugs. All their fixes are merged and are in the release candidate. Their regression tests are frontend tests, listed in `docs/final/integration-test-report.md` (section 9.2); the frontend job of App CI run 224 passed with 286 tests. The backend suite is unchanged and green. #188 (#187, P3 wording) is not part of the release candidate; it is not a release blocker.
+2. Docker persistence across a container restart is proven on the release candidate by the Docker job of App CI run 224 and by Compose smoke run 38 (data survives a restart of the app container and `docker compose down` / `up` with the volume kept); see section 11 of the integration test report.
+3. The backend regression checklist of section 7 stays valid. Step 1 now means Vitest 5; step 8 and step 9 use the same commands.
+4. CI evidence for the release candidate (all green): App CI run 224 (https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50533865648; artifacts `backend-coverage-report` 197 KB and `frontend-coverage-report` 290 KB), Compose smoke run 38 (https://github.com/Subscription-Tracking-System/subscription-tracking-system/actions/runs/50533865651), Contract CI run 432 and E2E smoke run 144.
+5. A first attempt of `npm run test:coverage` at about 23:29 was cut off after a few seconds (exit code -1) because extra commands were pasted into the console while it ran; no test failed. It was repeated alone and passed; the numbers above are from the repeated run.
