@@ -368,3 +368,14 @@ This section supersedes earlier status statements in sections 20–22 where the 
 - [ ] **Live password-reset email:** rerun after final deployment; assign a named verifier and attach evidence.
 
 **Release remains HOLD / NOT READY FOR FINAL SIGN-OFF until the remaining manual/deployment gates are resolved or explicitly accepted by the release owner.**
+
+
+## 26. Architecture traceability and final documentation PRs — 20 December 2026
+
+- [x] **#197 architecture update:** current head `ea80a0be187335ed57b43771e0141054a4412e66`; six CI checks green; Meriç approved the current head. Q4/Q5 PO decisions are now recorded in `architecture.md`. Furkan's approval is on prior commit `10b3e9c`; PO requested a refreshed review on the current head before merge.
+- [x] **#198 requirements traceability:** current head `8beaf0c4d043141f56d3611073d8d8e57fe7d1d3`; six CI checks green. Traceability table maps SRS → OpenAPI → architecture → tests, including all 20 API operations. Ece addressed Furkan's non-blocking notes: NFR-PRF-01 now points to the integration report and performance test while explicitly identifying the architecture-document gap; production E2E smoke coverage for US-01–US-06 is listed. Furkan's approval is on prior commit `889ad142`; PO requested a refreshed review of the current head.
+- [x] **#192 deployment documentation:** current head `bfd8d5557596097e1143506e6744c37e78438eed`; six CI checks green; Furkan and Ece approvals recorded on the current head. Existing Brevo SMTP behavior, delivery limitations, Mailpit demo fallback, and backup/restore documentation are included. Final live password-reset verification remains a separate release gate.
+- [ ] **#168 architecture closeout:** remains open until architecture documentation is merged, contradictions are resolved, defense material is ready, and team rehearsal is recorded.
+- [ ] **#165 SonarQube report:** Mona's final SonarQube/SonarCloud report and metrics remain required; architecture review by Ece follows when the report is available.
+
+**Merge control:** #197 and #198 are not treated as fully review-approved on their current heads until Furkan refreshes the older approvals. No merge or release approval is implied by green CI alone.
