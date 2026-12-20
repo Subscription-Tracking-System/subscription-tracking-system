@@ -1,7 +1,7 @@
 # Architecture: Subscription Tracking System (Sprint 3, updated in Sprint 4)
 
 Owner: Ece Koçak (Lead Architect). Source of truth for the API: `api/openapi.yaml` (v0.7.0).
-Items marked **[TBD]** need a team decision. Items marked **[Pending]** wait for the confirmation of Berrin Şule (SRS owner), see Section 9, item 8.
+Items marked **[TBD]** need a team decision.
 
 ## What changed in Sprint 4 (final submission)
 
@@ -809,7 +809,7 @@ stateDiagram-v2
     CANCELLED --> [*]: DELETE (permanent)
 ```
 
-**[Pending]** In release 1 any status can change to any other status (Q5, to be confirmed by Berrin Şule; a test exists, PR #40). Only ACTIVE subscriptions count in the monthly total, the forecast, the simulation, the insights and the reminders. `CANCELLED` keeps the record; `DELETE` removes it and its price history.
+**Decided:** in release 1 any status can change to any other status (Q5, Section 9, item 8). The SRS owner (Berrin Şule, PO) confirmed on 20 December 2026 (comment on PR #197) that it stays as implemented, including `CANCELLED` to `ACTIVE` (Resume); a test exists (`api.test.ts`, PR #40). Only ACTIVE subscriptions count in the monthly total, the forecast, the simulation, the insights and the reminders. `CANCELLED` keeps the record; `DELETE` removes it and its price history.
 
 ## 7. Data model (ERD)
 
@@ -955,6 +955,6 @@ Further deliberate differences between the architecture and the integration are 
 5. **Decided:** `renewalDate` stays `date-time`; the UI sends `T00:00:00Z` and shows the UTC day.
 6. **Decided:** cross-origin handling. UI and API share one origin in production, so no CORS setup is needed. The API also has an optional CORS setting for a separately hosted frontend.
 7. **[TBD] Contract follow-ups** (the 500 response and the `price` rule were already tracked in a separate issue in Sprint 2): the 500 of `POST /notifications/test` is documented since v0.6.1; still open are a generic 500 `INTERNAL_ERROR` response for the other operations, the `NOT_FOUND` code of unknown routes, and a `price` maximum with two decimal places (the contract only has a minimum of 0).
-8. **[Pending]** Two questions from the Sprint 2 consultation notes (`docs/sprint-2/ece-consultation.md`, section F, status of 18 Nov 2026), both owned by Berrin Şule for the SRS. Q4: the name uniqueness rule trims the name and lower-cases it (`trim().toLowerCase()`), so "İstanbul" and "istanbul" do not collide; Berrin has to confirm the rule. Q5: in release 1 any status may change to any other status (Section 6); Berrin has to confirm. For both, a test was added in PR #40. No later decision was found in the Sprint 3 documents checked for this update (SRS addendum v0.3, backend test report, `mvp-integration.md` was not part of that check). If Berrin has decided since, this item is updated.
+8. **Decided, confirmed by the SRS owner:** two questions from the Sprint 2 consultation notes (`docs/sprint-2/ece-consultation.md`, section F, status of 18 Nov 2026), owned by Berrin Şule for the SRS. Q4: the name uniqueness rule trims the name and lower-cases it (`trim().toLowerCase()`), so "İstanbul" and "istanbul" do not collide. Q5: in release 1 any status may change to any other status (Section 6). The SRS owner (Berrin Şule, PO) confirmed on 20 December 2026 (comment on PR #197) that both rules stay as implemented: for Q4 no locale-specific case folding in this release, for Q5 any status to any other status, including `CANCELLED` to `ACTIVE` (Resume). A test for each was added in PR #40 (`subscription-service.test.ts`, `api.test.ts`). If the SRS owner decides otherwise, the rule and its test change (for Q4 one line in `src/backend/src/domain/name-normalizer.ts`).
 9. **[TBD]** Backup and restore: a backup and restore section in `deployment.md` for the Docker volume (Mona, requested on #64). The image has the `sqlite3` program now, but a restore drill inside Docker with the online `.backup` method is not recorded yet (Section 8.2).
 10. Backlog mapping: the diagrams of Sprint 2 (C4 levels 1 to 3, class diagram, sequence diagrams 5.1 to 5.3) are delivered under issue #32 "[Arch] Create C4 Models & UML Diagrams". The ERD and the data management model are covered by #64. Mapping of individual sequence diagrams to implementation issues is added when those issues exist.
