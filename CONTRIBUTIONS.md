@@ -231,3 +231,46 @@ PR #19 (Supplementary QA Plan)
 - On 19 December independently [approved #194](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/194#pullrequestreview-6423322752) and [approved #195](https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/195#pullrequestreview-6423323146). Verified 16 reflow combinations, forecast table semantics, cross-tab IndexedDB commit order and retry behavior. The [local pair](docs/final/evidence/167/dec19/README.md) passed 286 frontend tests and 59 smoke checks.
 - Corrected the race harness to accept either winning tab while checking exact per-account requests. Preserved the original timeouts and demonstrated duplicate detection in 7/10 baseline trials and zero duplicates in 10 corrected candidate trials.
 - Ran the [full workflow on pre-integration develop](docs/final/evidence/167/dec19-develop/README.md), reconciled coverage and RTM evidence, verified package hashes and [compared Render assets](docs/final/evidence/167/dec19-audit/README.md). Retained the release hold for #160, #193 and manual acceptance.
+
+---
+
+## Sprint 3 – MVP, CI/CD & QA Contributions
+
+---
+
+### 1. Meriç Nehir Akdeniz (Scrum Master)
+- **Sprint 3 Tasks:** Project board management, PR reviews, coordination of merge sequencing, and final release packaging. Took over the final deployment verification, live URL identification, and submission evidence collection due to DevOps unavailability during the final hours.
+- **Managed QA Bugs:** Supervised the resolution of P1 (#154 -> fixed in #157), auth session bug (#146 -> fixed in #147), and safely deferred P2/P3 bugs (#160, #161, #155, #156) to Sprint 4 to protect the release deadline.
+- **Related PRs/Issues:** Release PR #133 (merged into main), PR #145, PR #158, #159 (Docs restoration), Tag: `sprint-3`, and complete submission evidence package.
+
+### 2. Ece Koçak (Lead Architect)
+- **Sprint 3 Tasks:** Architecture updates for ERD and state machine diagrams (#99), alignment with contract v0.6.1 (#105) and v0.7.0 (#143). Reviewed 14 PRs including architecture, frontend, and backend implementations.
+- **Related PRs/Issues:** PR #143, PR #99, PR #105. Conducted architecture-side QA follow-up which led to the restoration of missing backend QA artifacts (#145).
+- **PR Reviews:** #61, #87, #89, #90, #92, #93, #94, #97, #98, #101, #144, #151, #152, #162.
+
+### 3. Berrin Şule Güneş (Product Owner)
+- **Sprint 3 Tasks:** Authored the Product Owner MVP Validation Report, validating core workflows including budget thresholds, authentication, data isolation, restart behavior, and subscription management.
+- **Related PRs/Issues:** MVP Validation Report (`docs/sprint-3/MVP-Validation-Report.md`, Commit: `bc98ec8`).
+
+### 4. Furkan Uğurlu (Implementation)
+- **Sprint 3 Tasks:** Full-stack MVP integration (#57 -> PR #61). Implemented persistent DB & migrations (#64, #65), email/browser reminders (#69), local accounts (#91), forgot password (#138 -> PR #139), and UI refresh (#108 -> PR #109). 
+- **Additional Implementations:** Bottom sheet/context menus (#120), Settings/shortcuts (#122), Installable PWA/PDF (#124), Cancelled sub final payment (#116), Glass interactions (#118), Excel export (#130), Currency note (#134), E2E smoke CI (#126).
+- **Bug Fixes:** #53, #54, #55 (Sprint 2 carryover), #102, #113, #140, #141, and QA bugs (#95, #104, #110, #111, #132, #137, #103).
+- **Reviews:** PR #133 and PR #143.
+- **Related:** #139, #147, #150, #157, #144, #158, #159, #152.
+
+### 5. Pelin Yüksel (QA)
+- **Sprint 3 Tasks:** Frontend unit, component, and integration testing using Vitest and React Testing Library. Verified EN/TR localization, currency handling, responsive design, accessibility, and cross-device testing. 
+- **QA Artifacts:** Prepared comprehensive QA evidence packages, screenshots, and updated `TEST_REPORT.md` / `FRONTEND_RTM.md`.
+- **Verification:** Independently verified the critical P1 notification fix (#157) and identified remaining edge-case bugs (#154, #155, #156, #160, #161). Final results: 252/252 frontend tests, 57/57 E2E, 97.50% line coverage.
+
+### 6. Baran Nayman (QA)
+- **Sprint 3 Tasks:** Backend test suite and performance test (NFR-PRF-01) ensuring p95 < 500ms with 1,000 subscriptions (`performance.test.ts`, PR #97). Authored the backend test report (`backend-test-report.md`) documenting 99.86% coverage, contract tests, and restore drills.
+- **Related PRs/Issues:** PR #162 (Password-reset backend QA tests), PR #152 (Restored missing QA artifacts).
+
+### 7. Mona Hamdane (DevOps)
+- **Sprint 3 Tasks:** GitHub Actions CI pipeline setup, Docker configuration, and initial Render deployment environment configuration. Authored `deployment.md` documenting the Render Free tier persistence limitation and deployment freeze strategy (#153).
+- **Note:** Final live production verification, deployment commit hash validation, and live URL extraction were completed by the Scrum Master (Meriç) to ensure the submission deadline was met.
+- **Related PRs/Issues:** PR #153, CI workflows (`.github/workflows/`).
+
+

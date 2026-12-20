@@ -10,7 +10,7 @@ interface Props { initial: Budget | null; defaultCurrency: Currency; onCancel: (
 /** Feature 7: set or change the monthly budget (PUT /budget). */
 export function BudgetDialog({ initial, defaultCurrency, onCancel, onSubmit }: Props) {
   const { t } = useI18n();
-  const ref = useRef<HTMLFormElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useDialog(ref, onCancel);
   const [amount, setAmount] = useState(initial ? String(initial.amount) : "");
   const [currency, setCurrency] = useState<Currency>(initial?.currency ?? defaultCurrency);
@@ -35,7 +35,9 @@ export function BudgetDialog({ initial, defaultCurrency, onCancel, onSubmit }: P
   const msg = error && ("key" in error ? t(error.key) : error.text);
   return (
     <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onCancel(); }}>
-      <form ref={ref} className="modal narrow" role="dialog" aria-modal="true" aria-labelledby="bt" onSubmit={submit} noValidate>
+      <div ref={ref} className="modal narrow" role="dialog" aria-modal="true" aria-labelledby="bt">
+        {/* #183: role="dialog" is not allowed on <form>; the form sits inside the dialog. */}
+        <form onSubmit={submit} noValidate>
         <h2 id="bt">{t("budget.dialogTitle")}</h2>
         <div className="form-grid">
           <div>
@@ -56,7 +58,8 @@ export function BudgetDialog({ initial, defaultCurrency, onCancel, onSubmit }: P
           <button type="button" className="btn ghost" onClick={onCancel}>{t("action.cancel")}</button>
           <button type="submit" className="btn primary" disabled={busy}>{t("action.save")}</button>
         </div>
-      </form>
+        </form>
+      </div>
     </div>
   );
 }

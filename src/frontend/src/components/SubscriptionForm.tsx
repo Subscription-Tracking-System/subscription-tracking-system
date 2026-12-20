@@ -30,7 +30,7 @@ type Errors = Partial<Record<Field, Message>>;
  */
 export function SubscriptionForm({ initial, onCancel, onSubmit }: Props) {
   const { t } = useI18n();
-  const ref = useRef<HTMLFormElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useDialog(ref, onCancel);
 
   // Field values live in this component's state. Changing the language re-renders the form but never
@@ -128,7 +128,9 @@ export function SubscriptionForm({ initial, onCancel, onSubmit }: Props) {
   return (
     // A click on the backdrop only closes a form without unsaved input; Cancel and Escape always close.
     <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget && !dirty && !busy) onCancel(); }}>
-      <form ref={ref} className="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-busy={busy} onSubmit={submit} noValidate>
+      <div ref={ref} className="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-busy={busy}>
+        {/* #183: role="dialog" is not allowed on <form>; the form sits inside the dialog. */}
+        <form onSubmit={submit} noValidate>
         <div className="modal-head">
           <h2 id="mt">{t(initial ? "form.editTitle" : "form.addTitle")}</h2>
           <LangSwitch compact />
@@ -197,7 +199,8 @@ export function SubscriptionForm({ initial, onCancel, onSubmit }: Props) {
           <button type="button" className="btn ghost" onClick={onCancel}>{t("action.cancel")}</button>
           <button type="submit" className="btn primary" disabled={busy}>{t("action.save")}</button>
         </div>
-      </form>
+        </form>
+      </div>
     </div>
   );
 }

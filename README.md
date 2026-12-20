@@ -24,7 +24,19 @@ forecasts, appointments, and live exchange-rate integrations are deferred.
 
 ## Run the app
 
-Node.js 22. Development: `npm ci && npm run dev` in `src/backend` (API on port 8000) and in
+**One command (Docker):** from a fresh clone, with Docker installed:
+
+```sh
+docker compose up --build
+```
+
+The app (UI + API + SQLite) is at http://localhost:8000; e-mails (reminders, password reset links) are caught
+by Mailpit at http://localhost:8025. No `.env` file is needed. Data is kept in the `sts-data` volume:
+`docker compose down` keeps it and `docker compose down --volumes` deletes it. The **Compose smoke** workflow
+(`.github/workflows/compose-smoke.yml`, `scripts/compose_smoke.py`) checks this on every pull request. More:
+`docs/sprint-3/deployment.md`.
+
+**Without Docker:** Node.js 22. Development: `npm ci && npm run dev` in `src/backend` (API on port 8000) and in
 `src/frontend` (UI on http://localhost:5173). One process serving UI and API, as in production:
 
 ```sh
