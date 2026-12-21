@@ -264,9 +264,10 @@ PR #19 (Supplementary QA Plan)
 - **QA Artifacts:** Prepared comprehensive QA evidence packages, screenshots, and updated `TEST_REPORT.md` / `FRONTEND_RTM.md`.
 - **Verification:** Independently verified the critical P1 notification fix (#157) and identified remaining edge-case bugs (#154, #155, #156, #160, #161). Final results: 252/252 frontend tests, 57/57 E2E, 97.50% line coverage.
 
-### 6. Baran Nayman (QA)
-- **Sprint 3 Tasks:** Backend test suite and performance test (NFR-PRF-01) ensuring p95 < 500ms with 1,000 subscriptions (`performance.test.ts`, PR #97). Authored the backend test report (`backend-test-report.md`) documenting 99.86% coverage, contract tests, and restore drills.
-- **Related PRs/Issues:** PR #162 (Password-reset backend QA tests), PR #152 (Restored missing QA artifacts).
+### 6. Baran Nayman (Backend / DB QA)
+- **Sprint 4 Tasks:** Produced the formal Automated Integration Test Report (`docs/final/integration-test-report.md`, PR #180) on release candidate `98093f347c820b0c231f297715200a120cc7fc19` (348/348 backend tests, coverage 98.14/95.20/96.93/99.75, performance p95 30.3/31.6 ms). Updated the backend test report (`docs/sprint-3/backend-test-report.md`, PR #196) with final Sprint 4 counts, Docker persistence evidence, and CI links. Added password-reset backend QA tests earlier in Sprint 4 follow-up (#162).
+- **Verification:** Independently reviewed by Ece Koçak and Berrin Şule Güneş; CI checks green.
+- **!!!Process / Metadata Note (Sprint 4):** Several commits/PR descriptions authored by Baran Nayman retained unedited AI-assistant co-author metadata/trailers and generation notes (Claude Code/Codex), despite prior team instructions to clean them. This introduced an AI tool entry in GitHub contributor metadata. Git history was not rewritten in order to preserve verified SHAs and QA evidence; all technical work was independently verified and has no functional or security impact.
 
 ### 7. Mona Hamdane (DevOps)
 - **Sprint 3 Tasks:** GitHub Actions CI pipeline setup, Docker configuration, and initial Render deployment environment configuration. Authored `deployment.md` documenting the Render Free tier persistence limitation and deployment freeze strategy (#153).
