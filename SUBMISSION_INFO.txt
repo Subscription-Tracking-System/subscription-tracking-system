@@ -7,37 +7,56 @@ Submission Date: December 27, 2026
    - GitHub Repository: https://github.com/Subscription-Tracking-System/subscription-tracking-system
 
 2. Final Release / Tag Information:
-   - Release Tag: v1.0.0 (final) — to be created on main after the final develop → main release PR is merged
+   - Final Release Tag: v1.0.0 (published on main; target SHA: 55500332c67d94c6d6825eabedbc6d36e24e7edb)
    - Verified Release-Candidate Application Code/Tests SHA: 98093f347c820b0c231f297715200a120cc7fc19
-   - Isolated Staging Deployment SHA (QA evidence): 8c75825818afccaabfd2094bbb6c0728ca6c6c02 (13 documentation-only files vs RC; no source/deps/Docker/CI changes)
-   - Note: #188 (P3 Quick Start singular wording) is DEFERRED as a post-release copy-only limitation and is not part of the verified RC.
+   - Isolated Staging QA Deployment SHA: 8c75825818afccaabfd2094bbb6c0728ca6c6c02
+   - Release Notes: docs/sprint-4/SPRINT4_RELEASE_NOTES (mirrored at docs/final/SPRINT4_RELEASE_NOTES.md)
+   - Deferred post-release item: #188 / #187 (P3 Quick Start singular wording copy-only fix)
 
 3. Live / Deployed System & Docker:
-   - Production URL: https://subscription-tracking-system.onrender.com (final production deployment will occur after release merge; Render auto-deploy was OFF until final authorization)
-   - Isolated Staging URL used for QA: https://sts-sprint4-staging.onrender.com
-   - Single-command Docker launch: `docker compose up --build` (see RUN.md / docs/final/deployment.md; includes Mailpit for reproducible email demo)
+   - Production URL: https://subscription-tracking-system.onrender.com (final deploy authorized after release merge; see docs/final/deployment.md)
+   - Isolated Staging URL (QA evidence): https://sts-sprint4-staging.onrender.com
+   - Single-command Docker launch: `docker compose up --build` (see RUN.md; Mailpit included for reproducible email demo)
 
 4. Team Members & Responsibilities:
-   - See CONTRIBUTIONS.md in the repository root (Sprint 1–4 individual contributions and PR/issue links).
+   - See CONTRIBUTIONS.md (Sprint 1–4 individual contributions and linked PRs/Issues).
 
 5. Artifacts & Evidence:
+   - Final Submission Index: docs/final/FINAL_SUBMISSION_INDEX.md
    - Integration Test Report: docs/final/integration-test-report.md (#180)
    - Backend Test Report: docs/sprint-3/backend-test-report.md (#196)
    - E2E Test Report & Regression Evidence: docs/final/e2e-test-report.md (#184)
+   - E2E QA Evidence Archive: docs/final/evidence/167/
+   - SonarCloud Final Static Analysis Report: docs/final/sonarqube-report.md (#165)
    - Architecture & Traceability: docs/architecture/architecture.md (#197), docs/architecture/traceability.md (#198)
    - Deployment Report & Jury Quick-Start: RUN.md, docs/final/deployment.md (#192)
-   - SonarCloud Quality Gate & Technical Debt Report: docs/final/sonarqube-report.md (#165) — to be finalized on main after release merge
-   - CI/CD: GitHub Actions (App CI, Contract CI, E2E smoke, Compose smoke)
+   - CI/CD: GitHub Actions (App CI, Contract CI, E2E smoke, Compose smoke, SonarCloud Analysis)
 
 6. Automated Testing & Coverage:
-   - Backend: 348/348 tests; coverage 98.14% statements / 95.20% branches / 96.93% functions / 99.75% lines (Vitest 5.1.2)
-   - Frontend: 286/286 Vitest; 59/59 E2E smoke; V8 lines 92.63% (above 50% mandatory)
-   - Performance NFR-PRF-01: p95 30.3 ms (memory) / 31.6 ms (SQLite) under 1,000 subscriptions (limit 500 ms)
+   - Backend: 348/348 tests; 98.14% statements / 95.20% branches / 96.93% functions / 99.75% lines (Vitest 5.1.2)
+   - Frontend: 286/286 Vitest; 59/59 E2E smoke; 92.63% line coverage
+   - Performance NFR-PRF-01: p95 30.3 ms (memory) / 31.6 ms (SQLite) @ 1,000 subscriptions (limit 500 ms)
+   - CI coverage gate: 50% required — PASS
 
-7. Known Limitations & Accepted Disclosures (21 December Freeze Decision):
-   - Accessibility (axe): 152 incomplete/inconclusive observations remain Category C — unverified. Zero detected axe violations and 182 supplemental contrast samples pass, but no WCAG conformance is claimed.
-   - Screen reader (Windows Narrator): PARTIAL / NOT VERIFIED — accepted limitation; no screen-reader conformance is claimed.
-   - Physical Android OS banner: Local Redmi 13C USB notification delivery/tap PASS (supplemental local evidence only); staging-specific Android verification NOT VERIFIED — accepted limitation due to 21 December freeze; no staging/deployed Android result is claimed.
-   - Password reset email: Staging password-reset verification PASS on isolated staging deployment 8c75825818afccaabfd2094bbb6c0728ca6c6c02 (Dec 20, 2026; real Brevo email received, reset link worked, new password login succeeded, old password rejected). Final production live Render password-reset delivery remains pending post-deploy verification / documented limitation; local Docker/Mailpit fallback is the reproducible jury demo path.
-   - Render Free ephemeral storage: data resets on redeploy/spin-down; documented in docs/final/deployment.md and deployment notes.
-   - #188 P3 Quick Start singular wording: deferred post-release; not part of verified RC.
+7. SonarCloud Final Main Analysis (Issue #165):
+   - Analyzed main SHA: 55500332c67d94c6d6825eabedbc6d36e24e7edb
+   - Dashboard: https://sonarcloud.io/project/overview?id=Subscription-Tracking-System_subscription-tracking-system
+   - Quality Gate: FAILED (non-required; authorized with disclosed limitations — not claimed as passed)
+   - Metrics: Overall coverage 85.8%; New Code coverage 40.28% (required 80%); Bugs 6; Vulnerabilities 6; Code smells 21; Security Rating C; Reliability Rating D; Maintainability Rating A; Technical debt 207 min (3h27m, ratio 0.1%); Overall duplication 7.9%; New Code duplication 0.0%; Security hotspots 0; New issues 0.
+   - Disposition: BM321 requires SonarQube static analysis and technical debt reporting; report completed. No thresholds reduced and no findings suppressed. Outstanding findings are tracked for post-release remediation.
+
+8. Known Limitations & Accepted Disclosures (21 December Freeze):
+   - Accessibility (axe): 152 incomplete observations — Category C unverified; 0 detected violations and 182 contrast samples pass; no WCAG conformance claimed.
+   - Screen reader (Windows Narrator): PARTIAL / NOT VERIFIED.
+   - Physical Android OS banner: local Redmi 13C USB PASS supplemental only; staging Android verification NOT VERIFIED — accepted limitation.
+   - Password reset: staging PASS (Dec 20, 2026; isolated staging SHA 8c75825..., Brevo email received, link worked, new password login succeeded, old password rejected); final production Render password-reset pending post-deploy verification / documented limitation; Docker/Mailpit fallback.
+   - Render Free ephemeral storage limitation documented.
+   - #188 deferred post-release P3.
+   - Metadata/process note: some early commit metadata included unedited AI-assistant co-author trailers from a team member. All code, tests, and reports were independently reviewed and verified by team members. Git history was intentionally not rewritten to preserve verified SHAs and QA evidence.
+
+9. Process & Metadata Disclosure (AI Contributor Entry):
+   - During Sprint 4, commits and PR descriptions authored by **Baran Nayman (Backend/DB QA)** included unedited AI-assistant co-author metadata/trailers and generation notes (Claude Code / Codex), which caused an AI tool to appear in GitHub contributor statistics.
+   - All code, tests, reports, and QA evidence submitted by Baran Nayman (#180, #196, #162 and related commits) were independently reviewed and verified by Ece Koçak, Berrin Şule Güneş, Pelin Yüksel, and the release owner.
+   - The team had previously instructed members to remove visible AI-assistant links/trailers from PRs and documentation; this instruction was not followed in these commits.
+   - Repository git history was intentionally NOT rewritten so that verified release-candidate SHAs (98093f347c820b0c231f297715200a120cc7fc19, staging 8c75825818afccaabfd2094bbb6c0728ca6c6c02, main/v1.0.0 55500332c67d94c6d6825eabedbc6d36e24e7edb) and all QA report references remain valid and the "repository history intact" rule is respected.
+   - This is a commit-metadata/process issue attributable to **Baran Nayman's commits only**; it has no functional, security, or data-integrity impact on the delivered product.
