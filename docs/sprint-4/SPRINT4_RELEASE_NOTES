@@ -45,3 +45,4 @@
 - Production live Render password-reset delivery: pending final production deployment verification / documented limitation; Docker/Mailpit is the reproducible fallback.
 - Render Free ephemeral storage limitation documented.
 - #188 deferred post-release P3.
+- **!!!Metadata / AI-contributor disclosure:!!!** Some Sprint 4 commits/PR descriptions authored by Baran Nayman (Backend/DB QA) included unedited AI-assistant co-author trailers/links (Claude Code/Codex), causing an AI tool to appear in GitHub contributor metadata. All code, tests, and reports were independently verified by the team. Git history was intentionally preserved without rewrite to keep verified release SHAs and QA evidence intact. This is a process/metadata issue only and does not affect functionality, security, or data integrity.
