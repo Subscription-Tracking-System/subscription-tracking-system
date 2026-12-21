@@ -1,0 +1,230 @@
+# Sprint 4 – Final SonarCloud Static Analysis Report
+
+## 1. Project Information
+
+- Project: Subscription Tracking System
+- Team: Team 5
+- Responsible: Mona Hamdane – DevOps and CI/CD Infrastructure Engineer
+- Issue: #165
+- Release: v1.0.0
+- Branch: main
+- Analyzed commit: `55500332c67d94c6d6825eabedbc6d36e24e7edb`
+- Verification and Freeze date: December 21, 2026 
+- Analysis platform: SonarQube Cloud (SonarCloud)
+
+## 2. Analysis Configuration
+
+SonarCloud static analysis was integrated into the GitHub Actions CI/CD pipeline through PR #181.
+
+Configuration files:
+
+- `sonar-project.properties`
+- `.github/workflows/sonarcloud.yml`
+
+The workflow uses Node.js 22, generates backend and frontend LCOV coverage reports, normalizes coverage paths, and submits analysis results to SonarCloud using secretless OIDC authentication.
+
+Generated files, dependencies, coverage artifacts and designated test files are excluded from production source analysis.
+
+The final analyzed commit was verified against the v1.0.0 release tag and the main branch.
+
+## 3. Final Quality Gate Result
+
+**Quality Gate: FAILED**
+
+The SonarCloud analysis workflow executed successfully. However, the Quality Gate failed because New Code coverage did not satisfy the required threshold.
+
+| Quality Gate condition | Actual | Required | Result |
+|---|---:|---:|---|
+| New Code coverage | 40.28% | >= 80% | FAIL |
+| New Code duplication | 0.0% | <= 3% | PASS |
+
+The final dashboard reports one failed condition, zero new issues and zero accepted issues.
+
+## 4. Overall Static Analysis Results
+
+| Metric | Final result |
+|---|---:|
+| Lines of code analyzed | Approximately 13,000 |
+| Unique open/confirmed issues | 33 |
+| Bugs | 6 |
+| Vulnerabilities | 6 |
+| Code smells | 21 |
+| Security hotspots | 0 |
+| Security rating | C |
+| Reliability rating | D |
+| Maintainability rating | A |
+| Overall coverage | 85.8% |
+| Overall duplication | 7.9% |
+| Technical debt | 207 minutes (3 hours 27 minutes) |
+| Technical debt ratio | 0.1% |
+| Accepted issues | 0 |
+
+The SonarCloud API provides the traditional classifications of bugs, vulnerabilities and code smells.
+
+The dashboard additionally reports overlapping software-quality categories:
+
+- Security: 6 open issues.
+- Reliability: 27 open issues.
+- Maintainability: 14 open issues.
+
+These categories overlap and must not be added together to calculate the number of unique issues.
+
+## 5. New Code Analysis
+
+| Metric | Final result |
+|---|---:|
+| New Code coverage | 40.28% |
+| Required coverage | 80% |
+| Coverage shortfall | 39.72 percentage points |
+| New Code duplication | 0.0% |
+| New issues | 0 |
+| Accepted issues | 0 |
+| New lines | 492 |
+| New lines to cover | 48 |
+
+The final dashboard identifies New Code coverage as the only failing Quality Gate condition.
+
+## 6. CI/CD Verification
+
+The release owner confirmed seven successful operational checks for the final release.
+
+| CI/CD check | Result |
+|---|---|
+| App CI – Backend type checking and tests | PASS |
+| App CI – Frontend tests and build | PASS |
+| App CI – Docker build, persistence and production authentication | PASS |
+| E2E browser smoke tests | PASS |
+| OpenAPI contract validation | PASS |
+| Docker Compose clean-clone smoke test | PASS |
+| SonarQube analysis workflow | PASS |
+| SonarCloud Quality Gate | FAIL – non-required |
+
+The existing application CI coverage threshold of 50% was satisfied.
+
+Previously reported component-level coverage was approximately 98–99% for the backend and 92.63% for the frontend. These figures represent component-level test coverage evidence and must not be confused with the final SonarCloud overall coverage of 85.8% or New Code coverage of 40.28%.
+
+## 7. Technical Debt Evaluation
+
+The measured technical debt is 207 minutes, equivalent to 3 hours and 27 minutes of estimated remediation effort.
+
+The technical debt ratio is 0.1%, with an overall maintainability rating of A.
+
+Although the maintainability result is favorable, the remaining security and reliability findings require future investigation and remediation.
+
+The absence of security hotspots does not establish that the application is free of vulnerabilities.
+
+## 8. Quality Gate Failure and Release Disposition
+
+The release owner acknowledged the non-required SonarCloud Quality Gate failure and authorized the final release and production deployment based on the successful operational CI/CD checks.
+
+An earlier release-owner update reported:
+
+- New Code coverage of 33.0%.
+- Security rating C on New Code associated with two CI-only path-traversal annotations in `scripts/compose_smoke.py`.
+
+The subsequently inspected SonarCloud dashboard for the exact final release commit reports:
+
+- New Code coverage of 40.28%.
+- One failed Quality Gate condition.
+- Zero new issues.
+
+The final report uses the verified dashboard values. The reason for the discrepancy between the earlier update and the final dashboard has not been independently established.
+
+The reported CI-only path-traversal findings require technical review before they can be classified as false positives or resolved vulnerabilities.
+
+No Quality Gate thresholds were reduced, and no findings were suppressed to obtain a passing result.
+
+## 9. Reproducing the Analysis
+
+The analysis can be reproduced through GitHub Actions:
+
+1. Open the project repository.
+2. Navigate to Actions.
+3. Select the SonarCloud Analysis workflow.
+4. Select Run workflow.
+5. Select the main branch.
+6. Execute the workflow.
+7. Confirm successful backend and frontend coverage generation.
+8. Confirm successful SonarCloud scanner execution.
+9. Open the SonarCloud dashboard.
+10. Verify the analyzed commit and Quality Gate result.
+
+To reproduce the exact release analysis, main must still reference the v1.0.0 release commit, or an appropriately authorized workflow must analyze that exact revision.
+
+## 10. Evidence and References
+
+Repository:
+
+https://github.com/Subscription-Tracking-System/subscription-tracking-system
+
+SonarCloud integration PR:
+
+https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/181
+
+Final release PR:
+
+https://github.com/Subscription-Tracking-System/subscription-tracking-system/pull/202
+
+Final release:
+
+https://github.com/Subscription-Tracking-System/subscription-tracking-system/releases/tag/v1.0.0
+
+SonarCloud project dashboard:
+
+https://sonarcloud.io/project/overview?id=Subscription-Tracking-System_subscription-tracking-system
+
+Technical debt and traditional issue metrics API:
+
+https://sonarcloud.io/api/measures/component?component=Subscription-Tracking-System_subscription-tracking-system&branch=main&metricKeys=sqale_index,sqale_debt_ratio,bugs,vulnerabilities,code_smells
+
+Supporting evidence:
+
+- SonarCloud Overview dashboard.
+- Main branch New Code analysis summary.
+- Main branch Overall Code analysis summary.
+- Technical debt metrics API response.
+- Final GitHub CI/CD check results.
+- Release tag and main commit verification.
+
+## 11. Recommendations
+
+Post-release improvement priorities:
+
+- Increase New Code coverage to at least 80%.
+- Review and remediate the six reported vulnerabilities.
+- Investigate the six reported bugs.
+- Review remaining reliability and maintainability findings.
+- Investigate the reported CI-only path-traversal annotations.
+- Reduce overall code duplication where practical.
+- Continue automated static analysis for future releases.
+
+These improvements should be coordinated with the technical lead and implementation team.
+
+## 12. Final Acceptance Summary
+
+- [x] SonarCloud configuration completed.
+- [x] Reproducible GitHub Actions workflow implemented.
+- [x] Final main-branch analysis completed.
+- [x] Analyzed commit verified against v1.0.0.
+- [x] Quality Gate result documented.
+- [x] Bugs, vulnerabilities and code smells recorded.
+- [x] Technical debt and technical debt ratio recorded.
+- [x] Operational CI/CD results documented.
+- [x] Quality Gate failure and release disposition disclosed.
+- [x] Final static analysis report prepared.
+
+## 13. Conclusion
+
+The Sprint 4 SonarCloud integration and final static analysis have been completed for release v1.0.0.
+
+The application achieved 85.8% overall SonarCloud coverage, a maintainability rating of A and a technical debt ratio of 0.1%.
+
+All seven operational CI/CD checks passed. The non-required SonarCloud Quality Gate remains failed because New Code coverage of 40.28% is below the required 80%.
+
+The release proceeds under the release owner's authorization, with the Quality Gate failure and outstanding static analysis findings explicitly documented.
+
+Static analysis execution: COMPLETE.
+
+Quality Gate: FAILED.
+
+Release disposition: AUTHORIZED WITH DISCLOSED LIMITATIONS.
