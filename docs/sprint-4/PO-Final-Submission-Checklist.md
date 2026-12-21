@@ -379,3 +379,17 @@ This section supersedes earlier status statements in sections 20–22 where the 
 - [ ] **#165 SonarQube report:** Mona's final SonarQube/SonarCloud report and metrics remain required; architecture review by Ece follows when the report is available.
 
 **Merge control:** #197 and #198 are not treated as fully review-approved on their current heads until Furkan refreshes the older approvals. No merge or release approval is implied by green CI alone.
+
+
+## 27. Final QA merge and staging password-reset evidence — 21 December 2026
+
+- [x] **PR #184 merged into `develop`:** merged 20 Dec 2026 at 20:06 UTC; merge commit `7467e61738e812446bc8886cd392479071ec68e0`; PR head `97841c24d43afcf14473d60c49a2b941e628c538). All seven reported checks on the final PR head are green.
+- [x] **Issue #167 closed:** closed 20 Dec 2026 at 21:25 UTC after the formal E2E report/evidence handoff.
+- [x] **Staging password reset PASS (Mona's authorized test):** real Brevo email received; reset link targeted staging; password update succeeded; new-password login succeeded; old-password rejection succeeded. Staging candidate SHA: `8c75825818afccaabfd2094bbb6c0728ca6c6c02`. This PASS is attributed to Mona's authorized test, not an independent PO repeat.
+- [x] **QA evidence updated by Pelin:** report, RTM and evidence references updated at commit `78e7cfa`; PR #184 merged with submission disclosures.
+- [ ] **Independent password-reset repeat:** still not performed by PO; no separate authorized QA mailbox was available. Do not describe this as independently repeated.
+- [ ] **Production live password-reset verification:** not yet performed; production remained untouched/auto-deploy OFF in the recorded evidence. Verify only after authorized production deployment.
+- [ ] **Android staging banner:** NOT VERIFIED; local Redmi 13C USB delivery/tap is supplemental local evidence only.
+- [ ] **Accessibility limitations:** 152 axe observations remain Category C / unverified; Windows Narrator remains PARTIAL / NOT VERIFIED. No WCAG or screen-reader conformance claim.
+
+**PO interpretation:** #184's merge and Mona's staging PASS are verified project milestones. They do not establish production email delivery, staging Android banner acceptance, independent QA repetition, or full accessibility conformance. Retain the documented freeze limitations and complete the remaining release gates before final sign-off.
