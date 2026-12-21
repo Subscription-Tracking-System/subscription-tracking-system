@@ -1,7 +1,11 @@
 # Sprint 4 Final Release Notes — Team 5 Subscription Tracking System
 
-Release tag: `v1.0.0` (final, to be created on `main` after release PR merge)
-Verified release-candidate application code/tests: `98093f347c820b0c231f297715200a120cc7fc19`
+## Final Release / Tag Information:
+- Final Release Tag: v1.0.0 (published on main; release target SHA: 55500332c67d94c6d6825eabedbc6d36e24e7edb)
+- Verified Release-Candidate Application Code/Tests SHA: 98093f347c820b0c231f297715200a120cc7fc19
+- Isolated Staging Deployment SHA (QA evidence): 8c75825818afccaabfd2094bbb6c0728ca6c6c02
+- Release Notes: docs/sprint-4/SPRINT4_RELEASE_NOTES (also mirrored in docs/final/SPRINT4_RELEASE_NOTES.md)
+- Note: #188 (Quick Start singular wording) is deferred as a post-release P3 copy-only limitation.
 
 ## Included Deliverables
 - Working MVP with persistent SQLite database, authentication, password reset, subscriptions, categories/chart, forecast, budget, calendar, one-click add, simulator, savings assistant, and TR/EN localization.
@@ -23,6 +27,16 @@ Verified release-candidate application code/tests: `98093f347c820b0c231f29771520
 - Staging password-reset verification: PASS (Dec 20, 2026) — Brevo email received, reset link directed to staging, password updated, new login succeeded, old password rejected.
 - Local Docker verification (13/13 checks): build/health, register/auth, password recovery via Mailpit, subscription creation/dashboard calculations, SQLite persistence across restart and recreation, DB integrity ok.
 - Local physical Redmi 13C USB notification delivery/tap: PASS (supplemental local evidence only).
+
+## SonarCloud Final Main Static Analysis (Issue #165):
+- Report file: docs/final/sonarqube-report.md
+- Analyzed main SHA: 55500332c67d94c6d6825eabedbc6d36e24e7edb
+- Dashboard: https://sonarcloud.io/project/overview?id=Subscription-Tracking-System_subscription-tracking-system
+- Quality Gate: FAILED (non-required; authorized with disclosed limitations — not claimed as passed)
+- Metrics: Overall coverage 85.8%; New Code coverage 40.28% (threshold 80%); Bugs 6; Vulnerabilities 6; Code smells 21; Security Rating C; Reliability Rating D; Maintainability Rating A; Technical debt 207 minutes (3h27m, ratio 0.1%); Overall duplication 7.9%; New Code duplication 0.0%; Security hotspots 0; New issues 0.
+- CI/CD status: All 7 operational checks PASS (App CI backend/frontend/docker, E2E smoke, Contract CI, Compose smoke, SonarQube analysis workflow); existing CI coverage gate 50% PASS.
+- Disposition: BM321 requires SonarQube static analysis and technical debt reporting; report is completed and committed. Outstanding bugs/vulnerabilities/smells are explicitly disclosed and tracked post-release. No Quality Gate thresholds were reduced and no findings were suppressed.
+- Supporting API/metrics evidence: https://sonarcloud.io/api/measures/component?component=Subscription-Tracking-System_subscription-tracking-system&branch=main&metricKeys=sqale_index,sqale_debt_ratio,bugs,vulnerabilities,code_smells
 
 ## Known Limitations / Accepted Disclosures (21 December Freeze)
 - 152 incomplete axe observations remain Category C — unverified; no WCAG conformance claimed.
